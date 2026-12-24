@@ -1,0 +1,267 @@
+/* Bản đồ thay thế khi không có WebGL — xem ban-do-thay-the.ts. */
+
+.bdtt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e6eef2;
+}
+
+.bdtt-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.bdtt-svg:active {
+  cursor: grabbing;
+}
+
+.bdtt-net {
+  fill: #f59e0b;
+  fill-opacity: 0.32;
+  stroke: #92400e;
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bdtt-tinh[data-tinh] {
+  cursor: pointer;
+}
+
+.bdtt-tinh[data-tinh]:hover .bdtt-net {
+  fill-opacity: 0.6;
+}
+
+.bdtt-dao .bdtt-net {
+  fill: #dc2626;
+  fill-opacity: 0.6;
+  stroke: #991b1b;
+}
+
+.bdtt-cham,
+.bdtt-them-diem,
+.bdtt-diem-vien,
+.bdtt-diem-net,
+.bdtt-ghim {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bdtt-cham {
+  stroke: #dc2626;
+  stroke-width: 3.5px;
+}
+
+.bdtt-dinh-vi {
+  pointer-events: none;
+}
+
+/* Hai quần đảo giữ màu chủ quyền cả khi hình nền chỉ dùng để định vị. */
+.bdtt-dinh-vi:not(.bdtt-dao) .bdtt-net {
+  fill: #d6d3d1;
+  fill-opacity: 0.55;
+  stroke: #a8a29e;
+}
+
+.bdtt-dinh-vi:not(.bdtt-dao) .bdtt-cham {
+  stroke: #a8a29e;
+}
+
+.bdtt-them-vung {
+  fill: #eab308;
+  fill-opacity: 0.35;
+  stroke: #a16207;
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.bdtt-them-diem {
+  stroke: #7e22ce;
+  stroke-width: 12px;
+}
+
+.bdtt-diem-vien {
+  stroke: #fff;
+  stroke-width: 10px;
+  pointer-events: none;
+}
+
+.bdtt-diem-net {
+  stroke-width: 7px;
+  pointer-events: none;
+}
+
+.bdtt-ghim {
+  stroke: #8b1a1a;
+  stroke-width: 22px;
+  stroke-opacity: 0.32;
+  pointer-events: none;
+}
+
+.bdtt-nhan text {
+  font-family: var(--font, system-ui, sans-serif);
+  font-weight: 600;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.bdtt-chu-quyen {
+  fill: #b91c1c;
+}
+
+.bdtt-them-chu {
+  fill: #581c87;
+}
+
+.bdtt-bao {
+  position: absolute;
+  right: 0.75rem;
+  top: var(--bdtt-le-tren, 0.75rem);
+  z-index: 3;
+  width: min(25rem, calc(100% - 1.5rem));
+  padding: 0.45rem 3rem 0.45rem 0.85rem;
+  border: 1px solid var(--luu-chu);
+  border-radius: 0.6rem;
+  background: var(--luu-nen);
+  color: var(--chu);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.bdtt-bao strong {
+  color: var(--luu-chu);
+}
+
+.bdtt-bao summary {
+  min-height: 1.9rem;
+  cursor: pointer;
+  line-height: 1.9rem;
+}
+
+.bdtt-bao p {
+  margin: 0.4rem 0 0;
+}
+
+.bdtt-bao ol {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.bdtt-an {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--luu-chu);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.bdtt-an:hover {
+  background: var(--lop-hover);
+}
+
+.bdtt-chu-thich {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  z-index: 2;
+  width: max-content;
+  max-width: min(40rem, calc(100% - 8rem));
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  transform: translateX(-50%);
+  border-radius: 0.5rem;
+  background: var(--mat);
+  color: var(--chu);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.bdtt-nut {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--vien-ro);
+  border-radius: 0.5rem;
+  background: var(--mat);
+}
+
+.bdtt-nut button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--vien-ro);
+  background: transparent;
+  color: var(--chu);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.bdtt-nut button:last-child {
+  border-bottom: 0;
+}
+
+.bdtt-nut button:hover {
+  background: var(--lop-hover);
+}
+
+.bdtt-popup.maplibregl-popup {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  width: max-content;
+  transform: none;
+  pointer-events: auto;
+}
+
+.bdtt-popup .maplibregl-popup-content {
+  max-height: min(70vh, 30rem);
+  overflow-y: auto;
+}
+
+/* Những điều khiển chỉ có nghĩa khi MapLibre vẽ được. */
+.khong-webgl #layer-control details.lc-sec ~ details.lc-sec:not(.lc-group),
+.khong-webgl #layer-control label[for="lc-doi-chieu"],
+.khong-webgl #layer-control #lc-doi-chieu,
+.khong-webgl #layer-control #lc-doi-chieu-ghi-chu {
+  display: none;
+}
+
+/* Thông báo khi máy chủ nền bản đồ không tới được (bản đồ WebGL vẫn chạy). */
+.bd-mat-nen {
+  position: absolute;
+  left: 50%;
+  bottom: 4.25rem;
+  z-index: 5;
+  max-width: min(34rem, calc(100% - 1.5rem));
+  padding: 0.45rem 0.85rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--luu-chu);
+  border-radius: 0.5rem;
+  background: var(--luu-nen);
+  color: var(--chu);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}

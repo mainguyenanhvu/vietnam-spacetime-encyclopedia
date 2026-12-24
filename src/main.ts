@@ -41,6 +41,7 @@ import {
   dungPopupNhieuMuc,
   type OverlayConf,
   type MucTaiDiem,
+  type OverlayItem,
 } from "./overlays-config";
 import { ICON_VE_TAY, tenIconVe, veIconLop } from "./icon-ve-tay";
 import { svgLop, svgNet, boEmojiDau } from "./bieu-tuong";
@@ -49,6 +50,15 @@ import { initBanDoCo } from "./bandoco";
 import { initLienKetTrangThai } from "./lien-ket-trang-thai";
 import { initHuongDan } from "./huong-dan";
 import { initTrangDau } from "./trang-dau";
+import {
+  taoBanDoGia,
+  khoiDongBanDoThayThe,
+  canLaiToanCanh,
+  veThoiKy,
+  datDiem,
+  hienDiem,
+} from "./ban-do-thay-the";
+import type { DiemTrung } from "./ban-do-thay-the";
 import { initTuKho } from "./tu-kho-tre-em";
 // escVanKho = escKho + lớp typo: dấu « » thành chữ nghiêng thay vì hiện nguyên
 // hai mũi tên trên màn hình. Xem popup-noi-dung.ts.
@@ -383,7 +393,7 @@ const VIETNAM_BOUNDS: [[number, number], [number, number]] = [
   [118.0, 23.5],
 ];
 
-const map = new maplibregl.Map({
+const TUY_CHON_BAN_DO: maplibregl.MapOptions = {
   container: "map",
   style: {
     version: 8,
@@ -443,7 +453,59 @@ const map = new maplibregl.Map({
   // luôn nằm đó suốt phiên. Dạng compact rút về một nút ⓘ, bấm ra vẫn đủ chữ —
   // đây là dạng ODbL chấp nhận, KHÔNG được bỏ hẳn ghi công.
   attributionControl: { compact: true },
+};
+
+// Chrome tắt tăng tốc đồ hoạ thì hàm dựng ném «Failed to initialize WebGL».
+// Không bắt ở đây thì cả module dừng tại dòng này: không trang mở đầu, không
+// thư viện, nhãn thời kỳ đứng ở «Đang tải dữ liệu…» (đo 2026-12-24, Chrome 159).
+let map: maplibregl.Map;
+let coWebGL = true;
+try {
+  map = new maplibregl.Map(TUY_CHON_BAN_DO);
+} catch (loi) {
+  console.warn("Không tạo được bản đồ WebGL, chuyển sang bản đồ giản lược:", loi);
+  coWebGL = false;
+  map = taoBanDoGia();
+  document.documentElement.classList.add("khong-webgl");
+  // Gỡ trước khi trang mở đầu và menu «Khám phá» gom nút: thẻ lối vào chỉ hiện
+  // cho nút còn trong trang.
+  document.getElementById("threed-btn")?.remove();
+  const hopBanDo = document.getElementById("map");
+  if (hopBanDo)
+    khoiDongBanDoThayThe(hopBanDo, (ds, lngLat) =>
+      moPopup(map, lngLat, dungPopupNhieuMuc(mucCuaDiemThayThe(ds)), { maxWidth: "360px" }),
+    );
+}
+
+// Máy chủ nền không tới được thì nguồn `basemap` không bao giờ nạp xong và
+// MapLibre không bắn `load`, mà phần dựng giao diện nằm trong handler đó.
+// Gỡ nguồn hỏng: bản đồ còn nền màu trơn, ranh giới và nhãn của dự án vẫn vẽ.
+let daGoNen = false;
+function goNenHong(): void {
+  if (daGoNen || !coWebGL || !map.getSource("basemap")) return;
+  daGoNen = true;
+  for (const l of NEN_LAYERS) if ("source" in l && map.getLayer(l.id)) map.removeLayer(l.id);
+  map.removeSource("basemap");
+  const bao = document.createElement("p");
+  bao.className = "bd-mat-nen";
+  bao.setAttribute("role", "status");
+  bao.textContent =
+    "Không tải được nền bản đồ từ tiles.openfreemap.org. Ranh giới, nhãn và lớp phủ của trang vẫn hiển thị.";
+  document.getElementById("map")?.appendChild(bao);
+}
+map.on("error", (e) => {
+  const su = e as { sourceId?: string; tile?: unknown; error?: unknown };
+  // MapLibre chỉ tự ghi lỗi ra console khi KHÔNG có listener nào; ghi lại ở đây
+  // để smoke S1 vẫn thấy lỗi của bản đồ.
+  console.error(su.error ?? e);
+  // Có `tile` là hỏng một ô riêng lẻ; thiếu `tile` là hỏng TileJSON của cả nguồn.
+  if (su.sourceId === "basemap" && !su.tile) goNenHong();
 });
+// Tường lửa thả gói thì không có lỗi nào bắn ra; 15 giây là hạn cho TileJSON.
+const henGoNen = window.setTimeout(() => {
+  if (!map.isSourceLoaded("basemap")) goNenHong();
+}, 15000);
+map.once("load", () => window.clearTimeout(henGoNen));
 
 // Nút zoom/la bàn ở góc PHẢI-DƯỚI — góc duy nhất không panel nào chiếm.
 // Trái-trên: #layer-control luôn mở, rộng 280px, top = topbar-h + 12px, trong khi
@@ -1525,7 +1587,9 @@ map.on("load", () => {
 
   initSongNui();
   initCuongVuc();
-  initNamTien();
+  // Hoạt cảnh Nam tiến tô tỉnh bằng bộ lọc của MapLibre; không có WebGL thì
+  // nút của nó mở ra một bảng điều khiển không điều khiển gì.
+  if (coWebGL) initNamTien();
   // Nam tiến thêm nút BÊN TRONG map.on("load") — gọi lại để hút nốt vào «Khám phá».
   gomNutTopbar();
   setPeriod(currentPeriod);
@@ -1534,6 +1598,7 @@ map.on("load", () => {
   // Chip bar phải mount SAU buildLayerControl: nó tra checkbox trong
   // #layer-control để tái dùng đường toggleOverlay có sẵn.
   initChipBar();
+  if (!coWebGL) canLaiToanCanh();
   // Permalink cũng mô phỏng thao tác lên control có sẵn — phải sau cả hai.
   initLienKetTrangThai(map);
   // Ô tìm kiếm toàn cục: 2005 mục trải 33 lớp thì duyệt tay không nổi. Chỉ mục
@@ -2072,6 +2137,36 @@ function setPeriod(i: number): void {
   // Note mốc chỉ bung ra khi NGƯỜI DÙNG đổi thời kỳ. Lúc khởi động setPeriod
   // cũng chạy, mà một hộp tự hiện lên che bản đồ ngay khi mở trang thì phiền.
   capNhatMoc(i, daDoiThoiKy);
+  if (!coWebGL) veThoiKyThayThe(p);
+}
+
+function veThoiKyThayThe(p: Period): void {
+  const era = p.kind === "admin" ? ERAS[p.ref as number] : null;
+  const nen = era ?? ERAS[ERAS.length - 1];
+  void veThoiKy({
+    tep: `${import.meta.env.BASE_URL}${nen.file}`,
+    khoaTen: nen.nameKey,
+    bam: era ? (f) => showProvincePanel(f as unknown as MapGeoJSONFeature, era) : null,
+    chuThich: era
+      ? ""
+      : `${p.nhan}: thời kỳ này chưa có ranh giới số hoá. Hình nền là lãnh thổ Việt Nam ngày nay, dùng để định vị.`,
+    them:
+      p.kind === "cuongvuc"
+        ? {
+            tep: `${import.meta.env.BASE_URL}data/geo/co-truong-viet-co.json`,
+            ids: p.ref === "au-lac" ? ["au-lac", "au-lac-co-loa"] : [String(p.ref)],
+          }
+        : null,
+  });
+}
+
+function mucCuaDiemThayThe(ds: DiemTrung[]): MucTaiDiem[] {
+  const ra: MucTaiDiem[] = [];
+  for (const d of ds) {
+    const conf = OVERLAYS.find((o) => o.id === d.lopId);
+    if (conf) ra.push({ muc: d.muc as OverlayItem, conf });
+  }
+  return ra;
 }
 
 function buildTimeline(): void {
@@ -2269,6 +2364,10 @@ async function toggleOverlay(id: string, on: boolean): Promise<void> {
   const layerId = `overlay-${id}`;
   const iconLayerId = `${layerId}-icon`;
   if (overlayLoaded.has(id)) {
+    if (!coWebGL) {
+      hienDiem(id, on);
+      return;
+    }
     // Chỉ đặt lớp vòng tròn ở đây. Lớp icon do capNhatMoHinhDiem() quyết định,
     // vì ở chế độ 3D icon phẳng phải nhường chỗ cho mô hình khối.
     map.setLayoutProperty(layerId, "visibility", on ? "visible" : "none");
@@ -2286,6 +2385,12 @@ async function toggleOverlay(id: string, on: boolean): Promise<void> {
       `#layer-control input[name=overlay][value="${id}"]`,
     );
     if (cb) cb.checked = false;
+    return;
+  }
+  if (!coWebGL) {
+    // Màu lớp phủ viết bằng biểu thức MapLibre thì bản đồ SVG không đọc được.
+    datDiem(id, data.items, typeof conf.circleColor === "string" ? conf.circleColor : "#b45309");
+    overlayLoaded.add(id);
     return;
   }
   map.addSource(layerId, {

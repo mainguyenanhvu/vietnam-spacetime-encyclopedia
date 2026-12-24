@@ -14,11 +14,13 @@
 
 import maplibregl from "maplibre-gl";
 import type { LngLatLike, Map as MlMap, PopupOptions } from "maplibre-gl";
+import { banDoThayTheDangDung, moPopupThayThe, dongPopupThayThe } from "./ban-do-thay-the";
 
 let dangMo: maplibregl.Popup | null = null;
 
 /** Đóng popup đang mở (nếu có). An toàn khi gọi nhiều lần. */
 export function dongPopup(): void {
+  dongPopupThayThe();
   const p = dangMo;
   dangMo = null; // xoá trước: remove() phát sự kiện "close" chạy lại vào đây
   p?.remove();
@@ -39,6 +41,12 @@ export function moPopup(
   tuyChon: PopupOptions = {},
 ): maplibregl.Popup {
   dongPopup();
+  if (banDoThayTheDangDung()) {
+    // `maplibregl.Popup` cần một Map thật để neo. Người gọi chỉ dùng `remove`
+    // và `on("close")` của vật trả về, đúng hai thứ bản thay thế có.
+    const { lng, lat } = maplibregl.LngLat.convert(lngLat);
+    return moPopupThayThe([lng, lat], html, tuyChon.maxWidth ?? "320px") as unknown as maplibregl.Popup;
+  }
   const p = new maplibregl.Popup({ offset: 10, maxWidth: "320px", ...tuyChon })
     .setLngLat(lngLat)
     .setHTML(html)

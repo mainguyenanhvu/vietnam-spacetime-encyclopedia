@@ -26,6 +26,8 @@ const ORIGIN = `http://127.0.0.1:${PORT}/`;
 const TRANG_BAN_DO = `${ORIGIN}#ban-do`;
 const CDP_PORT = 9333;
 const KEEP = process.argv.includes("--keep");
+// `--du-phong`: chỉ chạy hai lượt E và F (trang khi thiếu WebGL, khi mất nền bản đồ).
+const CHI_DU_PHONG = process.argv.includes("--du-phong");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
 // Chrome ở /usr/bin/google-chrome. Không có nó thì cổng smoke chỉ chạy được
 // trên máy Windows của người viết, tức là không chạy ở chỗ cần nhất.
@@ -576,6 +578,74 @@ async function s6(cdp) {
   );
 }
 
+// Giả lập trình duyệt không có WebGL: getContext trả null cho mọi kiểu webgl,
+// đúng đường mà Chrome đi khi tăng tốc đồ hoạ bị tắt (GL_VENDOR = Disabled).
+const KHONG_WEBGL = `(() => {
+  const goc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (kieu, ...con) {
+    if (/webgl/i.test(String(kieu))) return null;
+    return goc.call(this, kieu, ...con);
+  };
+})();`;
+
+const CHO_TRONG_TRANG = `const cho = (dk, ms) => new Promise((xong) => {
+  const t0 = Date.now();
+  const lap = () => (dk() ? xong(true) : Date.now() - t0 > ms ? xong(false) : setTimeout(lap, 200));
+  lap();
+});
+const nhan = () => document.getElementById("period-label")?.textContent ?? "";`;
+
+/** S8 — không có WebGL: trang vẫn khởi động, bản đồ thay thế vẫn giữ hai quần đảo. */
+async function s8(cdp) {
+  const r = await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const coNhan = await cho(() => nhan() !== "" && !/Đang tải/.test(nhan()), 20000);
+    const coTinh = await cho(() => document.querySelectorAll("#map svg [data-tinh]").length >= 34, 20000);
+    const chu = [...document.querySelectorAll("#map svg text")].map((t) => t.textContent).join("|");
+    const trangDau = !!document.getElementById("td-lop");
+    document.querySelector("#td-lop [data-lam=dong]")?.click();
+    document.querySelector("#map svg [data-tinh]")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    const moHoSo = await cho(() => document.getElementById("province-panel")?.hidden === false, 5000);
+    document.getElementById("library-btn")?.click();
+    const moThuVien = await cho(() => document.getElementById("library-panel")?.hidden === false, 5000);
+    return {
+      nhan: nhan(), coNhan, coTinh, trangDau, moHoSo, moThuVien,
+      soTinh: document.querySelectorAll("#map svg [data-tinh]").length,
+      hoangSa: /Quần đảo Hoàng Sa/.test(chu), truongSa: /Quần đảo Trường Sa/.test(chu),
+      thanhTruot: document.getElementById("timeline")?.disabled === false,
+      thongBao: !!document.querySelector("#map .bdtt-bao"),
+    };
+  })()`);
+  const loi = cdp.consoleMsgs.filter((s) => /\[uncaught\]/.test(s));
+  const dat = r.coNhan && r.coTinh && r.trangDau && r.moHoSo && r.moThuVien && r.hoangSa && r.truongSa &&
+    r.thanhTruot && r.thongBao && loi.length === 0;
+  record("S8", "Không có WebGL: trang khởi động, bản đồ thay thế có Hoàng Sa và Trường Sa", dat, [
+    `nhãn thời kỳ = «${r.nhan}» · thanh trượt bật=${r.thanhTruot} · trang mở đầu=${r.trangDau}`,
+    `bản đồ thay thế: ${r.soTinh} đơn vị · nhãn Hoàng Sa=${r.hoangSa} · nhãn Trường Sa=${r.truongSa} · thông báo=${r.thongBao}`,
+    `bấm một tỉnh mở hồ sơ=${r.moHoSo} · nút Thư viện mở panel=${r.moThuVien}`,
+    `lỗi không bắt: ${loi.length}${loi.length ? "\n  " + loi.slice(0, 3).join("\n  ").slice(0, 600) : ""}`,
+  ].join("\n"));
+}
+
+/** S9 — nền bản đồ không tải được: giao diện vẫn dựng xong, nhãn chủ quyền vẫn có. */
+async function s9(cdp) {
+  const r = await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const coNhan = await cho(() => nhan() !== "" && !/Đang tải/.test(nhan()), 30000);
+    const coBang = await cho(() => !!document.getElementById("layer-control"), 5000);
+    const m = window.__map;
+    return {
+      nhan: nhan(), coNhan, coBang,
+      chuQuyen: !!(m && m.getLayer("chu-quyen-labels")),
+      thanhTruot: document.getElementById("timeline")?.disabled === false,
+      thongBao: !!document.querySelector(".bd-mat-nen"),
+    };
+  })()`);
+  const dat = r.coNhan && r.coBang && r.chuQuyen && r.thanhTruot && r.thongBao;
+  record("S9", "Nền bản đồ bị chặn: giao diện vẫn dựng xong, nhãn chủ quyền vẫn có", dat,
+    `nhãn thời kỳ = «${r.nhan}» · bảng lớp=${r.coBang} · lớp chu-quyen-labels=${r.chuQuyen} · thanh trượt bật=${r.thanhTruot} · thông báo=${r.thongBao}`);
+}
+
 // ── Điều phối ────────────────────────────────────────────────────────────────
 async function main() {
   if (!CHROME) {
@@ -638,65 +708,88 @@ async function main() {
     await cdp.send("Page.enable");
     await cdp.send("HeapProfiler.enable");
 
-    // ── Lượt tải A: ngày thật ──
-    const glScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: GL_PROBE });
-    cdp.reset();
-    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
-    // Chờ ĐIỀU KIỆN, không chờ cứng: trước đây là sleep(7000), đủ lúc viết
-    // nhưng trang lớn dần tới ~12s (vite dev nguội + swiftshader). Lúc đó S7
-    // đo trước khi trang kịp fetch /data/ nào → 0 byte → hỏng, trông như lỗi
-    // tải dữ liệu trong khi thật ra là bộ đo mù (2026-09-23).
-    const hanChot = Date.now() + 60000;
-    let sanSang = false;
-    while (!sanSang && Date.now() < hanChot) {
-      sanSang = await cdp
-        .evaluate(`!!(window.__map && __map.isStyleLoaded() && __map.getLayer("chu-quyen-labels"))`)
-        .catch(() => false);
-      if (!sanSang) await sleep(500);
-    }
-    if (!sanSang) throw new Error("MapLibre không sẵn sàng sau 60s — dừng, mọi kịch bản sau sẽ đo rác");
-    await sleep(1500);
-
-    console.log("\n──────── LƯỢT A (ngày thật) ────────");
-    await s1(cdp);
-    await s7(cdp);
-    await s6(cdp);
-    await s3(cdp);
-    await s3b(cdp);
-    await s4(cdp);
-    await s2(cdp);
-
-    // ── Lượt tải B: ghim ngày 2026-01-20 → câu đố rơi vào Khánh Hòa ──
-    // (tính sẵn: FNV-1a("2026-01-20") % 34 = chỉ số của Khánh Hòa trong lớp 34 tỉnh)
-    const dateScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
-      source: fakeDate("2026-01-20"),
-    });
-    cdp.reset();
-    // Qua about:blank trước: từ `…/#tk=…` sang `…/#ban-do` chỉ khác phần sau
-    // dấu #, Chrome coi là chuyển trong cùng tài liệu và KHÔNG nạp lại trang,
-    // script ghim ngày vừa cài sẽ không chạy.
-    await cdp.send("Page.navigate", { url: "about:blank" });
-    await sleep(400);
-    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
-    await sleep(6000);
-    console.log("\n──────── LƯỢT B (ghim ngày 2026-01-20 → Khánh Hòa) ────────");
-    await s5(cdp, "Khánh Hòa", "dọc");
-    await cdp.send("Page.removeScriptToEvaluateOnNewDocument", {
-      identifier: dateScript.result.identifier,
-    });
-    void glScript;
-
-    // ── Lượt C & D: thí nghiệm cơ chế thu hồi WebGL context, mỗi phép đo một
-    // trang sạch để hai phép không nhiễu nhau.
-    console.log("\n──────── LƯỢT C/D (thí nghiệm cơ chế WebGL context) ────────");
-    for (const tuNguyen of [false, true]) {
+    if (!CHI_DU_PHONG) {
+      // ── Lượt tải A: ngày thật ──
+      const glScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: GL_PROBE });
       cdp.reset();
+      await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
+      // Chờ ĐIỀU KIỆN, không chờ cứng: trước đây là sleep(7000), đủ lúc viết
+      // nhưng trang lớn dần tới ~12s (vite dev nguội + swiftshader). Lúc đó S7
+      // đo trước khi trang kịp fetch /data/ nào → 0 byte → hỏng, trông như lỗi
+      // tải dữ liệu trong khi thật ra là bộ đo mù (2026-09-23).
+      const hanChot = Date.now() + 60000;
+      let sanSang = false;
+      while (!sanSang && Date.now() < hanChot) {
+        sanSang = await cdp
+          .evaluate(`!!(window.__map && __map.isStyleLoaded() && __map.getLayer("chu-quyen-labels"))`)
+          .catch(() => false);
+        if (!sanSang) await sleep(500);
+      }
+      if (!sanSang) throw new Error("MapLibre không sẵn sàng sau 60s — dừng, mọi kịch bản sau sẽ đo rác");
+      await sleep(1500);
+
+      console.log("\n──────── LƯỢT A (ngày thật) ────────");
+      await s1(cdp);
+      await s7(cdp);
+      await s6(cdp);
+      await s3(cdp);
+      await s3b(cdp);
+      await s4(cdp);
+      await s2(cdp);
+
+      // ── Lượt tải B: ghim ngày 2026-01-20 → câu đố rơi vào Khánh Hòa ──
+      // (tính sẵn: FNV-1a("2026-01-20") % 34 = chỉ số của Khánh Hòa trong lớp 34 tỉnh)
+      const dateScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+        source: fakeDate("2026-01-20"),
+      });
+      cdp.reset();
+      // Qua about:blank trước: từ `…/#tk=…` sang `…/#ban-do` chỉ khác phần sau
+      // dấu #, Chrome coi là chuyển trong cùng tài liệu và KHÔNG nạp lại trang,
+      // script ghim ngày vừa cài sẽ không chạy.
       await cdp.send("Page.navigate", { url: "about:blank" });
       await sleep(400);
       await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
-      await sleep(5000);
-      await s2b(cdp, tuNguyen);
+      await sleep(6000);
+      console.log("\n──────── LƯỢT B (ghim ngày 2026-01-20 → Khánh Hòa) ────────");
+      await s5(cdp, "Khánh Hòa", "dọc");
+      await cdp.send("Page.removeScriptToEvaluateOnNewDocument", {
+        identifier: dateScript.result.identifier,
+      });
+      void glScript;
+
+      // ── Lượt C & D: thí nghiệm cơ chế thu hồi WebGL context, mỗi phép đo một
+      // trang sạch để hai phép không nhiễu nhau.
+      console.log("\n──────── LƯỢT C/D (thí nghiệm cơ chế WebGL context) ────────");
+      for (const tuNguyen of [false, true]) {
+        cdp.reset();
+        await cdp.send("Page.navigate", { url: "about:blank" });
+        await sleep(400);
+        await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
+        await sleep(5000);
+        await s2b(cdp, tuNguyen);
+      }
     }
+
+    // ── Lượt E: trình duyệt không tạo được ngữ cảnh WebGL ──
+    // Mở địa chỉ KHÔNG có `#…`: đúng lượt vào đầu tiên của người mới tới.
+    console.log("\n──────── LƯỢT E (không có WebGL) ────────");
+    const tatGl = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: KHONG_WEBGL });
+    cdp.reset();
+    await cdp.send("Page.navigate", { url: "about:blank" });
+    await sleep(400);
+    await cdp.send("Page.navigate", { url: ORIGIN });
+    await s8(cdp);
+    await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
+
+    // ── Lượt F: máy chủ nền bản đồ không tới được ──
+    console.log("\n──────── LƯỢT F (nền bản đồ bị chặn) ────────");
+    await cdp.send("Network.setBlockedURLs", { urls: ["*tiles.openfreemap.org*"] });
+    cdp.reset();
+    await cdp.send("Page.navigate", { url: "about:blank" });
+    await sleep(400);
+    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
+    await s9(cdp);
+    await cdp.send("Network.setBlockedURLs", { urls: [] });
 
     const shot = await cdp.send("Page.captureScreenshot", { format: "png" });
     if (shot.result?.data) {
