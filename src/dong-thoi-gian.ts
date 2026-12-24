@@ -44,6 +44,8 @@
 // việc» trong `huong-dan.ts`.
 
 import "./dong-thoi-gian.css";
+import { svgNet } from "./bieu-tuong";
+import { ghiCongAnh } from "./ghi-cong-anh";
 import { esc } from "./util/html";
 import { escVan, escVanKho } from "./popup-noi-dung";
 import { fetchJson } from "./util/fetch";
@@ -86,6 +88,11 @@ interface Moc {
   nguon: string[];
   lon: number | null;
   lat: number | null;
+  /** Ảnh minh hoạ chép từ một mục đã có ảnh (scripts/build_anh_moc_lich_su.mjs). */
+  anh: string;
+  anh_nguon: string;
+  anh_giay_phep: string;
+  anh_chu_thich: string;
 }
 
 const parseMoc = (raw: unknown): Moc => {
@@ -104,6 +111,45 @@ const parseMoc = (raw: unknown): Moc => {
     nguon: strs(r.nguon),
     lon: num(r.lon),
     lat: num(r.lat),
+    // Chỉ nhận ảnh trên host mà CSP của trang cho phép.
+    anh: str(r.anh).startsWith("https://upload.wikimedia.org/") ? str(r.anh) : "",
+    anh_nguon: str(r.anh_nguon),
+    anh_giay_phep: str(r.anh_giay_phep),
+    anh_chu_thich: str(r.anh_chu_thich),
+  };
+};
+
+/** Sự kiện thế giới cùng thời (timeline/the-gioi-cung-thoi.json). */
+const KHU_VUC = ["trung-quoc", "chau-a", "phuong-tay", "the-gioi"] as const;
+type KhuVuc = (typeof KHU_VUC)[number];
+
+const NHAN_KHU_VUC: Record<KhuVuc, string> = {
+  "trung-quoc": "Trung Quốc",
+  "chau-a": "Châu Á",
+  "phuong-tay": "Phương Tây",
+  "the-gioi": "Thế giới",
+};
+
+interface TheGioi {
+  id: string;
+  nam: number;
+  nam_hien_thi: string;
+  khu_vuc: KhuVuc;
+  ten: string;
+  mo_ta: string;
+  nguon: string[];
+}
+
+const parseTheGioi = (raw: unknown): TheGioi => {
+  const r = rec(raw);
+  return {
+    id: str(r.id),
+    nam: num(r.nam) ?? 0,
+    nam_hien_thi: str(r.nam_hien_thi) || str(r.nam),
+    khu_vuc: oneOf(r.khu_vuc, KHU_VUC, "the-gioi"),
+    ten: str(r.ten),
+    mo_ta: str(r.mo_ta),
+    nguon: strs(r.nguon),
   };
 };
 
@@ -138,6 +184,7 @@ export interface CauHinhDongThoiGian {
 let CFG: CauHinhDongThoiGian | null = null;
 let DS: Moc[] = [];
 let NH: NienHieu[] = [];
+let TG: TheGioi[] = [];
 /** Thứ hạng triều đại theo năm bắt đầu sớm nhất — giữ chữ ký nhóm ổn định. */
 let hangTrieu = new Map<string, number>();
 /** Năm cuối cùng bảng niên hiệu phủ tới. */
@@ -166,6 +213,8 @@ let daNap = false;
  * nốt nó thì mất luôn dải triều đại, thứ mà brief đòi phải luôn nhìn thấy.
  */
 let anNam = false;
+/** Chèn sự kiện thế giới cùng thời vào giữa các mốc. */
+let hienTheGioi = true;
 
 /** Bộ lọc đang bật. */
 const loc = {
@@ -259,18 +308,22 @@ function khopSaDo(idMoc: string, dsSaDo: string[]): string {
 
 async function nap(): Promise<void> {
   if (daNap) return;
-  const [dMoc, dNien, dSaDo] = await Promise.all([
+  const [dMoc, dNien, dSaDo, dTheGioi] = await Promise.all([
     fetchJson("data/timeline/moc-lich-su.json", itemsOf(parseMoc)),
     fetchJson("data/timeline/nien-hieu.json", itemsOf(parseNienHieu)),
     // Chỉ mục sa đồ hỏng chỉ làm mất nút «xem sa đồ», không được kéo sập cả
     // dòng thời gian.
     fetchJson("data/battles/_index.json", (raw) => strs(rec(raw).ids)),
+    // Thiếu file này thì dòng thời gian vẫn đủ, chỉ mất cột đối chiếu.
+    fetchJson("data/timeline/the-gioi-cung-thoi.json", itemsOf(parseTheGioi)),
   ]);
   if (!dMoc) return;
   daNap = true;
 
   DS = dMoc.items.filter((m) => m.id && m.ten).sort((a, b) => a.nam - b.nam);
   NH = dNien?.items.filter((x) => x.trieu_dai) ?? [];
+  // Sự kiện có nguồn mới được hiện — bất biến dẫn nguồn áp cho cả cột này.
+  TG = (dTheGioi?.items ?? []).filter((x) => x.id && x.ten && x.nguon.length).sort((a, b) => a.nam - b.nam);
 
   hangTrieu = new Map();
   for (const x of [...NH].sort((a, b) => a.tu_nam - b.tu_nam))
@@ -347,9 +400,15 @@ function htmlLoc(): string {
         </select>
       </label>
       <button type="button" class="dtg-nut-phu dtg-xoa-loc">Bỏ lọc</button>
+      ${
+        TG.length
+          ? `<button type="button" class="dtg-nut-phu dtg-tg-bat" aria-pressed="${hienTheGioi}"
+               title="Chèn ${TG.length} sự kiện ở Trung Quốc, châu Á, phương Tây và thế giới vào đúng vị trí năm">${svgNet("the-gioi", 14)} Thế giới cùng thời</button>`
+          : ""
+      }
       <button type="button" class="dtg-nut-phu dtg-doan-bat" aria-pressed="${anNam}"
         title="Che năm của mọi thẻ; bấm vào ô trống để hiện — đoán trước khi xem thì nhớ lâu hơn">${
-          anNam ? "🙉 Hiện lại năm" : "🙈 Ẩn năm — đoán trước"
+          anNam ? "Hiện lại năm" : "Ẩn năm — đoán trước"
         }</button>
     </div>
   </div>`;
@@ -393,7 +452,7 @@ function htmlNguon(nguon: string[]): string {
   // Không dùng `sourcesHtml()` của util/html: nó escape bằng `esc()` trần nên
   // 2/269 nguồn của kho này hiện nguyên dấu « » ra màn hình. Ở đây `escVan`
   // đổi chúng thành chữ nghiêng, đúng luật trình bày của dự án.
-  return `<details class="dtg-nguon"><summary tabindex="-1">📚 Nguồn (${nguon.length})</summary>
+  return `<details class="dtg-nguon"><summary tabindex="-1">Nguồn (${nguon.length})</summary>
     <ul>${nguon.map((n) => `<li>${escVan(n)}</li>`).join("")}</ul></details>`;
 }
 
@@ -403,19 +462,19 @@ function htmlNut(i: number): string {
   const saDo = saDoCuaMoc[i];
   if (saDo)
     nut.push(
-      `<button type="button" class="dtg-nut" data-lam="sado" data-sado="${esc(saDo)}" tabindex="-1">⚔️ Xem sa đồ</button>`,
+      `<button type="button" class="dtg-nut" data-lam="sado" data-sado="${esc(saDo)}" tabindex="-1">${svgNet("kiem", 14)} Xem sa đồ</button>`,
     );
   else if (m.loai === "tran-danh" || m.loai === "khang-chien")
     nut.push(
-      `<button type="button" class="dtg-nut" data-lam="sado" data-sado="" tabindex="-1">⚔️ Danh sách sa đồ</button>`,
+      `<button type="button" class="dtg-nut" data-lam="sado" data-sado="" tabindex="-1">${svgNet("kiem", 14)} Danh sách sa đồ</button>`,
     );
   if (m.loai === "tac-pham")
     nut.push(
-      `<button type="button" class="dtg-nut" data-lam="thuvien" tabindex="-1">📖 Mở Thư viện</button>`,
+      `<button type="button" class="dtg-nut" data-lam="thuvien" tabindex="-1">${svgNet("sach", 14)} Mở Thư viện</button>`,
     );
   if (m.lon !== null && m.lat !== null)
     nut.push(
-      `<button type="button" class="dtg-nut" data-lam="bando" tabindex="-1">🗺️ Xem trên bản đồ</button>`,
+      `<button type="button" class="dtg-nut" data-lam="bando" tabindex="-1">${svgNet("ban-do", 14)} Xem trên bản đồ</button>`,
     );
   return nut.length ? `<div class="dtg-hang-nut">${nut.join("")}</div>` : "";
 }
@@ -429,9 +488,17 @@ function htmlThe(i: number): string {
   // KHÔNG đặt aria-label cho <li>: tiêu điểm nhảy thẳng vào thẻ, và một nhãn
   // ngắn sẽ THAY cho toàn bộ nội dung được đọc lên thay vì tóm tắt nó. Thẻ đã
   // mở đầu bằng năm · loại · tên — đúng thứ tự một bản tóm tắt cần.
+  // Ảnh nạp lười: 38 ảnh trong 201 thẻ, chỉ ảnh gần khung nhìn mới tải.
+  const anh = m.anh
+    ? `<figure class="dtg-anh">
+        <img src="${esc(m.anh)}" alt="${esc(m.anh_chu_thich)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        <figcaption>${esc(m.anh_chu_thich)} — ${ghiCongAnh(m.anh_nguon, m.anh_giay_phep)}</figcaption>
+      </figure>`
+    : "";
   return `<li class="dtg-muc" id="dtg-m-${i}" data-i="${i}" tabindex="-1">
     <span class="dtg-neo" aria-hidden="true"><span class="dtg-hinh" data-loai="${esc(m.loai)}"></span></span>
-    <article class="dtg-the">
+    <article class="dtg-the${anh ? " dtg-the-co-anh" : ""}">
+      ${anh}
       <p class="dtg-the-dau">
         ${
           anNam
@@ -443,7 +510,7 @@ function htmlThe(i: number): string {
         <span class="dtg-chip" data-loai="${esc(m.loai)}">
           <span class="dtg-hinh" data-loai="${esc(m.loai)}" aria-hidden="true"></span>${esc(NHAN_LOAI[m.loai])}
         </span>
-        ${m.tinh ? `<span class="dtg-tinh">📍 ${escVan(m.tinh)}</span>` : ""}
+        ${m.tinh ? `<span class="dtg-tinh">${svgNet("ghim", 12)} ${escVan(m.tinh)}</span>` : ""}
       </p>
       <h4 class="dtg-ten">${escVan(m.ten)}</h4>
       ${
@@ -455,12 +522,34 @@ function htmlThe(i: number): string {
       ${
         // `ghi_chu` là chỗ ghi hai nguồn chính thống vênh nhau — nội dung phải
         // HIỆN RA, không phải ghi chú nội bộ (bất biến #4).
-        m.ghi_chu ? `<p class="dtg-venh">⚠️ ${escVanKho(m.ghi_chu)}</p>` : ""
+        m.ghi_chu ? `<p class="dtg-venh"><b>Lưu ý:</b> ${escVanKho(m.ghi_chu)}</p>` : ""
       }
       ${htmlNut(i)}
       ${htmlNguon(m.nguon)}
     </article>
   </li>`;
+}
+
+function htmlTheGioi(x: TheGioi): string {
+  return `<article class="dtg-tg-the" data-khu="${x.khu_vuc}">
+      <p class="dtg-tg-dau">
+        <span class="dtg-tg-nam">${esc(x.nam_hien_thi)}</span>
+        <span class="dtg-tg-khu">${svgNet("the-gioi", 12)} ${NHAN_KHU_VUC[x.khu_vuc]}</span>
+      </p>
+      <h4 class="dtg-tg-ten">${escVan(x.ten)}</h4>
+      ${x.mo_ta ? `<p class="dtg-tg-mo-ta">${escVan(x.mo_ta)}</p>` : ""}
+      ${htmlNguon(x.nguon).replace(' tabindex="-1"', "")}
+    </article>`;
+}
+
+/**
+ * Sự kiện thế giới được chèn vào danh sách. Tắt khi đang lọc theo tỉnh (cột
+ * đối chiếu không thuộc tỉnh nào) và khi đang che năm để đoán (năm của sự kiện
+ * thế giới là lời nhắc).
+ */
+function dsTheGioi(): TheGioi[] {
+  if (!hienTheGioi || anNam || loc.tinh) return [];
+  return loc.ky < 0 ? TG : TG.filter((x) => kyChuaNam(x.nam) === loc.ky);
 }
 
 /** Vạch «khoảng trống thời gian» giữa hai mốc cách nhau xa. */
@@ -472,15 +561,35 @@ function htmlThan(): string {
     return `<p class="dtg-rong">Không mốc nào khớp bộ lọc. Bấm <b>Bỏ lọc</b> để xem lại cả ${DS.length} mốc.</p>`;
 
   const khoi: string[] = [];
-  let chuKy = " ";
+  let chuKy = "\u0000";
   let mo = false;
+  // Trộn theo năm: các sự kiện thế giới nằm giữa mốc A và mốc B gom thành MỘT
+  // <li> đặt ngay sau A. Trên màn rộng <li> đó rơi vào cột phải, cùng hàng với
+  // A; mỗi sự kiện một <li> riêng thì mỗi cái chiếm một hàng trống bên trái.
+  const tg = dsTheGioi();
+  let w = 0;
+  const xaTheGioi = (truocNam: number): void => {
+    const cum: string[] = [];
+    while (w < tg.length && tg[w].nam < truocNam) cum.push(htmlTheGioi(tg[w++]));
+    if (cum.length) khoi.push(`<li class="dtg-tg">${cum.join("")}</li>`);
+  };
 
   for (let k = 0; k < ds.length; k++) {
     const i = ds[k];
     const m = DS[i];
     const trieu = trieuTaiNam(m.nam);
-    const ky = trieu.join(" + ") || "ngoai-bang";
+    const ky = trieu.join(" + ") || "\u0001ngoai-bang";
 
+    if (mo) xaTheGioi(m.nam);
+    else if (tg.length && tg[0].nam < m.nam) {
+      // Lọc theo loại có thể bỏ hết mốc cổ: sự kiện thế giới sớm hơn mốc đầu
+      // tiên còn lại phải đứng TRƯỚC mốc đó, không dồn xuống dưới nó.
+      khoi.push(
+        `<section class="dtg-nhom"><h3 class="dtg-nhom-dau"><span class="dtg-nhom-ten">Thế giới trước ${esc(nhanNam(m.nam))}</span></h3><ol class="dtg-ds">`,
+      );
+      xaTheGioi(m.nam);
+      khoi.push("</ol></section>");
+    }
     if (ky !== chuKy) {
       if (mo) khoi.push("</ol></section>");
       chuKy = ky;
@@ -495,21 +604,22 @@ function htmlThan(): string {
     }
     khoi.push(htmlThe(i));
   }
+  if (mo) xaTheGioi(Infinity);
   if (mo) khoi.push("</ol></section>");
   return khoi.join("");
 }
 
 function htmlNhomDau(trieu: string[]): string {
   if (!trieu.length)
-    return `<h3 class="dtg-nhom-dau"><span class="dtg-nhom-ten">🏛️ Sau ${namHetNienHieu}</span>
+    return `<h3 class="dtg-nhom-dau"><span class="dtg-nhom-ten">Sau ${namHetNienHieu}</span>
       <span class="dtg-nhom-nam">ngoài bảng niên hiệu</span></h3>`;
   const doan = trieu.map(doanNamTrieu).filter((d): d is [number, number] => d !== null);
   const tu = Math.min(...doan.map((d) => d[0]));
   const den = Math.max(...doan.map((d) => d[1]));
   const song =
-    trieu.length > 1 ? `<span class="dtg-nhom-song">⚠️ ${trieu.length} triều song song</span>` : "";
+    trieu.length > 1 ? `<span class="dtg-nhom-song">${trieu.length} triều song song</span>` : "";
   return `<h3 class="dtg-nhom-dau">
-    <span class="dtg-nhom-ten">🏛️ ${trieu.map(escVan).join(" · ")}</span>
+    <span class="dtg-nhom-ten">${trieu.map(escVan).join(" · ")}</span>
     <span class="dtg-nhom-nam">${esc(nhanNam(tu))} – ${esc(nhanNam(den))}</span>${song}
   </h3>`;
 }
@@ -523,6 +633,7 @@ function veThan(lop: HTMLElement): void {
   if (!than) return;
   const t0 = performance.now();
   than.innerHTML = htmlThan();
+  than.classList.toggle("dtg-hai-cot", than.querySelector(".dtg-tg") !== null);
   // Mọi nút trong thẻ ra khỏi thứ tự Tab. Đánh dấu sẵn trong chuỗi HTML không
   // đủ: chế độ trẻ em chèn thêm nút chú giải từ khó (`escKho` → `.tk-tu`) mà
   // module này không dựng, nên phải quét lại DOM sau khi ghi.
@@ -634,7 +745,7 @@ function lopHtml(): string {
   return `<div class="dtg-hop" role="dialog" aria-modal="true" aria-label="Dòng thời gian lịch sử Việt Nam">
     <header class="dtg-dau">
       <div class="dtg-dau-hang">
-        <h2 class="dtg-tieu-de">📜 ${DS.length} mốc lịch sử</h2>
+        <h2 class="dtg-tieu-de">${DS.length} mốc lịch sử</h2>
         <p class="dtg-dem" role="status">Hiện ${DS.length}/${DS.length} mốc</p>
         <button type="button" class="dtg-dong" aria-label="Đóng dòng thời gian">×</button>
       </div>
@@ -710,6 +821,14 @@ function noiSuKien(lop: HTMLElement, hop: HTMLElement, than: HTMLElement): void 
       // veLoc() thay cả khối lọc, nên nút vừa bấm không còn tồn tại. Không trả
       // tiêu điểm thì người dùng bàn phím rơi về <body> — ngoài bẫy tiêu điểm.
       lop.querySelector<HTMLElement>(`.dtg-chip-loc[data-loai="${l}"]`)?.focus();
+      return;
+    }
+
+    if (t.closest(".dtg-tg-bat")) {
+      hienTheGioi = !hienTheGioi;
+      veLoc(lop);
+      veThan(lop);
+      lop.querySelector<HTMLElement>(".dtg-tg-bat")?.focus();
       return;
     }
 
@@ -823,7 +942,7 @@ export function initDongThoiGian(cfg: CauHinhDongThoiGian): void {
   const btn = document.createElement("button");
   btn.id = ID_NUT;
   btn.type = "button";
-  btn.textContent = "📜 Mốc lịch sử";
+  btn.textContent = "Mốc lịch sử";
   btn.title = "Đọc 201 mốc lịch sử theo dòng thời gian dọc";
   nav.appendChild(btn);
   btn.addEventListener("click", () => void moDongThoiGian(btn));

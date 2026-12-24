@@ -1832,7 +1832,7 @@ export function initBattle(): void {
   const btn = document.createElement("button");
   btn.id = "battle-btn";
   btn.type = "button";
-  btn.textContent = "⚔️ Sa đồ chiến dịch";
+  btn.textContent = "Sa đồ chiến dịch";
   nav.appendChild(btn);
 
   const app = document.getElementById("app") ?? document.body;

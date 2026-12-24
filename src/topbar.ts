@@ -8,17 +8,20 @@
 // Chạy SAU mọi init* — nó di chuyển nút đã tồn tại chứ không tự tạo, nên module
 // nào thêm nút muộn hơn vẫn hiện ra ngoài (thấy được, chỉ là không được gom).
 
+import { ganBieuTuongNut } from "./bieu-tuong";
+
 /** Nút ở lại thanh chính. Mọi nút khác rơi vào menu «Khám phá».
  *
  * `huongdan-btn` ở lại vì nó là lối vào cho người CHƯA biết dùng trang —
  * giấu nó sau một cú bấm nữa là giấu đúng thứ họ cần thấy đầu tiên. */
-const GIU_NGOAI = ["che-do-btn", "huongdan-btn", "threed-btn", "library-btn"];
+const GIU_NGOAI = ["trang-dau-btn", "che-do-btn", "huongdan-btn", "threed-btn", "library-btn"];
 
 export function gomNutTopbar(): void {
   const nav = document.getElementById("topbar-nav");
   if (!nav) return;
 
   const nut = [...nav.querySelectorAll<HTMLElement>(":scope > button")];
+  for (const b of nav.querySelectorAll<HTMLElement>("button")) ganBieuTuongNut(b);
   const donVao = nut.filter((b) => !GIU_NGOAI.includes(b.id));
 
   // Gọi lại được: một số module (Nam tiến) thêm nút BÊN TRONG map.on("load"),
@@ -67,6 +70,9 @@ export function gomNutTopbar(): void {
     const muon = [...nav.querySelectorAll<HTMLElement>(":scope > button")].filter(
       (b) => !GIU_NGOAI.includes(b.id),
     );
-    for (const b of muon) khay.appendChild(b);
+    for (const b of muon) {
+      ganBieuTuongNut(b);
+      khay.appendChild(b);
+    }
   }).observe(nav, { childList: true });
 }

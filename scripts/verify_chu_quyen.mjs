@@ -39,6 +39,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 5189; // cổng riêng: 5173 vite mặc định, 5188 smoke.mjs
 const CDP_PORT = 9223;
 const ORIGIN = `http://127.0.0.1:${PORT}/`;
+// Mở thẳng bản đồ: địa chỉ không có `#…` hiện trang mở đầu (src/trang-dau.ts)
+// phủ kín màn hình, mọi phép đo trên bản đồ sẽ đo nhầm lớp phủ đó.
+const TRANG_BAN_DO = `${ORIGIN}#ban-do`;
 
 const CHROME =
   process.env.CHROME_PATH ??
@@ -225,7 +228,7 @@ async function main() {
     const cdp = new Cdp(ws);
     await cdp.send("Runtime.enable");
     await cdp.send("Page.enable");
-    await cdp.send("Page.navigate", { url: ORIGIN });
+    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
 
     if (!(await doiMap(cdp))) throw new Error("MapLibre không tải xong style trong 60s");
 

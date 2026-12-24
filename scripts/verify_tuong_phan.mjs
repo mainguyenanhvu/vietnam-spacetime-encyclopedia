@@ -31,6 +31,9 @@ const CDP_PORT = 9224;
 // `localhost` chứ không phải 127.0.0.1: localStorage gắn theo origin, và phép
 // đo đặt chế độ bằng localStorage trước khi nạp lại trang.
 const ORIGIN = `http://localhost:${PORT}/`;
+// Mở thẳng bản đồ: địa chỉ không có `#…` hiện trang mở đầu (src/trang-dau.ts)
+// phủ kín màn hình, mọi phép đo trên bản đồ sẽ đo nhầm lớp phủ đó.
+const TRANG_BAN_DO = `${ORIGIN}#ban-do`;
 
 const CHROME =
   process.env.CHROME_PATH ??
@@ -415,6 +418,36 @@ const TRANG_THAI = [
         !!document.querySelector("#tm-ds a.lib-tm-lk-chinh")`);
     },
   },
+  {
+    // Bộ đo mở «#ban-do» nên trang mở đầu không tự hiện: bấm nút «Trang đầu».
+    ten: "trang mở đầu",
+    lam: async (cdp) => {
+      await cdp.evaluate(`document.getElementById("trang-dau-btn")?.click()`);
+      await sleep(4000);
+      return cdp.evaluate(`document.querySelectorAll("#td-lop .td-ky-nut").length >= 13 &&
+        document.querySelectorAll("#td-lop .td-cong").length >= 13`);
+    },
+  },
+  {
+    // Cột «Thế giới cùng thời» bật sẵn; đo cả thẻ mốc lẫn thẻ sự kiện thế giới.
+    ten: "dòng thời gian",
+    lam: async (cdp) => {
+      await cdp.evaluate(`document.getElementById("dtg-btn")?.click()`);
+      await sleep(4000);
+      return cdp.evaluate(`document.querySelectorAll("#dtg-lop .dtg-muc").length > 100 &&
+        document.querySelectorAll("#dtg-lop .dtg-tg-the").length > 20`);
+    },
+  },
+  {
+    ten: "kho ảnh bản đồ xưa",
+    lam: async (cdp) => {
+      await cdp.evaluate(`document.getElementById("library-btn")?.click()`);
+      await sleep(2500);
+      await cdp.evaluate(`document.querySelector('#library-content [data-chu-de="kho-ban-do-xua"]')?.click()`);
+      await sleep(4000);
+      return cdp.evaluate(`document.querySelectorAll("#library-content .lib-kbd-the").length >= 20`);
+    },
+  },
   // Năm panel trong menu «Khám phá» — nút nằm trong <details> đóng, nhưng
   // .click() bằng JS vẫn chạy như người bấm.
   ...["battle", "journey", "olympia", "quocgia", "namtien"].map((id) => ({
@@ -524,11 +557,18 @@ async function main() {
       for (const tt of TRANG_THAI.filter((t) => t.ten.includes(CHI))) {
         // Nạp lại sạch cho từng trạng thái: panel này không che panel kia,
         // và hướng dẫn tự bật lần đầu không lẫn vào phép đo khác.
-        await cdp.send("Page.navigate", { url: ORIGIN });
+        await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
         await sleep(800);
         await cdp.evaluate(`(() => { localStorage.setItem("bkvn.che-do", ${JSON.stringify(che)});
-          localStorage.setItem("bkvn.huong-dan.da-moi", "1"); return 1; })()`);
+          localStorage.setItem("bkvn.huong-dan.da-moi", "1"); window.__truocNapLai = 1; return 1; })()`);
         await cdp.send("Page.reload", { ignoreCache: false });
+        // Chờ tài liệu MỚI: từ `…/#tk=…` sang `…/#ban-do` là chuyển trong cùng tài
+        // liệu, nên `window.__map` của trang cũ còn đó và doiMap() trả về đúng ngay
+        // trước khi lệnh nạp lại kịp thay trang; phép kiểm chế độ khi ấy đọc `undefined`.
+        for (let i = 0; i < 150; i++) {
+          if (await cdp.evaluate(`typeof window.__truocNapLai === "undefined"`).catch(() => false)) break;
+          await sleep(200);
+        }
         if (!(await doiMap(cdp))) throw new Error("MapLibre không tải xong style trong 60s");
         await sleep(1200);
         const thatSu = await cdp.evaluate(`document.documentElement.dataset.cheDo`);

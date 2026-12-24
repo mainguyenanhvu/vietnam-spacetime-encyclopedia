@@ -80,8 +80,11 @@
   line-height: 1;
   cursor: pointer;
 }
+/* --nhan-mo sáng ở cả ba chế độ: chữ trên nền đó phải tối ở cả ba (cùng cặp
+   với sado.css). Ban đêm --chu là màu ngà, đặt lên chỉ còn 1,17:1. */
 .dtg-dong:hover {
   background: var(--nhan-mo);
+  color: var(--brand-sau);
 }
 
 .dtg-phim {
@@ -178,7 +181,7 @@
   text-decoration: line-through;
 }
 .dtg-chip-dem {
-  color: var(--chu-nhat);
+  color: var(--chu-mem);
   font-variant-numeric: tabular-nums;
 }
 
@@ -219,6 +222,10 @@
 .dtg-nut-phu:hover,
 .dtg-chip-loc:hover {
   background: var(--nhan-mo);
+  color: var(--brand-sau);
+}
+.dtg-chip-loc:hover .dtg-chip-dem {
+  color: var(--brand-sau);
 }
 .dtg-doan-bat[aria-pressed="true"] {
   background: var(--mat-3);
@@ -492,6 +499,7 @@
 }
 .dtg-nut:hover {
   background: var(--nhan-mo);
+  color: var(--brand-sau);
 }
 
 .dtg-nguon {
@@ -522,6 +530,108 @@
   font-style: italic;
 }
 
+/* ── Ảnh trong thẻ mốc ──────────────────────────────────────────────────── */
+
+.dtg-anh {
+  float: right;
+  width: min(42%, 13rem);
+  margin: 0 0 var(--s-2) var(--s-3);
+}
+.dtg-anh img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-vua);
+  background: var(--mat-3);
+}
+.dtg-anh figcaption {
+  margin-top: var(--s-1);
+  color: var(--chu-nhat);
+  font-size: var(--co-2xs);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.dtg-anh figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}
+.dtg-the-co-anh::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ── Sự kiện thế giới cùng thời ────────────────────────────────────────── */
+
+.dtg-tg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-2) 0 var(--s-2) var(--s-4);
+}
+.dtg-tg-the {
+  padding: var(--s-2) var(--s-3);
+  border: 1px dashed var(--vien-ro);
+  border-radius: var(--bo-vua);
+  background: var(--mat-chim);
+}
+.dtg-tg-dau {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  font-size: var(--co-2xs);
+}
+.dtg-tg-nam {
+  color: var(--chu);
+  font-weight: var(--dam-manh);
+  font-variant-numeric: tabular-nums;
+}
+.dtg-tg-khu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--chu-mem);
+}
+.dtg-tg-ten {
+  margin: var(--s-1) 0 0;
+  font-family: var(--font);
+  font-size: var(--co-sm);
+  font-weight: var(--dam-manh);
+  color: var(--chu);
+}
+.dtg-tg-mo-ta {
+  margin: var(--s-1) 0 0;
+  color: var(--chu-mem);
+  font-size: var(--co-xs);
+}
+
+/* Màn rộng: hai cột. Cột trái là mốc Việt Nam, cột phải là thế giới cùng thời.
+   Xếp tự động theo hàng, không «dense»: thứ tự năm từ trên xuống được giữ, và
+   sự kiện thế giới đứng ngay sau một mốc sẽ nằm cùng hàng với mốc đó. */
+@media (min-width: 1000px) {
+  .dtg-hop:has(.dtg-hai-cot) {
+    width: min(100%, 82rem);
+  }
+  .dtg-hai-cot .dtg-ds {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    column-gap: var(--s-4);
+    align-items: start;
+  }
+  .dtg-hai-cot .dtg-muc,
+  .dtg-hai-cot .dtg-trong {
+    grid-column: 1;
+  }
+  .dtg-hai-cot .dtg-tg {
+    grid-column: 2;
+    padding-left: 0;
+  }
+}
+
 /* ── Tiêu điểm nhìn thấy được ──────────────────────────────────────────── */
 
 .dtg-lop button:focus-visible,
@@ -534,6 +644,15 @@
 /* ── Màn hẹp ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 640px) {
+  /* Ảnh nổi bên phải ép cột chữ còn chừng 22 ký tự một dòng ở màn 390px. */
+  .dtg-anh {
+    float: none;
+    width: 100%;
+    margin: var(--s-2) 0;
+  }
+  .dtg-anh img {
+    aspect-ratio: 16 / 9;
+  }
   .dtg-dau {
     padding: var(--s-2) var(--s-3);
   }

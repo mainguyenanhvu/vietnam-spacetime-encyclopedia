@@ -308,7 +308,7 @@ function buildDom(): { btn: HTMLButtonElement } {
   const btn = document.createElement("button");
   btn.id = "journey-btn";
   btn.type = "button";
-  btn.textContent = "🏛️ Hành trình lịch sử";
+  btn.textContent = "Hành trình lịch sử";
   btn.title = "Hoá thân đi qua các mốc dựng nước & giữ nước";
   const nav = document.getElementById("topbar-nav");
   if (nav) nav.appendChild(btn);

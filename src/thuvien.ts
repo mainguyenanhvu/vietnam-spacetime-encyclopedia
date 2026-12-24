@@ -25,6 +25,7 @@ import { showOnly } from "./panels";
 // giải thích vì sao nó không đi qua sổ đăng ký panel.
 import { moTrinhDoc, dangDaiSach, type SachDoc } from "./doc-sach";
 import { CHU_DE_THU_MUC, TEN_TAB_THU_MUC, thuMucKhungHtml, noiThuMuc } from "./thu-muc-ban-do";
+import { CHU_DE_KHO_BAN_DO, TEN_TAB_KHO_BAN_DO, khoBanDoKhungHtml, noiKhoBanDo } from "./kho-ban-do-xua";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 1. Kiểu dữ liệu nguồn + parser (chuyển nguyên từ main.ts)
@@ -1510,6 +1511,8 @@ function danhSachHtml(): string {
     ),
     `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_THU_MUC ? " lib-tab-chon" : ""}"
        data-chu-de="${CHU_DE_THU_MUC}" aria-pressed="${chuDeDangXem === CHU_DE_THU_MUC}">${esc(TEN_TAB_THU_MUC)}</button>`,
+    `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_KHO_BAN_DO ? " lib-tab-chon" : ""}"
+       data-chu-de="${CHU_DE_KHO_BAN_DO}" aria-pressed="${chuDeDangXem === CHU_DE_KHO_BAN_DO}">${esc(TEN_TAB_KHO_BAN_DO)}</button>`,
     `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_CONG_CU ? " lib-tab-chon" : ""}"
        data-chu-de="${CHU_DE_CONG_CU}" aria-pressed="${chuDeDangXem === CHU_DE_CONG_CU}">Công cụ tra cứu</button>`,
   ].join("");
@@ -1525,12 +1528,14 @@ function danhSachHtml(): string {
       ? `<div class="lib-cong-cu">${congCuHtml()}</div>`
       : chuDeDangXem === CHU_DE_THU_MUC
         ? `<div class="lib-cong-cu">${thuMucKhungHtml()}</div>`
+        : chuDeDangXem === CHU_DE_KHO_BAN_DO
+        ? `<div class="lib-cong-cu">${khoBanDoKhungHtml()}</div>`
         : khoi
           ? `<p class="lib-chu-de-mo-ta">${escVan(khoi.moTa)}</p>
              <ol class="lib-ds">${sapXep(khoi.muc, boThat).map(hangHtml).join("")}</ol>`
           : `<p class="lib-phu">Chưa có tác phẩm nào trong chủ đề này.</p>`;
 
-  const anSapXep = chuDeDangXem === CHU_DE_CONG_CU || chuDeDangXem === CHU_DE_THU_MUC;
+  const anSapXep = [CHU_DE_CONG_CU, CHU_DE_THU_MUC, CHU_DE_KHO_BAN_DO].includes(chuDeDangXem);
   return `
     <div class="lib-list">
       <header class="lib-head">
@@ -1883,6 +1888,7 @@ function veDanhSach(): void {
   goc.innerHTML = danhSachHtml();
   if (chuDeDangXem === CHU_DE_CONG_CU) noiCongCu(goc);
   if (chuDeDangXem === CHU_DE_THU_MUC) void noiThuMuc(goc);
+  if (chuDeDangXem === CHU_DE_KHO_BAN_DO) void noiKhoBanDo(goc);
   goc.querySelector<HTMLSelectElement>("#lib-sap-xep")?.addEventListener("change", (e) => {
     boSapXep = oneOf(
       (e.target as HTMLSelectElement).value,

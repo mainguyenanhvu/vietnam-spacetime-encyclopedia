@@ -1023,3 +1023,11 @@
   border-color: var(--lib-tab-chon-nen);
   color: var(--chu-tren-dac);
 }
+
+/* ═══ Kho ảnh bản đồ xưa (kho-ban-do-xua.ts) ═════════ */
+.lib-kbd-pham-vi { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.lib-kbd-luoi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--s-2); }
+.lib-kbd-the { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; padding: var(--s-2); border: 1px solid var(--lib-vien); border-radius: var(--bo-nho); background: var(--mat); color: var(--chu); }
+.lib-kbd-the p { margin: 0; overflow-wrap: anywhere; }
+.lib-kbd-the .lib-tm-lk { margin-top: auto; }
+.lib-kbd-anh { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }

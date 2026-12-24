@@ -39,7 +39,7 @@
   cursor: pointer;
   font-size: var(--co-sm);
   font-weight: 500;
-  /* CỐ Ý không chuyển tiếp color/ackground: Chrome không làm mới kiểu
+  /* CỐ Ý không chuyển tiếp color/background: Chrome không làm mới kiểu
      dáng của phần tử có transition trên hai thuộc tính đó khi đổi chế độ —
      đo được nút giữ nguyên màu chế độ cũ dù biến đã đúng và rule đã hết khớp.
      Phản hồi di chuột vẫn còn nhờ transform + box-shadow. */
@@ -48,7 +48,7 @@
 }
 
 #topbar-nav button:hover {
-  background: var(--vien-nhan-nhe);
+  background: var(--nen-mat-mo-dam);
   transform: translateY(-1px);
 }
 

@@ -723,7 +723,7 @@ export function initHuongDan(): void {
     const btn = document.createElement("button");
     btn.id = "huongdan-btn";
     btn.type = "button";
-    btn.innerHTML = `<span aria-hidden="true">🧭</span> <span class="hd-nhan-nut">Tập khám phá</span>`;
+    btn.innerHTML = `<span class="hd-nhan-nut">Tập khám phá</span>`;
     btn.addEventListener("click", moSoTay);
     nav.appendChild(btn);
   }

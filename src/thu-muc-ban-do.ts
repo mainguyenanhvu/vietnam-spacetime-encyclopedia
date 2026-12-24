@@ -14,6 +14,7 @@ export const TEN_TAB_THU_MUC = "Thư mục bản đồ ở Thư viện Quốc gi
 
 interface BanGhi {
   id: string;
+  haiDo: boolean;
   ten: string;
   tenPhu: string;
   trachNhiem: string;
@@ -35,6 +36,7 @@ interface ThuMuc {
   items: BanGhi[];
   ngayThu: string;
   hoan: number;
+  ghiChuHaiDo: string;
 }
 
 const boDau = (s: string): string =>
@@ -54,6 +56,7 @@ const parseBanGhi = (raw: unknown): BanGhi => {
   const r = rec(raw);
   const b = {
     id: str(r.id),
+    haiDo: str(r.loai) === "hai-do",
     ten: str(r.ten),
     tenPhu: str(r.ten_phu),
     trachNhiem: str(r.trach_nhiem),
@@ -80,6 +83,7 @@ const parseThuMuc = (raw: unknown): ThuMuc => {
     items: arr(r.items, parseBanGhi).filter((b) => b.id && b.ten && b.banGhiGoc),
     ngayThu: str(r.ngay_thu),
     hoan: num(rec(r.thong_ke).hoan_cho_soat) ?? 0,
+    ghiChuHaiDo: str(r.ghi_chu_hai_do),
   };
 };
 
@@ -87,6 +91,7 @@ let cache: ThuMuc | null | undefined;
 let tuKhoa = "";
 let diaDanhChon = "";
 let chiSoHoa = false;
+let loaiChon = "";
 
 const ngayVn = (iso: string): string => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -102,7 +107,7 @@ export function thuMucKhungHtml(): string {
 
 function hangHtml(b: BanGhi, i: number): string {
   const nam = b.namGhi || (b.nam === null ? "" : String(b.nam));
-  const phu = [nam, b.tiLe, b.tacGia.join("; "), b.xuatBan].filter(Boolean).map(esc).join(" · ");
+  const phu = [b.haiDo ? "Nhan đề nêu biển, đảo · chỉ ghi thư mục" : "", nam, b.tiLe, b.tacGia.join("; "), b.xuatBan].filter(Boolean).map(esc).join(" · ");
   const soHoa = b.banSoHoa
     .map(
       (u, k) =>
@@ -134,6 +139,7 @@ function loc(tm: ThuMuc): BanGhi[] {
   return tm.items.filter(
     (b) =>
       (!chiSoHoa || b.banSoHoa.length > 0) &&
+      (!loaiChon || b.haiDo === (loaiChon === "hai-do")) &&
       (!diaDanhChon || b.diaDanh.includes(diaDanhChon)) &&
       tu.every((t) => b.khoaTim.includes(t)),
   );
@@ -168,17 +174,29 @@ export async function noiThuMuc(goc: HTMLElement): Promise<void> {
     .map(([d, n]) => `<option value="${esc(d)}"${d === diaDanhChon ? " selected" : ""}>${esc(d)} (${n})</option>`)
     .join("");
   const coSoHoa = tm.items.filter((b) => b.banSoHoa.length).length;
+  const soHaiDo = tm.items.filter((b) => b.haiDo).length;
   than.innerHTML = `
-    <p class="lib-chu-de-mo-ta">${tm.items.length} bản ghi tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1945,
+    <p class="lib-chu-de-mo-ta">${tm.items.length} bản ghi tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1954,
       chép nguyên văn từ danh mục của Thư viện Quốc gia Pháp (Bibliothèque nationale de France).
       ${coSoHoa} bản ghi có bản số hoá, mở xem trên trang Gallica của thư viện.
+      ${soHaiDo} bản ghi là hải đồ hoặc có nhan đề nêu biển, đảo, bờ biển; các bản ghi này chỉ ghi thông tin thư mục, không dẫn tới bản số hoá.
       Nhan đề giữ nguyên tiếng Pháp, tiếng Anh hoặc tiếng Latinh như thư viện ghi.</p>
+    ${soHaiDo && tm.ghiChuHaiDo ? `<p class="lib-chu-de-mo-ta">${esc(tm.ghiChuHaiDo)}</p>` : ""}
     <div class="lib-tm-loc">
       <label class="lib-tm-o">Tìm trong nhan đề, tác giả, ký hiệu kho
         <input id="tm-tim" type="search" value="${esc(tuKhoa)}" autocomplete="off" />
       </label>
       <label class="lib-tm-o">Địa danh
         <select id="tm-dia-danh"><option value="">Tất cả</option>${luaChon}</select>
+      </label>
+      <label class="lib-tm-o">Loại tài liệu
+        <select id="tm-loai">${[
+          ["", "Tất cả"],
+          ["ban-do", "Nhan đề không nêu biển, đảo"],
+          ["hai-do", "Hải đồ, nhan đề nêu biển, đảo"],
+        ]
+          .map(([v, t]) => `<option value="${v}"${v === loaiChon ? " selected" : ""}>${t}</option>`)
+          .join("")}</select>
       </label>
       <label class="lib-tm-chon"><input id="tm-so-hoa" type="checkbox"${chiSoHoa ? " checked" : ""} />
         Chỉ bản ghi có bản số hoá</label>
@@ -189,7 +207,7 @@ export async function noiThuMuc(goc: HTMLElement): Promise<void> {
       Licence Ouverte / Open Licence; ngày lấy dữ liệu ${esc(ngayVn(tm.ngayThu))}.
       Dự án chưa đối chiếu mặt giấy từng tấm.${
         tm.hoan
-          ? ` Còn ${tm.hoan} bản ghi chưa đưa vào thư mục này (hải đồ, bản đồ biên giới, bản đồ sau năm 1945, bản ghi thiếu năm), chờ soát từng tấm.`
+          ? ` Còn ${tm.hoan} bản ghi chưa đưa vào thư mục này (hải đồ cần đọc mặt giấy, bản đồ biên giới, bản đồ sau năm 1954, bản ghi thiếu năm…), chờ soát từng tấm.`
           : ""
       }</p>`;
   veKetQua(goc, tm);
@@ -199,6 +217,10 @@ export async function noiThuMuc(goc: HTMLElement): Promise<void> {
   });
   than.querySelector<HTMLSelectElement>("#tm-dia-danh")?.addEventListener("change", (e) => {
     diaDanhChon = (e.target as HTMLSelectElement).value;
+    veKetQua(goc, tm);
+  });
+  than.querySelector<HTMLSelectElement>("#tm-loai")?.addEventListener("change", (e) => {
+    loaiChon = (e.target as HTMLSelectElement).value;
     veKetQua(goc, tm);
   });
   than.querySelector<HTMLInputElement>("#tm-so-hoa")?.addEventListener("change", (e) => {

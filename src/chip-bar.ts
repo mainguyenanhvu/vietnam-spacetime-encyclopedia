@@ -12,6 +12,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 
 import { OVERLAYS, OVERLAY_GROUPS } from "./overlays-config";
+import { svgLop } from "./bieu-tuong";
 
 interface NhomChip {
   id: string;
@@ -50,12 +51,12 @@ export function initChipBar(): void {
   bar.setAttribute("role", "toolbar");
   bar.setAttribute("aria-label", "Lối tắt nhóm lớp phủ");
   bar.innerHTML =
-    `<button type="button" class="chip chip-tat" id="chip-tat-het" hidden>✕ Tắt hết</button>` +
+    `<button type="button" class="chip chip-tat" id="chip-tat-het" hidden>Tắt hết</button>` +
     nhom
       .map(
         (g) =>
           `<button type="button" class="chip" data-nhom="${g.id}" aria-pressed="false">` +
-          `<span aria-hidden="true">${g.icon}</span> <span class="chip-nhan">${g.nhan}</span>` +
+          `${svgLop(g.ids[0], 16) || `<span aria-hidden="true">${g.icon}</span>`} <span class="chip-nhan">${g.nhan}</span>` +
           `<span class="chip-dem" hidden></span></button>`,
       )
       .join("");

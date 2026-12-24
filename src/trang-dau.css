@@ -1,0 +1,408 @@
+/* === Trang mở đầu (trang-dau.ts) ==========================================
+   Lớp phủ toàn màn hình hiện ở lượt vào đầu tiên. Mọi màu đi qua token của
+   theme.css; cặp chữ/nền nào cũng là cặp đã có ở nơi khác của trang:
+   --chu / --chu-mem / --chu-nhat trên --nen-app và --mat, --chu-tren-nghich
+   trên --mat-nghich (cặp của thanh trên). */
+
+.td-khoa-cuon,
+.td-khoa-cuon body {
+  overflow: hidden;
+}
+
+.td-lop {
+  position: fixed;
+  inset: 0;
+  /* Trên thanh trên (30) và lớp hướng dẫn (60/61), dưới dòng thời gian (66). */
+  z-index: 64;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--nen-app);
+  color: var(--chu);
+  font-family: var(--font);
+}
+
+.td-hop {
+  position: relative;
+  width: min(100%, 76rem);
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-5) var(--s-8);
+}
+
+.td-dong {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  z-index: 1;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-vua);
+  background: var(--mat);
+  color: var(--chu);
+  font-size: var(--co-2xl);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ── Đầu trang ─────────────────────────────────────────────────────────── */
+
+.td-dau {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--s-8);
+  align-items: center;
+  padding: var(--s-6) 0 var(--s-8);
+}
+
+.td-nhan-nho {
+  margin: 0 0 var(--s-3);
+  color: var(--chu-mem);
+  font-size: var(--co-xs);
+  font-weight: var(--dam-vua);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.td-tieu-de {
+  margin: 0;
+  font-family: var(--font-hien-thi);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--brand-chu);
+}
+
+.td-tieu-de span {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: 0.5em;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--nhan);
+}
+
+.td-gioi-thieu {
+  max-width: 38rem;
+  margin: var(--s-5) 0 0;
+  font-size: var(--co-lg);
+  line-height: 1.6;
+  color: var(--chu);
+}
+
+.td-hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.td-nut-chinh,
+.td-nut-phu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: 0 var(--s-5);
+  border-radius: var(--bo-vien-tron);
+  font-family: var(--font);
+  font-size: var(--co-md);
+  font-weight: var(--dam-manh);
+  cursor: pointer;
+  transition: transform var(--dur-nhanh) var(--ease), box-shadow var(--dur-nhanh) var(--ease);
+}
+
+.td-nut-chinh {
+  border: 1px solid transparent;
+  background: var(--mat-nghich);
+  color: var(--chu-tren-nghich);
+  box-shadow: var(--bong-1);
+}
+
+.td-nut-phu {
+  border: 1px solid var(--vien-ro);
+  background: var(--mat);
+  color: var(--chu);
+}
+
+.td-nut-chinh:hover,
+.td-nut-phu:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--bong-2);
+}
+
+.td-so-lieu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-6);
+  margin: var(--s-6) 0 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--vien);
+}
+
+.td-so-lieu div {
+  min-width: 6.5rem;
+}
+
+.td-so-lieu dt {
+  font-family: var(--font-hien-thi);
+  font-size: var(--co-3xl);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--brand-chu);
+  font-variant-numeric: lining-nums;
+}
+
+.td-so-lieu dd {
+  margin: var(--s-1) 0 0;
+  font-size: var(--co-xs);
+  color: var(--chu-mem);
+}
+
+.td-dau-anh {
+  margin: 0;
+}
+
+/* Ảnh đầu trang là bản đồ Taberd 1838: nhãn «Paracel seu Cát Vàng» nằm ở 89%
+   bề ngang, 44% bề cao của tờ. Khung cắt phải giữ nhãn đó (bất biến chủ quyền),
+   nên neo ảnh về mép phải, giữa theo chiều dọc. */
+.td-dau-anh .td-anh {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: right center;
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-lon);
+  background: var(--mat-3);
+  box-shadow: var(--bong-2);
+}
+
+/* Ghi công ảnh — chữ nhỏ nhưng vẫn là chữ đọc được, không phải trang trí. */
+.td-cong {
+  margin: var(--s-2) 0 0;
+  font-size: var(--co-2xs);
+  line-height: 1.4;
+  color: var(--chu-nhat);
+  overflow-wrap: anywhere;
+}
+
+.td-cong a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ── Các phần ──────────────────────────────────────────────────────────── */
+
+.td-phan {
+  padding: var(--s-6) 0;
+  border-top: 1px solid var(--vien);
+}
+
+.td-h {
+  margin: 0;
+  font-family: var(--font-hien-thi);
+  font-size: var(--co-3xl);
+  font-weight: 700;
+  color: var(--chu);
+}
+
+.td-dan {
+  margin: var(--s-1) 0 var(--s-5);
+  color: var(--chu-mem);
+  font-size: var(--co-md);
+}
+
+.td-luoi-ky,
+.td-luoi-chinh,
+.td-luoi-khac {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.td-luoi-ky {
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+}
+
+.td-luoi-chinh {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  margin-top: var(--s-5);
+}
+
+.td-luoi-khac {
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.td-ky-nut,
+.td-loi-nut {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-vua);
+  background: var(--mat);
+  color: var(--chu);
+  font-family: var(--font);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--bong-1);
+  transition: transform var(--dur-nhanh) var(--ease), box-shadow var(--dur-nhanh) var(--ease);
+}
+
+.td-ky-nut:hover,
+.td-loi-nut:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--bong-2);
+}
+
+.td-ky-anh,
+.td-loi-anh {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--mat-3);
+}
+
+.td-loi-anh {
+  aspect-ratio: 16 / 9;
+}
+
+.td-ky-anh,
+.td-loi-anh {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Đặt tuyệt đối: ảnh nằm trong luồng thì chiều cao gốc của nó đẩy ô ảnh
+   khỏi tỉ lệ đã khai, mỗi thẻ cao một kiểu. */
+.td-ky-anh .td-anh,
+.td-loi-anh .td-anh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.td-ky-so {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 var(--s-1);
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-vien-tron);
+  background: var(--mat);
+  color: var(--brand-chu);
+  font-size: var(--co-xs);
+  font-weight: var(--dam-manh);
+}
+
+.td-ky-ten {
+  padding: var(--s-3) var(--s-3) 0;
+  font-family: var(--font-hien-thi);
+  font-size: var(--co-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.td-ky-phu {
+  padding: var(--s-1) var(--s-3) var(--s-3);
+  font-size: var(--co-sm);
+  line-height: 1.4;
+  color: var(--chu-mem);
+}
+
+.td-loi-ten {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-3) 0;
+  font-size: var(--co-lg);
+  font-weight: var(--dam-manh);
+}
+
+.td-loi-chinh .td-loi-ten {
+  font-family: var(--font-hien-thi);
+  font-size: var(--co-xl);
+  font-weight: 700;
+}
+
+.td-loi-ten .bt-net {
+  flex: 0 0 auto;
+  color: var(--brand-chu);
+}
+
+.td-loi-mo-ta {
+  padding: var(--s-1) var(--s-3) var(--s-3);
+  font-size: var(--co-sm);
+  line-height: 1.45;
+  color: var(--chu-mem);
+}
+
+.td-chan {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--vien);
+  color: var(--chu-mem);
+  font-size: var(--co-sm);
+}
+
+.td-chan p {
+  margin: 0 0 var(--s-2);
+  max-width: 52rem;
+}
+
+.td-lop button:focus-visible,
+.td-lop a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .td-dau {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+    padding-top: var(--s-8);
+  }
+  .td-dau-anh .td-anh {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 520px) {
+  .td-hop {
+    padding: var(--s-4) var(--s-3) var(--s-6);
+  }
+  /* Nút đóng nằm cố định ở góc phải trên, đè lên cuối dòng nhãn này. */
+  .td-nhan-nho {
+    padding-right: 3.25rem;
+  }
+  .td-luoi-ky {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  .td-ky-ten {
+    font-size: var(--co-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-nut-chinh,
+  .td-nut-phu,
+  .td-ky-nut,
+  .td-loi-nut {
+    transition: none;
+  }
+}

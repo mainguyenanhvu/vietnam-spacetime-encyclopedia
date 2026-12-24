@@ -481,7 +481,7 @@ function buildDom(): { btn: HTMLButtonElement; panel: HTMLElement } {
   const btn = document.createElement("button");
   btn.id = "olympia-btn";
   btn.type = "button";
-  btn.textContent = "🏔️ Leo núi";
+  btn.textContent = "Leo núi";
   btn.title = "Trò chơi kiến thức mô phỏng Đường lên đỉnh Olympia";
   // Chèn vào thanh điều hướng có sẵn để đồng bộ giao diện; nếu không có thì gắn vào body.
   const nav = document.getElementById("topbar-nav");

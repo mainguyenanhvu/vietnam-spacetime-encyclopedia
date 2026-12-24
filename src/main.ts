@@ -6,6 +6,8 @@ import type {
   MapLayerMouseEvent,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "@fontsource-variable/playfair-display/wght.css";
+import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./style.css";
 import { apCheDoDaLuu, initCheDo, cheDoHienTai, SU_KIEN_DOI_CHE_DO } from "./chedo";
 import type { CheDo } from "./chedo";
@@ -41,10 +43,12 @@ import {
   type MucTaiDiem,
 } from "./overlays-config";
 import { ICON_VE_TAY, tenIconVe, veIconLop } from "./icon-ve-tay";
+import { svgLop, svgNet, boEmojiDau } from "./bieu-tuong";
 import { initChipBar } from "./chip-bar";
 import { initBanDoCo } from "./bandoco";
 import { initLienKetTrangThai } from "./lien-ket-trang-thai";
 import { initHuongDan } from "./huong-dan";
+import { initTrangDau } from "./trang-dau";
 import { initTuKho } from "./tu-kho-tre-em";
 // escVanKho = escKho + lớp typo: dấu « » thành chữ nghiêng thay vì hiện nguyên
 // hai mũi tên trên màn hình. Xem popup-noi-dung.ts.
@@ -1277,7 +1281,7 @@ function buildNamTienUI(): void {
   const btn = document.createElement("button");
   btn.id = "namtien-btn";
   btn.type = "button";
-  btn.textContent = "🧭 Nam tiến";
+  btn.textContent = "Nam tiến";
   (nav ?? document.body).appendChild(btn);
   const panel = document.createElement("aside");
   panel.id = "namtien-panel";
@@ -1925,6 +1929,17 @@ initHuongDan();
 // Uỷ nhiệm trên document — không phụ thuộc nút nào đã dựng, đặt ở đâu cũng
 // được, để cạnh đây cho cùng một cụm «chữ cho trẻ em».
 initTuKho();
+// SAU các init* khác: thẻ lối vào của trang mở đầu chỉ hiện cho nút đã có mặt.
+// TRƯỚC gomNutTopbar(): nút «Trang đầu» phải kịp vào danh sách giữ ngoài.
+initTrangDau({
+  // Tên thẻ lấy phần đầu của nhãn chứ không lấy `ten_nuoc`: hai thời kỳ cuối
+  // cùng `ten_nuoc` «CHXHCN Việt Nam», còn «Bắc thuộc» thì tên nước là tên quận.
+  thoiKy: PERIODS.map((p) => ({ id: p.id, ten: p.nhan.split(" · ")[0], nhan: p.nhan })),
+  datPeriod: (i) => {
+    daDoiThoiKy = true;
+    setPeriod(i);
+  },
+});
 // Phải chạy SAU mọi init* — nó gom những nút đã có mặt.
 gomNutTopbar();
 
@@ -2494,7 +2509,7 @@ function buildLayerControl(): void {
   const overlayLabel = (id: string) => {
     const o = OVERLAYS.find((ov) => ov.id === id);
     return o
-      ? `<label><input type="checkbox" name="overlay" value="${o.id}"/> ${ten(`lop:${o.id}`, o.label)}</label>`
+      ? `<label><input type="checkbox" name="overlay" value="${o.id}"/> ${svgLop(o.id, 16)}${ten(`lop:${o.id}`, boEmojiDau(o.label))}</label>`
       : "";
   };
   // Các nhóm gập được (details) để panel không tràn khỏi màn hình khi
@@ -2522,14 +2537,14 @@ function buildLayerControl(): void {
       <p class="lc-note" id="lc-doi-chieu-ghi-chu"></p>
     </div>
     <details class="lc-sec" open>
-      <summary>📌 ${ten("nhan:lc-lop-phu", "Lớp phủ")} <span class="lc-badge">${OVERLAYS.length}</span></summary>
+      <summary>${svgNet("ghim", 16)} ${ten("nhan:lc-lop-phu", "Lớp phủ")} <span class="lc-badge">${OVERLAYS.length}</span></summary>
       <div class="lc-overlays">
         ${groups
           .map((g, gi) => {
             const items = g.ids.filter((id) => OVERLAYS.some((o) => o.id === id));
             if (!items.length) return "";
             return `<details class="lc-sec lc-group"${gi === 0 ? " open" : ""}>
-              <summary>${g.icon} ${ten(`cum:${g.id}`, g.nhan)} <span class="lc-badge">${items.length}</span></summary>
+              <summary>${svgLop(items[0], 16) || g.icon} ${ten(`cum:${g.id}`, g.nhan)} <span class="lc-badge">${items.length}</span></summary>
               <div class="group">${items.map(overlayLabel).join("")}</div>
             </details>`;
           })
@@ -2537,15 +2552,15 @@ function buildLayerControl(): void {
       </div>
     </details>
     <details class="lc-sec">
-      <summary>🖼️ ${ten("nhan:lc-muc-anh", "Mức tư liệu ảnh")}</summary>
+      <summary>${svgNet("anh", 16)} ${ten("nhan:lc-muc-anh", "Mức tư liệu ảnh")}</summary>
       <div class="group">
-        <div>📷 Có ảnh chân dung</div>
-        <div>📄 Có tư liệu/hồ sơ</div>
-        <div>📍 Vị trí theo nơi cư trú</div>
+        <div>Có ảnh chân dung</div>
+        <div>Có tư liệu/hồ sơ</div>
+        <div>Vị trí theo nơi cư trú</div>
       </div>
     </details>
     <details class="lc-sec">
-      <summary>🎨 ${ten("nhan:lc-kieu-ban-do", "Kiểu bản đồ")}</summary>
+      <summary>${svgNet("bang-mau", 16)} ${ten("nhan:lc-kieu-ban-do", "Kiểu bản đồ")}</summary>
       <div class="group">
         <label><input type="radio" name="palette" value="default" checked/> Mặc định</label>
         <label><input type="radio" name="palette" value="ruc-ro"/> Tô màu phân biệt tỉnh</label>
@@ -2556,7 +2571,7 @@ function buildLayerControl(): void {
       </div>
     </details>
     <details class="lc-sec" id="lc-bdc">
-      <summary>🗺️ ${ten("nhan:lc-ban-do-co", "Bản đồ cổ")}</summary>
+      <summary>${svgNet("ban-do", 16)} ${ten("nhan:lc-ban-do-co", "Bản đồ cổ")}</summary>
       <div class="group" id="bdc-khu">
         <p class="muted">Đang tải danh sách bản đồ cổ…</p>
       </div>
@@ -2608,12 +2623,6 @@ function apTuVungTheoCheDo(): void {
     const bang =
       loai === "lop" ? LOP_TRE_EM : loai === "cum" ? CUM_TRE_EM : NHAN_TRE_EM;
     let chu = treEm ? bang[id] : undefined;
-    // Nhãn người lớn của lớp phủ đã nhúng sẵn emoji trong chuỗi label, còn bản
-    // trẻ em thì không — thay thẳng sẽ làm cả cột mất hết biểu tượng.
-    if (chu && loai === "lop") {
-      const icon = OVERLAYS.find((o) => o.id === id)?.icon;
-      if (icon) chu = `${icon} ${chu}`;
-    }
     el.textContent = chu ?? el.dataset.goc;
   }
 }

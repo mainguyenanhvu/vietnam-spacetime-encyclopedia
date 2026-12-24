@@ -21,6 +21,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 5188; // cổng riêng: 5173 là vite mặc định, 5199 do agent khác dùng
 const ORIGIN = `http://127.0.0.1:${PORT}/`;
+// Mở thẳng bản đồ: địa chỉ không có `#…` hiện trang mở đầu (src/trang-dau.ts)
+// phủ kín màn hình, mọi phép đo trên bản đồ sẽ đo nhầm lớp phủ đó.
+const TRANG_BAN_DO = `${ORIGIN}#ban-do`;
 const CDP_PORT = 9333;
 const KEEP = process.argv.includes("--keep");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
@@ -630,7 +633,7 @@ async function main() {
     // ── Lượt tải A: ngày thật ──
     const glScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: GL_PROBE });
     cdp.reset();
-    await cdp.send("Page.navigate", { url: ORIGIN });
+    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
     // Chờ ĐIỀU KIỆN, không chờ cứng: trước đây là sleep(7000), đủ lúc viết
     // nhưng trang lớn dần tới ~12s (vite dev nguội + swiftshader). Lúc đó S7
     // đo trước khi trang kịp fetch /data/ nào → 0 byte → hỏng, trông như lỗi
@@ -661,7 +664,12 @@ async function main() {
       source: fakeDate("2026-01-20"),
     });
     cdp.reset();
-    await cdp.send("Page.navigate", { url: ORIGIN });
+    // Qua about:blank trước: từ `…/#tk=…` sang `…/#ban-do` chỉ khác phần sau
+    // dấu #, Chrome coi là chuyển trong cùng tài liệu và KHÔNG nạp lại trang,
+    // script ghim ngày vừa cài sẽ không chạy.
+    await cdp.send("Page.navigate", { url: "about:blank" });
+    await sleep(400);
+    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
     await sleep(6000);
     console.log("\n──────── LƯỢT B (ghim ngày 2026-01-20 → Khánh Hòa) ────────");
     await s5(cdp, "Khánh Hòa", "dọc");
@@ -677,7 +685,7 @@ async function main() {
       cdp.reset();
       await cdp.send("Page.navigate", { url: "about:blank" });
       await sleep(400);
-      await cdp.send("Page.navigate", { url: ORIGIN });
+      await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
       await sleep(5000);
       await s2b(cdp, tuNguyen);
     }

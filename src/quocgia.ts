@@ -349,7 +349,7 @@ function buildDom(): { btn: HTMLButtonElement } {
   const btn = document.createElement("button");
   btn.id = "quocgia-btn";
   btn.type = "button";
-  btn.textContent = "🇻🇳 Việt Nam trong tôi";
+  btn.textContent = "Việt Nam trong tôi";
   btn.title = "Danh nhân, phim tài liệu & nhạc yêu nước theo tỉnh";
   const nav = document.getElementById("topbar-nav");
   if (nav) nav.appendChild(btn);
