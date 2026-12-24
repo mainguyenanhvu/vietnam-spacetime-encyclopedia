@@ -19,6 +19,12 @@ Gộp từ 17 file kế hoạch rời của các phiên 2026-07-17 → 2026-07-2
 
 ## Trạng thái hiện tại — 2026-08-28
 
+🔴 **2026-12-24 — TRANG CÔNG KHAI LỆCH NHÁNH LÀM VIỆC 4 THÁNG.** `origin/main` dừng ở bản 2026-08-27; `deploy.yml` chỉ chạy khi đẩy vào `main`; nhánh `feat/mo-rong-noi-dung-dot4` đi trước 44 commit (đếm trước khi viết lại lịch sử). Mở trang công khai bằng Chrome thật: nền bản đồ CARTO đóng dấu «API KEY REQUIRED» khắp bản đồ (bản sửa sang OpenFreeMap có từ 2026-08-28 nhưng chỉ nằm trên nhánh), thư viện hiện 19 bản đồ cổ thay vì 22, chưa có chế độ ban đêm, icon vẽ tay, neo tâm xã. **Việc số 1 của dự án là đưa nhánh lên `main`** — chờ chủ dự án duyệt (§11 câu 10). Cùng ngày một phiên khác viết lại lịch sử mọi nhánh để gỡ dòng ghi công, nên đẩy lên `origin` phải force-push.
+
+**Luật rút ra:** trước khi báo một đợt là xong, chạy `git rev-list --count origin/main..HEAD` và mở trang công khai bằng trình duyệt thật. Việc nằm trên nhánh thì người đọc không thấy.
+
+**Số đo 2026-12-24:** **405 file dữ liệu · 7.873 mục** (+409 bản ghi thư mục bản đồ BnF) · **16/16 cổng dữ liệu xanh** · `npm run build` xanh.
+
 **404 file dữ liệu · 7.428 mục** *(đếm lại 2026-09-19)* · ~~7.402 mục~~ (đếm từ `_index/catalog.json`, không phải trí nhớ) · **35 lớp phủ · 4.156 mục lớp phủ** · **290 sa đồ** · **14/14 cổng dữ liệu xanh** · chủ quyền 13/13 thời kỳ · `tsc` exit 0 · `npm run build` xanh. Đo lại 2026-08-28 sau khi sinh lại chỉ mục.
 
 ⚠️ **smoke: S7 lỏng lẻo, không phải lỗi.** Ba lượt chạy 2026-08-24 cho hỏng/hỏng/đạt. Lượt đạt in ra `0,22 MB qua 4 request`, không có `vn-34-tinh-2025.geojson` — tức điều S7 sinh ra để chứng minh thì vẫn đúng. Hai lượt hỏng đều là `tong === 0`: probe đo trước khi request kịp về. Đúng loại phi tất định đã ghi ở mục 10. **Đừng đi sửa Nam tiến vì con số này.**
@@ -218,6 +224,12 @@ Token hai chế độ (`src/theme.css`), nút chuyển + `localStorage` (`src/ch
 
 ### 🔜 Gom 34 nguồn → 1 nguồn cluster — ĐÃ THIẾT KẾ, chưa thi công
 Chi phí cấu trúc còn lại (34 nguồn + 68 lớp) chỉ chữa được bằng gom nguồn + cluster toàn cục. **Chặn bởi**: `capNhatMoHinhDiem()` (mô hình 3D) đọc/ghi từng lớp `overlay-${id}` riêng (visibility, paint, queryRenderedFeatures theo danh sách lớp) — gom nguồn là phải viết lại tích hợp 3D, mà 3D chỉ nghiệm thu được trên Chrome GPU thật. Thiết kế đề xuất: 1 nguồn `overlay-gop` (cluster:true) + 4 lớp (cluster / đếm / điểm / icon), màu = mega-expression `["match",["get","lop"], …confExpr từng lớp]` (expression lồng được), popup = 1 handler đọc prop `lop` → conf. Làm ở phiên riêng, nghiệm thu 3D đầy đủ. **L**
+
+### 🔴 2026-12-24 — ba chỗ kém hẳn so với hoclichsu.com (chủ dự án chỉ ra, đã đối chiếu bằng ảnh chụp hai trang)
+
+- [ ] **Màn hình đầu không có hình tư liệu nào.** Trang kia mở ra là 43 thẻ thời kỳ có ảnh; trang này mở ra là bản đồ + 2 hàng nút. Việc: một dải «thời kỳ» có ảnh tư liệu thật (Commons hoặc cổng nhà nước, đủ `anh_nguon` + `anh_giay_phep`), bấm vào thì kéo thanh thời gian tới thời kỳ đó. KHÔNG dùng ảnh AI vẽ. **M**
+- [ ] **Dòng thời gian chỉ có chữ, một cột.** `moc-lich-su.json` 201 mốc không có trường ảnh. Việc (a): thêm `anh` + `anh_nguon` + `anh_giay_phep` cho mốc, bắt đầu từ các mốc đã có ảnh trong `media/images.json`. Việc (b): cột đối chiếu «cùng thời trên thế giới» — mỗi mốc nước ngoài phải có nguồn chính thống riêng, không chép từ trang kia. **L**
+- [ ] **Không có bản sắc chữ.** Thanh công cụ dùng emoji làm biểu tượng, tiêu đề dùng phông hệ thống. Việc: một phông tiêu đề tự lưu trong repo (giấy phép OFL, đủ dấu tiếng Việt), thay emoji thanh công cụ bằng bộ icon vẽ tay đã có (`src/icon-ve-tay.ts`). Chạy `verify:tuongphan` sau khi đổi. **M**
 
 ### Còn lại
 - [ ] **Chế độ trẻ em: phần KHUNG xong, phần CHỮ chưa.** 🔄 **Thu hẹp 2026-08-24** — mảng «không ai chỉ đường» đã đóng bằng `src/huong-dan.ts` (cầm tay chỉ việc 10 bước + sổ tay 17 nhiệm vụ, xem `RELEASE.md`). Phần CÒN LẠI vẫn nguyên và vẫn là việc **nội dung**, không phải CSS: giảm mật độ chữ trong hồ sơ tỉnh, minh hoạ thay khối chữ dài, ngôn ngữ đơn giản hơn cho `mo_ta`. **L**
@@ -606,7 +618,14 @@ kinh-đô/lăng (ĐIỂM, không cần vùng) và 5 đơn vị bí nguồn:
 - ⚠️ **KHÔNG CÓ BẢN ĐỒ NÀO TRƯỚC THẾ KỶ XV.** Nghề vẽ bản đồ nhà nước bắt đầu từ Hồng Đức bản đồ 1490. Ai hỏi «bản đồ 4000 năm» thì câu trả lời trung thực là: 4000 năm lịch sử nhưng chỉ ~530 năm bản đồ. Đừng lấp chỗ trống.
 - ⚠️ **Đừng sửa tay `overlays/ban-do-co.json`** — sửa bản gốc rồi chạy `npm run build:index`. Cổng sẽ bắt nếu quên.
 
+✅ **2026-12-24 — THƯ MỤC BẢN ĐỒ BnF: 409 bản ghi, 239 có bản số hoá.** Tab «Thư mục bản đồ ở Thư viện Quốc gia Pháp» trong Thư viện (`src/thu-muc-ban-do.ts`), dữ liệu `media/thu-muc-ban-do-bnf.json`, sinh bằng `scripts/build_thu_muc_ban_do_bnf.mjs` từ API chính thức `catalogue.bnf.fr/api/SRU` (siêu dữ liệu theo Licence Ouverte). Đây là danh mục tra cứu: mỗi dòng dẫn tới bản ghi và bản số hoá ở thư viện, trang không hiển thị ảnh bản đồ nào. Cổng `validate_thu_muc_ban_do.mjs` chặn tên gọi biển đảo bị cấm, đề mục chủ đề của BnF, năm sau 1945, đường dẫn ngoài `bnf.fr`.
+- ⚠️ **Đề mục chủ đề của BnF không được ghi ra file công khai** — bộ đề mục đó xếp Biển Đông và hai quần đảo dưới tên gọi trái bất biến #1. Script chỉ dùng đề mục để lọc.
+- [ ] **337 bản ghi HOÃN, chờ soát tay** — `docs/research/bnf-ban-do-viet-nam-cho-soat.json`, kèm lý do từng bản ghi: hải đồ / biển đảo 117 · sau 1945 130 · không năm 49 · ngoài phạm vi 68 · phạm vi rộng 26 · chia cắt 13 · biên giới 11 · bản ghi không do BnF lập 6 (một bản ghi có thể dính nhiều lý do). 117 hải đồ là vỉa tư liệu chủ quyền lớn nhất chưa đọc: mỗi tấm phải mở mặt giấy rồi mới nạp vào `ban-do-co`. **L**
+- [ ] **5 ảnh `ban-do-co` đang nhúng thẳng từ `gallica.bnf.fr/iiif/`** (Blaeu 1645 · d'Anville 1737 · Banc du Pracel 1737 · Rosily 1799 · Đại Thanh 1818). Gallica nay sau Cloudflare; ảnh nhúng `<img>` không tự qua được trang kiểm tra. Chưa đo được người đọc có thấy ảnh hay không. Lối chắc: chủ dự án tải 5 ảnh bằng trình duyệt, lưu vào `public/` kèm dòng ghi công Gallica (điều khoản cho dùng phi thương mại). **S**
+- [ ] **Bộ địa hình Đông Dương của IGN (CartoMundi + Nakala)** — 21 bộ liên quan Việt Nam, khoảng 5.367 bản ghi tờ (số của maparchive). Điều khoản CartoMundi cấm chép danh mục. Hai lối: (a) thư xin phép — bản nháp ở `docs/references/thu-xin-phep-cartomundi-ign.md`, chủ dự án gửi; (b) sau 2027-01-04 Nakala mở lại thì kiểm giấy phép từng mục qua `api.nakala.fr`, nếu đúng CC BY 4.0 thì dựng chỉ mục tờ từ siêu dữ liệu Nakala. **M**
+
 🔎 **ĐẦU MỐI GALLICA CHƯA KHAI THÁC HẾT — đã tra được ark, đừng tìm lại từ đầu** (quét SRU 2026-09-19).
+⚠️ **2026-12-24: cách quét dưới đây KHÔNG còn chạy** — Gallica nay sau Cloudflare, `curl` trả 403. Tra siêu dữ liệu qua `catalogue.bnf.fr/api/SRU`; xem ảnh thì mở tay bằng trình duyệt.
 Cách quét: `curl` + User-Agent trình duyệt tới
 `https://gallica.bnf.fr/SRU?operation=searchRetrieve&version=1.2&maximumRecords=20&query=<truy vấn>`
 với truy vấn dạng `(gallica all "paracels") and (dc.type all "carte")`. Truy vấn `paracels` cho **11 kết quả, đúng chủ đề cả 11**.
@@ -644,6 +663,20 @@ với truy vấn dạng `(gallica all "paracels") and (dc.type all "carte")`. Tr
 ---
 
 ## 5. Kỹ thuật
+
+### 🔴 2026-12-24 — văn quy trình biên tập hiện ra cho người đọc qua trường `ghi_chu`
+
+Luật đã chốt: ghi chú nội bộ nằm ở `ghi_chu_bien_tap` (không render), `ghi_chu` là thứ người đọc thấy. Đợt 2026-12-24 đã dọn và đặt cổng cho `media/ban-do-co.json` (`validate_media.mjs`, luật `VAN_NOI_BO`). Quét các tập còn lại mà renderer in `ghi_chu` cấp mục (35 lớp phủ · `don-vi-hanh-chinh-xua` · `moc-lich-su` · `nien-hieu`) còn **18 mục / 3 tệp**:
+
+- [ ] `overlays/di-tich-qgdb.json` **7 mục** — popup in «Toạ độ lấy từ Wikipedia…», «không tìm được điểm POI trên OSM/Wikipedia». Vừa là văn quy trình, vừa cho thấy toạ độ lấy từ nguồn bị bác: tra lại toạ độ từ cổng nhà nước hoặc chuyển sang neo tâm xã (§7.17), rồi dời câu xuất xứ sang `ghi_chu_bien_tap`. **S**
+- [ ] `geo/don-vi-hanh-chinh-xua.json` **4 mục** (`quan-giao-chi`, `an-nam-do-ho-phu`, `tt-son-tay`, `tinh-1831-tuyen-quang`) — đoạn «⚠️ Ánh xạ 2026-08-25 — TRA THÊM VẪN KHÔNG ĐƯỢC…», «mọi lần truy vết đều dẫn về Wikipedia (cấm)». Tách câu cho người đọc khỏi nhật ký tra cứu. Riêng `an-nam-do-ho-phu`: câu đầu nói «tên đủ 12 châu chưa tra được», đoạn sau lại liệt kê đủ 12 tên — phải quyết câu nào còn đúng trước khi tách. **S**
+- [ ] `timeline/nien-hieu.json` **7 mục** — tiền tố «Sửa 2026-07-27:», «Dị bản 2026-07-27:». Câu «Sửa…» là nhật ký, dời đi; câu «Dị bản…» là nêu chỗ vênh giữa hai nguồn, giữ lại và bỏ ngày. **S**
+- [ ] Dọn xong thì mở rộng luật `VAN_NOI_BO` thành cổng riêng cho mọi `ghi_chu` có render. Mẫu đã dùng để đo: `tra thêm|chưa kết nối|nguồn cấm|wikipedia|WebFetch|curl|HTTP \d{3}|đừng sửa|agent|ánh xạ 20\d\d|20\d\d-\d\d-\d\d\s*[—:-]|🔎|không mở được|bị chặn`. **S**
+
+### ⚠️ 2026-12-24 — smoke S1 đỏ vì 4 cảnh báo trình điều khiển GL, có từ trước
+
+`npm run smoke` cho 8 đạt · 1 hỏng. S1 đếm 4 dòng `[warning] GL Driver Message … GPU stall due to ReadPixels`; HTTP ≥ 400: 0, không lỗi trang. Chạy lại trên bản checkout sạch của commit đầu nhánh (không có thay đổi của đợt 2026-12-24) cho đúng 4 dòng đó, nên lỗi không do đợt này. Lượt smoke gần nhất được ghi là 9/0 (2026-09-23).
+- [ ] Tìm nơi gọi `readPixels` trên context WebGL lúc tải trang (`src/` không có lời gọi trực tiếp) rồi quyết: sửa nơi gọi, hay cho S1 bỏ qua thông điệp hiệu năng của trình điều khiển. Nới bộ lọc của S1 là nới một cổng — chủ dự án duyệt. **S**
 
 ### Bảy bản vá cứu từ phiên 2026-07-26 — phán quyết đã đối chiếu mã hiện tại
 
@@ -945,3 +978,6 @@ Chi phí cấu trúc đã biết, chưa tối ưu: bật hết lớp phủ là *
 | 6 | Chuyển sang Cloudflare Pages (để CSP có tác dụng) hay giữ GitHub Pages và dùng `<meta>` CSP? | Bảo mật + media pipeline |
 | 7 | Email cá nhân trong User-Agent 2 script — repo công khai. Thay bằng gì? | Riêng tư |
 | 8 | Art trang phục 54 dân tộc cho chế độ thiếu nhi — ai hiệu đính văn hoá? | Chế độ trẻ em |
+| 10 | **Gộp nhánh làm việc vào `main` để xuất bản?** Lịch sử đã viết lại 2026-12-24 nên phải force-push mọi nhánh trước. | Toàn bộ việc từ 2026-08-28 chưa tới người đọc; trang công khai đang đóng dấu «API KEY REQUIRED» |
+| 11 | Gửi thư xin phép CartoMundi / IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`)? | Khoảng 5.367 tờ bản đồ địa hình Đông Dương |
+| 12 | 337 bản ghi BnF đang hoãn: giữ mốc 1945 hay mở tới 1954? Hải đồ có nạp dạng thư mục (chỉ nhan đề) trước khi đọc mặt giấy không? | Thư mục bản đồ BnF |

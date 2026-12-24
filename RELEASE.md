@@ -8,6 +8,23 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-24 — Thư mục bản đồ BnF (409 bản ghi) · chặn văn nội bộ hiện ra cho người đọc
+
+⚠️ **Chưa lên trang công khai.** Mọi mục dưới đây, cùng toàn bộ việc từ 2026-08-28, nằm trên nhánh `feat/mo-rong-noi-dung-dot4`; `main` chưa nhận (PLAN §11 câu 10).
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Tư liệu bản đồ tra được trong Thư viện | 22 tấm (`ban-do-co`) | 22 tấm + **409 bản ghi thư mục**, 239 có bản số hoá ở Gallica |
+| Mục bản đồ cổ in văn nội bộ ra giao diện | 10 mục không ảnh in nguyên `anh_ghi_chu`; 8 mục in «Lưu giữ tại: Chưa xác định cụ thể qua nguồn đã tra» | 0 |
+| Cổng dữ liệu | 15 | **16** |
+
+- **Thư mục bản đồ Việt Nam ở Thư viện Quốc gia Pháp** — tab mới trong Thư viện (`src/thu-muc-ban-do.ts`): ô tìm, lọc theo 18 thẻ địa danh, lọc «có bản số hoá»; mỗi dòng dẫn tới bản ghi `catalogue.bnf.fr` và bản số hoá `gallica.bnf.fr`. Dữ liệu tải khi mở tab (237 KB), không tải cùng Thư viện.
+- **Nguồn và giấy phép**: API chính thức `catalogue.bnf.fr/api/SRU`, truy vấn `bib.subject all "Viêt Nam" and bib.doctype all "e"` → 746 bản ghi. Siêu dữ liệu theo Licence Ouverte (Etalab); mỗi mục giữ ARK, file giữ ngày lấy. Không sao ảnh.
+- **Lọc**: công bố 409 bản ghi xuất bản đến hết 1945; **hoãn 337** kèm lý do ở `docs/research/bnf-ban-do-viet-nam-cho-soat.json` (hải đồ / biển đảo 117 · sau 1945 130 · không năm 49 · ngoài phạm vi 68 · phạm vi rộng 26 · chia cắt 13 · biên giới 11 · không do BnF lập 6 · thiếu nhan đề 1). Đề mục chủ đề của BnF không ghi ra file công khai.
+- **Cổng thứ 16 `validate_thu_muc_ban_do`** — kiểm đỏ 6/6: nhan đề hải đồ · đề mục BnF lọt · năm 1968 · nguồn ngoài BnF · đường dẫn số hoá giả tên miền · thống kê lệch.
+- **Văn nội bộ**: `thuvien.ts` thôi parse `anh_ghi_chu`; 8 giá trị `noi_luu_giu` là trạng thái tra cứu chuyển sang `ghi_chu_bien_tap`. `validate_media.mjs` thêm luật chặn văn quy trình ở 5 trường hiển thị của `ban-do-co` — kiểm đỏ 8/8 trên dữ liệu cũ.
+- **Ba nguồn chủ dự án gửi** (hoclichsu.com · facebook.com/deartue · bộ Indochine 1:100.000 trên maparchive.vn): phán quyết, kho gốc lần ra (CartoMundi · Nakala · BnF) và bảng kỹ thuật đáng học ở `docs/references/links-nguoi-dung.md`. Thư xin phép CartoMundi / IGN: `docs/references/thu-xin-phep-cartomundi-ign.md`.
+
 ## 2026-09-23 (đợt 3) — Neo tâm xã: 34 di tích đủ nguồn lên bản đồ
 
 - **Quyết định chủ dự án (PLAN §7.17)**: mục đủ nguồn mà thiếu toạ độ được đặt ở tâm xã/phường 2025, bắt buộc kèm nhãn. Neo tâm huyện vẫn cấm.

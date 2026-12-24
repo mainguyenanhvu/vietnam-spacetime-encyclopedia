@@ -103,3 +103,37 @@ Nơi lưu vĩnh viễn các link chủ dự án gửi trong quá trình làm vi�
 
 - Tự tải geojson Đà Nẵng / Khánh Hoà của `thanglequoc/vietnamese-provinces-database` đo bbox xác nhận hai quần đảo — bước chặn trước khi nhập bất kỳ ranh giới nào.
 - Gallica: endpoint SRU trả **403** khi agent gọi thô. Phải thử qua giao diện web hoặc IIIF manifest trực tiếp. **403 là triệu chứng của công cụ, không phải bằng chứng kho rỗng** (bẫy đã ghi ở `PLAN.md`).
+
+---
+
+## 2026-12-24 — ba đường dẫn chủ dự án gửi kèm lời phê «người ta làm đẹp, tìm được nhiều tài liệu»
+
+| Nguồn | Phán quyết | Vì sao | Mức |
+|---|---|---|---|
+| [hoclichsu.com/dong-thoi-gian-su-viet](https://hoclichsu.com/dong-thoi-gian-su-viet/) (Trường Thắng Documentary) | ⛔ **KHÔNG làm `sources[]`, không chép nội dung** · ✅ học cách trình bày | Trang tự ghi «Vị trí pin cần đối chiếu trước khi công bố», «cần hội đồng chuyên môn kiểm chứng»; trợ lý của trang tra Wikipedia tiếng Việt; ảnh minh hoạ do AI vẽ. Số tự công bố: 43 thời kỳ · 332 nhân vật · 75 sự kiện · 128 bài học SGK · 21 sa bàn 3D. | ✅ tự kiểm (mở trang, chụp màn hình 2026-12-24) |
+| [facebook.com/deartue](https://www.facebook.com/deartue) | ⚠️ **chưa đọc được** | Facebook đòi đăng nhập. Chỉ định danh được qua trích đoạn tìm kiếm: trang cá nhân của tác giả maparchive.vn, nơi thông báo bộ Indochine 1:100.000. | ⚠️ chưa kiểm |
+| [maparchive.vn — Indochine 1:100.000, 2e édition, SGI 1947–1959](https://maparchive.vn/catalog/series/indochine-1-100-000-2nd-edition-sgi-1947-1959) | ⛔ **KHÔNG làm `sources[]`** (giữ phán quyết 2026-09-19) · ⛔ **không nhúng** nền bản đồ của trang · ✅ dùng để lần ra kho gốc | 187/238 tờ của bộ; mỗi tờ kèm georef Allmaps và dòng «CC BY 4.0 — IGN, deposited in Nakala». Nền bản đồ của trang ghi nhãn tiếng Trung trên Biển Đông. Repo của chính trang ghi quyền phân phối lại của IGN «chưa ngã ngũ». | ✅ tự kiểm (trang + `gh api` repo `lqtue/vietnam-map-archive`, MIT, push 2026-12-23) |
+
+### Kho gốc lần ra được từ maparchive
+
+| Kho | Trạng thái 2026-12-24 | Mức |
+|---|---|---|
+| **CartoMundi** (Aix-Marseille Université / CNRS) — `cartomundi.fr` | API JSON công khai, không cần khoá: `/ctmd-services/serie/all`, `/serie/<id>/feuilles`. 25 bộ bản đồ Đông Dương; bộ 561 (Indochine 1:100.000, 1947–1959) có 492 bản ghi kèm khung WKT và địa chỉ IIIF. **Điều khoản (đọc trong `assets/i18n/en.json`, mục `legalNotices`) cấm sao chép toàn phần hay một phần khi chưa có văn bản cho phép; chỉ cho đặt liên kết.** → không chép danh mục tờ vào repo. | ✅ tự kiểm |
+| **Nakala** (Huma-Num, CNRS) — bộ sưu tập IGN `10.34847/nkl.d2a82952` | `api.nakala.fr` trả 503: Huma-Num đóng dịch vụ 2026-12-22 → 2027-01-04. Giấy phép từng mục (maparchive báo 870/870 CC BY 4.0) **chưa tự kiểm được**. | ⚠️ chưa kiểm |
+| **BnF — Catalogue général** (`catalogue.bnf.fr/api/SRU`) | API chính thức, mở cho script. Siêu dữ liệu theo Licence Ouverte (Etalab), điều kiện: giữ ARK và ngày lấy. Truy vấn `bib.subject all "Viêt Nam" and bib.doctype all "e"` trả 746 bản ghi bản đồ, 387 có bản số hoá. **ĐÃ NẠP 409 bản ghi** → `public/data/media/thu-muc-ban-do-bnf.json`. | ✅ tự kiểm |
+| **BnF — Gallica** | Từ 2026-12 nằm sau Cloudflare: `curl`, Node, Chrome headless đều 403; Chrome thật lúc qua lúc dừng ở trang «Performing security verification». Không tìm cách vượt. Hệ quả: 5 ảnh bản đồ cổ đang nhúng thẳng từ `gallica.bnf.fr/iiif/` có thể không hiện với người đọc — chưa đo được. | ✅ tự kiểm (403 và trang kiểm tra) · ⚠️ chưa kiểm (ảnh nhúng) |
+
+### Kỹ thuật trình bày đáng học — đối chiếu với kho hiện tại
+
+| Kỹ thuật ở trang được gửi | Dự án đang có | Việc |
+|---|---|---|
+| Màn hình đầu nêu nội dung bằng hình: 43 thẻ thời kỳ có ảnh | Màn hình đầu là bản đồ + thanh công cụ, không ảnh tư liệu | `PLAN.md` §1 |
+| Dòng thời gian 3 cột song song Việt Nam – Trung Quốc – phương Tây | `dong-thoi-gian.ts`: 201 mốc, một cột, thẻ chỉ có chữ; `moc-lich-su.json` không có trường ảnh | `PLAN.md` §1 — mốc nước ngoài phải có nguồn chính thống từng mốc |
+| Chữ tiêu đề riêng, nền giấy dó, hoạ tiết Đông Sơn | Phông hệ thống, emoji làm biểu tượng ở thanh công cụ | `PLAN.md` §1 |
+| Trang danh mục cho từng bộ bản đồ: tờ, năm, quyền, kho gốc | Lớp `ban-do-co` 22 tấm | ✅ tab «Thư mục bản đồ ở Thư viện Quốc gia Pháp», 409 bản ghi |
+
+### ⛔ Không học
+
+- Ảnh minh hoạ lịch sử do AI vẽ: trái bất biến #4 (chính xác lịch sử trước sức hút trình bày).
+- Trợ lý tra Wikipedia: trái danh sách nguồn bị bác (`scripts/validate_nguon_cam.mjs`).
+- Công bố toạ độ kèm dòng «cần đối chiếu»: dự án đã có luật neo tâm xã kèm nhãn (PLAN §7.17), không hạ chuẩn.
