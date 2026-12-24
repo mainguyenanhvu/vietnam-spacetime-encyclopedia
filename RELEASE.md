@@ -10,7 +10,7 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ## 2026-12-24 — Thư mục bản đồ BnF (409 bản ghi) · chặn văn nội bộ hiện ra cho người đọc
 
-⚠️ **Chưa lên trang công khai.** Mọi mục dưới đây, cùng toàn bộ việc từ 2026-08-28, nằm trên nhánh `feat/mo-rong-noi-dung-dot4`; `main` chưa nhận (PLAN §11 câu 10).
+✅ **Đã lên trang công khai 2026-12-24** cùng toàn bộ việc từ 2026-08-28: `main` = `497ecf9`, lượt `deploy.yml` 51520706228 xanh; kiểm bằng Chrome thật trên trang công khai (nền bản đồ không còn dấu «API KEY REQUIRED», nhãn Hoàng Sa và Trường Sa hiện, tab thư mục 409 hàng, 22 bản đồ cổ không còn văn nội bộ).
 
 | Việc | Trước | Sau |
 |---|---|---|

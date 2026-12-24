@@ -19,9 +19,15 @@ Gộp từ 17 file kế hoạch rời của các phiên 2026-07-17 → 2026-07-2
 
 ## Trạng thái hiện tại — 2026-08-28
 
-🔴 **2026-12-24 — TRANG CÔNG KHAI LỆCH NHÁNH LÀM VIỆC 4 THÁNG.** `origin/main` dừng ở bản 2026-08-27; `deploy.yml` chỉ chạy khi đẩy vào `main`; nhánh `feat/mo-rong-noi-dung-dot4` đi trước 44 commit (đếm trước khi viết lại lịch sử). Mở trang công khai bằng Chrome thật: nền bản đồ CARTO đóng dấu «API KEY REQUIRED» khắp bản đồ (bản sửa sang OpenFreeMap có từ 2026-08-28 nhưng chỉ nằm trên nhánh), thư viện hiện 19 bản đồ cổ thay vì 22, chưa có chế độ ban đêm, icon vẽ tay, neo tâm xã. **Việc số 1 của dự án là đưa nhánh lên `main`** — chờ chủ dự án duyệt (§11 câu 10). Cùng ngày một phiên khác viết lại lịch sử mọi nhánh để gỡ dòng ghi công, nên đẩy lên `origin` phải force-push.
+✅ **2026-12-24 — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `497ecf9`; lượt `deploy.yml` 51520706228 xanh cả `build` lẫn `deploy` (gồm cổng chủ quyền 13 thời kỳ và smoke). Mở trang công khai bằng Chrome thật sau khi triển khai: nền OpenFreeMap không còn dấu «API KEY REQUIRED», nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)» hiện trên bản đồ, thư viện 18 tab, 22 bản đồ cổ (0 mục còn văn nội bộ, 5/5 ảnh nhúng từ Gallica hiện), tab thư mục BnF 409 hàng. Ba nhánh viết lại được đẩy cưỡng bức kèm `--force-with-lease`; cây tệp của `feat/che-do-ban-dem` và `feat/mo-rong-noi-dung-dot4` trùng mã băm cây với bản trên `origin` trước khi đẩy. PR #1 tự chuyển sang MERGED.
 
-**Luật rút ra:** trước khi báo một đợt là xong, chạy `git rev-list --count origin/main..HEAD` và mở trang công khai bằng trình duyệt thật. Việc nằm trên nhánh thì người đọc không thấy.
+Hai sự cố trong lượt xuất bản, đã xử lý:
+- Lượt đẩy đầu (05:28 UTC) không sinh lượt chạy `deploy.yml` nào trong 15 phút; phải gọi `gh workflow run`. Nguyên nhân chưa xác định. Lượt đẩy thứ hai (1 commit) tự kích hoạt bình thường.
+- Lượt chạy đầu đỏ ở `validate_catalog_freshness`: `catalog.json` băm bản làm việc dạng CRLF của `media/ban-do-co.json` (76.440 byte) trong khi bản checkout trên CI là LF (75.619 byte). Nguyên nhân: `git stash pop` trên Windows với `core.autocrlf=true`. Sửa ở `497ecf9`: sinh lại catalog và thêm `.gitattributes` ghim JSON/GeoJSON dưới `public/data` về LF.
+
+Trạng thái trước khi xuất bản, giữ làm hồ sơ — **trang công khai lệch nhánh làm việc 4 tháng:** `origin/main` dừng ở bản 2026-08-27; `deploy.yml` chỉ chạy khi đẩy vào `main`; nhánh `feat/mo-rong-noi-dung-dot4` đi trước 44 commit (đếm trước khi viết lại lịch sử). Mở trang công khai bằng Chrome thật: nền bản đồ CARTO đóng dấu «API KEY REQUIRED» khắp bản đồ (bản sửa sang OpenFreeMap có từ 2026-08-28 nhưng chỉ nằm trên nhánh), thư viện hiện 19 bản đồ cổ thay vì 22, chưa có chế độ ban đêm, icon vẽ tay, neo tâm xã. Cùng ngày một phiên khác viết lại lịch sử mọi nhánh để gỡ dòng ghi công, nên đẩy lên `origin` phải đẩy cưỡng bức (force-push).
+
+**Luật rút ra:** trước khi báo một đợt là xong, chạy `git rev-list --count origin/main..HEAD` và mở trang công khai bằng trình duyệt thật. Việc nằm trên nhánh thì người đọc không thấy. Sau khi đẩy vào `main`, kiểm `gh run list --branch main` có lượt chạy mang đúng mã commit vừa đẩy; không có thì gọi `gh workflow run`.
 
 **Số đo 2026-12-24:** **405 file dữ liệu · 7.873 mục** (+409 bản ghi thư mục bản đồ BnF) · **16/16 cổng dữ liệu xanh** · `npm run build` xanh.
 
@@ -621,7 +627,7 @@ kinh-đô/lăng (ĐIỂM, không cần vùng) và 5 đơn vị bí nguồn:
 ✅ **2026-12-24 — THƯ MỤC BẢN ĐỒ BnF: 409 bản ghi, 239 có bản số hoá.** Tab «Thư mục bản đồ ở Thư viện Quốc gia Pháp» trong Thư viện (`src/thu-muc-ban-do.ts`), dữ liệu `media/thu-muc-ban-do-bnf.json`, sinh bằng `scripts/build_thu_muc_ban_do_bnf.mjs` từ API chính thức `catalogue.bnf.fr/api/SRU` (siêu dữ liệu theo Licence Ouverte). Đây là danh mục tra cứu: mỗi dòng dẫn tới bản ghi và bản số hoá ở thư viện, trang không hiển thị ảnh bản đồ nào. Cổng `validate_thu_muc_ban_do.mjs` chặn tên gọi biển đảo bị cấm, đề mục chủ đề của BnF, năm sau 1945, đường dẫn ngoài `bnf.fr`.
 - ⚠️ **Đề mục chủ đề của BnF không được ghi ra file công khai** — bộ đề mục đó xếp Biển Đông và hai quần đảo dưới tên gọi trái bất biến #1. Script chỉ dùng đề mục để lọc.
 - [ ] **337 bản ghi HOÃN, chờ soát tay** — `docs/research/bnf-ban-do-viet-nam-cho-soat.json`, kèm lý do từng bản ghi: hải đồ / biển đảo 117 · sau 1945 130 · không năm 49 · ngoài phạm vi 68 · phạm vi rộng 26 · chia cắt 13 · biên giới 11 · bản ghi không do BnF lập 6 (một bản ghi có thể dính nhiều lý do). 117 hải đồ là vỉa tư liệu chủ quyền lớn nhất chưa đọc: mỗi tấm phải mở mặt giấy rồi mới nạp vào `ban-do-co`. **L**
-- [ ] **5 ảnh `ban-do-co` đang nhúng thẳng từ `gallica.bnf.fr/iiif/`** (Blaeu 1645 · d'Anville 1737 · Banc du Pracel 1737 · Rosily 1799 · Đại Thanh 1818). Gallica nay sau Cloudflare; ảnh nhúng `<img>` không tự qua được trang kiểm tra. Chưa đo được người đọc có thấy ảnh hay không. Lối chắc: chủ dự án tải 5 ảnh bằng trình duyệt, lưu vào `public/` kèm dòng ghi công Gallica (điều khoản cho dùng phi thương mại). **S**
+- [ ] **5 ảnh `ban-do-co` đang nhúng thẳng từ `gallica.bnf.fr/iiif/`** (Blaeu 1645 · d'Anville 1737 · Banc du Pracel 1737 · Rosily 1799 · Đại Thanh 1818). Gallica nay sau Cloudflare; ảnh nhúng `<img>` không tự qua được trang kiểm tra. Đo 2026-12-24 trên trang công khai bằng Chrome thật: 5/5 ảnh hiện ở bề rộng 1.200 px (ảnh Blaeu tải quá 10 giây ở lượt đầu, 86 ms ở lượt hai). Một lượt đo trên một máy; Cloudflare có thể chặn theo mạng hoặc theo thời điểm. Lối chắc: chủ dự án tải 5 ảnh bằng trình duyệt, lưu vào `public/` kèm dòng ghi công Gallica (điều khoản cho dùng phi thương mại). **S**
 - [ ] **Bộ địa hình Đông Dương của IGN (CartoMundi + Nakala)** — 21 bộ liên quan Việt Nam, khoảng 5.367 bản ghi tờ (số của maparchive). Điều khoản CartoMundi cấm chép danh mục. Hai lối: (a) thư xin phép — bản nháp ở `docs/references/thu-xin-phep-cartomundi-ign.md`, chủ dự án gửi; (b) sau 2027-01-04 Nakala mở lại thì kiểm giấy phép từng mục qua `api.nakala.fr`, nếu đúng CC BY 4.0 thì dựng chỉ mục tờ từ siêu dữ liệu Nakala. **M**
 
 🔎 **ĐẦU MỐI GALLICA CHƯA KHAI THÁC HẾT — đã tra được ark, đừng tìm lại từ đầu** (quét SRU 2026-09-19).
@@ -675,7 +681,7 @@ Luật đã chốt: ghi chú nội bộ nằm ở `ghi_chu_bien_tap` (không ren
 
 ### ⚠️ 2026-12-24 — smoke S1 đỏ vì 4 cảnh báo trình điều khiển GL, có từ trước
 
-`npm run smoke` cho 8 đạt · 1 hỏng. S1 đếm 4 dòng `[warning] GL Driver Message … GPU stall due to ReadPixels`; HTTP ≥ 400: 0, không lỗi trang. Chạy lại trên bản checkout sạch của commit đầu nhánh (không có thay đổi của đợt 2026-12-24) cho đúng 4 dòng đó, nên lỗi không do đợt này. Lượt smoke gần nhất được ghi là 9/0 (2026-09-23).
+`npm run smoke` cho 8 đạt · 1 hỏng. S1 đếm 4 dòng `[warning] GL Driver Message … GPU stall due to ReadPixels`; HTTP ≥ 400: 0, không lỗi trang. Chạy lại trên bản checkout sạch của commit đầu nhánh (không có thay đổi của đợt 2026-12-24) cho đúng 4 dòng đó, nên lỗi không do đợt này. Lượt smoke gần nhất được ghi là 9/0 (2026-09-23). **Chỉ đỏ trên máy làm việc:** bước smoke trong lượt `deploy.yml` 51520706228 (ubuntu-latest, cùng cờ swiftshader) xanh ngày 2026-12-24. Bọc `WebGLRenderingContext.prototype.readPixels` trước khi trang tải rồi chờ 16 giây: 0 lời gọi từ mã trang (lượt đo đó không ghi console, nên chưa đối chiếu được với 4 cảnh báo).
 - [ ] Tìm nơi gọi `readPixels` trên context WebGL lúc tải trang (`src/` không có lời gọi trực tiếp) rồi quyết: sửa nơi gọi, hay cho S1 bỏ qua thông điệp hiệu năng của trình điều khiển. Nới bộ lọc của S1 là nới một cổng — chủ dự án duyệt. **S**
 
 ### Bảy bản vá cứu từ phiên 2026-07-26 — phán quyết đã đối chiếu mã hiện tại
@@ -978,6 +984,6 @@ Chi phí cấu trúc đã biết, chưa tối ưu: bật hết lớp phủ là *
 | 6 | Chuyển sang Cloudflare Pages (để CSP có tác dụng) hay giữ GitHub Pages và dùng `<meta>` CSP? | Bảo mật + media pipeline |
 | 7 | Email cá nhân trong User-Agent 2 script — repo công khai. Thay bằng gì? | Riêng tư |
 | 8 | Art trang phục 54 dân tộc cho chế độ thiếu nhi — ai hiệu đính văn hoá? | Chế độ trẻ em |
-| 10 | **Gộp nhánh làm việc vào `main` để xuất bản?** Lịch sử đã viết lại 2026-12-24 nên phải force-push mọi nhánh trước. | Toàn bộ việc từ 2026-08-28 chưa tới người đọc; trang công khai đang đóng dấu «API KEY REQUIRED» |
+| 10 | ~~Gộp nhánh làm việc vào `main` để xuất bản?~~ **Đã duyệt và làm xong 2026-12-24** (`main` = `497ecf9`, xem khối trạng thái đầu file). | — |
 | 11 | Gửi thư xin phép CartoMundi / IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`)? | Khoảng 5.367 tờ bản đồ địa hình Đông Dương |
 | 12 | 337 bản ghi BnF đang hoãn: giữ mốc 1945 hay mở tới 1954? Hải đồ có nạp dạng thư mục (chỉ nhan đề) trước khi đọc mặt giấy không? | Thư mục bản đồ BnF |
