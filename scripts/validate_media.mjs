@@ -78,6 +78,8 @@ const BAN_DO = join(ROOT, "public", "data", "media", "ban-do-co.json");
 if (existsSync(BAN_DO)) {
   const NHOM = new Set(["viet-nam", "phuong-tay", "trung-quoc"]);
   const isWiki = (s) => /wikipedia\.org|wikimedia\.org/i.test(String(s));
+  const VAN_NOI_BO =
+    /WebFetch|WebSearch|\bcurl\b|User-Agent|\bCSP\b|\bIIIF\b|\bmanifest\b|HTTP \d{3}|nguồn đã tra|^Chưa xác định|[Cc]hưa tìm được bản scan|chưa gắn|đừng mở lại|\((?:soát|gắn|tra|kiểm) 20\d\d-\d\d-\d\d\)|🔎/;
   const bd = JSON.parse(readFileSync(BAN_DO, "utf8")).items ?? [];
   const idSeen = new Set();
   for (const b of bd) {
@@ -109,6 +111,20 @@ if (existsSync(BAN_DO)) {
       fail(w, "ảnh Gallica phải trỏ bản IIIF có khai bề rộng (…/full/<rộng>,/0/native.jpg) — bản full nặng hàng chục MB");
     if (!b.anh && !b.anh_ghi_chu)
       fail(w, "không có ảnh thì phải ghi anh_ghi_chu nói rõ bản gốc ở đâu");
+    // Trường người đọc thấy không được mang văn của quy trình biên tập. Ca gốc
+    // 2026-12-24: 8 mục in ra «Lưu giữ tại: Chưa xác định cụ thể qua nguồn đã
+    // tra», và thư viện in nguyên `anh_ghi_chu` có cả tên công cụ tra cứu.
+    // Trạng thái tra cứu ghi ở `anh_ghi_chu` / `ghi_chu_bien_tap` (không render).
+    for (const [truong, v] of [
+      ["mo_ta", b.mo_ta],
+      ["y_nghia_chu_quyen", b.y_nghia_chu_quyen],
+      ["noi_luu_giu", b.noi_luu_giu],
+      ["pham_vi", b.pham_vi],
+      ...(b.diem_neo ?? []).map((n, i) => [`diem_neo[${i}].ghi_chu`, n.ghi_chu]),
+    ]) {
+      const lot = VAN_NOI_BO.exec(v ?? "");
+      if (lot) fail(w, `${truong} hiện ra cho người đọc nhưng chứa văn nội bộ «${lot[0]}»`);
+    }
     if (!Array.isArray(b.nguon) || !b.nguon.length) fail(w, "thiếu nguon[]");
     else if (!b.nguon.some((s) => !isWiki(s)))
       fail(w, "cần ít nhất 1 nguồn NGOÀI Wikipedia");

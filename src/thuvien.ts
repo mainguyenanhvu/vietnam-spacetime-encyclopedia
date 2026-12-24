@@ -311,7 +311,6 @@ interface BanDoCo {
   anh?: string;
   anh_nguon?: string;
   anh_giay_phep?: string;
-  anh_ghi_chu?: string;
   nguon: string[];
 }
 
@@ -328,8 +327,9 @@ const parseBanDoCo = (raw: unknown): BanDoCo => {
     noi_luu_giu: str(r.noi_luu_giu),
     anh: str(r.anh),
     anh_nguon: str(r.anh_nguon),
+    // `anh_ghi_chu` là sổ tay biên tập (vì sao chưa gắn ảnh, đã tra kho nào):
+    // cố ý không parse, để không renderer nào in nó ra cho người đọc.
     anh_giay_phep: str(r.anh_giay_phep),
-    anh_ghi_chu: str(r.anh_ghi_chu),
     nguon: strs(r.nguon),
   };
 };
@@ -971,7 +971,7 @@ function mucTuBanDo(b: BanDoCo): Muc {
         b.anh
           ? `<img class="lib-ban-do-anh" loading="lazy" alt="${esc(b.ten)}" src="${esc(anhCommonsNho(b.anh, 960))}" />
              <p class="lib-phu">${esc(b.anh_giay_phep ?? "")}${b.anh_nguon ? ` · ${esc(b.anh_nguon)}` : ""}</p>`
-          : `<p class="lib-phu">Chưa có bản scan dùng được.${b.anh_ghi_chu ? ` ${esc(b.anh_ghi_chu)}` : ""}</p>`
+          : `<p class="lib-phu">Chưa có bản quét đủ điều kiện để hiển thị.</p>`
       }
       ${b.noi_luu_giu ? `<p class="lib-phu">Lưu giữ tại: ${esc(b.noi_luu_giu)}</p>` : ""}`,
   };
