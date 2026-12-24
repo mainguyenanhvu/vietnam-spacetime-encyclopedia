@@ -127,10 +127,10 @@ Nơi lưu vĩnh viễn các link chủ dự án gửi trong quá trình làm vi�
 
 | Kỹ thuật ở trang được gửi | Dự án đang có | Việc |
 |---|---|---|
-| Màn hình đầu nêu nội dung bằng hình: 43 thẻ thời kỳ có ảnh | Màn hình đầu là bản đồ + thanh công cụ, không ảnh tư liệu | `PLAN.md` §1 |
-| Dòng thời gian 3 cột song song Việt Nam – Trung Quốc – phương Tây | `dong-thoi-gian.ts`: 201 mốc, một cột, thẻ chỉ có chữ; `moc-lich-su.json` không có trường ảnh | `PLAN.md` §1 — mốc nước ngoài phải có nguồn chính thống từng mốc |
-| Chữ tiêu đề riêng, nền giấy dó, hoạ tiết Đông Sơn | Phông hệ thống, emoji làm biểu tượng ở thanh công cụ | `PLAN.md` §1 |
-| Trang danh mục cho từng bộ bản đồ: tờ, năm, quyền, kho gốc | Lớp `ban-do-co` 22 tấm | ✅ tab «Thư mục bản đồ ở Thư viện Quốc gia Pháp», 409 bản ghi |
+| Màn hình đầu nêu nội dung bằng hình: 43 thẻ thời kỳ có ảnh | Màn hình đầu là bản đồ + thanh công cụ, không ảnh tư liệu | ✅ 2026-12-24: trang mở đầu, 13 thẻ thời kỳ có ảnh + 11 ô lối vào (`src/trang-dau.ts`) |
+| Dòng thời gian 3 cột song song Việt Nam – Trung Quốc – phương Tây | `dong-thoi-gian.ts`: 201 mốc, một cột, thẻ chỉ có chữ; `moc-lich-su.json` không có trường ảnh | ✅ 2026-12-24: 38 mốc có ảnh; nút «Thế giới cùng thời» xen 67 sự kiện (Trung Quốc 22 · phương Tây 22 · châu Á 14 · thế giới 9), màn rộng thành cột riêng |
+| Chữ tiêu đề riêng, nền giấy dó, hoạ tiết Đông Sơn | Phông hệ thống, emoji làm biểu tượng ở thanh công cụ | ✅ 2026-12-24: Playfair Display tự lưu + biểu tượng vẽ (`src/bieu-tuong.ts`); nền giấy dó, hoạ tiết Đông Sơn chưa làm |
+| Trang danh mục cho từng bộ bản đồ: tờ, năm, quyền, kho gốc | Lớp `ban-do-co` 22 tấm | ✅ tab «Thư mục bản đồ ở Thư viện Quốc gia Pháp», 525 bản ghi (đến 1954) + tab «Kho ảnh bản đồ xưa», 77 tấm có ảnh |
 
 ### ⛔ Không học
 

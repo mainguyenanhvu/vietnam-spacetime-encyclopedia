@@ -8,6 +8,35 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-24 (đợt 2) — Trang mở đầu · dòng thời gian có ảnh và cột thế giới · kho ảnh bản đồ xưa
+
+⏳ **Chưa lên trang công khai**: nằm trên nhánh `feat/mo-rong-noi-dung-dot4`, chờ chủ dự án cho xuất bản vào `main`.
+
+Chủ dự án so trang với hoclichsu.com và maparchive.vn rồi yêu cầu tìm nguyên nhân, khắc phục. Nguyên nhân đo được: màn hình đầu có 0 ảnh, phông hệ thống và emoji, trong khi kho đã có 559 mục lớp phủ mang ảnh có giấy phép; 9 tính năng nằm trong menu, không màn hình nào giới thiệu.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Ảnh trên màn hình đầu | 0 | **17** (13 thẻ thời kỳ + 4 ảnh lối vào), mỗi ảnh ghi giấy phép; ảnh CC BY ghi tác giả |
+| Lối vào tính năng không qua menu | 0 | **11** ô (3 ô có ảnh + 8 ô biểu tượng) |
+| Mốc lịch sử có ảnh | 0/201 | **38/201** |
+| Sự kiện thế giới đặt cạnh mốc Việt Nam | 0 | **67**, mỗi mục ≥ 1 nguồn |
+| Bản đồ xưa xem được ảnh trong Thư viện | 7 (12 mục có ảnh, 5 ảnh Gallica không tải) | **89**: 12 ở «Tư liệu chủ quyền» + 77 ở tab «Kho ảnh bản đồ xưa» |
+| Thư mục BnF | 409 bản ghi, đến 1945 | **525** bản ghi, đến 1954 (112 bản ghi chỉ ghi thư mục) |
+| Ghi chú hiện văn biên tập cho người đọc | 36 (18 đã biết + 18 quét thêm) | **0** trên 204 ghi chú, có cổng chặn |
+| Cổng dữ liệu | 16 | **20** |
+| Trạng thái giao diện có đo tương phản | 15 | **18** × 3 chế độ |
+
+- **Trang mở đầu** (`src/trang-dau.ts`, `src/trang-dau.css`): hiện khi địa chỉ không có `#…`, liên kết chia sẻ vào thẳng bản đồ; nút «Trang đầu» ở thanh trên mở lại. 13 thẻ thời kỳ bấm vào là đổi thời kỳ trên bản đồ. Ảnh lấy từ mục đã có trong kho qua tệp sinh `public/data/_index/trang-dau.json` (`scripts/build_trang_dau.mjs`); cổng `validate_trang_dau` đỏ khi tệp lệch mục gốc, thiếu thẻ cho một thời kỳ, ảnh thiếu ghi công, hoặc ảnh CC BY không nêu tác giả.
+- **Phông tiêu đề** Playfair Display Variable (OFL-1.1, tự lưu qua `@fontsource-variable/playfair-display@5.3.1`, có tập ký tự tiếng Việt) cho tên trang, `h1`, `h2`; chế độ trẻ em giữ phông không chân. **Biểu tượng vẽ** (`src/bieu-tuong.ts`) thay emoji ở thanh trên, hàng chip, bảng lớp, dòng thời gian.
+- **Dòng thời gian**: 38 mốc mang ảnh hiện vật, di tích, địa điểm (chép từ mục gốc bằng `scripts/build_anh_moc_lich_su.mjs`; không dùng chân dung không rõ xuất xứ, không gắn ảnh vào mốc chủ quyền biển đảo). Nút «Thế giới cùng thời» xen 67 sự kiện theo năm, màn rộng xếp thành cột riêng; nguồn là UNESCO, Bảo tàng Metropolitan, Smithsonian, Tạp chí Cộng sản, Đại học Columbia, Thư viện Quốc hội Mỹ, Liên hợp quốc… Cổng `validate_dong_thoi_gian` kiểm đỏ 5/5 (mất nguồn · khu vực lạ · tên biển nước ngoài · giấy phép lệch · ảnh CC BY mất tác giả).
+- **Ghi chú hiển thị**: văn quy trình («Sửa 2026-07-27…», «MỤC NHẠY CẢM — cần soát §9», «Giữ den_nam…») chuyển sang `ghi_chu_bien_tap` nguyên văn; phần người đọc cần thì viết lại thành câu trần thuật. 6 di tích quốc gia đặc biệt neo lại tâm xã kèm nguồn. Cổng `validate_ghi_chu_hien_thi` đỏ ở 18 ca trước khi sửa. Mục An Nam đô hộ phủ nay nêu cả hai năm lập phủ theo ba nguồn nhà nước đã mở (612 theo Báo Nhân Dân; 679 theo Bảo tàng Lịch sử Quốc gia và Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội).
+- **Thư mục BnF**: mốc cuối 1945 → 1954; 112 bản ghi là hải đồ hoặc có nhan đề nêu biển, đảo, bờ biển, chỉ ghi thư mục, không dẫn tới bản quét (22 bản ghi mới xếp vào nhóm này, 21 liên kết Gallica của chúng đã gỡ); 225 bản ghi còn liên kết. Ô lọc «Loại tài liệu» gọi đúng tiêu chí: theo nhan đề.
+- **Kho ảnh bản đồ xưa** (`src/kho-ban-do-xua.ts`, `public/data/media/kho-ban-do-xua.json`): 77 bản quét trên Wikimedia Commons, xuất xứ cơ quan (BnF, Thư viện Quốc gia Hà Lan, David Rumsey, Cornell, NARA…), đều phạm vi công cộng; đô thị 38 · Nam Kỳ 20 · Bắc Kỳ 14 · Trung Kỳ 5. Cả 100 tờ ứng viên được xem khung hình: 48 tờ không có biển trong khung theo ảnh 500 px; 52 tờ còn lại được đọc ở bản 1280 px (51 tờ có biển, 1 tờ nằm trọn trong đất liền), 29 tờ đạt (khung hình và bản đồ phụ không tới vùng Hoàng Sa, Trường Sa, không có đường vẽ trên biển chưa rõ loại) và vào kho kèm kết quả đọc, 23 tờ giữ lại. Cùng 50 tờ toàn quốc, Đông Dương, ven biển chưa xem, danh sách chờ là 73 tờ. Lời dẫn của tab nêu tên tiếng Việt của vùng biển là Biển Đông và chủ quyền Việt Nam ở Hoàng Sa, Trường Sa.
+- **5 ảnh bản đồ cổ dẫn thẳng Gallica** không tải được trong Chrome thật (5/5 lỗi, Gallica nay sau Cloudflare): đổi sang bản sao của BnF trên Wikimedia Commons, giữ dòng ghi công BnF và địa chỉ Gallica gốc ở `anh_gallica`. Đo lại trong trình duyệt: 12/12 ảnh của `ban-do-co.json` tải được.
+- **Bộ đo**: ba kịch bản trình duyệt mở `…/#ban-do` để trang mở đầu không che bản đồ; `verify_tuong_phan` chờ tài liệu mới sau lệnh nạp lại và đo thêm 3 trạng thái. Cổng tương phản bắt được nút «Trang đầu» khi di chuột (3,88:1) và các nút của dòng thời gian khi di chuột (thấp nhất 1,17:1 ở chế độ tối, lỗi có từ trước đợt này); cả hai đã sửa.
+- **Lượt soát độc lập** (`plan-reviewer`) tìm 1 lỗi chặn và 6 điểm, đều đã sửa: (1) hải đồ Côn Đảo hiện trong kho khi chưa đọc và cổng không bắt được loại lỗi đó — cổng nay đòi kết quả xem khung hình ở từng tờ, kiểm đỏ 10/10 ca cài; (2) dòng «8.156 mục có ghi nguồn» sai, 563 mục nằm ở tệp không có trường nguồn — bỏ lời khẳng định; (3) lọc dòng thời gian theo loại làm sự kiện thế giới sớm bị dồn xuống sau mốc đầu — thêm nhóm «Thế giới trước …»; (4) bấm vào đoạn chữ rồi bấm Esc không đóng được trang mở đầu — nghe phím ở `document`; (5) nhãn «Bản đồ đất liền» sai với 22 bản ghi ven biển, hải đảo — đổi luật và nhãn; (6) ảnh CC BY-SA «Bia Vĩnh Lăng» mất tên tác giả — sửa hàm ghi công, thêm cổng; (7) ba màn hình mới chưa có phép đo tự động — thêm 3 trạng thái. Lượt soát thứ hai tìm thêm 3 điểm, cũng đã sửa: 2 tờ điện báo Bắc Kỳ có một đường trên biển chưa đọc được nhãn (giữ lại, cùng luật với 2 tờ đã giữ); cổng kho ảnh nhận mọi chuỗi làm kết quả đọc (nay đối chiếu tệp kết quả đọc và danh sách chờ); 2 nhan đề «Pulo Condor», «Isle Condor» lọt luật ven biển (sửa mẫu, gỡ liên kết).
+- **Kiểm chứng**: `npm run validate` 20/20 · `npm run build` rc=0 · `verify:chuquyen` rc=0 · `verify:tuongphan` 18 trạng thái × 3 chế độ: 51 đạt + 3 trạng thái dòng thời gian đạt sau khi sửa · smoke 8 đạt, 1 hỏng (S1: 4 cảnh báo của Chrome headless, có từ trước, nguyên nhân ở `PLAN.md`), 1 bỏ qua · trình duyệt headless: trang mở đầu đóng bằng Esc sau khi bấm vào chữ, lọc «Trận đánh» cho 18 sự kiện thế giới đứng trước mốc 938, 0 lỗi console · ảnh chụp trang mở đầu và dòng thời gian ở 390 px và 1280 px, ba chế độ, không tràn ngang.
+
 ## 2026-12-24 — Thư mục bản đồ BnF (409 bản ghi) · chặn văn nội bộ hiện ra cho người đọc
 
 ✅ **Đã lên trang công khai 2026-12-24** cùng toàn bộ việc từ 2026-08-28: `main` = `497ecf9`, lượt `deploy.yml` 51520706228 xanh; kiểm bằng Chrome thật trên trang công khai (nền bản đồ không còn dấu «API KEY REQUIRED», nhãn Hoàng Sa và Trường Sa hiện, tab thư mục 409 hàng, 22 bản đồ cổ không còn văn nội bộ).
@@ -107,9 +136,9 @@ Chủ dự án gửi hai nguồn để học: `soiqualang/vietnam_map_history` v
 - `maparchive.vn`: dự án tình nguyện cá nhân → không đủ tư cách `sources[]`. **Không có một tư liệu Hoàng Sa/Trường Sa nào** (kiểm ba đường độc lập, kể cả gọi thẳng API tìm kiếm). Giá trị thật: nó trỏ về **bốn kho có định danh** — BnF Gallica, Humazur, David Rumsey, Library of Congress. Đó mới là mỏ.
 
 **Ba việc đã làm:**
-1. **Ảnh bản đồ cổ hiện ngay trên bản đồ** (`d8c5662`) — trước đây tư liệu chủ quyền chỉ đọc được ở Thư viện, người xem bản đồ không bao giờ thấy mặt giấy. Kèm hai lỗi tự bắt được: ảnh gốc 10100×6906 (vá bằng bản thu nhỏ 960px, 5 ảnh = 1,76 MB) và ảnh tràn khung do grid `max-content`.
-2. **Chế độ «Đối chiếu với»** (`f9cab82`) — vẽ ranh giới một thời kỳ khác đè lên thời kỳ đang xem, nét đứt. Trả lời bằng hình câu «tỉnh cũ của tôi giờ nằm đâu». Học mô hình Layer Stack của maparchive nhưng làm bằng dữ liệu sẵn có, không thêm phụ thuộc.
-3. **Mở khoá BnF Gallica** (`bd52ea8`) — nút thắt thật của 12 tấm còn lại là **CSP**, không phải giấy phép. Thêm một host, kèm cổng ép chuỗi ghi công BnF; thử ngược 3 lỗi cố tình, cổng bắt đủ 3/3.
+1. **Ảnh bản đồ cổ hiện ngay trên bản đồ** (`6bac754`) — trước đây tư liệu chủ quyền chỉ đọc được ở Thư viện, người xem bản đồ không bao giờ thấy mặt giấy. Kèm hai lỗi tự bắt được: ảnh gốc 10100×6906 (vá bằng bản thu nhỏ 960px, 5 ảnh = 1,76 MB) và ảnh tràn khung do grid `max-content`.
+2. **Chế độ «Đối chiếu với»** (`247b213`) — vẽ ranh giới một thời kỳ khác đè lên thời kỳ đang xem, nét đứt. Trả lời bằng hình câu «tỉnh cũ của tôi giờ nằm đâu». Học mô hình Layer Stack của maparchive nhưng làm bằng dữ liệu sẵn có, không thêm phụ thuộc.
+3. **Mở khoá BnF Gallica** (`7a40d8e`) — nút thắt thật của 12 tấm còn lại là **CSP**, không phải giấy phép. Thêm một host, kèm cổng ép chuỗi ghi công BnF; thử ngược 3 lỗi cố tình, cổng bắt đủ 3/3.
 
 **Ba tấm bản đồ MỚI, tìm bằng cách quét SRU kho bản đồ BnF** — đều đã mở ảnh ra đọc từng chữ trước khi soạn mục:
 1. **Hải đồ Pháp 1737 «Banc du Pracel»** (`GE C-11224`) — trên giấy: «TONQUIN ROYAUME» · «ROY.me DE COCHINCHINE» · «GOLFE DE COCHINCHINE» · «ISLE D'HAINAN» vẽ riêng · «Banc du Pracel» là dải chấm lớn ngoài khơi bờ Cochinchine, tách hẳn khỏi Hải Nam.
@@ -398,7 +427,7 @@ An toàn XSS: dò trên chuỗi THÔ rồi mới `esc()` từng đoạn, nên c�
 
 **Nghiệm thu Chrome thật**: mũi nam Hải Nam gom **5 tấm** (1635·1717·1737·1904·1905), Hoàng Sa gom **12 tấm** (1613→1881) đủ 12 dòng; chú giải từ khó trẻ em chạy luôn trong popup («cương vực?»); console sạch.
 
-**Commit**: `d7fd76b` (chú giải từ khó) · `80c7911` (bản đồ cổ).
+**Commit**: `151fdc2` (chú giải từ khó) · `4884ca3` (bản đồ cổ).
 
 ---
 
@@ -459,7 +488,7 @@ Nguồn: Báo Sài Gòn Giải Phóng · Báo Thế giới và Việt Nam · NXB
 | URL ảnh sống | **551/551 sau vá** (548 sống + 3 vá từ hỏng) | quét tuần tự 1,1 s/URL |
 | npm audit prod | **0 lỗ hổng** | `npm audit --omit=dev` |
 
-Phiên 2026-08-11 (11 commit `21e0f7c`→`83b7b67`): UI học Google Maps (chip bar · search pill · permalink) · thuật toán bản đồ (va chạm icon theo zoom · tách điểm trùng render-time) · +52 mục dữ liệu 4 agent + 15 video giáo dục · §9 nâng 1.413 · meta-CSP · Vite 6.4.3 · id cho 2 sổ đăng ký · 4 hex cuối lên token · aria-live hồ sơ tỉnh · email cá nhân ra khỏi User-Agent.
+Phiên 2026-08-11 (11 commit `b03cad2`→`0946ce2`): UI học Google Maps (chip bar · search pill · permalink) · thuật toán bản đồ (va chạm icon theo zoom · tách điểm trùng render-time) · +52 mục dữ liệu 4 agent + 15 video giáo dục · §9 nâng 1.413 · meta-CSP · Vite 6.4.3 · id cho 2 sổ đăng ký · 4 hex cuối lên token · aria-live hồ sơ tỉnh · email cá nhân ra khỏi User-Agent.
 
 ---
 
@@ -485,14 +514,14 @@ Ba file `boundaries/*.geojson` đều có đủ 5 feature chủ quyền: **Hoàn
 
 ### Huyền sử · danh nhân
 - Đợt 1 Huyền sử khai quốc + Tứ bất tử + Hải đội Hoàng Sa — `huyen-su-khai-quoc.json` (~10 mục). Lớp này giữ riêng ở Phase 3 vì chứa nội dung chủ quyền.
-- Đợt 2 Anh hùng chống Bắc thuộc — `khoi-nghia-bac-thuoc.json`, 8 mục, commit `68d3b67`.
+- Đợt 2 Anh hùng chống Bắc thuộc — `khoi-nghia-bac-thuoc.json`, 8 mục, commit `c615d25`.
 - Đợt 3 Khoa bảng — `khoa-bang-danh-nhan.json`, 9 mục.
 - Đợt 5 Danh tướng kháng chiến — `danh-tuong-khang-chien.json`, 7 mục.
 - Dọn 25 link Wikipedia khỏi `di-tich-qgdb.json`.
-- Sóng 3 (`05bec73`): `chien-dich-tran-danh.json` 17 trận + `danh-nhan-cac-trieu.json` 11 danh nhân, sạch Wikipedia.
-- v2.2 (`fe8d4f6`): +36 danh nhân (24 anh hùng cận–hiện đại, 12 trạng nguyên). Cương vực Việt cổ 4 thời kỳ (`613601b`).
-- Sóng mở rộng 2026-07-20 (`1ad9576` + `3d243ed`): +51 mục / 4 lớp — khởi nghĩa kháng chiến 20, danh nhân văn hoá cận hiện đại 15, thành hoàng danh thần 6, trạng nguyên khoa bảng +10.
-- Sóng 19 (`4cfba92`): +37 danh nhân, 3 lớp mới.
+- Sóng 3 (`f08c043`): `chien-dich-tran-danh.json` 17 trận + `danh-nhan-cac-trieu.json` 11 danh nhân, sạch Wikipedia.
+- v2.2 (`9c48347`): +36 danh nhân (24 anh hùng cận–hiện đại, 12 trạng nguyên). Cương vực Việt cổ 4 thời kỳ (`cf92566`).
+- Sóng mở rộng 2026-07-20 (`98fe0d3` + `878b85b`): +51 mục / 4 lớp — khởi nghĩa kháng chiến 20, danh nhân văn hoá cận hiện đại 15, thành hoàng danh thần 6, trạng nguyên khoa bảng +10.
+- Sóng 19 (`43c8537`): +37 danh nhân, 3 lớp mới.
 
 ### Chiến dịch mở rộng vô hạn
 - Sóng 1–19 cộng các sóng chuyên đề: Đình–Đền–Miếu · Phi vật thể–Chùa–Lăng · Nhà cổ–Hang–Bảo tàng · Trường–Thuỷ lợi–Biển đảo · Khảo cổ–Dinh thự · Chiến tranh + Danh hiệu cổ · Danh thắng + Kỷ lục · Kiến trúc Pháp + Làng nghề · Thương cảng–VQG–Đường HCM trên biển.
@@ -500,40 +529,40 @@ Ba file `boundaries/*.geojson` đều có đủ 5 feature chủ quyền: **Hoàn
 - Nhật ký từng sóng: xem lịch sử git và `docs/lich-su/expansion-campaign-plan.md`.
 
 ### Phim tài liệu · nhạc · địa danh
-- Track A/B/D/E/F/G/H: nhạc quê hương, playlist yêu nước, tìm phim YouTube 121/137, hub UI, merge 200/255, 12 phim quốc gia, tab địa danh Google Maps. Commit `0f35efb`, `eaa93e3`+`cde9e55`, `d101647`+`d1340d6`, `04e6b55`.
+- Track A/B/D/E/F/G/H: nhạc quê hương, playlist yêu nước, tìm phim YouTube 121/137, hub UI, merge 200/255, 12 phim quốc gia, tab địa danh Google Maps. Commit `35b209a`, `9b2d165`+`b3ce6e1`, `86b5463`+`7ec82b5`, `9f40ea3`.
 - Chỉ nhúng `youtube-nocookie` đã kiểm oEmbed = 200.
 
 ### Ảnh · media
 - 34/34 tỉnh có ảnh Commons xác thực qua API.
-- Nhiều đợt bổ sung ảnh: +155, +83, +4, +31. Popup ảnh + legend (`7d9a782`).
+- Nhiều đợt bổ sung ảnh: +155, +83, +4, +31. Popup ảnh + legend (`cf760a9`).
 - Bảo vật quốc gia 36 mục · Nam tiến 12 mốc · bản đồ Taberd 1838.
 
 ### Ranh giới lịch sử
-- Georeference **1490 (Hồng Đức)** và **1838 (Đại Nam)**, wire lên selector thời kỳ — commit `e38b458`.
+- Georeference **1490 (Hồng Đức)** và **1838 (Đại Nam)**, wire lên selector thời kỳ — commit `9296ff6`.
 - Phán quyết nguồn cho toàn bộ các thời kỳ: xem `docs/ranh-gioi-1887-1895-phan-quyet.md`.
 
 ### Hợp nhất lớp (Phase 3)
-- Lô 0–4: **69 → 29 lớp**, commit `b4451d4` → `5d8a128`.
-- Gom UI còn **8 cụm accordion** (`ce8e9ab`).
-- Dọn STRICT_SOURCE 67 → 27 tên (`2fb6b29`). Gộp cụm di sản `di-tich-cach-mang` + `danh-thang` (`6ca0418`).
+- Lô 0–4: **69 → 29 lớp**, commit `b642d92` → `a397f36`.
+- Gom UI còn **8 cụm accordion** (`6a1ba68`).
+- Dọn STRICT_SOURCE 67 → 27 tên (`2fb6b29`). Gộp cụm di sản `di-tich-cach-mang` + `danh-thang` (`2b80e7e`).
 - Bỏ lớp chia theo vùng miền, chỉ chia theo lĩnh vực.
 
 ### Cổng §9 — duyệt nội dung
 - Toàn bộ 152 draft khảo sát trong đợt 2026-07-25 đã được nâng: 30 mục 🟢🟡 rồi 122 mục 🔴 nhạy cảm.
-- Kết quả: **0 draft trên toàn bộ overlay** tại thời điểm commit `46e3a8c`.
+- Kết quả: **0 draft trên toàn bộ overlay** tại thời điểm commit `00f9e5e`.
 - Hồ sơ quyết định giữ ở `docs/lich-su/` — **các con số trong đó đã lỗi thời, đừng đối chiếu**.
 
 ### Tên đường
-- Builder tên đường + wire bản đồ (`4d8132f`): pilot **1.137 liên kết / 459 danh nhân**.
+- Builder tên đường + wire bản đồ (`67daf46`): pilot **1.137 liên kết / 459 danh nhân**.
 - Chọn Phương án A — bảng liên kết tĩnh + centroid qua Overpass, không vẽ hình học đầy đủ.
 
 ---
 
 ## Giao diện · 3D
 
-- Sóng 1 (`39d3d89`): sửa màu tỉnh (`to-color`), đường sông LineString 19 sông + 26 núi, giảm opacity Nam tiến.
-- Sóng 2 (`312e06b`): đại tu `style.css`.
-- v2.2 (`fe8d4f6`): sửa panel tràn màn hình, Nam tiến che giữa bản đồ; sông/núi lên 38/42.
+- Sóng 1 (`6613423`): sửa màu tỉnh (`to-color`), đường sông LineString 19 sông + 26 núi, giảm opacity Nam tiến.
+- Sóng 2 (`63cc140`): đại tu `style.css`.
+- v2.2 (`9c48347`): sửa panel tràn màn hình, Nam tiến che giữa bản đồ; sông/núi lên 38/42.
 - R1–R10 xong trong một phiên 2026-07-18: focus 1 tỉnh · 9 model 3D low-poly · Olympia 4 vòng · ca dao và bài hát 34/34 tỉnh · ảnh Commons + validator giấy phép · 8 nhân vật 3D · sa đồ Bạch Đằng 938 · hành trình hoá thân 6 chặng.
 - Dòng thời gian 4000 năm — 106 mốc. Tô màu + nhãn tỉnh, sông, núi.
 - Sổ đăng ký 11 panel (`panels.ts`) với `MutationObserver` bắt cả đường ẩn không hợp tác.
@@ -674,7 +703,7 @@ Chủ dự án: *"những bài thơ Bác viết vẫn chưa đủ, hãy sưu t�
 
 ### Phiếu UI-A đóng — tông đỏ topbar
 
-Phiếu gồm ba mục. Mở lại thì **mục 1 (logo) và mục 3 (ô tìm kiếm) đã làm xong từ commit `21238b0`** ngày 03-08 — chính thân commit đó ghi là tách riêng tông đỏ để làm sau, nhưng phiếu không ai đóng. Đã nghiệm thu lại bằng ảnh chụp chứ không bằng việc đọc CSS: logo SVG đảo màu đúng ở cả hai chế độ, ô tìm kiếm khi focus giữ nền tối 16% + viền vàng + quầng sáng, không loé trắng.
+Phiếu gồm ba mục. Mở lại thì **mục 1 (logo) và mục 3 (ô tìm kiếm) đã làm xong từ commit `2fa0f4d`** ngày 03-08 — chính thân commit đó ghi là tách riêng tông đỏ để làm sau, nhưng phiếu không ai đóng. Đã nghiệm thu lại bằng ảnh chụp chứ không bằng việc đọc CSS: logo SVG đảo màu đúng ở cả hai chế độ, ô tìm kiếm khi focus giữ nền tối 16% + viền vàng + quầng sáng, không loé trắng.
 
 Mục 2 dựng thử **bốn tông thẳng trên trang thật** (ghi đè `--mat-nghich` qua CDP rồi chụp), chủ dự án chọn **A — đỏ quốc kỳ `#b02020 → #8a1616`**.
 
