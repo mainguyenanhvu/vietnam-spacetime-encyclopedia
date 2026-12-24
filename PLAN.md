@@ -214,7 +214,7 @@ version_impact: MINOR
 - [x] 5 · 18 ghi chú + cổng `validate_ghi_chu_hien_thi` (đỏ trước, xanh sau) — agent `ghi-chu`.
 - [x] 6 · Thư mục BnF mở tới 1954 + hải đồ dạng nhan đề — agent `bnf`.
 - [x] 7 · Kho ảnh bản đồ xưa từ Commons có xuất xứ cơ quan — agent `kho-ban-do`.
-- [x] 8 · Smoke S1: tìm nơi sinh 4 cảnh báo `ReadPixels` (xong: do Chrome headless sinh). Lượt đẩy không sinh deploy: dữ kiện đã đo, nguyên nhân còn là giả thuyết, giữ cách phòng ở dưới.
+- [x] 8 · Smoke S1: tìm nơi sinh 4 cảnh báo `ReadPixels` (xong: do Chrome headless sinh). Chủ dự án duyệt 2026-12-24 cho S1 bỏ qua đúng chuỗi `GPU stall due to ReadPixels`; sau khi sửa, smoke cho 9 đạt · 0 hỏng · 1 bỏ qua, và vẫn hỏng khi cài một `console.warn` khác vào trang. Lượt đẩy không sinh deploy: dữ kiện đã đo, nguyên nhân còn là giả thuyết, giữ cách phòng ở dưới.
 - [ ] 9 · Chốt: sinh lại chỉ mục, `npm run validate`, `npm run build`, `verify:chuquyen`, `verify:tuongphan`, smoke, mở trang công khai sau triển khai.
 
 **Kết quả đo 2026-12-24** (chi tiết ở `RELEASE.md`):
@@ -240,7 +240,7 @@ version_impact: MINOR
 - **67 sự kiện thế giới** đều `trang_thai: draft` và đang hiện, như 4.411 mục `draft` khác của kho; agent ghi câu trích có năm cho 67/67 nguồn, phiên điều phối mở lại 3 trang (UNESCO 1081, Met «Augustan Rule», Columbia «Taiping») và cả 3 khớp.
 - **Emoji còn lại** ở hàng popup lớp phủ và ở ô cảnh báo cương vực («⚠️»); đợt này mới thay thanh trên, hàng chip, bảng lớp, dòng thời gian, trang mở đầu.
 - **Trình duyệt không tạo được WebGL** thì trang trắng, dòng «Đang tải dữ liệu…» đứng mãi (đo trên Chrome thật 2026-12-24, `GL_VENDOR = Disabled`). Chưa có thông báo cho người xem.
-- **Kho ngoài:** Nakala (ảnh IGN bộ Indochine 1:100.000) đóng tới 2027-01-04, thử lại sau ngày đó; API bản đồ của Library of Congress trả 403 cho máy; thư xin phép CartoMundi/IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`) chưa gửi, chờ chủ dự án.
+- **Kho ngoài:** Nakala (ảnh IGN bộ Indochine 1:100.000) đóng tới 2027-01-04, thử lại sau ngày đó; API bản đồ của Library of Congress trả 403 cho máy; thư xin phép CartoMundi/IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`): chủ dự án chọn tự gửi (2026-12-24); bản nháp đã có bản tiếng Pháp, bản tiếng Anh và số bộ đã đếm (25); còn chỗ `[Email]` và địa chỉ nhận lấy ở trang «Contacts» của CartoMundi.
 
 ---
 
@@ -1047,5 +1047,5 @@ Chi phí cấu trúc đã biết, chưa tối ưu: bật hết lớp phủ là *
 | 7 | Email cá nhân trong User-Agent 2 script — repo công khai. Thay bằng gì? | Riêng tư |
 | 8 | Art trang phục 54 dân tộc cho chế độ thiếu nhi — ai hiệu đính văn hoá? | Chế độ trẻ em |
 | 10 | ~~Gộp nhánh làm việc vào `main` để xuất bản?~~ **Đã duyệt và làm xong 2026-12-24** (`main` = `497ecf9`, xem khối trạng thái đầu file). | — |
-| 11 | Gửi thư xin phép CartoMundi / IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`)? | Khoảng 5.367 tờ bản đồ địa hình Đông Dương |
-| 12 | 337 bản ghi BnF đang hoãn: giữ mốc 1945 hay mở tới 1954? Hải đồ có nạp dạng thư mục (chỉ nhan đề) trước khi đọc mặt giấy không? | Thư mục bản đồ BnF |
+| ~~11~~ | ~~Gửi thư xin phép CartoMundi / IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`)?~~ | ✅ **Đã trả lời 2026-12-24:** chủ dự án tự gửi từ hộp thư của mình. Bản nháp có bản tiếng Pháp và bản tiếng Anh; còn chỗ `[Email]`. Ghi ngày gửi và thư trả lời vào `docs/references/links-nguoi-dung.md`. |
+| ~~12~~ | ~~337 bản ghi BnF đang hoãn: giữ mốc 1945 hay mở tới 1954? Hải đồ có nạp dạng thư mục (chỉ nhan đề) trước khi đọc mặt giấy không?~~ | ✅ **Đã làm 2026-12-24:** mở tới 1954; 112 bản ghi có nhan đề nêu biển, đảo, bờ biển chỉ ghi thư mục, không dẫn tới bản quét. Căn cứ là câu «những tài liệu chia sẻ công khai thì cứ dùng» của chủ dự án; phiên làm việc diễn giải câu đó thành hai lựa chọn này, chủ dự án chưa xác nhận riêng từng lựa chọn. |
