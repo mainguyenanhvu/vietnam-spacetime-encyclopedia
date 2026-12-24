@@ -19,7 +19,9 @@ Gộp từ 17 file kế hoạch rời của các phiên 2026-07-17 → 2026-07-2
 
 ## Trạng thái hiện tại — 2026-08-28
 
-✅ **2026-12-24 — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `497ecf9`; lượt `deploy.yml` 51520706228 xanh cả `build` lẫn `deploy` (gồm cổng chủ quyền 13 thời kỳ và smoke). Mở trang công khai bằng Chrome thật sau khi triển khai: nền OpenFreeMap không còn dấu «API KEY REQUIRED», nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)» hiện trên bản đồ, thư viện 18 tab, 22 bản đồ cổ (0 mục còn văn nội bộ, 5/5 ảnh nhúng từ Gallica hiện), tab thư mục BnF 409 hàng. Ba nhánh viết lại được đẩy cưỡng bức kèm `--force-with-lease`; cây tệp của `feat/che-do-ban-dem` và `feat/mo-rong-noi-dung-dot4` trùng mã băm cây với bản trên `origin` trước khi đẩy. PR #1 tự chuyển sang MERGED.
+✅ **2026-12-24 (đợt 2) — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `89e7f62`; lượt `deploy.yml` 51593632440 đạt ở cả `build` lẫn `deploy`, tự kích hoạt sau lượt đẩy. Kiểm trang công khai bằng Chrome headless sau triển khai (Chrome thật trên máy làm việc không có WebGL): trang mở đầu hiện 13 thẻ thời kỳ và 17/17 ảnh, số liệu 8.133 · 13 · 201 · 290 · 89 · 525; bản đồ hiện nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)»; kho ảnh 77 tờ; dòng thời gian 201 mốc, 67 sự kiện thế giới, 38 ảnh; 0 lỗi trang.
+
+✅ **2026-12-24 (đợt 1) — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `497ecf9`; lượt `deploy.yml` 51520706228 xanh cả `build` lẫn `deploy` (gồm cổng chủ quyền 13 thời kỳ và smoke). Mở trang công khai bằng Chrome thật sau khi triển khai: nền OpenFreeMap không còn dấu «API KEY REQUIRED», nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)» hiện trên bản đồ, thư viện 18 tab, 22 bản đồ cổ (0 mục còn văn nội bộ, 5/5 ảnh nhúng từ Gallica hiện), tab thư mục BnF 409 hàng. Ba nhánh viết lại được đẩy cưỡng bức kèm `--force-with-lease`; cây tệp của `feat/che-do-ban-dem` và `feat/mo-rong-noi-dung-dot4` trùng mã băm cây với bản trên `origin` trước khi đẩy. PR #1 tự chuyển sang MERGED.
 
 Hai sự cố trong lượt xuất bản, đã xử lý:
 - Lượt đẩy đầu (05:28 UTC) không sinh lượt chạy `deploy.yml` nào trong 15 phút; phải gọi `gh workflow run`. Nguyên nhân chưa xác định. Lượt đẩy thứ hai (1 commit) tự kích hoạt bình thường.
@@ -185,7 +187,7 @@ Ca thật: mục «Đình, chùa **Hổ** Lao» (Đông Triều) khớp giả **
 ## PLAN_trinh-bay-va-tu-lieu — 2026-12-24
 
 ```yaml
-status: active
+status: done        # xuất bản 2026-12-24, main = 89e7f62; việc còn mở nằm ở khối «Còn mở sau đợt này»
 merge_base: cb0926d
 security_required: false   # không thêm đầu vào ngoài; ảnh chỉ từ host đã có trong CSP
 test_tier: T2              # dự án không có bộ unit test; bằng chứng = cổng dữ liệu + trình duyệt thật
@@ -215,7 +217,7 @@ version_impact: MINOR
 - [x] 6 · Thư mục BnF mở tới 1954 + hải đồ dạng nhan đề — agent `bnf`.
 - [x] 7 · Kho ảnh bản đồ xưa từ Commons có xuất xứ cơ quan — agent `kho-ban-do`.
 - [x] 8 · Smoke S1: tìm nơi sinh 4 cảnh báo `ReadPixels` (xong: do Chrome headless sinh). Chủ dự án duyệt 2026-12-24 cho S1 bỏ qua đúng chuỗi `GPU stall due to ReadPixels`; sau khi sửa, smoke cho 9 đạt · 0 hỏng · 1 bỏ qua, và vẫn hỏng khi cài một `console.warn` khác vào trang. Lượt đẩy không sinh deploy: dữ kiện đã đo, nguyên nhân còn là giả thuyết, giữ cách phòng ở dưới.
-- [ ] 9 · Chốt: sinh lại chỉ mục, `npm run validate`, `npm run build`, `verify:chuquyen`, `verify:tuongphan`, smoke, mở trang công khai sau triển khai.
+- [x] 9 · Chốt (xong 2026-12-24, `main` = `89e7f62`, lượt triển khai 51593632440 đạt, trang công khai đã mở kiểm): sinh lại chỉ mục, `npm run validate`, `npm run build`, `verify:chuquyen`, `verify:tuongphan`, smoke, mở trang công khai sau triển khai.
 
 **Kết quả đo 2026-12-24** (chi tiết ở `RELEASE.md`):
 - Cổng: `npm run validate` 20/20 · `npm run build` rc=0 · `verify:chuquyen` rc=0 (13 thời kỳ + 35 lớp phủ) · smoke 8 đạt, 1 hỏng (S1, xem dưới), 1 bỏ qua.
