@@ -24,7 +24,7 @@ const NHAN_PHAM_VI: Record<PhamVi, string> = {
   "dong-duong": "Đông Dương",
 };
 
-interface Tam {
+export interface Tam {
   id: string;
   ten: string;
   nam: number;
@@ -77,6 +77,18 @@ const parseKho = (raw: unknown): Kho => {
 let cache: Kho | null = null;
 let tuKhoa = "";
 let phamViChon: PhamVi | "" = "";
+
+/** Các tờ đã qua đúng bộ lọc của tab này, xếp theo năm; rỗng khi tải hỏng. */
+export async function taiKhoBanDo(): Promise<readonly Tam[]> {
+  cache ??= await fetchJson("data/media/kho-ban-do-xua.json", parseKho);
+  return cache?.items ?? [];
+}
+
+/** Trang mở đầu dẫn người đọc tới một tờ cụ thể bằng cách điền sẵn ô tìm của tab. */
+export function datTimKhoBanDo(tu: string): void {
+  tuKhoa = tu;
+  phamViChon = "";
+}
 
 /** Khung tĩnh của tab; `noiKhoBanDo` đổ dữ liệu vào sau khi tải xong. */
 export function khoBanDoKhungHtml(): string {

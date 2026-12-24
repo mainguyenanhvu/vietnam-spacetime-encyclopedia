@@ -17,6 +17,7 @@ import { rec, str, num } from "./types/parse";
 import { hideAllPanels } from "./panels";
 import { svgNet, type TenNet } from "./bieu-tuong";
 import { ghiCongAnh } from "./ghi-cong-anh";
+import { CHU_DE_KHO_BAN_DO, taiKhoBanDo, datTimKhoBanDo, type Tam } from "./kho-ban-do-xua";
 
 const ID_LOP = "td-lop";
 const ID_NUT = "trang-dau-btn";
@@ -116,6 +117,11 @@ const LOI_VAO_KHAC: LoiVao[] = [
 
 let CFG: CauHinhTrangDau | null = null;
 let duLieu: DuLieuTrangDau | null = null;
+let khoBdx: readonly Tam[] = [];
+let bdxChon = 0;
+// 77 ảnh 960 px trong một dải cuộn là quá nặng cho màn hình đầu; dải lấy 18 tờ
+// trải đều theo năm, phần còn lại ở tab Thư viện.
+const SO_TO_TREN_DAI = 18;
 let tieuDiemTruoc: HTMLElement | null = null;
 let quanSatNut: MutationObserver | null = null;
 let phimLop: ((e: KeyboardEvent) => void) | null = null;
@@ -180,6 +186,59 @@ function htmlLoiVao(): string {
   return `<ul class="td-luoi-chinh">${chinh}</ul><ul class="td-luoi-khac">${khac}</ul>`;
 }
 
+const toTrenDai = (): Tam[] => {
+  const n = Math.min(SO_TO_TREN_DAI, khoBdx.length);
+  return Array.from({ length: n }, (_, i) => khoBdx[Math.round((i * (khoBdx.length - 1)) / Math.max(n - 1, 1))]);
+};
+
+// Commons có sẵn cỡ 330 px (đo 2026-12-24 bằng Chrome: 120, 250, 330, 500, 960 đều tải được).
+const anhNho = (u: string): string => u.replace("/960px-", "/330px-");
+
+function htmlBanDoXua(): string {
+  const ds = toTrenDai();
+  const t = ds[bdxChon];
+  if (!t) return "";
+  const dong = (nhan: string, v: string): string => (v ? `<div><dt>${nhan}</dt><dd>${esc(v)}</dd></div>` : "");
+  return `<h3 id="td-h-bdx" class="td-h">Bản đồ xưa theo năm</h3>
+    <p class="td-dan">${so(khoBdx.length)} bản quét bản đồ lập từ năm ${khoBdx[0].nam} đến năm
+      ${khoBdx[khoBdx.length - 1].nam}, lưu trên Wikimedia Commons. Chọn một tờ ở dải bên dưới để xem lớn.</p>
+    <div class="td-bdx-khung">
+      <figure class="td-bdx-lon"><img class="td-anh" src="${esc(t.anh)}" alt="${esc(t.ten)}"
+        decoding="async" referrerpolicy="no-referrer" /></figure>
+      <div class="td-bdx-chu">
+        <p class="td-bdx-nam">${esc(t.namHienThi || String(t.nam))}</p>
+        <h4 class="td-bdx-ten">${esc(t.ten)}</h4>
+        <dl class="td-bdx-ho-so">
+          ${dong("Tác giả", t.tacGia)}${dong("Nơi lưu giữ", t.noiLuuGiu)}${dong("Giấy phép ảnh", t.giayPhep)}
+        </dl>
+        <div class="td-hang-nut">
+          <button type="button" class="td-nut-chinh" data-bdx-mo>${svgNet("sach", 18)} Mở tờ này trong Thư viện</button>
+          <a class="td-nut-phu" href="${esc(t.trang)}" target="_blank" rel="noopener">Bản gốc trên Wikimedia Commons</a>
+        </div>
+      </div>
+    </div>
+    <ol class="td-bdx-dai" aria-label="Các tờ bản đồ, xếp theo năm">${ds
+      .map(
+        (x, i) => `<li><button type="button" class="td-bdx-nut" data-bdx="${i}" aria-pressed="${i === bdxChon}">
+          <img class="td-anh" src="${esc(anhNho(x.anh))}" data-goc="${esc(x.anh)}" alt="" loading="lazy"
+            decoding="async" referrerpolicy="no-referrer" />
+          <span class="td-bdx-nhan">${x.nam}</span>
+          <span class="td-bdx-ten-nho">${esc(x.ten)}</span>
+        </button></li>`,
+      )
+      .join("")}</ol>`;
+}
+
+/** Bấm hộ một nút sắp xuất hiện: tab Thư viện dựng sau khi tải dữ liệu, ô tìm dựng sau khi bản đồ nạp. */
+function choRoiLam(boChon: string, lam: (n: HTMLElement) => void): void {
+  let lan = 0;
+  const hen = window.setInterval(() => {
+    const n = document.querySelector<HTMLElement>(boChon);
+    if (n) lam(n);
+    if (n || ++lan > 60) window.clearInterval(hen);
+  }, 100);
+}
+
 function htmlSoLieu(): string {
   const s = duLieu?.so_lieu;
   if (!s || !CFG) return "";
@@ -205,6 +264,13 @@ function lopHtml(): string {
         <p class="td-gioi-thieu">Lịch sử lãnh thổ Việt Nam trên một bản đồ tương tác. Chọn một thời kỳ để xem
           cương vực và địa giới hành chính của thời kỳ đó, từ Văn Lang – Âu Lạc đến 34 tỉnh, thành phố năm 2025;
           bấm vào một tỉnh để đọc trang bách khoa của tỉnh.</p>
+        <form class="td-tim" role="search">
+          <label for="td-tim-o">Tìm địa danh, nhân vật, di tích, trận đánh</label>
+          <div class="td-tim-hang">
+            <input id="td-tim-o" type="search" autocomplete="off" placeholder="Ví dụ: Cổ Loa, Nguyễn Trãi, Bạch Đằng" />
+            <button type="submit" class="td-nut-chinh">Tìm</button>
+          </div>
+        </form>
         <div class="td-hang-nut">
           <button type="button" class="td-nut-chinh" data-lam="dong">${svgNet("ban-do", 18)} Vào bản đồ</button>
           ${
@@ -224,11 +290,20 @@ function lopHtml(): string {
       }
     </header>
 
+    <nav class="td-muc-luc" aria-label="Các phần của trang mở đầu">
+      <button type="button" data-toi="td-h-ky">Mười ba thời kỳ</button>
+      ${khoBdx.length ? `<button type="button" data-toi="td-h-bdx">Bản đồ xưa theo năm</button>` : ""}
+      <button type="button" data-toi="td-h-loi">Các lối vào nội dung</button>
+      <button type="button" class="td-muc-luc-vao" data-lam="dong">${svgNet("ban-do", 16)} Vào bản đồ</button>
+    </nav>
+
     <section class="td-phan" aria-labelledby="td-h-ky">
       <h3 id="td-h-ky" class="td-h">Mười ba thời kỳ trên bản đồ</h3>
       <p class="td-dan">Bấm một thời kỳ để mở bản đồ ở thời kỳ đó.</p>
       <ol class="td-luoi-ky">${htmlThoiKy()}</ol>
     </section>
+
+    <section class="td-phan" id="td-bdx" aria-labelledby="td-h-bdx"${khoBdx.length ? "" : " hidden"}>${htmlBanDoXua()}</section>
 
     <section class="td-phan" aria-labelledby="td-h-loi">
       <h3 id="td-h-loi" class="td-h">Các lối vào nội dung</h3>
@@ -271,7 +346,7 @@ async function moTrangDau(): Promise<void> {
   document.body.appendChild(lop);
   document.documentElement.classList.add("td-khoa-cuon");
   noiSuKien(lop);
-  lop.querySelector<HTMLElement>(".td-nut-chinh")?.focus({ preventScroll: true });
+  lop.querySelector<HTMLElement>(".td-hang-nut .td-nut-chinh")?.focus({ preventScroll: true });
 
   // «Nam tiến» thêm nút sau khi bản đồ nạp xong, tức sau lượt dựng đầu của
   // trang này. Nút mới xuất hiện thì dựng lại riêng vùng lối vào.
@@ -293,14 +368,24 @@ async function moTrangDau(): Promise<void> {
     quanSatNut.observe(nav, { childList: true, subtree: true });
   }
 
-  if (!duLieu) {
-    duLieu = await fetchJson("data/_index/trang-dau.json", parseDuLieu);
+  if (!duLieu || !khoBdx.length) {
+    const [dl, kho] = await Promise.all([
+      duLieu ?? fetchJson("data/_index/trang-dau.json", parseDuLieu),
+      khoBdx.length ? khoBdx : taiKhoBanDo(),
+    ]);
+    duLieu = dl;
+    khoBdx = kho;
     // Không nạp được thì trang vẫn dùng được bằng chữ; người dùng cũng có thể
     // đã đóng lớp phủ trong lúc chờ.
-    if (!duLieu || !lop.isConnected) return;
+    if ((!duLieu && !khoBdx.length) || !lop.isConnected) return;
     const dangTieuDiem = lop.contains(document.activeElement);
+    const dangGo = lop.querySelector<HTMLInputElement>("#td-tim-o")?.value ?? "";
     lop.innerHTML = lopHtml();
-    if (dangTieuDiem) lop.querySelector<HTMLElement>(".td-nut-chinh")?.focus({ preventScroll: true });
+    const oTim = lop.querySelector<HTMLInputElement>("#td-tim-o");
+    if (oTim && dangGo) {
+      oTim.value = dangGo;
+      oTim.focus({ preventScroll: true });
+    } else if (dangTieuDiem) lop.querySelector<HTMLElement>(".td-hang-nut .td-nut-chinh")?.focus({ preventScroll: true });
   }
 }
 
@@ -309,6 +394,35 @@ function noiSuKien(lop: HTMLElement): void {
     const t = e.target as HTMLElement;
     if (t.closest("[data-lam=dong]")) {
       dongTrangDau();
+      return;
+    }
+    const toi = t.closest<HTMLElement>("[data-toi]");
+    if (toi) {
+      document.getElementById(toi.dataset.toi ?? "")?.scrollIntoView({ block: "start" });
+      return;
+    }
+    const to = t.closest<HTMLElement>("[data-bdx]");
+    if (to) {
+      bdxChon = Number(to.dataset.bdx) || 0;
+      const vung = lop.querySelector<HTMLElement>("#td-bdx");
+      const dai = vung?.querySelector<HTMLElement>(".td-bdx-dai");
+      const cuon = dai?.scrollLeft ?? 0;
+      if (vung) vung.innerHTML = htmlBanDoXua();
+      const daiMoi = vung?.querySelector<HTMLElement>(".td-bdx-dai");
+      if (daiMoi) daiMoi.scrollLeft = cuon;
+      vung?.querySelector<HTMLElement>(`[data-bdx="${bdxChon}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (t.closest("[data-bdx-mo]")) {
+      const tam = toTrenDai()[bdxChon];
+      if (tam) datTimKhoBanDo(tam.ten);
+      dongTrangDau();
+      document.getElementById("library-btn")?.click();
+      // Dải tab của Thư viện cao hơn một màn hình; không cuộn thì người đọc chỉ thấy tab.
+      choRoiLam(`#library-panel [data-chu-de="${CHU_DE_KHO_BAN_DO}"]`, (n) => {
+        n.click();
+        document.getElementById("kbd-than")?.scrollIntoView({ block: "start" });
+      });
       return;
     }
     const ky = t.closest<HTMLElement>("[data-ky]");
@@ -324,6 +438,18 @@ function noiSuKien(lop: HTMLElement): void {
       dongTrangDau();
       dich?.click();
     }
+  });
+
+  lop.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const tu = lop.querySelector<HTMLInputElement>("#td-tim-o")?.value.trim() ?? "";
+    if (!tu) return;
+    dongTrangDau();
+    choRoiLam("#vn-search input", (n) => {
+      (n as HTMLInputElement).value = tu;
+      n.focus();
+      n.dispatchEvent(new Event("input", { bubbles: true }));
+    });
   });
 
   // Ảnh thu nhỏ hỏng → thử ảnh gốc một lần; vẫn hỏng thì ẩn ô ảnh.
@@ -350,7 +476,7 @@ function noiSuKien(lop: HTMLElement): void {
       return;
     }
     if (e.key !== "Tab") return;
-    const ds = [...lop.querySelectorAll<HTMLElement>("button, a[href]")].filter((n) => !n.hidden);
+    const ds = [...lop.querySelectorAll<HTMLElement>("button, a[href], input")].filter((n) => !n.hidden);
     if (!ds.length) return;
     const dau = ds[0];
     const cuoi = ds[ds.length - 1];
