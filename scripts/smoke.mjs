@@ -238,7 +238,14 @@ async function s1(cdp) {
   // chức năng — bỏ qua để smoke không đỏ vĩnh viễn vì một thứ vô hại.
   const NHIEU = /favicon\.ico/;
   const netFail = cdp.netFail.filter((s) => !NHIEU.test(s));
-  const consoleMsgs = cdp.consoleMsgs.filter((s) => !NHIEU.test(s) && !/status of 404/.test(s));
+  // Chrome 159 headless + SwiftShader tự đọc lại bộ đệm vẽ WebGL và ghi cảnh báo
+  // này; đo 2026-12-24: mã của trang gọi readPixels 0 lần, một canvas WebGL trống
+  // cũng sinh đủ 4 dòng. Chỉ bỏ đúng chuỗi này (chủ dự án duyệt 2026-12-24).
+  const CANH_BAO_DRIVER = /GPU stall due to ReadPixels/;
+  const boQuaDriver = cdp.consoleMsgs.filter((s) => CANH_BAO_DRIVER.test(s)).length;
+  const consoleMsgs = cdp.consoleMsgs.filter(
+    (s) => !NHIEU.test(s) && !/status of 404/.test(s) && !CANH_BAO_DRIVER.test(s),
+  );
   // `/fonts/` (số nhiều) là đường dẫn glyph TỰ HOST sau khi bỏ demotiles;
   // `/font/` là đường cũ. Bắt cả hai, nếu không cổng này mù ngay sau khi
   // chuyển sang self-host — đúng lúc nó cần thiết nhất.
@@ -254,6 +261,7 @@ async function s1(cdp) {
       `canvas bản đồ: ${hasCanvas ? "có" : "KHÔNG CÓ"}`,
       `console error/warning: ${cdp.consoleMsgs.length}`,
       ...cdp.consoleMsgs.slice(0, 8).map((s) => "  " + s),
+      `cảnh báo driver «GPU stall due to ReadPixels» đã bỏ qua: ${boQuaDriver}`,
       `HTTP >= 400: ${cdp.netFail.length}`,
       ...[...new Set(cdp.netFail)].slice(0, 8).map((s) => "  " + s),
       `404 fontstack (/font/): ${fontFails.length}${fontFails.length ? " ← LỖI DỮ KIỆN (a)" : ""}`,
