@@ -19,6 +19,15 @@ Gộp từ 17 file kế hoạch rời của các phiên 2026-07-17 → 2026-07-2
 
 ## Trạng thái hiện tại — 2026-08-28
 
+✅ **2026-12-24 (đợt 3) — ĐÃ XUẤT BẢN.** `main` = `c23524e`; lượt `deploy.yml` 51629450394 đạt. Trang khởi động được khi trình duyệt không có WebGL (bản đồ SVG thay thế) và khi máy chủ nền bản đồ không trả lời; trang mở đầu có ô tìm, dải 18 tờ bản đồ xưa theo năm, mục lục dính. Chi tiết ở `RELEASE.md`.
+
+**Luật rút ra từ đợt 3:** Chrome thật của máy làm việc là màn hình chủ dự án xem. Trang không chạy trong Chrome thật là lỗi của trang; Chrome headless chỉ dùng để đo thêm. Mã khởi động không đặt sau một tài nguyên có thể vắng (WebGL, máy chủ ngoài, sự kiện `load`). Hai kịch bản smoke S8, S9 giữ luật này: `node --experimental-websocket scripts/smoke.mjs --du-phong`.
+
+**Còn mở sau đợt 3.**
+- Bản đồ thay thế chưa có: tên nước ở 10 thời kỳ không có ranh giới số hoá, ô «Đối chiếu», Nam tiến, ảnh bản đồ cổ phủ lên bản đồ. `verify:tuongphan` chưa đo trạng thái không WebGL (thông báo «Bản đồ giản lược», nhãn SVG).
+- Nguyên nhân Chrome thật mất WebGL trong ngày 2026-12-24 (có lúc 05:47 UTC, mất lúc 13:21 UTC) chưa xác định; `chrome://gpu` chưa đọc.
+- Giao diện học từ hoclichsu.com và maparchive.vn, chưa làm: (1) thanh điều hướng luôn hiện tên 8 mục thay menu «Khám phá»; (2) trang riêng cho từng tờ bản đồ xưa với bảng lọc và sắp xếp được, trục thập niên; (3) dòng thời gian có dải chip năm dính và bộ lọc theo dòng sự kiện; (4) trang tình trạng dữ liệu: số mục có nguồn, số mục `draft`, số tờ chờ đọc mặt giấy.
+
 ✅ **2026-12-24 (đợt 2) — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `89e7f62`; lượt `deploy.yml` 51593632440 đạt ở cả `build` lẫn `deploy`, tự kích hoạt sau lượt đẩy. Kiểm trang công khai bằng Chrome headless sau triển khai (Chrome thật trên máy làm việc không có WebGL): trang mở đầu hiện 13 thẻ thời kỳ và 17/17 ảnh, số liệu 8.133 · 13 · 201 · 290 · 89 · 525; bản đồ hiện nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)»; kho ảnh 77 tờ; dòng thời gian 201 mốc, 67 sự kiện thế giới, 38 ảnh; 0 lỗi trang.
 
 ✅ **2026-12-24 (đợt 1) — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `497ecf9`; lượt `deploy.yml` 51520706228 xanh cả `build` lẫn `deploy` (gồm cổng chủ quyền 13 thời kỳ và smoke). Mở trang công khai bằng Chrome thật sau khi triển khai: nền OpenFreeMap không còn dấu «API KEY REQUIRED», nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)» hiện trên bản đồ, thư viện 18 tab, 22 bản đồ cổ (0 mục còn văn nội bộ, 5/5 ảnh nhúng từ Gallica hiện), tab thư mục BnF 409 hàng. Ba nhánh viết lại được đẩy cưỡng bức kèm `--force-with-lease`; cây tệp của `feat/che-do-ban-dem` và `feat/mo-rong-noi-dung-dot4` trùng mã băm cây với bản trên `origin` trước khi đẩy. PR #1 tự chuyển sang MERGED.
@@ -243,7 +252,7 @@ version_impact: MINOR
 - **Tờ bản đồ agent `kho-ban-do` để riêng cho chủ dự án, chưa có trong kho ảnh lẫn danh sách chờ:** `Paracels1827.jpg` (1827, David Rumsey; nhan đề chạm danh sách từ của bộ lọc chủ quyền); 7 hải đồ phạm vi rộng thế kỷ XVII–XVIII (Blaeu 1679, Thornton 1699 và 1701, La Vigne Macey 1715, hai tờ Bodleian 1701–1715, một hải đồ Hà Lan của BnF); bản in lại năm 1863 của An Nam đại quốc họa đồ. Ngoài ra 219 tờ qua được luật 1–5 nhưng bị loại vì trần 150 tờ của lượt thu đầu. Danh sách ở báo cáo của agent trong phiên 2026-12-24; lượt thu sau cần chạy lại bước thu để lấy lại.
 - **67 sự kiện thế giới** đều `trang_thai: draft` và đang hiện, như 4.411 mục `draft` khác của kho; agent ghi câu trích có năm cho 67/67 nguồn, phiên điều phối mở lại 3 trang (UNESCO 1081, Met «Augustan Rule», Columbia «Taiping») và cả 3 khớp.
 - **Emoji còn lại** ở hàng popup lớp phủ và ở ô cảnh báo cương vực («⚠️»); đợt này mới thay thanh trên, hàng chip, bảng lớp, dòng thời gian, trang mở đầu.
-- **Trình duyệt không tạo được WebGL** thì trang trắng, dòng «Đang tải dữ liệu…» đứng mãi (đo trên Chrome thật 2026-12-24, `GL_VENDOR = Disabled`). Chưa có thông báo cho người xem.
+- ~~**Trình duyệt không tạo được WebGL** thì trang trắng~~ — đã sửa ở đợt 3 (`26d8915`): bản đồ SVG thay thế kèm thông báo; smoke S8.
 - **Kho ngoài:** Nakala (ảnh IGN bộ Indochine 1:100.000) đóng tới 2027-01-04, thử lại sau ngày đó; API bản đồ của Library of Congress trả 403 cho máy; thư xin phép CartoMundi/IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`): chủ dự án chọn tự gửi (2026-12-24); bản nháp đã có bản tiếng Pháp, bản tiếng Anh và số bộ đã đếm (25); còn chỗ `[Email]` và địa chỉ nhận lấy ở trang «Contacts» của CartoMundi.
 
 ---

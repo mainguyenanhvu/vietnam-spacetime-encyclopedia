@@ -8,6 +8,26 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-24 (đợt 3) — Trang khởi động được khi trình duyệt không có WebGL · ô tìm, dải bản đồ xưa và mục lục ở trang mở đầu
+
+✅ **Đã lên trang công khai 2026-12-24**: `main` = `c23524e`; lượt `deploy.yml` 51629450394 đạt ở `build` và `deploy`. Mở trang công khai bằng Chrome thật của máy làm việc (WebGL đang tắt) sau triển khai: trang mở đầu hiện, 36 ảnh tải đủ, nhãn thời kỳ «Việt Nam · 34 tỉnh (từ 1/7/2025)», bản đồ thay thế có 39 đơn vị và hai nhãn «Quần đảo Hoàng Sa (Việt Nam)», «Quần đảo Trường Sa (Việt Nam)», bấm một tỉnh mở hồ sơ tỉnh, console không có lỗi.
+
+**Sự cố.** Chủ dự án báo trang chủ đứng ở «Đang tải dữ liệu…». Nguyên nhân đo được trên Chrome 159 của máy làm việc: trình duyệt từ chối tạo ngữ cảnh WebGL (`GL_VENDOR = Disabled`), `new maplibregl.Map()` ném lỗi ở cấp cao nhất của `src/main.ts`, toàn bộ mô-đun dừng. Hệ quả: không có trang mở đầu, thư viện, tìm kiếm; thanh trượt bị khoá; nhãn thời kỳ giữ chữ giữ chỗ của `index.html`. Lỗi này đã nằm ở khối «Còn mở» của đợt 2 và đợt 2 vẫn được báo là đã kiểm trang công khai, vì lượt kiểm dùng Chrome headless.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Trình duyệt không có WebGL | trang đứng ở «Đang tải dữ liệu…» | trang mở đầu, thư viện, tìm kiếm, dòng thời gian chạy; bản đồ SVG thay thế |
+| Máy chủ nền bản đồ không trả lời | sự kiện `load` không xảy ra, giao diện không dựng | gỡ nền khi lỗi hoặc sau 15 giây, kèm thông báo |
+| Kịch bản smoke cho hai trường hợp trên | 0 | **2** (S8, S9), đều đỏ trước khi sửa |
+| Ô tìm ở trang mở đầu | 0 | 1, chuyển từ khoá sang ô tìm của bản đồ |
+| Bản đồ xưa xem được ở trang mở đầu | 1 ảnh đầu trang | dải **18** tờ có nhãn năm (1791–1951) + khung hồ sơ của tờ đang chọn |
+| Mục lục của trang mở đầu | 0 | thanh dính 3 mục + nút «Vào bản đồ» |
+
+- **Bản đồ thay thế** (`src/ban-do-thay-the.ts`, `src/ban-do-thay-the.css`): ranh giới của 3 thời kỳ hành chính bấm được, 10 thời kỳ còn lại dùng lãnh thổ ngày nay làm hình định vị kèm chú thích; lớp phủ điểm và popup; thu phóng, kéo; hai nhãn quần đảo vẽ lại ở mỗi lượt vẽ, hai quần đảo giữ màu chủ quyền ở mọi thời kỳ. Một đối tượng thế chỗ trả lời các lời gọi MapLibre của phần mã còn lại, nhờ đó mọi panel khởi tạo như thường. Thông báo «Bản đồ giản lược» nêu ba bước bật lại WebGL.
+- **Không có ở bản đồ thay thế:** nền bản đồ, chế độ 3D, ảnh bản đồ cổ phủ lên bản đồ, ô «Đối chiếu», Nam tiến; các mục điều khiển tương ứng được ẩn.
+- **Trang mở đầu** (`src/trang-dau.ts`, `src/trang-dau.css`): học từ hoclichsu.com (ô tìm lớn ở đầu trang, thanh nhảy mục dính khi cuộn) và maparchive.vn (dải ảnh có nhãn năm, khung hồ sơ dạng danh sách định nghĩa, nút vào bản đồ luôn trong tầm bấm). Ảnh dải dùng bản 330 px của Commons (đo trong Chrome: 120, 250, 330, 500, 960 đều tải được).
+- **Kiểm chứng**: `npm run build` rc=0 · `npm run validate` 20/20 · `npm run smoke` rc=0, 11 đạt · 0 hỏng · 1 bỏ qua · `verify:chuquyen` rc=0 · `verify:tuongphan` lượt đủ: 53 đạt, 1 trượt (vòng focus của ô tìm mới, 2,11:1); sau khi sửa, trạng thái «trang mở đầu» đạt ở cả 3 chế độ, 17 trạng thái còn lại không chạy lại.
+
 ## 2026-12-24 (đợt 2) — Trang mở đầu · dòng thời gian có ảnh và cột thế giới · kho ảnh bản đồ xưa
 
 ✅ **Đã lên trang công khai 2026-12-24**, chủ dự án duyệt: `main` = `89e7f62`; lượt `deploy.yml` 51593632440 đạt ở cả `build` lẫn `deploy`, tự kích hoạt sau lượt đẩy. Kiểm trang công khai bằng Chrome headless sau triển khai (Chrome thật trên máy làm việc không có WebGL): trang mở đầu hiện 13 thẻ thời kỳ và 17/17 ảnh, số liệu 8.133 · 13 · 201 · 290 · 89 · 525; bản đồ hiện nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)»; kho ảnh 77 tờ; dòng thời gian 201 mốc, 67 sự kiện thế giới, 38 ảnh; 0 lỗi trang.
