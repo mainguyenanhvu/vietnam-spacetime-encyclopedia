@@ -1,0 +1,5 @@
+# Chỉ mục _index/catalog.json băm byte của từng file dữ liệu. Với core.autocrlf=true,
+# git trên Windows trả file về dạng CRLF sau checkout / stash pop: cổng
+# validate_catalog_freshness xanh trên máy rồi đỏ trên CI (2026-12-24, ban-do-co.json).
+public/data/**/*.json text eol=lf
+public/data/**/*.geojson text eol=lf
