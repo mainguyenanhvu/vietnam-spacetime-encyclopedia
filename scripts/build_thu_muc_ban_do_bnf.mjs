@@ -15,8 +15,10 @@
 // mục đó xếp Biển Đông và hai quần đảo dưới tên gọi trái với bất biến chủ quyền
 // của dự án. Đề mục chỉ dùng ở đây để lọc và gắn thẻ địa danh tiếng Việt.
 //
-// Bản ghi bị hoãn (hải đồ, biên giới, sau 1945, không năm…) ghi kèm lý do vào
+// Bản ghi bị hoãn (biên giới, sau 1954, không năm…) ghi kèm lý do vào
 // docs/research/bnf-ban-do-viet-nam-cho-soat.json — hoãn để soát tay, không xoá.
+// Hải đồ đến hết 1954 chỉ công bố thông tin thư mục (loai «hai-do»), không dẫn
+// tới bản quét vì chưa ai đọc mặt giấy.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -26,7 +28,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RA = join(ROOT, "public", "data", "media", "thu-muc-ban-do-bnf.json");
 const HOAN = join(ROOT, "docs", "research", "bnf-ban-do-viet-nam-cho-soat.json");
 const TRUY_VAN = 'bib.subject all "Viêt Nam" and bib.doctype all "e"';
-const NAM_CUOI = 1945;
+const NAM_CUOI = 1954;
 
 const iTho = process.argv.indexOf("--tho");
 const THO_NGOAI = iTho > 0 ? process.argv[iTho + 1] : null;
@@ -119,16 +121,45 @@ const DE_MUC_SONG_CHUNG = /^Mékong \(Chine \/ Viêt Nam/;
 // phần «(Viêt Nam)»; không kể vào thì hai nơi này bị xếp nhầm ra ngoài phạm vi.
 const DE_MUC_VIET_NAM = /Vi[eêệ]t[- ]?N[aâ]m|Vietnam|Tonkin|Annam|Cochinchine|Indochin|Hanoï|Thái Nguyên|Sept-Pagodes/i;
 
+// Nhan đề nêu bờ biển, vịnh, đảo, cảng biển (dạng đã bỏ dấu, chữ thường) xếp
+// cùng hải đồ. KHONG_BIEN là các nhan đề đã đọc: Yên Bái viết «Yen-Bay», đo
+// sông Hồng trước Hà Nội, cảng sông Sài Gòn. Cổng validate giữ bản sao hai mẫu.
+const VEN_BIEN = /carte marine|hydrograph|\bcotes?\b|\bbaies?\b|\brades?\b|\biles?\b|(?<!briere de l['’])\bisles?\b|\bp[ou]{1,2}lo\b|archipel|\bgolfe\b|mouillage|\bcaps?\b|embouchure|\bmers?\b|\bports?\b|\bdetroit|littoral|\bsondes?\b|coast|\bisland|\bbay\b|harbou?r|\bgulf\b/;
+const KHONG_BIEN = /yen-bay|fleuve rouge devant hano|pont-doumer|ville et port de saigon/;
+const chuanNhanDe = (b) => `${b.ten} | ${b.ten_phu}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const neuVenBien = (b) => VEN_BIEN.test(chuanNhanDe(b)) && !KHONG_BIEN.test(chuanNhanDe(b));
+
+const laHaiDo = (b, van) =>
+  neuVenBien(b) ||
+  /paracel|pracel|spratl|hoang[ -]?sa|truong[ -]?sa|mers? de (la )?chine|chine \(mers|china seas?|chinese sea|south china|nansha|xisha|hainan|golfe du ton|gulf of ton|sinus tunquin|mare sin|oc[ée]an oriental|mer orientale/i.test(van) ||
+  b.de_muc.some((d) => /Chine Méridionale, Mer de|Paracels|Spratl|Hainan|Tonkin, Golfe du|Mers d'Asie/i.test(d));
+
+// Nhan đề hải đồ nêu quần đảo, Hải Nam, hoặc chỉ nêu bờ biển nước khác thì chưa
+// công bố. Tên biển («mer de Chine», «golfe de Siam») chỉ là vị trí nên bỏ ra
+// trước khi dò tên nước. Cổng validate_thu_muc_ban_do.mjs giữ bản sao của bốn mẫu.
+const TEN_DAO = /paracel|pracel|spratl|hoang[ -]?sa|truong[ -]?sa|nansha|xisha|ha[iy][ -]?nan|\baina[mn]?\b/;
+const TEN_BIEN = /mers? de (la )?chine|chine \(mers?( de)?\)|china seas?|chinese sea|golfe de siam/g;
+const NUOC_NGOAI = /\b(chine|china|siam|cambodge|cambodia|malaisie|malaya|borneo|lucon|luzon|formose|formosa|philippines|japon|japan)\b/;
+const DIA_DANH_VIET = /cochin|t[ou]n[kq]u?in|tongking|annam|viet|indo[ -]?chin|tsiompa|condor|condon|sapat|t[ou]ra[nm]|saigon/;
+
+const canDocMatGiay = (b) => {
+  const t = `${b.ten} | ${b.ten_phu}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return TEN_DAO.test(t) || (NUOC_NGOAI.test(t.replace(TEN_BIEN, " ")) && !DIA_DANH_VIET.test(t));
+};
+
 const LUAT_HOAN = [
   [
     "hai-do-bien-dao",
-    "Hải đồ hoặc bản đồ có Biển Đông, vịnh Bắc Bộ, Hoàng Sa, Trường Sa: phải đọc mặt giấy từng tấm trước khi công bố (bất biến chủ quyền).",
-    (b, van) =>
-      /paracel|pracel|spratl|hoang[ -]?sa|truong[ -]?sa|mers? de (la )?chine|chine \(mers|china seas?|chinese sea|south china|nansha|xisha|hainan|golfe du ton|gulf of ton|sinus tunquin|mare sin|oc[ée]an oriental|mer orientale/i.test(van) ||
-      b.de_muc.some((d) => /Chine Méridionale, Mer de|Paracels|Spratl|Hainan|Tonkin, Golfe du|Mers d'Asie/i.test(d)),
+    "Hải đồ hoặc bản đồ có Biển Đông, vịnh Bắc Bộ, Hoàng Sa, Trường Sa: chỉ công bố thông tin thư mục khi không vướng luật nào khác; bản ghi còn hoãn phải đọc mặt giấy (bất biến chủ quyền).",
+    laHaiDo,
   ],
   [
-    "sau-1945",
+    "hai-do-can-doc-mat-giay",
+    "Nhan đề hải đồ nêu Hoàng Sa, Trường Sa, Hải Nam hoặc chỉ nêu bờ biển nước khác: phải đọc mặt giấy trước khi công bố.",
+    (b, van) => laHaiDo(b, van) && canDocMatGiay(b),
+  ],
+  [
+    "sau-1954",
     `Xuất bản sau ${NAM_CUOI}: thời kỳ chiến tranh và bản đồ hiện đại của nước ngoài, cần soát theo tầng T2 và Luật Đo đạc và Bản đồ 2018.`,
     (b) => (namCua(b) ?? 0) > NAM_CUOI,
   ],
@@ -202,8 +233,9 @@ const hoan = [];
 for (const b of tho) {
   const van = [b.ten, b.ten_phu, b.trach_nhiem].join(" | ");
   const lyDo = LUAT_HOAN.filter(([, , f]) => f(b, van)).map(([ma]) => ma);
-  if (lyDo.length) hoan.push({ ark: b.ark, ten: b.ten, nam: namCua(b), ly_do: lyDo });
-  else giu.push(b);
+  if (!lyDo.length) giu.push({ ...b, loai: "ban-do" });
+  else if (lyDo.join() === "hai-do-bien-dao") giu.push({ ...b, loai: "hai-do", ban_so_hoa: [] });
+  else hoan.push({ ark: b.ark, ten: b.ten, nam: namCua(b), ly_do: lyDo });
 }
 
 giu.sort((a, b) => namCua(a) - namCua(b) || a.ten.localeCompare(b.ten, "fr") || a.ark.localeCompare(b.ark));
@@ -211,6 +243,7 @@ const items = giu.map((b) => {
   const ma = b.ark.replace("ark:/12148/", "");
   return gon({
     id: `bnf-${ma}`,
+    loai: b.loai,
     ten: b.ten,
     ten_phu: b.ten_phu,
     trach_nhiem: b.trach_nhiem,
@@ -238,10 +271,14 @@ writeFileSync(
   JSON.stringify(
     {
       ghi_chu:
-        "Thư mục tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1945 đang lưu ở Thư viện Quốc gia Pháp (BnF). " +
+        `Thư mục tài liệu bản đồ về Việt Nam xuất bản đến hết năm ${NAM_CUOI} đang lưu ở Thư viện Quốc gia Pháp (BnF). ` +
         "Mỗi mục là một bản ghi của Catalogue général, chép nguyên văn: nhan đề, tỉ lệ, nơi và năm xuất bản, ký hiệu kho. " +
+        "Gồm cả hải đồ và bản đồ có vùng biển (loai «hai-do»): chỉ ghi thông tin thư mục, không dẫn tới bản quét. " +
         "Nhan đề giữ nguyên tiếng Pháp, Latinh hoặc tiếng Anh như thư viện ghi. Dự án chưa đối chiếu mặt giấy từng tấm. " +
         "File sinh bằng scripts/build_thu_muc_ban_do_bnf.mjs — không sửa tay.",
+      ghi_chu_hai_do:
+        "Nhan đề hải đồ giữ nguyên văn bản ghi của thư viện. Tên biển trong nhan đề là cách gọi của người lập bản đồ đương thời; " +
+        "tên tiếng Việt của vùng biển này là Biển Đông. Quần đảo Hoàng Sa và quần đảo Trường Sa thuộc chủ quyền Việt Nam.",
       giay_phep:
         "Siêu dữ liệu thư mục: Bibliothèque nationale de France, Licence Ouverte / Open Licence (Etalab). " +
         "Ảnh số hoá nằm trên gallica.bnf.fr theo điều kiện sử dụng của Gallica; dự án chỉ dẫn đường tới, không sao lưu.",

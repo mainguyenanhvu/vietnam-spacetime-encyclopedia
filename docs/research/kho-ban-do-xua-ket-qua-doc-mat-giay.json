@@ -1,0 +1,883 @@
+{
+  "ghi_chu": "Kết quả xem mặt giấy 52 tờ bản đồ trên bản thu nhỏ 1280 px của Wikimedia Commons, ngày 2026-12-24: 51 tờ có vùng biển trong khung hình, 1 tờ (số 43) nằm trọn trong đất liền. Mỗi bản ghi nêu phạm vi khung hình, chữ in trên biển (chép nguyên văn), bản đồ phụ và kết luận. Bản ghi «nha» đã vào public/data/media/kho-ban-do-xua.json; bản ghi «giu» nằm ở kho-ban-do-xua-cho-doc-mat-giay.json. Sáu tờ số 9, 36, 42, 45, 56, 58 được người điều phối chuyển từ «nha» sang «giu». Cổng validate_kho_ban_do_xua.mjs đối chiếu kho ảnh với tệp này.",
+  "ngay_lap": "2026-12-24",
+  "items": [
+    {
+      "so": 1,
+      "id": "kbx-122291751",
+      "khung": "Bắc Kỳ, vịnh Bắc Bộ và toàn bộ dải bờ biển xuống tới \"Coste de la Cochinchine\", phía đông là biển khơi tới hết khung.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ và Biển Đông ngoài khơi miền Trung",
+      "chu_tren_bien": [
+        "Les Isles aux poissons",
+        "L'Isle de Pulociampelio",
+        "L'Isle de Pulatan",
+        "Les Isles des tortues"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "co",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Khung vẽ cả bờ biển miền Trung cùng biển khơi phía đông, có nhóm đảo ghi \"Les Isles des tortues\"; tỉ lệ méo nên không loại trừ được vùng Hoàng Sa."
+    },
+    {
+      "so": 2,
+      "id": "kbx-33312970",
+      "khung": "Bắc Kỳ, vịnh Bắc Bộ và toàn bộ đảo Hải Nam (tờ bản đồ xoay, hướng bắc nằm bên phải).",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ và vùng biển quanh đảo Hải Nam",
+      "chu_tren_bien": [
+        "Tigers Island",
+        "Great Normay",
+        "Tinhosa Island",
+        "Tinhosa falsa",
+        "các nhãn nhỏ khác: không đọc được"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "mo",
+      "ket_luan": "giu",
+      "ly_do": "Khung vượt qua bờ nam và bờ đông đảo Hải Nam, không có số vĩ độ đọc được nên chưa loại trừ được phần bắc Hoàng Sa."
+    },
+    {
+      "so": 5,
+      "id": "kbx-121240525",
+      "khung": "Nửa phía tây của Nam Kỳ và Campuchia, từ Biển Hồ xuống mũi Cà Mau.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan và biển ven bờ quanh mũi Cà Mau",
+      "chu_tren_bien": [
+        "không đọc được"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "có một đường mảnh kẻ chéo từ bờ gần Cà Mau ra biển, không rõ là đường gì",
+      "do_ro": "mo",
+      "ket_luan": "giu",
+      "ly_do": "Khung không tới hai quần đảo, nhưng có đường kẻ chéo ra biển chưa xác định được và chữ trên biển không đọc được."
+    },
+    {
+      "so": 6,
+      "id": "kbx-122194896",
+      "khung": "Nam Kỳ và phần đông nam Campuchia, từ Phnôm Pênh tới cửa sông Cửu Long và Bà Rịa.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan và biển ven bờ các cửa sông Cửu Long",
+      "chu_tren_bien": [
+        "GOLFE DE SIAM"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm Nam Kỳ với biển ven bờ, không có bản đồ phụ; các đường mảnh trên biển là đường đẳng sâu."
+    },
+    {
+      "so": 9,
+      "id": "kbx-109174342",
+      "khung": "Tờ số 4: Hà Tiên, Rạch Giá, Châu Đốc, đảo Phú Quốc và các đảo ven bờ trong vịnh Thái Lan.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan",
+      "chu_tren_bien": [
+        "GOLFE DE SIAM"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Nhãn đảo Phú Quốc in kèm tên gọi của người Xiêm; cần chủ dự án xem trước khi hiện ảnh."
+    },
+    {
+      "so": 11,
+      "id": "kbx-98743559",
+      "khung": "Thị trấn Hà Tiên và vùng phụ cận trong tuyến lũy thứ hai, tỉ lệ 1/5000.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan sát bờ Hà Tiên",
+      "chu_tren_bien": [
+        "GOLFE de Siam"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một thị trấn, biển chỉ là phần sát bờ."
+    },
+    {
+      "so": 13,
+      "id": "kbx-120421980",
+      "khung": "Toàn Nam Kỳ, phần nam Campuchia và bờ biển Bình Thuận, phía nam tới Côn Đảo.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan và Biển Đông ven bờ Nam Kỳ tới Côn Đảo",
+      "chu_tren_bien": [
+        "GOLFE DE SIAM",
+        "MER DE CHINE",
+        "Iles Poulo Condore"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Mép đông của khung dừng ở ven bờ Bình Thuận, cách xa kinh độ 111° Đ; không có bản đồ phụ."
+    },
+    {
+      "so": 17,
+      "id": "kbx-121199572",
+      "khung": "Nửa phía đông của Nam Kỳ và bờ biển Bình Thuận, phía nam tới Côn Đảo.",
+      "co_bien": true,
+      "vung_bien": "Biển Đông ven bờ Nam Kỳ tới Côn Đảo",
+      "chu_tren_bien": [
+        "MER DE CHINE",
+        "BOUCHES DU CAMBODGE",
+        "POULO CONDORE"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Mép đông của khung dừng ở ven bờ Bình Thuận, cách xa kinh độ 111° Đ; không có bản đồ phụ."
+    },
+    {
+      "so": 20,
+      "id": "kbx-122311818",
+      "khung": "Địa phận Nam Đàng Ngoài: Nghệ An, Hà Tĩnh, Quảng Bình và phần Lào giáp ranh.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ ven bờ Nghệ An tới Quảng Bình",
+      "chu_tren_bien": [
+        "GOLFE DE TONG-KING"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung dừng ở vùng biển ven bờ Bắc Trung Bộ, không có bản đồ phụ."
+    },
+    {
+      "so": 22,
+      "id": "kbx-120880138",
+      "khung": "Hành trình từ Vân Nam và Tứ Xuyên theo sông Hồng xuống Hà Nội và cửa sông.",
+      "co_bien": true,
+      "vung_bien": "một phần rất nhỏ của vịnh Bắc Bộ ở góc đông nam",
+      "chu_tren_bien": [],
+      "ban_do_phu": "dòng sông Hồng và sông Thái Bình (bên trái); đường từ Vân Nam phủ tới Mạn Hảo (bên phải)",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chính và hai bản đồ phụ đều nằm trong đất liền, biển chỉ có ở cửa sông Hồng."
+    },
+    {
+      "so": 26,
+      "id": "kbx-150506650",
+      "khung": "Toàn Nam Kỳ, phía nam tới Côn Đảo, phía tây tới Phú Quốc.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan và Biển Đông ven bờ Nam Kỳ tới Côn Đảo",
+      "chu_tren_bien": [
+        "GOLFE DE SIAM",
+        "MER DE CHINE",
+        "Is POULO CONDORE"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm Nam Kỳ và Côn Đảo; hai khung phụ là bảng số liệu."
+    },
+    {
+      "so": 27,
+      "id": "kbx-122167912",
+      "khung": "Đồng bằng Bắc Kỳ, từ Tuyên Quang và Lạng Sơn xuống Ninh Bình.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ ven bờ đồng bằng sông Hồng",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm đồng bằng Bắc Kỳ và biển ven bờ."
+    },
+    {
+      "so": 29,
+      "id": "kbx-120553394",
+      "khung": "Bắc Kỳ, Bắc Trung Kỳ tới Huế – Đà Nẵng, vịnh Bắc Bộ và phần tây đảo Hải Nam.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ và Biển Đông ngoài khơi Bắc Trung Kỳ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "MER DE CHINE",
+        "Détroit d'Haï-Nan"
+      ],
+      "ban_do_phu": "Hà Nội; sông Huế; toàn Đông Dương (\"INDO-CHINE\"); hành trình Marseille – Sài Gòn",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có bản đồ phụ toàn Đông Dương với biển phía đông và bản đồ hành trình Marseille – Sài Gòn."
+    },
+    {
+      "so": 30,
+      "id": "kbx-120849350",
+      "khung": "Bắc Kỳ và phần bắc Trung Kỳ tới Nghệ An.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONQUIN",
+        "G. du Tonquin (bản đồ phụ)",
+        "MER DE CHINE (bản đồ phụ)",
+        "G. de Siam (bản đồ phụ)"
+      ],
+      "ban_do_phu": "\"Carte d'ensemble des États limitrophes au Tonquin\": toàn Đông Dương và biển phía đông",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có bản đồ phụ toàn Đông Dương."
+    },
+    {
+      "so": 31,
+      "id": "kbx-120684507",
+      "khung": "Bắc Kỳ và Trung Kỳ tới Huế – Đà Nẵng, vịnh Bắc Bộ.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLF VON TONG-KING"
+      ],
+      "ban_do_phu": "Hà Nội; Đông Dương, Xiêm, bán đảo Mã Lai, Sumatra và biển phía đông; Huế và vùng phụ cận",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "bản đồ phụ có các đường đứt nét chạy trên biển, chữ kèm theo không đọc được",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có bản đồ phụ toàn Đông Dương và một phần Đông Nam Á."
+    },
+    {
+      "so": 34,
+      "id": "kbx-120884677",
+      "khung": "Đồng bằng Bắc Kỳ, từ Tuyên Quang và Lạng Sơn xuống Ninh Bình.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ ven bờ đồng bằng sông Hồng",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN"
+      ],
+      "ban_do_phu": "mạng điện báo của đồng bằng Bắc Kỳ (\"RÉSEAU TÉLÉGRAPHIQUE\")",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chính và bản đồ phụ chỉ gồm đồng bằng Bắc Kỳ."
+    },
+    {
+      "so": 35,
+      "id": "kbx-122270246",
+      "khung": "Bắc Kỳ và phần bắc Trung Kỳ tới Đồng Hới, phần Lào giáp ranh.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "MER DES INDES (bản đồ phụ)",
+        "chữ trên biển phía đông của bản đồ phụ: không đọc được"
+      ],
+      "ban_do_phu": "toàn Đông Dương và biển phía đông",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có bản đồ phụ toàn Đông Dương."
+    },
+    {
+      "so": 36,
+      "id": "kbx-121682624",
+      "khung": "Bắc Kỳ, từ Cao Bằng xuống Ninh Bình, phía đông tới Hải Ninh.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ, vịnh Hạ Long",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "Baie d'Along",
+        "Iles Norway"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có một cung tròn mảnh vẽ trên biển ngoài mũi Đồ Sơn, chưa xác định được là ký hiệu gì."
+    },
+    {
+      "so": 37,
+      "id": "kbx-150447051",
+      "khung": "Hạt Sài Gòn, từ giáp Tây Ninh tới Cần Giờ và mũi Vũng Tàu.",
+      "co_bien": true,
+      "vung_bien": "vịnh Gành Rái và biển ven bờ Cần Giờ",
+      "chu_tren_bien": [
+        "MER DE CHINE",
+        "Baie de Ganh Rai"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một hạt, biển chỉ là phần sát bờ."
+    },
+    {
+      "so": 40,
+      "id": "kbx-97780186",
+      "khung": "Hạt Sài Gòn, từ giáp Tây Ninh tới Cần Giờ và mũi Vũng Tàu.",
+      "co_bien": true,
+      "vung_bien": "vịnh Gành Rái và biển ven bờ Cần Giờ",
+      "chu_tren_bien": [
+        "MER DE CHINE",
+        "Baie de Ganh Rai"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một hạt, biển chỉ là phần sát bờ."
+    },
+    {
+      "so": 42,
+      "id": "kbx-121808103",
+      "khung": "Bắc Kỳ, từ Cao Bằng xuống Ninh Bình, phía đông tới Hải Ninh.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ, vịnh Hạ Long",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "Baie d'Along",
+        "Iles Norway",
+        "GOLFE DU TONKIN (bản đồ phụ)"
+      ],
+      "ban_do_phu": "\"CARTE GÉNÉRALE DU TONKIN\": Bắc Kỳ và vùng Vân Nam, Quảng Tây giáp ranh",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có một cung tròn mảnh vẽ trên biển ngoài mũi Đồ Sơn, chưa xác định được là ký hiệu gì."
+    },
+    {
+      "so": 43,
+      "id": "kbx-121241231",
+      "khung": "Phần bắc tỉnh Thanh Hóa, vùng thượng du giáp Lào và Nghệ An.",
+      "co_bien": false,
+      "vung_bien": "không",
+      "chu_tren_bien": [],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung nằm trọn trong đất liền."
+    },
+    {
+      "so": 44,
+      "id": "kbx-121742678",
+      "khung": "Bắc Kỳ, từ Lào Cai và Điện Biên tới Móng Cái và Thanh Hóa.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "Iles Norway"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "đường dấu cộng cùng ký hiệu biên giới, chạy từ Móng Cái thẳng xuống phía nam trên biển",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Đường biên giới Bắc Kỳ – Trung Quốc được kéo dài ra biển ở phía nam Móng Cái."
+    },
+    {
+      "so": 45,
+      "id": "kbx-120831699",
+      "khung": "Tờ tây bắc: miền nam Campuchia, Hà Tiên, Châu Đốc và đảo Phú Quốc.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan, vịnh Kompong Som",
+      "chu_tren_bien": [
+        "BAIE DE COMPONG SOM",
+        "Iles des Pirates",
+        "Baie de (phần còn lại bị cắt ở mép tờ)"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Nhãn đảo Phú Quốc in kèm tên gọi của người Xiêm; cần chủ dự án xem trước khi hiện ảnh."
+    },
+    {
+      "so": 46,
+      "id": "kbx-120383771",
+      "khung": "Bắc Kỳ và phần bắc Trung Kỳ tới Thanh Hóa.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "có đoạn đường đỏ đứt nét thẳng đứng trên biển ở phía nam Móng Cái, nghi là đường biên giới kéo dài",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có đoạn đường đỏ đứt nét trên biển ở phía nam Móng Cái, nghi cùng loại với đường trên tờ số 44."
+    },
+    {
+      "so": 47,
+      "id": "kbx-121088507",
+      "khung": "Bắc Kỳ và phần bắc Trung Kỳ tới Thanh Hóa.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "Baie d'Along"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Khung không tới hai quần đảo, nhưng tờ bản đồ có chú thích về nhượng đất: \"Canton de Tu Long (Cédé à la Chine)\" và \"Partie du Lai Chau Cédé à la Chine\"."
+    },
+    {
+      "so": 48,
+      "id": "kbx-121006792",
+      "khung": "Tỉnh Bà Rịa, từ sông Thị Vải tới giáp Bình Thuận.",
+      "co_bien": true,
+      "vung_bien": "vịnh Gành Rái và biển ven bờ Bà Rịa",
+      "chu_tren_bien": [
+        "MER DE CHINE",
+        "BAIE DE GANH RAI",
+        "Baie des Cocotiers"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một tỉnh, biển chỉ là phần sát bờ."
+    },
+    {
+      "so": 50,
+      "id": "kbx-120697646",
+      "khung": "Tỉnh Mỹ Tho, từ giáp Sa Đéc tới cửa sông Tiền.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ cửa sông Tiền",
+      "chu_tren_bien": [
+        "MER DE CHINE"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một tỉnh, biển chỉ là phần sát bờ."
+    },
+    {
+      "so": 56,
+      "id": "kbx-121757311",
+      "khung": "Mạng điện báo Bắc Kỳ, từ Lào Cai tới Móng Cái và Ninh Bình.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ, vịnh Hạ Long",
+      "chu_tren_bien": [
+        "Baie d'Along",
+        "Câble de Hong-Kong",
+        "nhãn đường cáp thứ hai: không đọc được"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có hai đường vẽ trên biển ngoài Đồ Sơn; một đường ghi «Câble de Hong-Kong», nhãn đường còn lại không đọc được ở cỡ 1280 px."
+    },
+    {
+      "so": 57,
+      "id": "kbx-121162939",
+      "khung": "Các đạo quan binh và đồn binh ở Bắc Kỳ, gồm cả vùng Hủa Phăn.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "ranh giới đạo quan binh (nét đỏ đậm) chạy men bờ biển từ Móng Cái; có nét mảnh quanh nhóm đảo Hạ Long chưa rõ là bờ đảo hay ranh giới tỉnh",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Chưa phân biệt được nét mảnh quanh nhóm đảo Hạ Long là bờ đảo hay ranh giới tỉnh kéo ra biển."
+    },
+    {
+      "so": 58,
+      "id": "kbx-121709444",
+      "khung": "Các chặng đường ở Bắc Kỳ, phía tây tới Luang Prabang.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "Câble de Hong Kong",
+        "nhãn đường cáp thứ hai: không đọc được"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Có hai đường vẽ trên biển ngoài Đồ Sơn; một đường ghi «Câble de Hong-Kong», nhãn đường còn lại không đọc được ở cỡ 1280 px."
+    },
+    {
+      "so": 61,
+      "id": "kbx-98743657",
+      "khung": "Đảo Phú Quốc và các đảo lân cận, gồm nhóm Phú Dự ở phía tây bắc và quần đảo An Thới ở phía nam.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan quanh đảo Phú Quốc",
+      "chu_tren_bien": [
+        "GOLFE DE SIAM"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm đảo Phú Quốc và các đảo sát cạnh, không có đường ranh trên biển."
+    },
+    {
+      "so": 63,
+      "id": "kbx-122059789",
+      "khung": "Phân bố các dân tộc miền núi ở Bắc Kỳ, phía nam tới Nghệ An.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "Baie d'Allong"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm Bắc Kỳ và biển ven bờ; đường biên giới dừng ở Móng Cái."
+    },
+    {
+      "so": 64,
+      "id": "kbx-120789804",
+      "khung": "Tỉnh Quảng Trị, từ giáp Quảng Bình tới giáp Thừa Thiên và Lào.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ Quảng Trị",
+      "chu_tren_bien": [
+        "Mer de Chine (chữ viết tay)"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "có ba đường kẻ kèm chữ viết tay, vượt qua bờ một đoạn ngắn ra biển; chữ không đọc được",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Khung không tới hai quần đảo, nhưng có ba đường kẻ vượt ra biển chưa rõ là ranh giới huyện hay đường chú thích."
+    },
+    {
+      "so": 66,
+      "id": "kbx-109174687",
+      "khung": "Toàn Nam Kỳ, phần nam Campuchia và bờ biển tới Phan Thiết, phía nam tới Côn Đảo.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan và Biển Đông ven bờ Nam Kỳ tới Côn Đảo",
+      "chu_tren_bien": [
+        "GOLFE DE SIAM",
+        "MER DE CHINE",
+        "BOUCHES DU MÉKONG",
+        "POULO CONDORE"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Mép đông của khung ở khoảng 106° theo kinh tuyến Paris (khoảng 108,3° Đ), chưa tới 111° Đ; không có bản đồ phụ."
+    },
+    {
+      "so": 67,
+      "id": "kbx-163084505",
+      "khung": "Thành phố Đà Nẵng (Tourane) và vùng phụ cận, tờ số 38 của bộ bản đồ các đồng bằng Trung Kỳ.",
+      "co_bien": true,
+      "vung_bien": "vịnh Đà Nẵng và biển sát bờ phía đông",
+      "chu_tren_bien": [],
+      "ban_do_phu": "hai sơ đồ nhỏ về cách ghép tờ, không vẽ địa hình",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một thành phố, biển chỉ là phần sát bờ và không có chữ."
+    },
+    {
+      "so": 68,
+      "id": "kbx-120526305",
+      "khung": "Đường bộ và kênh đào của Nam Kỳ, phần nam Campuchia.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan và Biển Đông ven bờ Nam Kỳ",
+      "chu_tren_bien": [
+        "BOUCHES DU MÉKONG",
+        "Baie de Rach Gia"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm Nam Kỳ và biển ven bờ, không có bản đồ phụ."
+    },
+    {
+      "so": 69,
+      "id": "kbx-141227192",
+      "khung": "Tỉnh Bình Định, gồm cả vùng Kon Tum.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ Bình Định và Phú Yên",
+      "chu_tren_bien": [
+        "MER DE CHINE (bản đồ phụ)",
+        "Baie de Tan Quan"
+      ],
+      "ban_do_phu": "\"Carte schématique de l'ANNAM\": toàn Trung Kỳ, đảo Hải Nam và biển phía đông",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Bản đồ phụ vẽ toàn Trung Kỳ, đảo Hải Nam và biển khơi phía đông, có thể tới vùng Hoàng Sa."
+    },
+    {
+      "so": 70,
+      "id": "kbx-141206632",
+      "khung": "Tỉnh Gia Định, từ giáp Tây Ninh tới Cần Giờ.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ Cần Giờ",
+      "chu_tren_bien": [
+        "MER DE CHINE",
+        "GOLFE DE SIAM (bản đồ phụ)",
+        "MER DE CHINE (bản đồ phụ)"
+      ],
+      "ban_do_phu": "Sài Gòn – Chợ Lớn; vị trí tỉnh Gia Định trong Nam Kỳ, kèm một ô nhỏ vẽ đảo có nhãn không đọc được",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "mo",
+      "ket_luan": "giu",
+      "ly_do": "Bản đồ phụ về vị trí tỉnh có một ô nhỏ vẽ đảo, nhãn không đọc được nên chưa xác định được là đảo nào."
+    },
+    {
+      "so": 71,
+      "id": "kbx-141228744",
+      "khung": "Tỉnh Nghệ An.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ Nghệ An",
+      "chu_tren_bien": [
+        "MER DE CHINE",
+        "Baie de Brandon"
+      ],
+      "ban_do_phu": "thành phố Vinh",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một tỉnh, bản đồ phụ chỉ vẽ thành phố Vinh."
+    },
+    {
+      "so": 72,
+      "id": "kbx-141228748",
+      "khung": "Tỉnh Thanh Hóa.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ Thanh Hóa",
+      "chu_tren_bien": [
+        "MER DE CHINE (bản đồ phụ)"
+      ],
+      "ban_do_phu": "thành phố Thanh Hóa; \"Carte schématique de l'ANNAM\": toàn Trung Kỳ, đảo Hải Nam và biển phía đông",
+      "toi_vung_quan_dao": "khong-ro",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Bản đồ phụ vẽ toàn Trung Kỳ, đảo Hải Nam và biển khơi phía đông, có thể tới vùng Hoàng Sa."
+    },
+    {
+      "so": 77,
+      "id": "kbx-121157346",
+      "khung": "Mạng đường bộ Nam Trung Kỳ, từ Sông Cầu và Đắk Lắk tới Phan Thiết và phần đông Nam Kỳ.",
+      "co_bien": true,
+      "vung_bien": "dải biển sát bờ từ Phú Yên tới Vũng Tàu",
+      "chu_tren_bien": [],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Mép đông của khung nằm ngay ngoài mũi Varella (khoảng 109,5° Đ); biển chỉ tô dải sát bờ và không có chữ."
+    },
+    {
+      "so": 78,
+      "id": "kbx-120718732",
+      "khung": "Đường thủy Bắc Kỳ, từ Lào Cai tới Móng Cái và Thanh Hóa.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN"
+      ],
+      "ban_do_phu": "\"TERRITOIRE DE KOUANG-TCHEOU-WAN\" (Quảng Châu Loan)",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "bản đồ phụ có đường ranh đứt nét của lãnh thổ Quảng Châu Loan chạy qua mặt biển",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Bản đồ phụ Quảng Châu Loan có đường ranh lãnh thổ vẽ trên biển."
+    },
+    {
+      "so": 80,
+      "id": "kbx-121249063",
+      "khung": "Đường bộ ở phần đông Nam Kỳ, từ Tây Ninh và Thủ Dầu Một tới Bà Rịa và Mỹ Tho.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ từ cửa sông Tiền tới Bà Rịa",
+      "chu_tren_bien": [
+        "MER DE CHINE"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm phần đông Nam Kỳ và biển ven bờ."
+    },
+    {
+      "so": 82,
+      "id": "kbx-120814929",
+      "khung": "Phần bắc tỉnh Bình Định: An Lão, Hoài Nhơn, Tam Quan.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ Hoài Nhơn",
+      "chu_tren_bien": [
+        "MER (phần còn lại nằm ngoài tờ)",
+        "Baie d'An Gai"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một phần tỉnh ở tỉ lệ 1/100.000; các mũi tên trên biển ghi hàng xuất nhập qua cảng Tam Quan."
+    },
+    {
+      "so": 84,
+      "id": "kbx-165864665",
+      "khung": "Quần đảo Côn Đảo (Poulo Condore).",
+      "co_bien": true,
+      "vung_bien": "biển quanh Côn Đảo",
+      "chu_tren_bien": [
+        "BAIE DU NORD-EST",
+        "BAIE DU PÉNITENCIER",
+        "BAIE DU SUD-OUEST"
+      ],
+      "ban_do_phu": "\"MOUILLAGE DE LA PIERRE BLANCHE\": chỗ neo tàu ở Côn Đảo",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Hải đồ chỉ gồm Côn Đảo; các đường đứt nét trên biển là đường đẳng sâu."
+    },
+    {
+      "so": 85,
+      "id": "kbx-121665943",
+      "khung": "Đường bộ của Nam Kỳ, phần nam Campuchia, phía nam tới Côn Đảo.",
+      "co_bien": true,
+      "vung_bien": "vịnh Thái Lan và Biển Đông ven bờ Nam Kỳ tới Côn Đảo",
+      "chu_tren_bien": [
+        "GOLFE DU SIAM",
+        "MER DE CHINE",
+        "BOUCHES DU MEKONG",
+        "Iles POULO CONDORE"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Mép đông của khung dừng ở ven bờ phía đông Bà Rịa, cách xa kinh độ 111° Đ; không có bản đồ phụ."
+    },
+    {
+      "so": 86,
+      "id": "kbx-121676064",
+      "khung": "Tỉnh Sóc Trăng và cửa sông Hậu.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ cửa sông Hậu",
+      "chu_tren_bien": [
+        "MER DE CHINE"
+      ],
+      "ban_do_phu": "thị xã Sóc Trăng",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Bản đồ một tỉnh, bản đồ phụ chỉ vẽ thị xã Sóc Trăng."
+    },
+    {
+      "so": 87,
+      "id": "kbx-121678980",
+      "khung": "Địa hình Bắc Kỳ, phía nam tới Thanh Hóa.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "GOLFE DU TONKIN",
+        "BAIE D'ALONG",
+        "Iles Norway"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm Bắc Kỳ và biển ven bờ; đường biên giới dừng ở Móng Cái."
+    },
+    {
+      "so": 88,
+      "id": "kbx-121246356",
+      "khung": "Đường bộ của Bắc Kỳ, phía nam tới Thanh Hóa.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "không đọc được"
+      ],
+      "ban_do_phu": "ô nối dài khung ở mép dưới: vùng Thanh Hóa",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm Bắc Kỳ và biển ven bờ; đường biên giới dừng ở bờ biển Móng Cái."
+    },
+    {
+      "so": 97,
+      "id": "kbx-132541732",
+      "khung": "Sơ đồ ghép các tờ bản đồ Bắc Việt.",
+      "co_bien": true,
+      "vung_bien": "vịnh Bắc Bộ",
+      "chu_tren_bien": [
+        "VỊNH BẮC-VIỆT",
+        "VINH BAC-VIET (tên ô ghép)"
+      ],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "không",
+      "do_ro": "ro",
+      "ket_luan": "nha",
+      "ly_do": "Khung chỉ gồm Bắc Việt; các đường thẳng trên biển là lưới ghép tờ, đường biên giới dừng ở Móng Cái."
+    },
+    {
+      "so": 99,
+      "id": "kbx-132541996",
+      "khung": "Hải Phòng, Kiến An, Vĩnh Ninh và phần lớn Thái Bình.",
+      "co_bien": true,
+      "vung_bien": "biển ven bờ từ Đồ Sơn tới Thái Bình",
+      "chu_tren_bien": [],
+      "ban_do_phu": "không",
+      "toi_vung_quan_dao": "khong",
+      "duong_ranh_tren_bien": "có đường đứt nét từ cửa sông phía nam Kiến An kéo ra biển, nghi là địa giới hành chính",
+      "do_ro": "ro",
+      "ket_luan": "giu",
+      "ly_do": "Khung không tới hai quần đảo, nhưng có đường đứt nét kéo từ cửa sông ra biển, nghi là địa giới hành chính."
+    }
+  ]
+}

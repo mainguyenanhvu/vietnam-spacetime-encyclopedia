@@ -1,14 +1,15 @@
 {
- "ghi_chu": "Thư mục tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1945 đang lưu ở Thư viện Quốc gia Pháp (BnF). Mỗi mục là một bản ghi của Catalogue général, chép nguyên văn: nhan đề, tỉ lệ, nơi và năm xuất bản, ký hiệu kho. Nhan đề giữ nguyên tiếng Pháp, Latinh hoặc tiếng Anh như thư viện ghi. Dự án chưa đối chiếu mặt giấy từng tấm. File sinh bằng scripts/build_thu_muc_ban_do_bnf.mjs — không sửa tay.",
+ "ghi_chu": "Thư mục tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1954 đang lưu ở Thư viện Quốc gia Pháp (BnF). Mỗi mục là một bản ghi của Catalogue général, chép nguyên văn: nhan đề, tỉ lệ, nơi và năm xuất bản, ký hiệu kho. Gồm cả hải đồ và bản đồ có vùng biển (loai «hai-do»): chỉ ghi thông tin thư mục, không dẫn tới bản quét. Nhan đề giữ nguyên tiếng Pháp, Latinh hoặc tiếng Anh như thư viện ghi. Dự án chưa đối chiếu mặt giấy từng tấm. File sinh bằng scripts/build_thu_muc_ban_do_bnf.mjs — không sửa tay.",
+ "ghi_chu_hai_do": "Nhan đề hải đồ giữ nguyên văn bản ghi của thư viện. Tên biển trong nhan đề là cách gọi của người lập bản đồ đương thời; tên tiếng Việt của vùng biển này là Biển Đông. Quần đảo Hoàng Sa và quần đảo Trường Sa thuộc chủ quyền Việt Nam.",
  "giay_phep": "Siêu dữ liệu thư mục: Bibliothèque nationale de France, Licence Ouverte / Open Licence (Etalab). Ảnh số hoá nằm trên gallica.bnf.fr theo điều kiện sử dụng của Gallica; dự án chỉ dẫn đường tới, không sao lưu.",
  "truy_van": "bib.subject all \"Viêt Nam\" and bib.doctype all \"e\"",
  "ngay_thu": "2026-12-24",
  "ngay_cap_nhat": "2026-12-24",
  "thong_ke": {
   "ban_ghi_bnf_tra_ve": 746,
-  "cong_bo": 409,
-  "co_ban_so_hoa": 239,
-  "hoan_cho_soat": 337
+  "cong_bo": 525,
+  "co_ban_so_hoa": 225,
+  "hoan_cho_soat": 221
  },
  "sources": [
   "Bibliothèque nationale de France — Catalogue général, dịch vụ SRU: https://catalogue.bnf.fr/api/SRU",
@@ -17,6 +18,7 @@
  "items": [
   {
    "id": "bnf-cb40665237v",
+   "loai": "hai-do",
    "ten": "Plan de l'isle d'Orléans ou Poulo Condor",
    "nam": 1600,
    "nam_ghi": "[16.. ou 17..]",
@@ -28,9 +30,6 @@
    "dia_danh": [
     "Côn Đảo"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b59630022"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40665237v"
@@ -38,6 +37,7 @@
   },
   {
    "id": "bnf-cb406652564",
+   "loai": "ban-do",
    "ten": "Royaume d'Annan comprenant les royaumes de Tumkin et de la Cochinchine",
    "trach_nhiem": "designé par les pères de la compagnie de Iesus ; I. Somer sculp.",
    "tac_gia": [
@@ -68,6 +68,7 @@
   },
   {
    "id": "bnf-cb40637201q",
+   "loai": "ban-do",
    "ten": "Royaume d'Annan comprenant les Royaumes de Tumkin et de la Cocinchine",
    "trach_nhiem": "Designé par les Peres de la Compagnie de Iesus ; I. Somer sculp.",
    "tac_gia": [
@@ -98,6 +99,7 @@
   },
   {
    "id": "bnf-cb40663881h",
+   "loai": "ban-do",
    "ten": "Het Coonincryck van Tonquyn van het hooge Landt om de Suydt Genaemt de Saege Bergen ofte Nochoogyry tot het hoogelandt omde Noort alwaer den tooren op Staet, met alle ayn tusschen Rivieren en hammen, bayen, sanden, clippen, dieppten, ende droochten... alles door franchoys Jacobs, Stierman, anders visscher, ondeckt en besocht met de boot vant Fluyt Schip de Ryp a° 1639 inde maent",
    "tac_gia": [
     "Jacobs, François"
@@ -120,7 +122,100 @@
    ]
   },
   {
+   "id": "bnf-cb46766068t",
+   "loai": "hai-do",
+   "ten": "[Carte plate du golfe de Siam, Malaya, Cambodia et Tsiompa]",
+   "nam": 1687,
+   "nam_ghi": "[vers 1687]",
+   "ti_le": "Lieuës germaniques à raison de 15 au degré [= 15,5 cm]",
+   "vat_ly": "1 flle entoilée ; 69,5 x 74 cm bordure, 76,5 x 84 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 3 P 4"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Sông Mê Kông – Cửu Long"
+   ],
+   "ngay_ban_ghi": "20210426",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46766068t"
+   ]
+  },
+  {
+   "id": "bnf-cb46777988c",
+   "loai": "hai-do",
+   "ten": "[Carte française comprenant les côtes de Malaisie, du Siam, du Cambodge, de la Cochinchine et une partie de Bornéo]",
+   "nam": 1699,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle entoilée ; 101 x 87 cm flle, 104 x 90 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 181 P 8"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210506",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46777988c"
+   ]
+  },
+  {
+   "id": "bnf-cb467774493",
+   "loai": "hai-do",
+   "ten": "[Carte hollandaise comprenant les côtes de Cochinchine, de Chine avec une partie des îles Luçon et Formose]",
+   "nam": 1699,
+   "ti_le": "Lieües germaniques a 15 au degré [= 19,5 cm]",
+   "vat_ly": "1 flle entoilée ; 79 x 104 cm flle, 81 x 105 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 181 P 5/2"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210506",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467774493"
+   ]
+  },
+  {
+   "id": "bnf-cb467778287",
+   "loai": "hai-do",
+   "ten": "[Carte hollandaise comprenant les côtes de Malaisie, du Siam, du Cambodge, de la Cochinchine et une partie de Bornéo]",
+   "nam": 1699,
+   "ti_le": "Duytsche mylen 15 voon een graad [= 15,8 cm]",
+   "vat_ly": "1 flle entoilée ; 79 x 83 cm flle, 80 x 85 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 181 P 7"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210506",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467778287"
+   ]
+  },
+  {
+   "id": "bnf-cb467452781",
+   "loai": "hai-do",
+   "ten": "[Partie des mers de Chine comprenant les côtes du Cambodge et Cochinchine, avec une partie de Bornéo...]",
+   "nam": 1699,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle entoilée ; 51,5 x 70 cm flle, 53,5 x 72,5 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 181 P 10 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210402",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467452781"
+   ]
+  },
+  {
    "id": "bnf-cb40665239j",
+   "loai": "hai-do",
    "ten": "Plan de l'Isle Condor",
    "nam": 1700,
    "nam_ghi": "[17..]",
@@ -132,9 +227,6 @@
    "dia_danh": [
     "Côn Đảo"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b5963004w"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40665239j"
@@ -142,6 +234,7 @@
   },
   {
    "id": "bnf-cb406652386",
+   "loai": "hai-do",
    "ten": "Plan de Pulo Condor ou Isle Condor située à l'extrémité orientale du golfe de Siam",
    "trach_nhiem": "Dheulland sculp.",
    "tac_gia": [
@@ -157,16 +250,350 @@
    "dia_danh": [
     "Côn Đảo"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b5963003g"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb406652386"
    ]
   },
   {
+   "id": "bnf-cb46759592k",
+   "loai": "hai-do",
+   "ten": "[Carte des côtes du Siam, Cambodge, Cochin-chine]",
+   "nam": 1701,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque sur support ; 88 x 104 cm bordure, 93 x 109 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 2/1"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210419",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46759592k"
+   ]
+  },
+  {
+   "id": "bnf-cb467370402",
+   "loai": "hai-do",
+   "ten": "Plan de la rade foraine de pulo Condore du Costee de l'Est",
+   "ten_phu": "nommée Lisle d'Orléans",
+   "trach_nhiem": "par Baugrand",
+   "tac_gia": [
+    "Baugrand",
+    "Compagnie des Indes"
+   ],
+   "nam": 1720,
+   "ti_le": "Echelle d'une lieux françoise [= 12,1 cm]",
+   "vat_ly": "1 flle ; 44 x 55,5 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 7 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467370402"
+   ]
+  },
+  {
+   "id": "bnf-cb46737310z",
+   "loai": "hai-do",
+   "ten": "Plan de la rade foraine de pulo Condore du Costee de l'Est",
+   "tac_gia": [
+    "Baugrand",
+    "Compagnie des Indes"
+   ],
+   "nam": 1720,
+   "ti_le": "Echelle d'une lieux françoise [= 12,1 cm]",
+   "vat_ly": "1 flle ; 37 x 48,5 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 7/1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46737310z"
+   ]
+  },
+  {
+   "id": "bnf-cb46736644v",
+   "loai": "hai-do",
+   "ten": "Plan de Lisle de Pulo Condore ou Lisle d'Orléans",
+   "trach_nhiem": "par Baugrand",
+   "tac_gia": [
+    "Baugrand",
+    "Compagnie des Indes"
+   ],
+   "nam": 1720,
+   "ti_le": "Echelle d'une lieux françoise [= 19,9 cm]",
+   "vat_ly": "1 flle ; 34 x 44 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 1/1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46736644v"
+   ]
+  },
+  {
+   "id": "bnf-cb46737354k",
+   "loai": "hai-do",
+   "ten": "Plan du havre de Lisle d'Horleand cy devant polcondor",
+   "trach_nhiem": "fait par moi Jean-Baptiste Boucaud",
+   "tac_gia": [
+    "Boucaud, Jean-Baptiste"
+   ],
+   "nam": 1721,
+   "ti_le": "Echelle de demy lieux françoises [= 15,8 cm]",
+   "vat_ly": "1 flle ; 37 x 50 cm bordure, 40 x 54,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 8 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46737354k"
+   ]
+  },
+  {
+   "id": "bnf-cb46737862k",
+   "loai": "hai-do",
+   "ten": "Plan du havre de Lisle d'Orleand cy devant Pulo Condon",
+   "trach_nhiem": "par M. Le Gac",
+   "tac_gia": [
+    "Le Gac"
+   ],
+   "nam": 1721,
+   "ti_le": "Echelle de demie lieüe françoise [= 15,8 cm]",
+   "vat_ly": "1 flle ; 34,5 x 58 cm bordure, 37,5 x 61 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 9 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46737862k"
+   ]
+  },
+  {
+   "id": "bnf-cb46738143m",
+   "loai": "hai-do",
+   "ten": "[Plan particulier du Haure de Polo Condor]",
+   "trach_nhiem": "[par M. François Liébaut]",
+   "tac_gia": [
+    "Liébaut"
+   ],
+   "nam": 1722,
+   "ti_le": "Echelle d'un quart de lieüe de marine [= 8,8 cm]",
+   "vat_ly": "1 flle ; 39,5 x 61 cm bordure, 42 x 63,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 10/1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46738143m"
+   ]
+  },
+  {
+   "id": "bnf-cb46736716w",
+   "loai": "hai-do",
+   "ten": "Plan de L'Isle d'Orléans ou pulo Condor",
+   "nam": 1722,
+   "ti_le": "Echelle de deux mil cinq cents toises ou d'une lieüe à vingt au degrez [= 13,4 cm]",
+   "vat_ly": "1 flle ; 39 x 62 cm bordure, 44 x 65 flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 4 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46736716w"
+   ]
+  },
+  {
+   "id": "bnf-cb46738417w",
+   "loai": "hai-do",
+   "ten": "Plan de Lisle de Poulo Condor ou Isle Dorleans",
+   "nam": 1722,
+   "ti_le": "Echel d'une lieu marine a 2500 toise [= 13,3 cm]",
+   "vat_ly": "1 calque ; 43,5 x 55 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 3/1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46738417w"
+   ]
+  },
+  {
+   "id": "bnf-cb467671310",
+   "loai": "hai-do",
+   "ten": "Plan de Lisle de Pulo Condon ou Isle d'Orléans",
+   "trach_nhiem": "par M. Didier",
+   "nam": 1722,
+   "ti_le": "Echelle de deux mille cinq cents toises [=13,4 cm]",
+   "vat_ly": "1 flle entoilée ; 42 x 67 cm bordure, 46 x 70,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 3"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210427",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467671310"
+   ]
+  },
+  {
+   "id": "bnf-cb46736151r",
+   "loai": "hai-do",
+   "ten": "Plan de Lisle de Pulo Condore ou Isle d'Orléans",
+   "trach_nhiem": "par Baugrand",
+   "tac_gia": [
+    "Baugrand",
+    "Compagnie des Indes"
+   ],
+   "nam": 1722,
+   "ti_le": "Echelle d'une lieux françoise [= 19,9 cm]",
+   "vat_ly": "1 flle ; 37 x 49 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46736151r"
+   ]
+  },
+  {
+   "id": "bnf-cb46736898b",
+   "loai": "hai-do",
+   "ten": "Plan de Pulo Condor ou Isle Condor",
+   "ten_phu": "située à l'extrémité orientale du golfe de Siam",
+   "trach_nhiem": "Dheulland sculp.",
+   "tac_gia": [
+    "Dheulland, Guillaume"
+   ],
+   "nam": 1722,
+   "ti_le": "Echelle d'une lieüe marine de France de 20 au degré [= 8,7 cm]",
+   "vat_ly": "1 flle ; 27 x 44 cm bordure, 29 x 47,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 6 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46736898b"
+   ]
+  },
+  {
+   "id": "bnf-cb46737023g",
+   "loai": "hai-do",
+   "ten": "Plan de Pulo Condor ou Isle Condor",
+   "ten_phu": "située à l'extrémité orientale du golfe de Siam",
+   "trach_nhiem": "Dheulland sculp.",
+   "tac_gia": [
+    "Dheulland, Guillaume"
+   ],
+   "nam": 1722,
+   "ti_le": "Echelle d'une lieüe marine de France de 20 au degré [= 8,7 cm]",
+   "vat_ly": "1 flle ; 27 x 44 cm bordure, 43 x 49,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 6/1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46737023g"
+   ]
+  },
+  {
+   "id": "bnf-cb467367951",
+   "loai": "hai-do",
+   "ten": "Plan général de l'Isle d'Orléans ou Pulo Condor",
+   "nam": 1722,
+   "ti_le": "Eechele d'une lieüe marine de France de 20 au degré ou de 2500 toises [= 8,4 cm]",
+   "vat_ly": "1 flle ; 37 x 57,5 cm bordure, 40,5 x 60,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 5 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210325",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467367951"
+   ]
+  },
+  {
+   "id": "bnf-cb46737875x",
+   "loai": "hai-do",
+   "ten": "Plan particulier du Haure de Polo Condor",
+   "trach_nhiem": "par M. François Liébaut",
+   "tac_gia": [
+    "Liébaut"
+   ],
+   "nam": 1722,
+   "ti_le": "Echelle d'un quart de lieüe de marine [= 10,8 cm]",
+   "vat_ly": "1 flle ; 60 x 42,5 cm bordure, 66 x 48,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 10 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46737875x"
+   ]
+  },
+  {
+   "id": "bnf-cb467440489",
+   "loai": "hai-do",
+   "ten": "La rivière de Tonquin ou rivière [?] RocBou",
+   "trach_nhiem": "levée sur l'original du Capitaine Montgomery l'an 1728",
+   "nam": 1728,
+   "ti_le": "Echelle de 5 tiers de lieues marinnes [= 8,8 cm]",
+   "vat_ly": "1 flle ; 41 x 61 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 12 P 1 D"
+   ],
+   "dia_danh": [
+    "Sông Hồng"
+   ],
+   "ngay_ban_ghi": "20210401",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467440489"
+   ]
+  },
+  {
    "id": "bnf-cb40665252r",
+   "loai": "hai-do",
    "ten": "Carte d'une partie de la côte de Cochinchine, depuis l'Isle Cham-Collao jusqu'à la riv. du roi",
    "trach_nhiem": "par Mr. le Floch de la Carrière,... ; [tirée de d'Après]",
    "tac_gia": [
@@ -184,9 +611,6 @@
     "Nam Kỳ",
     "Đà Nẵng"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b5963009z"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40665252r"
@@ -194,6 +618,7 @@
   },
   {
    "id": "bnf-cb405727842",
+   "loai": "hai-do",
    "ten": "[Carte marine anonyme portugaise de la péninsule de Ca Mau et du delta du Mékong]",
    "nam": 1750,
    "nam_ghi": "1750 ca.",
@@ -206,9 +631,6 @@
     "Sông Mê Kông – Cửu Long",
     "Côn Đảo"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b532875781"
-   ],
    "ngay_ban_ghi": "19910612",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb405727842"
@@ -216,6 +638,7 @@
   },
   {
    "id": "bnf-cb40665258t",
+   "loai": "hai-do",
    "ten": "Carte du cours de la rivière de Tunquin depuis Cacho jusqu'à la mer",
    "trach_nhiem": "levé par un navigateur anglois",
    "tac_gia": [
@@ -232,16 +655,39 @@
    "dia_danh": [
     "Sông Hồng"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b59630148"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40665258t"
    ]
   },
   {
+   "id": "bnf-cb467428977",
+   "loai": "hai-do",
+   "ten": "Plan du port Turon à la côte de Cochinchine",
+   "ten_phu": "nommé Port Touram par les français",
+   "trach_nhiem": "par les capitaines  Arthur Gove et Philip Bromfield sur le Vaisseau l'Amiral Pocock",
+   "tac_gia": [
+    "Gore, Arthur",
+    "Bromfield, Philip"
+   ],
+   "nam": 1764,
+   "ti_le": "Echelle de milles nautiques [= 5,1 cm]",
+   "vat_ly": "1 flle ; 34,5 x 20,5 cm bordure, 48,5 x 30,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 10 P 2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467428977"
+   ]
+  },
+  {
    "id": "bnf-cb40665254f",
+   "loai": "hai-do",
    "ten": "Plan of Turon harbour, on the coast of Cochin China",
    "trach_nhiem": "by capt. Arthur Gore & Philip Bromfield, then officers in the ship admiral Pocock, 1764 ; publ. by A. Dalrymple ; whitchurch sculpt.",
    "tac_gia": [
@@ -261,9 +707,6 @@
    "dia_danh": [
     "Đà Nẵng"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b5963010m"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40665254f"
@@ -271,6 +714,7 @@
   },
   {
    "id": "bnf-cb406652595",
+   "loai": "ban-do",
    "ten": "Tonqueen Bar",
    "trach_nhiem": "by John Walsh, 1719 ; Hills & c. by B. Henry ; J. Russell sculp.",
    "tac_gia": [
@@ -299,7 +743,62 @@
    ]
   },
   {
+   "id": "bnf-cb46774450k",
+   "loai": "hai-do",
+   "ten": "Autre baye du grand port  appellée par les naturels Puntaõ dans la Province de Quinyong",
+   "nam": 1778,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 65 x 49 cm bordure, 74,5 x 52,5 cm feuille",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 2/1"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210504",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46774450k"
+   ]
+  },
+  {
+   "id": "bnf-cb467740974",
+   "loai": "hai-do",
+   "ten": "Baye extérieure du port appellé par les naturels Puntaõ dans la Province de Qui-Ny-Ong",
+   "nam": 1778,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 65 x 49 cm bordure, 73 x 53,5 cm feuille",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 2"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210504",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467740974"
+   ]
+  },
+  {
+   "id": "bnf-cb46774691q",
+   "loai": "hai-do",
+   "ten": "The other bay of the harbour called by the natives Puntaõ in the  province of Qui-ny-ong",
+   "nam": 1778,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 64 x 47 cm bordure, 71 x 53 cm feuille",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 2/2"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210504",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46774691q"
+   ]
+  },
+  {
    "id": "bnf-cb467396588",
+   "loai": "hai-do",
    "ten": "Harbour on the coast of Cochin China",
    "trach_nhiem": "A. Dalrymple ; Harrison",
    "tac_gia": [
@@ -318,9 +817,6 @@
    "dia_danh": [
     "Nam Kỳ"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b532253113"
-   ],
    "ngay_ban_ghi": "20210329",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb467396588"
@@ -328,6 +824,7 @@
   },
   {
    "id": "bnf-cb406652475",
+   "loai": "hai-do",
    "ten": "Harbour on the coast of Cochin China in lat. 11° 30'N.",
    "trach_nhiem": "Dalrymple ; Harrison fc.",
    "tac_gia": [
@@ -342,9 +839,6 @@
     "GE DD-2987 (7134)",
     "MFICHE GE DD-2987 (7134)"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b5963008j"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb406652475"
@@ -352,6 +846,7 @@
   },
   {
    "id": "bnf-cb46739740g",
+   "loai": "hai-do",
    "ten": "Port Ongro",
    "ten_phu": "Cochin China",
    "trach_nhiem": "A. Dalrymple ; Harrison",
@@ -371,9 +866,6 @@
    "dia_danh": [
     "Nam Kỳ"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b53225312j"
-   ],
    "ngay_ban_ghi": "20210329",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb46739740g"
@@ -381,6 +873,7 @@
   },
   {
    "id": "bnf-cb40665242f",
+   "loai": "hai-do",
    "ten": "Padaran bay on the coast of Tsiompa in lat. 11° 30'N.",
    "trach_nhiem": "from Vankeulen ; publ. by A. Dalrymple",
    "tac_gia": [
@@ -394,16 +887,128 @@
     "GE DD-2987 (7133)",
     "MFICHE GE DD-2987 (7133)"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b59630074"
-   ],
    "ngay_ban_ghi": "20000504",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40665242f"
    ]
   },
   {
+   "id": "bnf-cb467398115",
+   "loai": "hai-do",
+   "ten": "Padaran bay on the coast of Tsiompa in lat. 11° 30'N. from Vankeulen",
+   "trach_nhiem": "by A. Dalrymple ; J. Walker sc.",
+   "tac_gia": [
+    "Dalrymple, Alexander",
+    "Grande-Bretagne, Hydrographic office"
+   ],
+   "nam": 1782,
+   "nam_ghi": "1782",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[London] : Hydrographical Office",
+   "vat_ly": "1 flle ; 29 x 21,5 cm bordure, 32 x 24 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 2/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210329",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467398115"
+   ]
+  },
+  {
+   "id": "bnf-cb46739936s",
+   "loai": "hai-do",
+   "ten": "Padaran bay on the coast of Tsiompa in lat. 11° 30'N. from Vankeulen",
+   "trach_nhiem": "by A. Dalrymple ; J. Walker sc.",
+   "tac_gia": [
+    "Dalrymple, Alexander",
+    "Grande-Bretagne, Hydrographic office"
+   ],
+   "nam": 1782,
+   "nam_ghi": "1782",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[London] : Hydrographical Office",
+   "vat_ly": "1 flle ; 29 x 22 cm bordure, 35 x 24,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 2/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210329",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46739936s"
+   ]
+  },
+  {
+   "id": "bnf-cb46759736n",
+   "loai": "hai-do",
+   "ten": "Carte de la Cochinchine",
+   "ten_phu": "d'après celle appartenant aux Pères de la Mission de Paris",
+   "trach_nhiem": "communiqué en 1786 par M. le Chev[alier] de Solminihac",
+   "tac_gia": [
+    "Solminihac, de"
+   ],
+   "nam": 1786,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 98,5 x 62,5 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 3"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210419",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46759736n"
+   ]
+  },
+  {
+   "id": "bnf-cb467597626",
+   "loai": "hai-do",
+   "ten": "Carte de la Cochinchine",
+   "nam": 1786,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 93,5 x 59 cm bordure, 97,5 x 66,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 3/1"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210419",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467597626"
+   ]
+  },
+  {
+   "id": "bnf-cb46774864c",
+   "loai": "hai-do",
+   "ten": "Plan figuratif du port de Touranne",
+   "trach_nhiem": "en 1786, communiqué par M. le Chev[alier] de Solminihac",
+   "tac_gia": [
+    "Solminihac, de"
+   ],
+   "nam": 1786,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 70 x 48 cm bordure, 74,5 x 53 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 10 P 1"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210504",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46774864c"
+   ]
+  },
+  {
    "id": "bnf-cb47267306m",
+   "loai": "hai-do",
    "ten": "[Carte de Pulo Condor]",
    "trach_nhiem": "[d'après les observations du vice-amiral Rosili ?]",
    "tac_gia": [
@@ -418,16 +1023,126 @@
    "dia_danh": [
     "Côn Đảo"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b532636161"
-   ],
    "ngay_ban_ghi": "20230613",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb47267306m"
    ]
   },
   {
+   "id": "bnf-cb467598943",
+   "loai": "hai-do",
+   "ten": "[Carte en 3 feuilles des côtes de Cochinchine depuis la baie de Saigon jusqu'à l'île des Tigres]",
+   "trach_nhiem": "M. de Rosily",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de"
+   ],
+   "nam": 1788,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 carte en 3 flles ; 54,5 x 76 cm, 75,5 x 54,5 cm, 75 x 54,5 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 4"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210419",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467598943"
+   ]
+  },
+  {
+   "id": "bnf-cb46760020c",
+   "loai": "hai-do",
+   "ten": "[Carte en 3 feuilles des côtes de Cochinchine depuis la baie de Saigon jusqu'à l'île des Tigres]",
+   "nam": 1788,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 carte en 3 flles ; 54,5 x 76 cm, 54,5 x 76 cm, 87,5 x 57,5 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 4/1"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210419",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46760020c"
+   ]
+  },
+  {
+   "id": "bnf-cb46760113c",
+   "loai": "hai-do",
+   "ten": "[Carte en 3 feuilles des côtes de Cochinchine depuis la baie de Saigon jusqu'à l'île des Tigres]",
+   "trach_nhiem": "M. de Rosily",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de"
+   ],
+   "nam": 1788,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 carte en 3 flles, calques sur support ; 53,5 x 76 cm, 81,5 x 60,5 cm, 82 x 59,5 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 4/2"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210419",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46760113c"
+   ]
+  },
+  {
+   "id": "bnf-cb46809342m",
+   "loai": "hai-do",
+   "ten": "[Routes de vaisseaux entre Pulo Condor, Macao, Formose et les Philippines, vers 1788]",
+   "trach_nhiem": "communiqué en 1791 par M. de Kergariou",
+   "tac_gia": [
+    "Kergariou-Locmaria, Thibaut-René de"
+   ],
+   "nam": 1788,
+   "ti_le": "[Échelle à calculer]",
+   "vat_ly": "1 flle ; 39 x 54 cm (bordure), 45 x 59 cm (support)",
+   "ky_hieu": [
+    "GE SH 18 PF 183 DIV 1 P 10 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210607",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46809342m"
+   ]
+  },
+  {
+   "id": "bnf-cb46807999r",
+   "loai": "hai-do",
+   "ten": "[Vues de diverses îles des mers de Chine en 1788 par la frégate la Calypso]",
+   "trach_nhiem": "communiqué en 1791 par M. Kergariou-Locmaria",
+   "tac_gia": [
+    "Kergariou-Locmaria, Thibaut-René de"
+   ],
+   "nam": 1788,
+   "ti_le": "[Échelle non déterminable]",
+   "vat_ly": "9 flles ; flle 2 : 30 x 45 cm (flle), 36 x 52 cm (support) ; flle 3 : 17 x 49 cm (flle), 22 x 54 cm (support) ; flle 7 : 34 x 60 cm (flle), 39 x 65 cm (support) ; flle 8 : 35 x 59 cm (flle), 40 x 64 cm (support) ; flle 9 : 39 x 59 cm (flle), 43 x 62 cm (support) ; flle 10 : 39 x 56 cm (flle), 43 x 61 cm (support) ; flle 11 : 33 x 58 cm (flle), 38 x 63 cm (support) ; flle 12 : 38 x 59 cm (flle), 42 x 63 cm (support) ; flle 14 : 42 x 62 cm (flle), 46 x 65 cm (support)",
+   "ky_hieu": [
+    "GE SH 18 PF 183 DIV 1 P 6 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210604",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46807999r"
+   ]
+  },
+  {
    "id": "bnf-cb46733271x",
+   "loai": "hai-do",
    "ten": "[Vues des côtes de Cochinchine prises en 1788]",
    "nam": 1788,
    "ti_le": "[Echelle non mentionnée]",
@@ -438,16 +1153,843 @@
    "dia_danh": [
     "Nam Kỳ"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b53225272n"
-   ],
    "ngay_ban_ghi": "20210323",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb46733271x"
    ]
   },
   {
+   "id": "bnf-cb46738635c",
+   "loai": "hai-do",
+   "ten": "[Vues diverses des îles Pulo Condor, Pulo Sapatte et Rivang]",
+   "nam": 1788,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "5 vues sur une flle ; 38 x 24 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 14 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46738635c"
+   ]
+  },
+  {
+   "id": "bnf-cb46735619d",
+   "loai": "hai-do",
+   "ten": "Carte  réduitte d'une partie du Golphe de Tunkin",
+   "trach_nhiem": "dressée sur les observations faites par Mr. de Richery",
+   "tac_gia": [
+    "Richery, Joseph de"
+   ],
+   "nam": 1788,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 45 x 33 cm bordure, 48 x 36 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 5 P 1 D"
+   ],
+   "ngay_ban_ghi": "20210324",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46735619d"
+   ]
+  },
+  {
+   "id": "bnf-cb46767361g",
+   "loai": "hai-do",
+   "ten": "Nouveau plan de P[ul]o Condor et des isles qui l'entourent",
+   "trach_nhiem": "levé par Mr de Richery lieutenant des Vaisseaux du Roy commandant sa Flutte le Marquis de Castries en août 1788",
+   "tac_gia": [
+    "Richery, Joseph de"
+   ],
+   "nam": 1788,
+   "ti_le": "Echelle une lieue [= 12 cm]",
+   "vat_ly": "1 flle ; 48,5 x 67 cm bordure, 71,5 x 52 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 12"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210427",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46767361g"
+   ]
+  },
+  {
+   "id": "bnf-cb46809303q",
+   "loai": "hai-do",
+   "ten": "Plan de la route d'un vaisseau anglais partant de Pulo Sapatte pour Manille",
+   "trach_nhiem": "communiqué en 1791 par M. de Kergariou",
+   "tac_gia": [
+    "Kergariou-Locmaria, Thibaut-René de"
+   ],
+   "nam": 1788,
+   "ti_le": "[Échelle à calculer]",
+   "vat_ly": "1 flle ; 22 x 56 cm (bordure), 37 x 59 cm (flle)",
+   "ky_hieu": [
+    "GE SH 18 PF 183 DIV 1 P 9 D"
+   ],
+   "ngay_ban_ghi": "20210607",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46809303q"
+   ]
+  },
+  {
+   "id": "bnf-cb46738778x",
+   "loai": "hai-do",
+   "ten": "Plan du port de Candieu ou Saint Jacques",
+   "ten_phu": "côte de Cochinchine",
+   "trach_nhiem": "M. de Rosily",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de"
+   ],
+   "nam": 1788,
+   "ti_le": "Echelle de 5000 toises [= 18,4 cm]",
+   "vat_ly": "1 flle ; 42,5 x 55,5 cm bordure, 47,5 x 59,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 1 D"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46738778x"
+   ]
+  },
+  {
+   "id": "bnf-cb46738841v",
+   "loai": "hai-do",
+   "ten": "Plan du port de Candieu ou Saint Jacques",
+   "ten_phu": "côte de Cochinchine",
+   "trach_nhiem": "signé M. de Rosily",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de"
+   ],
+   "nam": 1788,
+   "ti_le": "Echelle de 2 lieües [= 21,3 cm]",
+   "vat_ly": "1 calque sur support ; 40 x 55,5 cm bordure, 46 x 61 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 1/1 D"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46738841v"
+   ]
+  },
+  {
+   "id": "bnf-cb46738326k",
+   "loai": "hai-do",
+   "ten": "Plan of P[uol]o Condor",
+   "trach_nhiem": "by Dalrymple ; J. Walker Sc.",
+   "tac_gia": [
+    "Dalrymple, Alexander",
+    "Walker, John",
+    "Grande-Bretagne, Hydrographic office"
+   ],
+   "nam": 1788,
+   "nam_ghi": "1788",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[London] : Hydrographical office",
+   "vat_ly": "1 flle ; 30 x 47 cm bordure, 33 x 49,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 6 P 13/1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46738326k"
+   ]
+  },
+  {
+   "id": "bnf-cb468051872",
+   "loai": "hai-do",
+   "ten": "Vues prises par la frégate la Calypso dans les mers de Chine en 1788",
+   "nam": 1788,
+   "ti_le": "[Échelle non déterminable]",
+   "vat_ly": "8 flles, 1 pochette ; 33 x 20 cm (bordure), 37 x 24 cm (flle)",
+   "ky_hieu": [
+    "GE SH 18 PF 183 DIV 1 P 1 D"
+   ],
+   "dia_danh": [
+    "Côn Đảo"
+   ],
+   "ngay_ban_ghi": "20210602",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb468051872"
+   ]
+  },
+  {
+   "id": "bnf-cb46739505d",
+   "loai": "hai-do",
+   "ten": "Apperçu de la rivière de Saïgon en Cochinchine",
+   "nam": 1790,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 67 x 50 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 2 D"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210329",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46739505d"
+   ]
+  },
+  {
+   "id": "bnf-cb46739506r",
+   "loai": "hai-do",
+   "ten": "Apperçu de la rivière de Saïgon en Cochinchine",
+   "nam": 1790,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 67 x 50 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 2/1 D"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210329",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46739506r"
+   ]
+  },
+  {
+   "id": "bnf-cb467680925",
+   "loai": "hai-do",
+   "ten": "Plan dea possession de Hanh Roi de Cochinchine",
+   "nam": 1790,
+   "ti_le": "Echelle de 4 lieües marine de 60 au degré [= 11,2 cm]",
+   "vat_ly": "1 calque avec support ; 62 x 76,5 cm bordure, 67,5 x 83,5 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 4"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210427",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467680925"
+   ]
+  },
+  {
+   "id": "bnf-cb467388457",
+   "loai": "hai-do",
+   "ten": "Plan du port de Candiu ou Saint Jacques",
+   "ten_phu": "côte de Cochinchine",
+   "trach_nhiem": "à bord de la Frégate la Méduse en 1790, Rosily",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de"
+   ],
+   "nam": 1790,
+   "ti_le": "Echelle de 2 lieues [= 21 cm]",
+   "vat_ly": "1 flle ; 40 x 55,5 cm bordure, 46 x 61 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 1/2 D"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210326",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467388457"
+   ]
+  },
+  {
+   "id": "bnf-cb467395162",
+   "loai": "hai-do",
+   "ten": "Plan de la rivière de Saigon",
+   "ten_phu": "depuis le Cap Saint Jacques jusqu'à la ville avec les différentes rivières qui y communiquent",
+   "nam": 1791,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 45 x 60 cm bordure, 48 x 62 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 5/1 D"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210329",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467395162"
+   ]
+  },
+  {
+   "id": "bnf-cb467395073",
+   "loai": "hai-do",
+   "ten": "Plan de la rivière de Saïgon",
+   "ten_phu": "depuis le Cap Saint Jacques jusqu'à la ville avec les différentes rivières qui y communiquent",
+   "nam": 1791,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque sur support ; 44 x 58,5 cm bordure, 48,5 x 62 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 7 P 5 D"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ngay_ban_ghi": "20210329",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467395073"
+   ]
+  },
+  {
+   "id": "bnf-cb468733569",
+   "loai": "hai-do",
+   "ten": "Route d'un vaisseau anglais depuis Pulo Sapate jusques à la côte de Luçon",
+   "trach_nhiem": "d'après un plan déchiré, communiqué par M. de Kergariou",
+   "tac_gia": [
+    "Kergariou-Locmaria, Thibaut-René de"
+   ],
+   "nam": 1791,
+   "ti_le": "[Échelle non mentionnée]",
+   "vat_ly": "1 flle ; 67 x 99 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 183 DIV 1 P 8/1"
+   ],
+   "ngay_ban_ghi": "20210921",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb468733569"
+   ]
+  },
+  {
+   "id": "bnf-cb46873370v",
+   "loai": "hai-do",
+   "ten": "Route d'un vaisseau anglais depuis Sapate jusque la côte de Luçon",
+   "trach_nhiem": "[par M. de Kergariou]",
+   "tac_gia": [
+    "Kergariou-Locmaria, Thibaut-René de"
+   ],
+   "nam": 1791,
+   "ti_le": "[Échelle non mentionnée]",
+   "vat_ly": "1 flle ; 52 x 74 cm (feuille), 58 x 79 cm (support)",
+   "ky_hieu": [
+    "GE SH 18 PF 183 DIV 1 P 8/2"
+   ],
+   "ngay_ban_ghi": "20210921",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46873370v"
+   ]
+  },
+  {
+   "id": "bnf-cb46743016f",
+   "loai": "hai-do",
+   "ten": "Le port de Touran",
+   "ten_phu": "tiré du voyage du Lord Macartney",
+   "nam": 1793,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque sur support ; 59 x 44 cm bordure, 66 x 49 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 10 P 3 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46743016f"
+   ]
+  },
+  {
+   "id": "bnf-cb467437151",
+   "loai": "hai-do",
+   "ten": "Le port de Touran",
+   "ten_phu": "tiré du voyage du Lord Macartney",
+   "nam": 1793,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 60 x 45 cm bordure, 66 x 49,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 10 P 3/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210401",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467437151"
+   ]
+  },
+  {
+   "id": "bnf-cb46743784v",
+   "loai": "hai-do",
+   "ten": "Le port de Touran",
+   "ten_phu": "tiré du voyage du Lord Macartney",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "Vicq, Aglaé",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1793,
+   "nam_ghi": "[1793]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt général de la Marine",
+   "vat_ly": "1 flle ; 58,5 x 44 cm bordure, 68 x 48 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 10 P 3/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210401",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46743784v"
+   ]
+  },
+  {
+   "id": "bnf-cb46740839k",
+   "loai": "hai-do",
+   "ten": "Plan de la côte de Cochinchine",
+   "ten_phu": "depuis l'isle Shala jusqu'au Cap Varella avec les ports de Hone Cóhé et Coũa bay",
+   "nam": 1793,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque sur support ; 59 x 42,5 cm bordure, 64 x 47 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 5 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46740839k"
+   ]
+  },
+  {
+   "id": "bnf-cb46740908k",
+   "loai": "hai-do",
+   "ten": "Plan de la côte de Cochinchine",
+   "ten_phu": "depuis le isle Shala jusqu'au Cap Varella avec les ports de Hone Cóhé et Coũa bay",
+   "nam": 1793,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 60 x 45 cm bordure, 66 x 50,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 5/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46740908k"
+   ]
+  },
+  {
+   "id": "bnf-cb467409166",
+   "loai": "hai-do",
+   "ten": "Plan de la côte de Cochinchine",
+   "ten_phu": "depuis l'île Shala jusqu'au Cap Varella avec les ports de Hone-Cohé et de Coua-Bay",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "Vicq, Aglaé",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1793,
+   "nam_ghi": "[1793]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt général de la marine",
+   "vat_ly": "1 flle ; 59 x 43,5 cm bordure, 68 x 51 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 5/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467409166"
+   ]
+  },
+  {
+   "id": "bnf-cb467414658",
+   "loai": "hai-do",
+   "ten": "Plan des ports de Quan-Dai, Vung-Lam et Vung Chao",
+   "ten_phu": "situées dans la Province de Phuÿen",
+   "nam": 1793,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque avec support ; 59 x 48,5 cm bordure, 62,5 x 51,5 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 3 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467414658"
+   ]
+  },
+  {
+   "id": "bnf-cb46741968p",
+   "loai": "hai-do",
+   "ten": "Plan des ports de Quan-Dai, Vung-Lam et Vung Chao",
+   "ten_phu": "situées dans la Province de Phuÿen",
+   "nam": 1793,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 60 x 49,5 cm bordure, 64 x 49,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 3/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46741968p"
+   ]
+  },
+  {
+   "id": "bnf-cb467419780",
+   "loai": "hai-do",
+   "ten": "Plan des ports de Xuandai, Vung-Lam et Vung-Chao",
+   "ten_phu": "situés dans la Province de Phuÿen",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "Vicq, Aglaé",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1793,
+   "nam_ghi": "[1793]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt général de la marine",
+   "vat_ly": "1 flle ; 59 x 44,5 cm bordure, 64,5 x 48 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 3/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467419780"
+   ]
+  },
+  {
+   "id": "bnf-cb46742264m",
+   "loai": "hai-do",
+   "ten": "Port de Cou-Mong situé le travers de l'isle Cambir ; Port de Quinhon",
+   "nam": 1793,
+   "ti_le": "[Echelles diverses]",
+   "vat_ly": "1 calque sur support ; 45 x 60 cm bordure, 51,5 x 68 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 5 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46742264m"
+   ]
+  },
+  {
+   "id": "bnf-cb467424943",
+   "loai": "hai-do",
+   "ten": "Port de Cou-Mong situé le travers de l'isle Cambir ; Port de Quinhon",
+   "nam": 1793,
+   "ti_le": "[Echelles diverses]",
+   "vat_ly": "1 flle ; 45,5 x 60 cm bordure, 49,5 x 67,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 5/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467424943"
+   ]
+  },
+  {
+   "id": "bnf-cb46742519m",
+   "loai": "hai-do",
+   "ten": "Port de Cou-Mong situé par le travers de l'île Cambir ; Port de Quinhone",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "Vicq, Aglaé",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1793,
+   "nam_ghi": "[1793-1794]",
+   "ti_le": "[Echelles diverses]",
+   "xuat_ban": "[Paris] : Dépôt général de la marine",
+   "vat_ly": "1 flle ; 44 x 58 cm bordure, 48 x 64,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 5/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46742519m"
+   ]
+  },
+  {
+   "id": "bnf-cb46735178j",
+   "loai": "hai-do",
+   "ten": "Carte particulière de la côte de Cochinchine",
+   "ten_phu": "depuis le Cap Saint Jacques jusqu'au Faux Cap Varelle",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1794,
+   "nam_ghi": "[vers 1794]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépot général de la Marine",
+   "vat_ly": "1 flle ; 45 x 60 cm bordure, 51 x 68 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 3/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210324",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46735178j"
+   ]
+  },
+  {
+   "id": "bnf-cb46735502d",
+   "loai": "hai-do",
+   "ten": "Carte particulière de la Côte de Cochinchine",
+   "ten_phu": "depuis la baie de Camraigne jusqu'à la baie de Tamquam",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "Vicq, Aglaé",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1794,
+   "nam_ghi": "[vers 1794]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt général de la Marine",
+   "vat_ly": "1 flle ; 59 x 44 cm bordure, 69 x 48 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 4/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210324",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46735502d"
+   ]
+  },
+  {
+   "id": "bnf-cb467348934",
+   "loai": "hai-do",
+   "ten": "Partie de la Côte de Cochinchine",
+   "ten_phu": "depuis le Cap Saint Jacques jusqu'au Faux Cap Varelle",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque avec support ; 45 x 60 cm flle, 48 x 63 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 3 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210324",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467348934"
+   ]
+  },
+  {
+   "id": "bnf-cb46735134x",
+   "loai": "hai-do",
+   "ten": "Partie de la Côte de Cochinchine",
+   "ten_phu": "depuis le Cap Saint Jacques jusqu'au Faux Cap Varelle",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 45 x 60 cm bordure, 50 x 67 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 3/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210324",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46735134x"
+   ]
+  },
+  {
+   "id": "bnf-cb467354411",
+   "loai": "hai-do",
+   "ten": "Partie de la Côte de Cochinchine",
+   "ten_phu": "depuis la baye de Camraigne jusqu'à la baye de Tamquam",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque sur support ; 59 x 44 cm bordure, 62 x 46 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 4 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210324",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467354411"
+   ]
+  },
+  {
+   "id": "bnf-cb46735491k",
+   "loai": "hai-do",
+   "ten": "Partie de la Côte de Cochinchine",
+   "ten_phu": "depuis la baye de Camraigne jusqu'à la baye de Tamquam",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 60 x 45 cm bordure, 65 x 50 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 4/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210324",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46735491k"
+   ]
+  },
+  {
+   "id": "bnf-cb467406767",
+   "loai": "hai-do",
+   "ten": "Plan de la baie de Nhiatrang et de l'enfoncement de Binkang",
+   "ten_phu": "avec les isles circonvoisines",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque sur support ; 59 x 43 cm bordure, 63,5 x 48 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 4 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467406767"
+   ]
+  },
+  {
+   "id": "bnf-cb46740707p",
+   "loai": "hai-do",
+   "ten": "Plan de la baie de Nhiatrang et de l'enfoncement de Binkang",
+   "ten_phu": "avec les isles circonvoisines",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 60,5 x 45 cm bordure, 67 x 50,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 4/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46740707p"
+   ]
+  },
+  {
+   "id": "bnf-cb467407170",
+   "loai": "hai-do",
+   "ten": "Plan de la baie de Niatrang et du golfe de Binkang",
+   "ten_phu": "avec les îles circonvoisines",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "Vicq, Aglaé",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1794,
+   "nam_ghi": "[1794]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt général de la marine",
+   "vat_ly": "1 flle ; 59 x 44 cm bordure, 68 x 50,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 4/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467407170"
+   ]
+  },
+  {
+   "id": "bnf-cb46740485n",
+   "loai": "hai-do",
+   "ten": "Plan de la baie et du port de Camraigne avec la rivière qui s'y rend",
+   "trach_nhiem": "gravé par Vicq",
+   "tac_gia": [
+    "Vicq, Aglaé",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1794,
+   "nam_ghi": "[1794]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt général de la marine",
+   "vat_ly": "1 flle ; 59 x 44 cm bordure, 69 x 50,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 3/2 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46740485n"
+   ]
+  },
+  {
+   "id": "bnf-cb46740036b",
+   "loai": "hai-do",
+   "ten": "Plan de la baie et du port de Camraigne avec la rivière qui sy rend",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 calque sur support ; 60 x 45 cm bordure, 67 x 49,5 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 3 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210329",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46740036b"
+   ]
+  },
+  {
+   "id": "bnf-cb46740479q",
+   "loai": "hai-do",
+   "ten": "Plan de la baie et du port de Camraigne avec la rivière qui sy rend",
+   "nam": 1794,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 60 x 45 cm bordure, 66 x 50 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 3/1 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46740479q"
+   ]
+  },
+  {
    "id": "bnf-cb40717491t",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Saigon fortifiée en 1790 par le colonel Victor Olivier. Réduit du grand plan levé en 1795 par Mr Brun",
    "nam": 1795,
    "nam_ghi": "[1795]",
@@ -464,6 +2006,7 @@
   },
   {
    "id": "bnf-cb46733408q",
+   "loai": "hai-do",
    "ten": "Views on the coast of Cochin China in the Schooner Cuddalore",
    "trach_nhiem": "by A. Dalrymple",
    "tac_gia": [
@@ -482,16 +2025,197 @@
     "Nam Kỳ",
     "Đà Nẵng"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b532252733"
-   ],
    "ngay_ban_ghi": "20210323",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb46733408q"
    ]
   },
   {
+   "id": "bnf-cb467610407",
+   "loai": "hai-do",
+   "ten": "Carte d'une partie de la Mer de Chine",
+   "trach_nhiem": "dressée au dépôt des cartes et plans de la Marine d'après les observations du Cen.  Rosili, Vice-Amiral",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1798,
+   "nam_ghi": "An VII [1798-1799]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt des cartes et plans de la Marine",
+   "vat_ly": "1 carte ; 69,5 x 59 cm bordure, 87,5 x 58,5 cm feuille",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 6"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Bắc Kỳ"
+   ],
+   "ngay_ban_ghi": "20210420",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467610407"
+   ]
+  },
+  {
+   "id": "bnf-cb467606054",
+   "loai": "hai-do",
+   "ten": "Première feuille des côtes de la Cochinchine, depuis la Baye de Saigon jusqu'à la Baye de Buil ; Seconde feuille des côtes de la Cochinchine, depuis l'île de Buil jusqu'au Cap Boxhornen ; Troisième feuille des côtes de la Cochinchine depuis le Cap Boxhornen jusqu'au Cap Choumay",
+   "trach_nhiem": "dressées sur les observations du Vice-Amiral Rosili ; Croisey sculp.",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de",
+    "Croisey, Jean-Baptiste",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1798,
+   "nam_ghi": "An VII [1798-1799]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt des cartes et plans de la Marine",
+   "vat_ly": "1 carte en 3 flles ; 58,5 x 86,5 cm, 86 x 59 cm, 86 x 58 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 5"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210420",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467606054"
+   ]
+  },
+  {
+   "id": "bnf-cb467639317",
+   "loai": "hai-do",
+   "ten": "Première feuille des côtes de la Cochinchine, depuis la Baye de Saigon jusqu'à la Baye de Buil ; Seconde feuille des côtes de la Cochinchine, depuis l'île de Buil jusqu'au Cap Boxhornen ; Troisième feuille des côtes de la Cochinchine depuis le Cap Boxhornen jusqu'au Cap Choumay",
+   "trach_nhiem": "dressées au dépôt des cartes et plans de la Marine ; Croisey sculp.",
+   "tac_gia": [
+    "Croisey, Jean-Baptiste",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1798,
+   "nam_ghi": "An VII [1798-1799]",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt des cartes et plans de la Marine",
+   "vat_ly": "1 carte en 3 flles ; 53,5 x 75 cm, 75 x 53,5 cm, 75 x 53,5 cm",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 2 P 5/1",
+    "GE SH 18 PF 180 DIV 2 P 5/2"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210422",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467639317"
+   ]
+  },
+  {
+   "id": "bnf-cb46872619p",
+   "loai": "hai-do",
+   "ten": "Carte d'une partie de la Mer de Chine",
+   "trach_nhiem": "d'après les observations du C.en Rosili Vice-Amiral",
+   "tac_gia": [
+    "Rosili Mesros, François Etienne de",
+    "France, Dépôt des cartes et plans de la marine"
+   ],
+   "nam": 1799,
+   "nam_ghi": "1799",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[Paris] : Dépôt des Cartes et Plans de la Marine",
+   "vat_ly": "1 flle ; 69 x 49 cm (bordure), 75 x 54 cm (feuille)",
+   "ky_hieu": [
+    "GE SH 18 PF 182 P 11/1"
+   ],
+   "dia_danh": [
+    "Bắc Kỳ",
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210920",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46872619p"
+   ]
+  },
+  {
+   "id": "bnf-cb46872649m",
+   "loai": "hai-do",
+   "ten": "Chart of the China seas",
+   "trach_nhiem": "drawn by J. Norie ; engraved by J. Stephenson",
+   "tac_gia": [
+    "Norie, John William",
+    "Stephenson, John",
+    "Heather & Williams"
+   ],
+   "nam": 1799,
+   "nam_ghi": "21th march 1799",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "London : published by Heather and Williams",
+   "vat_ly": "1 carte en 2 feuilles ; feuille 1 : 93 x 65 cm (bordure), 99 x 67 cm (feuille) ; feuille 2 : 94 x 64 cm (bordure), 99 x 66 cm (feuille)",
+   "ky_hieu": [
+    "GE SH 18 PF 182 P 14"
+   ],
+   "dia_danh": [
+    "Trung Kỳ",
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210920",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46872649m"
+   ]
+  },
+  {
+   "id": "bnf-cb46766728h",
+   "loai": "hai-do",
+   "ten": "Côte de la Cochinchine",
+   "ten_phu": "relevée par un officier français au service de l'Empereur cochin chinois",
+   "trach_nhiem": "copiée par le capitaine de Frégate Milius sur une carte manuscrite trouvée à Canton chez un chinois",
+   "tac_gia": [
+    "Milius, Pierre-Bernard"
+   ],
+   "nam": 1799,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle ; 111,5 x 45 cm bordure, 115 x 64 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 2"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210427",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46766728h"
+   ]
+  },
+  {
+   "id": "bnf-cb467670562",
+   "loai": "hai-do",
+   "ten": "Côte de la Cochinchine",
+   "ten_phu": "relevée par un officier français au service de l'Empereur cochin chinois",
+   "trach_nhiem": "copiée par le cap[itaine] de Frégate Milius sur une carte manuscrite trouvée à Canton chez un chinois",
+   "tac_gia": [
+    "Milius, Pierre-Bernard"
+   ],
+   "nam": 1799,
+   "ti_le": "[Echelle non mentionnée]",
+   "vat_ly": "1 flle entoilée ; 71 x 111 cm bordure, 73,5 x 112 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 4 P 2/1"
+   ],
+   "dia_danh": [
+    "Nam Kỳ",
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20210427",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467670562"
+   ]
+  },
+  {
    "id": "bnf-cb467395251",
+   "loai": "ban-do",
    "ten": "Plan de la ville  de Saigon fortifiée en 1790 par le Colonel Victor Olivier",
    "ten_phu": "réduit au grand plan levé par ordre du Roi en 1795",
    "trach_nhiem": "par Mr Brun, ingénieur de Sa Majesté, par M. Dayot",
@@ -517,6 +2241,7 @@
   },
   {
    "id": "bnf-cb467395340",
+   "loai": "ban-do",
    "ten": "Plan de la ville  de Saigon fortifiée en 1790 par le Colonel Victor Olivier",
    "ten_phu": "réduit au grand plan levé par ordre du Roi en 1795",
    "trach_nhiem": "par Mr Brun, ingénieur de Sa Majesté, par M. Dayot",
@@ -541,7 +2266,86 @@
    ]
   },
   {
+   "id": "bnf-cb467412004",
+   "loai": "hai-do",
+   "ten": "Plan of the coast of Cochin China",
+   "ten_phu": "from the entrance of Nha Shang to Cape Varelle with the ports of Hou Koi and Cuá Bé and of the road of Hoù gam in 1773",
+   "trach_nhiem": "A. Dalrymple",
+   "tac_gia": [
+    "Dalrymple, Alexander",
+    "Grande-Bretagne, Hydrographic office"
+   ],
+   "nam": 1800,
+   "nam_ghi": "1800",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[London] : Hydrographical office",
+   "vat_ly": "1 flle ; 28,5 x 46 cm bordure, 33,5 x 50 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 8 P 6 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210330",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467412004"
+   ]
+  },
+  {
+   "id": "bnf-cb467425513",
+   "loai": "hai-do",
+   "ten": "Plan of the port of Coumong opposite Pulo Combir",
+   "ten_phu": "on the coast of Cochin-China",
+   "trach_nhiem": "by A. Dalrymple ; Palmer sc.",
+   "tac_gia": [
+    "Dalrymple, Alexander",
+    "Palmer, William",
+    "Grande-Bretagne, Hydrographic office"
+   ],
+   "nam": 1800,
+   "nam_ghi": "1800",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[London] : Hydrographical office",
+   "vat_ly": "1 flle ; 29 x 46 cm bordure, 32 x 47,5 cm flle",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 6 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb467425513"
+   ]
+  },
+  {
+   "id": "bnf-cb46742158d",
+   "loai": "hai-do",
+   "ten": "Plan of the ports of Xum Day, Vung Lain, and Vung on the coast of Cochin",
+   "trach_nhiem": "by A. Dalrymple",
+   "tac_gia": [
+    "Dalrymple, Alexander",
+    "Grande-Bretagne, Hydrographic office"
+   ],
+   "nam": 1800,
+   "nam_ghi": "1800",
+   "ti_le": "[Echelle non mentionnée]",
+   "xuat_ban": "[London] : Hydrographical office",
+   "vat_ly": "1 carte entoilée ; 29 x 46,5 cm bordure, 55 x 69 cm support",
+   "ky_hieu": [
+    "GE SH 18 PF 180 DIV 9 P 4 D"
+   ],
+   "dia_danh": [
+    "Nam Kỳ"
+   ],
+   "ngay_ban_ghi": "20210331",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb46742158d"
+   ]
+  },
+  {
    "id": "bnf-cb40755916s",
+   "loai": "ban-do",
    "ten": "Cte de la province de Saïgon comprenant six départements, réduite d'après une carte annamite. 31 xbre 180",
    "trach_nhiem": "par Alex. Quentin",
    "tac_gia": [
@@ -567,6 +2371,7 @@
   },
   {
    "id": "bnf-cb40717512z",
+   "loai": "ban-do",
    "ten": "Plan de la rivière de Saigon et de ses affluents",
    "trach_nhiem": "dressé par ordre de Mr. [...] d'Ariès, gouverneur de Saigon ; d'après les documents fournis par MM. Lepes,... et Rieunier,... par Mr. Narac,... ; Dessiné par [...] P. Le Faucheur",
    "tac_gia": [
@@ -595,6 +2400,7 @@
   },
   {
    "id": "bnf-cb40761752b",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Saïgon, fortifiée en 1790 par le colonel V. Olivier, réduit du grand plan levé en 1795 par ordre du Roi de Cochinchine",
    "trach_nhiem": "par Brun",
    "tac_gia": [
@@ -616,6 +2422,7 @@
   },
   {
    "id": "bnf-cb45013089p",
+   "loai": "ban-do",
    "ten": "[Basse Cochinchine. Aperçu topographique du théâtre des opérations militaires pendant le mois de janvier 1862...]",
    "trach_nhiem": "Bonard, Commandant en chef, Gouverneur en Cochinchine",
    "tac_gia": [
@@ -641,6 +2448,7 @@
   },
   {
    "id": "bnf-cb45516668z",
+   "loai": "ban-do",
    "ten": "Expédition de Cochinchine. Marine et colonies. Batiments civils",
    "ten_phu": "projet de marché couvert pour Saigon",
    "trach_nhiem": "Le Vice Amiral Commandant en Chef, Bonard",
@@ -667,6 +2475,7 @@
   },
   {
    "id": "bnf-cb40761753p",
+   "loai": "ban-do",
    "ten": "Ville et port de Saigon",
    "trach_nhiem": "Plan levé en 1864 par MM F. Vidalin ; et G. Héraud...",
    "tac_gia": [
@@ -695,6 +2504,7 @@
   },
   {
    "id": "bnf-cb407174925",
+   "loai": "hai-do",
    "ten": "Atlas des ports étrangers 4e livr.",
    "nam": 1866,
    "nam_ghi": "1866",
@@ -712,6 +2522,7 @@
   },
   {
    "id": "bnf-cb407339475",
+   "loai": "ban-do",
    "ten": "Levé à vue d'Ha-tien (Cochinchine) et de ses environs compris dans la 2e ligne des fortifications... 1/5.000",
    "trach_nhiem": "(Signé :) V. d'Elbée, sous-lieutenant à la 22e Cie du 1er régiment d'infanterie de la marine",
    "tac_gia": [
@@ -735,6 +2546,7 @@
   },
   {
    "id": "bnf-cb40717493h",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Saïgon",
    "nam": 1870,
    "nam_ghi": "[avant 1870]",
@@ -755,6 +2567,7 @@
   },
   {
    "id": "bnf-cb455162723",
+   "loai": "ban-do",
    "ten": "Carte de la Cochinchine",
    "trach_nhiem": "Carte dressée... par M. A. Charpentier, secrétaire de la direction de l'Intérieur",
    "nam": 1871,
@@ -776,6 +2589,7 @@
   },
   {
    "id": "bnf-cb406399808",
+   "loai": "ban-do",
    "ten": "[Hà Nội] ; [He nei] ; [河內]",
    "nam": 1873,
    "nam_ghi": "si de er shi liu nian [1873] ; 嗣德貳拾陸年 [1873] ; tự đức nhị thập lục nên [1873]",
@@ -797,6 +2611,7 @@
   },
   {
    "id": "bnf-cb40672722p",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1874]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1874,
@@ -818,6 +2633,7 @@
   },
   {
    "id": "bnf-cb455167389",
+   "loai": "ban-do",
    "ten": "Carte de la Cochinchine",
    "trach_nhiem": "Carte dressée... par M. A. Charpentier, secrétaire à la direction de l'Intérieur",
    "nam": 1874,
@@ -839,6 +2655,7 @@
   },
   {
    "id": "bnf-cb45013738q",
+   "loai": "ban-do",
    "ten": "Carte de partie du Tong-Kin et du Yun-Nan avec le cours du Hong-Kiang (fleuve rouge)...",
    "trach_nhiem": "dressée par C. Ducos de la Haille pour indiquer les explorations de J. Dupuis ; gravé par Ehrard",
    "tac_gia": [
@@ -867,6 +2684,7 @@
   },
   {
    "id": "bnf-cb40732215c",
+   "loai": "ban-do",
    "ten": "Carte générale de la Cochinchine française",
    "trach_nhiem": "dressée par M. Brossard de Corbigny, lieutenant de vaisseau...",
    "tac_gia": [
@@ -895,6 +2713,7 @@
   },
   {
    "id": "bnf-cb407712556",
+   "loai": "ban-do",
    "ten": "Cours du fleuve rouge (Hong-Kiang) exploré et ouvert au commerce par J. Dupuis 1870-1873",
    "trach_nhiem": "J. Hansen, dessinateur géographe",
    "tac_gia": [
@@ -921,6 +2740,7 @@
   },
   {
    "id": "bnf-cb406738613",
+   "loai": "ban-do",
    "ten": "[Plan annamite d'Hanoï]",
    "nam": 1876,
    "vat_ly": "1 plan ; 143 x 105 cm",
@@ -940,6 +2760,7 @@
   },
   {
    "id": "bnf-cb38794274m",
+   "loai": "ban-do",
    "ten": "[Jules-François Harmand]. 3 cartes de rivières des confins du Laos et de l'Annam : le Sé Tchepôn au 1/200 000 et au 1/250 000, le Sé Bang-Hieng au 1/36 000, 1877",
    "tac_gia": [
     "Harmand, Jules"
@@ -961,6 +2782,7 @@
   },
   {
    "id": "bnf-cb407037381",
+   "loai": "ban-do",
    "ten": "Citadelle et ville de Nam-Dinh d'après un plan annamite",
    "nam": 1877,
    "nam_ghi": "1877",
@@ -978,6 +2800,7 @@
   },
   {
    "id": "bnf-cb407577590",
+   "loai": "ban-do",
    "ten": "Hà-Nôi et environs",
    "trach_nhiem": "gravé par Erhard",
    "tac_gia": [
@@ -999,6 +2822,7 @@
   },
   {
    "id": "bnf-cb40655994d",
+   "loai": "ban-do",
    "ten": "Itinéraire du Se'Tchépon (Ann Song-na-bôn) à la citadelle de Quang tri. 19 Juillet - 4 août 1877",
    "trach_nhiem": "Dr.J. Harmand",
    "tac_gia": [
@@ -1018,6 +2842,7 @@
   },
   {
    "id": "bnf-cb40692648h",
+   "loai": "ban-do",
    "ten": "Plan de Haï-Dzuong",
    "trach_nhiem": "gravé par Erhard",
    "tac_gia": [
@@ -1039,6 +2864,7 @@
   },
   {
    "id": "bnf-cb40747534w",
+   "loai": "ban-do",
    "ten": "Plan de Ninh-Binh",
    "trach_nhiem": "gravé par Erhard",
    "tac_gia": [
@@ -1060,6 +2886,7 @@
   },
   {
    "id": "bnf-cb40692652r",
+   "loai": "ban-do",
    "ten": "Plan de la concession française à Haï-Phong. (Signé : le 22 août 1878 Patte.)",
    "nam": 1878,
    "nam_ghi": "[1878]",
@@ -1080,6 +2907,7 @@
   },
   {
    "id": "bnf-cb40717494v",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Saigon (Cochinchine)",
    "nam": 1878,
    "nam_ghi": "1878",
@@ -1101,6 +2929,7 @@
   },
   {
    "id": "bnf-cb406578384",
+   "loai": "ban-do",
    "ten": "Plan de la Ville de Saigon (Cochinchine). 1 : 12 000 . Gravé par F. Dufour",
    "tac_gia": [
     "Dufour, F.",
@@ -1127,6 +2956,7 @@
   },
   {
    "id": "bnf-cb40682372b",
+   "loai": "ban-do",
    "ten": "Ville de Cholon",
    "nam": 1878,
    "nam_ghi": "1878",
@@ -1145,6 +2975,7 @@
   },
   {
    "id": "bnf-cb40682373p",
+   "loai": "ban-do",
    "ten": "Ville de Cholon",
    "nam": 1878,
    "nam_ghi": "[1878]",
@@ -1162,6 +2993,7 @@
   },
   {
    "id": "bnf-cb45354057n",
+   "loai": "ban-do",
    "ten": "Carte générale de l'Indo-Chine",
    "trach_nhiem": "dressée par Francis Garnier, Lieutenant de Vaisseau",
    "tac_gia": [
@@ -1186,6 +3018,7 @@
   },
   {
    "id": "bnf-cb40659151w",
+   "loai": "ban-do",
    "ten": "Le Tong-Kin et le bassin du fleuve Rouge au point de vue politique et commercial",
    "trach_nhiem": "par J. Dupuis ; dessinée par Ch. Meyniard",
    "tac_gia": [
@@ -1212,6 +3045,7 @@
   },
   {
    "id": "bnf-cb38794105h",
+   "loai": "ban-do",
    "ten": "[Jules Léon Dutreuil de Rhins]. \"Le Fleuve Rouge de Yuen Kiang à Hanoï, principaux tracés depuis 1320 jusqu'à 1875...\", 1880 (carte au 1/2 250 000)",
    "tac_gia": [
     "Dutreuil de Rhins, Jules-Léon"
@@ -1236,6 +3070,7 @@
   },
   {
    "id": "bnf-cb407641067",
+   "loai": "ban-do",
    "ten": "Cours du fleuve Rouge (Hong-Kiang) exploré.. . par J. Dupuis, (1870-1873)",
    "tac_gia": [
     "Roux, A."
@@ -1261,6 +3096,7 @@
   },
   {
    "id": "bnf-cb407579079",
+   "loai": "ban-do",
    "ten": "Le fleuve Rouge de Yuen Kiang à Hanoi...",
    "trach_nhiem": "par J. L. Dutreuil de Rhins",
    "tac_gia": [
@@ -1287,6 +3123,7 @@
   },
   {
    "id": "bnf-cb40742344f",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Baria",
    "trach_nhiem": "publié sous la direction de M. Boilloux ; Dessiné par A. Binard, ...",
    "tac_gia": [
@@ -1313,6 +3150,7 @@
   },
   {
    "id": "bnf-cb40742934s",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Bien-Hoa",
    "trach_nhiem": "publié sous la direction de M. Boilloux... ; gravé par J. Geisendörfer",
    "tac_gia": [
@@ -1337,6 +3175,7 @@
   },
   {
    "id": "bnf-cb407425471",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Gocong",
    "trach_nhiem": "publié sous la direction de Mr Boilloux,... ; d'après les ordres de Mr Le Myre de Vilers,. ..",
    "tac_gia": [
@@ -1365,6 +3204,7 @@
   },
   {
    "id": "bnf-cb40770642q",
+   "loai": "ban-do",
    "ten": "Plan des environs de la ville de Hanoï levé en septembre 1881",
    "trach_nhiem": "par Ch. Labarthe",
    "tac_gia": [
@@ -1390,6 +3230,7 @@
   },
   {
    "id": "bnf-cb40761158r",
+   "loai": "ban-do",
    "ten": "Saïgon d'après nature",
    "trach_nhiem": "par M. Favre ; capitaine d'infanterie de la marine..., gravé par M. A. Lepère",
    "tac_gia": [
@@ -1416,6 +3257,7 @@
   },
   {
    "id": "bnf-cb45437546v",
+   "loai": "ban-do",
    "ten": "[Plans cadastraux de la ville de Saigon]",
    "nam": 1882,
    "ti_le": "1:4 000",
@@ -1440,6 +3282,7 @@
   },
   {
    "id": "bnf-cb407174956",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan cadastral de la ville de Saigon",
    "trach_nhiem": "publié sous la direction de M. Boilloux, ,.. . chef du service du cadastre...",
    "tac_gia": [
@@ -1466,6 +3309,7 @@
   },
   {
    "id": "bnf-cb407428900",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Bentre",
    "trach_nhiem": "publié sous la direction de M. Boilloux... ; gravé par J. Geisendörfer",
    "tac_gia": [
@@ -1490,6 +3334,7 @@
   },
   {
    "id": "bnf-cb407463808",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Cholon",
    "trach_nhiem": "publié sous la direction de M. Bataille, ...",
    "tac_gia": [
@@ -1518,6 +3363,7 @@
   },
   {
    "id": "bnf-cb40717505p",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique. 20eme arrondissement et ses environs",
    "trach_nhiem": "publié sous la direction de M. Boilloux, ...",
    "tac_gia": [
@@ -1546,6 +3392,7 @@
   },
   {
    "id": "bnf-cb40760983x",
+   "loai": "ban-do",
    "ten": "Itinéraires chez les Moïs",
    "trach_nhiem": "par MM Néïs ; ,... Septans ; et Gauroy,...",
    "tac_gia": [
@@ -1574,6 +3421,7 @@
   },
   {
    "id": "bnf-cb40704808m",
+   "loai": "ban-do",
    "ten": "Carte de Ninh-Binh",
    "nam": 1883,
    "nam_ghi": "[1883]",
@@ -1594,6 +3442,7 @@
   },
   {
    "id": "bnf-cb407262828",
+   "loai": "ban-do",
    "ten": "Carte du Tonkin",
    "trach_nhiem": "par Ch. Lassailly... ; [gravé par F. Dufour]",
    "tac_gia": [
@@ -1623,6 +3472,7 @@
   },
   {
    "id": "bnf-cb40739748d",
+   "loai": "ban-do",
    "ten": "Carte du Tonkin",
    "trach_nhiem": "publiée... par Mr A. Gouin, lieutenant de vaisseau, d'après les travaux de MM. les ingénieurs hydrographes de la marine, les officiers de vaisseaux, les missionnaires des Missions Etrangères... et d'après les Cartes annamites",
    "tac_gia": [
@@ -1655,6 +3505,7 @@
   },
   {
    "id": "bnf-cb45460849n",
+   "loai": "ban-do",
    "ten": "Carte du Tonkin",
    "trach_nhiem": "publiée par Mr A. Gouin, lieutenant de vaisseau, d'après les travaux de MM. les ingénieurs hydrographes de la marine, les officiers de vaisseaux, les missionnaires des Missions Etrangères...",
    "tac_gia": [
@@ -1686,6 +3537,7 @@
   },
   {
    "id": "bnf-cb47530718x",
+   "loai": "ban-do",
    "ten": "Carte du Tonkin",
    "trach_nhiem": "Publiée avec l'autorisation de Mr le Ministre de la Marine et des Colonies par Mr A. Gouin Lieutenant de vaisseau d'apès les travaux de M.M. les ingénieurs hydrographes de la Marine, les officiers de vaisseaux, les missionaires des missions étrangères et de M.M. J.L. Dutreuil de Rhins, J. Dupuis, Romanet du Caillaud, Mallart ... Villeroi et d'après les cartes annamites ; Paris, Imp. Dufrenoy ...",
    "tac_gia": [
@@ -1714,6 +3566,7 @@
   },
   {
    "id": "bnf-cb407048078",
+   "loai": "ban-do",
    "ten": "Citadelle de Ninh-Binh. Echelle",
    "nam": 1883,
    "nam_ghi": "1883",
@@ -1735,6 +3588,7 @@
   },
   {
    "id": "bnf-cb454608965",
+   "loai": "ban-do",
    "ten": "Itinéraire de Tourane à Hué",
    "trach_nhiem": "dressée par Mr Gérard, capitaine",
    "nam": 1883,
@@ -1757,6 +3611,7 @@
   },
   {
    "id": "bnf-cb47530633j",
+   "loai": "ban-do",
    "ten": "Karte von Tong-King",
    "trach_nhiem": "Entworfen u. redigirt v. B. Hassenstein ; Autogr. von C. Barich",
    "tac_gia": [
@@ -1784,6 +3639,7 @@
   },
   {
    "id": "bnf-cb407397519",
+   "loai": "ban-do",
    "ten": "Le Tong-Kin et le bassin du fleuve Rouge",
    "trach_nhiem": "d'après les documents de J. Dupuis ; gravé par R. Hausermann",
    "tac_gia": [
@@ -1812,6 +3668,7 @@
   },
   {
    "id": "bnf-cb40739749r",
+   "loai": "ban-do",
    "ten": "Le Tong-Kin, et le bassin du fleuve rouge",
    "trach_nhiem": "d'après les documents de J. Dupuis ; gravé par R. Hausermann",
    "tac_gia": [
@@ -1837,6 +3694,7 @@
   },
   {
    "id": "bnf-cb40692819g",
+   "loai": "ban-do",
    "ten": "Plan de la ville d'Hanoï",
    "trach_nhiem": "gravé par Erhard",
    "tac_gia": [
@@ -1862,6 +3720,7 @@
   },
   {
    "id": "bnf-cb40757761j",
+   "loai": "ban-do",
    "ten": "Plan de la ville d'Hanoï levé en janvier 1882",
    "trach_nhiem": "par Ch. Labarthe",
    "tac_gia": [
@@ -1884,6 +3743,7 @@
   },
   {
    "id": "bnf-cb40703739c",
+   "loai": "ban-do",
    "ten": "Plan de Nam-Dinh et de ses environs",
    "nam": 1883,
    "nam_ghi": "[1883]",
@@ -1905,6 +3765,7 @@
   },
   {
    "id": "bnf-cb407577606",
+   "loai": "ban-do",
    "ten": "Plan des environs de la ville de Hanoï levé en septembre 1881",
    "trach_nhiem": "par Ch. Labarthe",
    "tac_gia": [
@@ -1927,6 +3788,7 @@
   },
   {
    "id": "bnf-cb45676729r",
+   "loai": "ban-do",
    "ten": "Wyld's Map of Tong-King & Annam",
    "tac_gia": [
     "Wyld, James"
@@ -1952,6 +3814,7 @@
   },
   {
    "id": "bnf-cb45461559c",
+   "loai": "ban-do",
    "ten": "[Plans de quelques villes du Tonkin. Hanoï, Bac-Ninh, Haïphong, Tuyen-Quan]",
    "nam": 1884,
    "ti_le": "[Echelles diverses]",
@@ -1980,6 +3843,7 @@
   },
   {
    "id": "bnf-cb40704315h",
+   "loai": "ban-do",
    "ten": "Citadelle de Bac-Ninh",
    "nam": 1884,
    "nam_ghi": "1884",
@@ -2001,6 +3865,7 @@
   },
   {
    "id": "bnf-cb40717496j",
+   "loai": "ban-do",
    "ten": "Cochinchine française",
    "nam": 1884,
    "nam_ghi": "[1884]",
@@ -2017,6 +3882,7 @@
   },
   {
    "id": "bnf-cb407029688",
+   "loai": "ban-do",
    "ten": "Environs de Hanoï",
    "trach_nhiem": "dressés par le Service topographique de l'état-major du Corps expéditionnaire du Tonkin",
    "tac_gia": [
@@ -2042,6 +3908,7 @@
   },
   {
    "id": "bnf-cb406986975",
+   "loai": "ban-do",
    "ten": "Itinéraire de la mission d'exploration du Me-Kong et du haut Song-Koï commandée par E. Doudart de Lagrée de 1866 à 1868",
    "trach_nhiem": "Gravé par J. Geisendörfer",
    "tac_gia": [
@@ -2068,6 +3935,7 @@
   },
   {
    "id": "bnf-cb40751500b",
+   "loai": "ban-do",
    "ten": "Plan de Bac-Ninh et de ses environs (Extrait de Temps du 10 mars 1884)",
    "nam": 1884,
    "nam_ghi": "[1884]",
@@ -2089,6 +3957,7 @@
   },
   {
    "id": "bnf-cb40692820p",
+   "loai": "ban-do",
    "ten": "Tonkin",
    "nam": 1884,
    "nam_ghi": "[1884]",
@@ -2106,6 +3975,7 @@
   },
   {
    "id": "bnf-cb442283654",
+   "loai": "ban-do",
    "ten": "[Carte de la province de Thái nguyên (Tonkin)]",
    "nam": 1885,
    "vat_ly": "1 carte ; 179 x 78,5 cm, sur toile 187 x 89 cm",
@@ -2122,6 +3992,7 @@
   },
   {
    "id": "bnf-cb407169793",
+   "loai": "ban-do",
    "ten": "[Carte représentant une partie du cours moyen du Fleuve Rouge, avec Hung Hóa Vinh, le Huyen de Thanh Thúy et Bào Thang]",
    "nam": 1885,
    "nam_ghi": "[ca 1885]",
@@ -2142,6 +4013,7 @@
   },
   {
    "id": "bnf-cb406727200",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1885]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1885,
@@ -2163,6 +4035,7 @@
   },
   {
    "id": "bnf-cb45022939k",
+   "loai": "ban-do",
    "ten": "Attaque et défense de Tuyen-Quan",
    "ten_phu": "1884-1885",
    "trach_nhiem": "gravé et imprimé par le Dépôt de la Guerre",
@@ -2187,6 +4060,7 @@
   },
   {
    "id": "bnf-cb40722328s",
+   "loai": "ban-do",
    "ten": "Camp retranché des Sept-Pagodes, levé au sextant... 1/10.000",
    "trach_nhiem": "(Signé :) Tenaille d'Estais",
    "tac_gia": [
@@ -2210,6 +4084,7 @@
   },
   {
    "id": "bnf-cb40734452m",
+   "loai": "ban-do",
    "ten": "Carte de la région Phu-Lang, Thuong-Kep, Lang-Son-Chu...",
    "nam": 1885,
    "nam_ghi": "1885",
@@ -2231,7 +4106,34 @@
    ]
   },
   {
+   "id": "bnf-cb40731009n",
+   "loai": "hai-do",
+   "ten": "Carte du delta du Tonkin (sic), exécutée au Dépôt de la guerre d'après les travaux des officiers du corps expéditionnaire, 1885",
+   "tac_gia": [
+    "France, Dépôt de la guerre"
+   ],
+   "nam": 1885,
+   "nam_ghi": "avril 1885",
+   "ti_le": "1:300 000",
+   "xuat_ban": "Paris : Dépôt de la guerre",
+   "vat_ly": "1 carte en 3 flles ; 12 x 80 cm",
+   "ky_hieu": [
+    "GE C-663 (1-2)",
+    "GE C-663 (3)"
+   ],
+   "dia_danh": [
+    "Hà Nội",
+    "Bắc Ninh",
+    "Hải Phòng"
+   ],
+   "ngay_ban_ghi": "20020213",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40731009n"
+   ]
+  },
+  {
    "id": "bnf-cb454610230",
+   "loai": "ban-do",
    "ten": "Carte du Haut Fleuve Rouge",
    "ten_phu": "d'après les missionnaires et les cartes annamites",
    "trach_nhiem": "dressée sous la direction de M. le Capitaine breveté Lecomte",
@@ -2257,6 +4159,7 @@
   },
   {
    "id": "bnf-cb47530741f",
+   "loai": "ban-do",
    "ten": "Carte du Tonkin",
    "trach_nhiem": "Publiée avec l'autorisation de Mr le Ministre de la Marine et des Colonies par Mr A. Gouin Lieutenant de vaisseau d'apès les travaux de M.M. les ingénieurs hydrographes de la Marine, les officiers de vaisseaux, les missionaires des missions étrangères et de M.M. J.L. Dutreuil de Rhins, J. Dupuis, Romanet du Caillaud, Mallart ... Villeroi et d'après les cartes annamites ; Paris, Imp. Dufrenoy ...",
    "tac_gia": [
@@ -2285,6 +4188,7 @@
   },
   {
    "id": "bnf-cb407635001",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Sa Dec",
    "trach_nhiem": "publié sous la direction de M. Camouilly ; ..., dressé par M. Boisson",
    "tac_gia": [
@@ -2311,6 +4215,7 @@
   },
   {
    "id": "bnf-cb407611609",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Saïgon",
    "trach_nhiem": "publié sous la direction de MM Camouilly ; et Bataille, 1885",
    "tac_gia": [
@@ -2338,6 +4243,7 @@
   },
   {
    "id": "bnf-cb407686177",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Vinh-Long",
    "trach_nhiem": "publié sous la direction de M. Camouilly... ; dessiné par Nguyen Van Dinh...",
    "tac_gia": [
@@ -2365,6 +4271,7 @@
   },
   {
    "id": "bnf-cb40729954p",
+   "loai": "ban-do",
    "ten": "Corps expéditionnaire du Tonkin. Etat-major. Service topographique. Routes de la région de Lang-son d'après les cartes annamites",
    "tac_gia": [
     "France, Armée"
@@ -2390,6 +4297,7 @@
   },
   {
    "id": "bnf-cb45025624f",
+   "loai": "ban-do",
    "ten": "Croquis de la Rivière Claire",
    "trach_nhiem": "Mr Hallez, lieutenant de vaisseau",
    "nam": 1885,
@@ -2412,6 +4320,7 @@
   },
   {
    "id": "bnf-cb40692832p",
+   "loai": "ban-do",
    "ten": "Environs de Hanoï, dressés par le service topographique de l'état-major du corps expéditionnaire du Tonkin",
    "nam": 1885,
    "nam_ghi": "[1885]",
@@ -2434,6 +4343,7 @@
   },
   {
    "id": "bnf-cb40757762w",
+   "loai": "ban-do",
    "ten": "Hâ-Noï. Plan de la citadelle ville marchande et environs. Levé en 1885. Echelle 1/100.000",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2456,6 +4366,7 @@
   },
   {
    "id": "bnf-cb406823741",
+   "loai": "ban-do",
    "ten": "Plan de Cholon au 1/25.000",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2478,6 +4389,7 @@
   },
   {
    "id": "bnf-cb406926475",
+   "loai": "ban-do",
    "ten": "Plan de Hai-Dzuongau 1/60 000",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2500,6 +4412,7 @@
   },
   {
    "id": "bnf-cb40693506j",
+   "loai": "ban-do",
    "ten": "Plan de la citadelle de Hué",
    "nam": 1885,
    "nam_ghi": "nov. 1885",
@@ -2523,6 +4436,7 @@
   },
   {
    "id": "bnf-cb406935056",
+   "loai": "ban-do",
    "ten": "Plan de la ville Royale de Hué au 1/60 000",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2545,6 +4459,7 @@
   },
   {
    "id": "bnf-cb407584869",
+   "loai": "ban-do",
    "ten": "Plan de Lang-Son au 1/60 000e",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2567,6 +4482,7 @@
   },
   {
    "id": "bnf-cb407701759",
+   "loai": "ban-do",
    "ten": "Plan de Mytho au 1/25 000",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2586,6 +4502,7 @@
   },
   {
    "id": "bnf-cb40763595j",
+   "loai": "ban-do",
    "ten": "Plan de Name-Dinh au 1/60 000",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2608,6 +4525,7 @@
   },
   {
    "id": "bnf-cb407475357",
+   "loai": "ban-do",
    "ten": "Plan de Ninh-Binh au 1/60 000",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2629,7 +4547,31 @@
    ]
   },
   {
+   "id": "bnf-cb45690841v",
+   "loai": "hai-do",
+   "ten": "Plan de quelques villes du Tonkin et de leurs environs",
+   "ten_phu": "Delta du Tonkin ; Flle N°3",
+   "trach_nhiem": "Etant Chef du Service Géographique le Colonel Perrier",
+   "tac_gia": [
+    "France, Armée",
+    "France, Dépôt de la guerre"
+   ],
+   "nam": 1885,
+   "nam_ghi": "1885",
+   "ti_le": "[Echelles diverses]",
+   "xuat_ban": "[Paris] : Héliogravé et imprimé au Dépôt de la Guerre",
+   "vat_ly": "1 carte ; 81 x 42,5 cm sur flle 88,5 x 51,5 cm",
+   "ky_hieu": [
+    "SG Y C-1014"
+   ],
+   "ngay_ban_ghi": "20190318",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb45690841v"
+   ]
+  },
+  {
    "id": "bnf-cb40717497w",
+   "loai": "ban-do",
    "ten": "Plan de Saïgon au 1/25.000e",
    "trach_nhiem": "(Par Mager)",
    "tac_gia": [
@@ -2652,6 +4594,7 @@
   },
   {
    "id": "bnf-cb40765585q",
+   "loai": "ban-do",
    "ten": "Plan de Vinh-Long...",
    "tac_gia": [
     "Mager, Henri"
@@ -2669,7 +4612,29 @@
    ]
   },
   {
+   "id": "bnf-cb47599768w",
+   "loai": "hai-do",
+   "ten": "Plans de quelques villes du Tonkin et de leurs environs",
+   "trach_nhiem": "Héliogravé et imprimé au Dépôt de la Guerre ...",
+   "tac_gia": [
+    "France, Dépôt de la guerre"
+   ],
+   "nam": 1885,
+   "nam_ghi": "1885",
+   "ti_le": "Echelle de 1/300000",
+   "xuat_ban": "[Paris] : Dépôt de la Guerre",
+   "vat_ly": "1 carte (Delta du Tonkin F.lle N°3) ; 81,5 x 43 cm",
+   "ky_hieu": [
+    "SG Y F-346"
+   ],
+   "ngay_ban_ghi": "20241116",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb47599768w"
+   ]
+  },
+  {
    "id": "bnf-cb487421758",
+   "loai": "ban-do",
    "ten": "Cac-Ba",
    "tac_gia": [
     "France, Armée"
@@ -2689,6 +4654,7 @@
   },
   {
    "id": "bnf-cb45356092n",
+   "loai": "ban-do",
    "ten": "Carte du Tonkin, dressée par les officiers topographes du corps expéditionnaire, avril-mai 1885",
    "tac_gia": [
     "France, Dépôt de la guerre"
@@ -2714,6 +4680,7 @@
   },
   {
    "id": "bnf-cb45356171z",
+   "loai": "ban-do",
    "ten": "Carte par renseignements du pays des Seize-Chaus",
    "trach_nhiem": "le Colonel Perrier, Chef du service géographique",
    "tac_gia": [
@@ -2743,6 +4710,7 @@
   },
   {
    "id": "bnf-cb450255919",
+   "loai": "ban-do",
    "ten": "Cours du fleuve Rouge de Ha-Thach à Bao-Ha",
    "nam": 1886,
    "nam_ghi": "1886",
@@ -2765,6 +4733,7 @@
   },
   {
    "id": "bnf-cb45356326p",
+   "loai": "ban-do",
    "ten": "Croquis du Fleuve Rouge",
    "ten_phu": "de Bao-Ha à Laokay",
    "trach_nhiem": "levé par MM. Bugard, Capitaine de Frégate, d'Hunolstein, Enseigne de Vaisseau",
@@ -2793,6 +4762,7 @@
   },
   {
    "id": "bnf-cb45470381z",
+   "loai": "ban-do",
    "ten": "Croquis du Fleuve Rouge",
    "ten_phu": "de Bao-Ha à Laokay",
    "trach_nhiem": "levé par MM. Bugard, Capitaine de Frégate, d'Hunolstein, Enseigne de Vaisseau",
@@ -2821,6 +4791,7 @@
   },
   {
    "id": "bnf-cb454702821",
+   "loai": "ban-do",
    "ten": "Croquis du Than-Hoa (partie Nord)",
    "ten_phu": "dressé d'après les itinéraires des officiers, les cartes annamites et les travaux du P. Pinabel, Missionnaire",
    "tac_gia": [
@@ -2847,6 +4818,7 @@
   },
   {
    "id": "bnf-cb453561144",
+   "loai": "ban-do",
    "ten": "Croquis du Thanh-Hoa (partie Nord)",
    "ten_phu": "dressé d'après les itinéraires des officiers, les cartes annamites et les travaux du P. Pinabel, Missionnaire",
    "tac_gia": [
@@ -2873,6 +4845,7 @@
   },
   {
    "id": "bnf-cb487422192",
+   "loai": "ban-do",
    "ten": "Cua-Lac",
    "tac_gia": [
     "France, Armée"
@@ -2892,6 +4865,7 @@
   },
   {
    "id": "bnf-cb450141598",
+   "loai": "ban-do",
    "ten": "Environs de Bac-Ninh",
    "trach_nhiem": "par le Colonel Perrier, Chef du service géographique",
    "tac_gia": [
@@ -2921,6 +4895,7 @@
   },
   {
    "id": "bnf-cb487421560",
+   "loai": "ban-do",
    "ten": "Haï-Duong",
    "tac_gia": [
     "France, Armée"
@@ -2943,6 +4918,7 @@
   },
   {
    "id": "bnf-cb487421607",
+   "loai": "ban-do",
    "ten": "Haï-Phong",
    "tac_gia": [
     "France, Armée"
@@ -2965,6 +4941,7 @@
   },
   {
    "id": "bnf-cb453561818",
+   "loai": "ban-do",
    "ten": "Itinéraire de la route Mandarine d'Hanoï à Hué",
    "ten_phu": "entre les villes de Thanh-Hoa et Hattinh",
    "trach_nhiem": "le Colonel Perrier, Chef du service géographique",
@@ -2995,6 +4972,7 @@
   },
   {
    "id": "bnf-cb48742167n",
+   "loai": "ban-do",
    "ten": "Ke-Bao",
    "tac_gia": [
     "France, Armée"
@@ -3014,6 +4992,7 @@
   },
   {
    "id": "bnf-cb48742188m",
+   "loai": "ban-do",
    "ten": "Nam-Dinh",
    "tac_gia": [
     "France, Armée"
@@ -3036,6 +5015,7 @@
   },
   {
    "id": "bnf-cb40748758p",
+   "loai": "ban-do",
    "ten": "Plan topographique de l'arrondissement de Longxuyen. Cochinchine Française",
    "trach_nhiem": "publiée sous la direction de MM. Camouilly et Bertaux...",
    "tac_gia": [
@@ -3061,6 +5041,7 @@
   },
   {
    "id": "bnf-cb40672721b",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1887]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1887,
@@ -3082,6 +5063,7 @@
   },
   {
    "id": "bnf-cb407304770",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Longxuyen",
    "trach_nhiem": "publié sous la direction de MM Camouilly ; et Bertaux, ,... 1886",
    "tac_gia": [
@@ -3106,6 +5088,7 @@
   },
   {
    "id": "bnf-cb48742182j",
+   "loai": "ban-do",
    "ten": "Foum-Lung",
    "tac_gia": [
     "France, Armée"
@@ -3125,6 +5108,7 @@
   },
   {
    "id": "bnf-cb48742149q",
+   "loai": "ban-do",
    "ten": "Hanoï",
    "tac_gia": [
     "France, Armée"
@@ -3147,6 +5131,7 @@
   },
   {
    "id": "bnf-cb487420243",
+   "loai": "ban-do",
    "ten": "Hong-Hoa",
    "tac_gia": [
     "France, Armée"
@@ -3166,6 +5151,7 @@
   },
   {
    "id": "bnf-cb487421320",
+   "loai": "ban-do",
    "ten": "Hong-Yen",
    "tac_gia": [
     "France, Armée"
@@ -3185,6 +5171,7 @@
   },
   {
    "id": "bnf-cb48742143n",
+   "loai": "ban-do",
    "ten": "Ninh-Binh",
    "tac_gia": [
     "France, Armée"
@@ -3207,6 +5194,7 @@
   },
   {
    "id": "bnf-cb48742119s",
+   "loai": "ban-do",
    "ten": "Phu-Lang-Thuong",
    "tac_gia": [
     "France, Armée"
@@ -3226,6 +5214,7 @@
   },
   {
    "id": "bnf-cb40646884v",
+   "loai": "ban-do",
    "ten": "Plan d'alignements dressé",
    "trach_nhiem": "Ville de Haïphong ; d'après les ordres de M. Paul Bert, ... par Raoul Bonnal, résident de France à Haïphong",
    "tac_gia": [
@@ -3250,6 +5239,7 @@
   },
   {
    "id": "bnf-cb48742071m",
+   "loai": "ban-do",
    "ten": "Thaï-Nguyen",
    "tac_gia": [
     "France, Armée"
@@ -3269,6 +5259,7 @@
   },
   {
    "id": "bnf-cb407375351",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Soc Trang",
    "tac_gia": [
     "Imprimerie Lemercier"
@@ -3290,6 +5281,7 @@
   },
   {
    "id": "bnf-cb407693943",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Tan An",
    "trach_nhiem": "publié sous la direction de M.r Camouilly, chef de service du cadastre, ...",
    "tac_gia": [
@@ -3318,6 +5310,7 @@
   },
   {
    "id": "bnf-cb450230020",
+   "loai": "ban-do",
    "ten": "Concession d'Haïphong",
    "ten_phu": "Plan des constructions",
    "nam": 1888,
@@ -3340,6 +5333,7 @@
   },
   {
    "id": "bnf-cb45470427f",
+   "loai": "ban-do",
    "ten": "Cours du Fleuve Rouge de Lao-Kai à Hong-Hoa en 13 sections",
    "nam": 1888,
    "ti_le": "1:25 000",
@@ -3360,6 +5354,7 @@
   },
   {
    "id": "bnf-cb45691052j",
+   "loai": "ban-do",
    "ten": "Hanoï",
    "trach_nhiem": "Hanoï 12 Août 1888 Halley",
    "nam": 1888,
@@ -3377,6 +5372,7 @@
   },
   {
    "id": "bnf-cb40717499k",
+   "loai": "ban-do",
    "ten": "Saïgon (1866). Ministère des Travaux Publics. Ecole des Ponts et Chaussées",
    "nam": 1888,
    "nam_ghi": "[1888]",
@@ -3395,6 +5391,7 @@
   },
   {
    "id": "bnf-cb40768819g",
+   "loai": "ban-do",
    "ten": "Tra Vinh - Cochinchine française. Plan topographique de l'arrondissement de Tra Vinh",
    "trach_nhiem": "publié sous la direction de M. Camouilly... 1888",
    "tac_gia": [
@@ -3421,6 +5418,7 @@
   },
   {
    "id": "bnf-cb48742350g",
+   "loai": "ban-do",
    "ten": "Bong Son",
    "trach_nhiem": "Feuille rédigée par le Lieut.t Friquegnon d'après les travaux de M.M. les Lieut.ts Metz, Blondlat, Dublaix et Grillot ; Bureau Topographique des Troupes de l'Indo-Chine Septembre 89",
    "tac_gia": [
@@ -3442,6 +5440,7 @@
   },
   {
    "id": "bnf-cb407577637",
+   "loai": "ban-do",
    "ten": "Hanoï",
    "tac_gia": [
     "Foncin, Pierre"
@@ -3462,6 +5461,7 @@
   },
   {
    "id": "bnf-cb407617541",
+   "loai": "ban-do",
    "ten": "Plan de Saïgon",
    "tac_gia": [
     "Foncin, Pierre"
@@ -3482,6 +5482,7 @@
   },
   {
    "id": "bnf-cb487423525",
+   "loai": "ban-do",
    "ten": "Quang Ngai",
    "trach_nhiem": "Le Quang Nan dressé par le L.t Balagny d'après les levés du L.t Valentin et le Quang Ngai par le L.t Friquegnon d'après les Travaux de M.M. les L.ts Lagarrue et Grillot ; Bureau Topographique des Troupes de l'Indo-Chine Janvier 1889",
    "tac_gia": [
@@ -3504,6 +5505,7 @@
   },
   {
    "id": "bnf-cb48742416k",
+   "loai": "ban-do",
    "ten": "Cao Bang",
    "trach_nhiem": "Carte dressée par le Lieut.t Guerin d'après les Travaux des Officiers ; Bureau Topographique des Troupes de l'Indo Chine 1er Juin 90",
    "tac_gia": [
@@ -3525,6 +5527,7 @@
   },
   {
    "id": "bnf-cb45247943s",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Hai-Ninh",
    "tac_gia": [
     "Schneider, F. H."
@@ -3547,6 +5550,7 @@
   },
   {
    "id": "bnf-cb452510881",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Quang-Yen",
    "tac_gia": [
     "Schneider, F. H."
@@ -3569,6 +5573,7 @@
   },
   {
    "id": "bnf-cb45251081m",
+   "loai": "ban-do",
    "ten": "Carte administrative du dao de My-Duc",
    "tac_gia": [
     "Schneider, F. H."
@@ -3591,6 +5596,7 @@
   },
   {
    "id": "bnf-cb45481706r",
+   "loai": "ban-do",
    "ten": "Carte du Tonkin",
    "trach_nhiem": "Feuille dressée au Bureau Topographique des Troupes de l'IndoChine par M. le Capitaine Friquegnon",
    "tac_gia": [
@@ -3617,6 +5623,7 @@
   },
   {
    "id": "bnf-cb45442886x",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Can Tho",
    "trach_nhiem": "publié sous la direction de M. Bertaux... ; gravé par J. Geisendörfer",
    "tac_gia": [
@@ -3639,6 +5646,7 @@
   },
   {
    "id": "bnf-cb45439941q",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Thudaumot",
    "trach_nhiem": "publié sous la direction de M. Bertaux... ; gravé par J. Geisendörfer",
    "tac_gia": [
@@ -3664,6 +5672,7 @@
   },
   {
    "id": "bnf-cb456909983",
+   "loai": "ban-do",
    "ten": "Environs de Hanoï",
    "trach_nhiem": "Dressés par le service topographique de l'Etat-Major du Corps Expéditionnaire du Tonkin ; Gravé par J. Jérôme ...",
    "tac_gia": [
@@ -3689,6 +5698,7 @@
   },
   {
    "id": "bnf-cb487423614",
+   "loai": "ban-do",
    "ten": "Ha Tinh",
    "trach_nhiem": "Rédigée par le Lieutenant Friquegnon d'après les Cartes Marines et les Travaux des Officiers ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -3710,6 +5720,7 @@
   },
   {
    "id": "bnf-cb48742405x",
+   "loai": "ban-do",
    "ten": "Hai Phong",
    "trach_nhiem": "Feuille dressée au Bureau Topographique des Troupes de l'Indo Chine par M. le Lieutenant Balagny Juin 1890",
    "tac_gia": [
@@ -3734,6 +5745,7 @@
   },
   {
    "id": "bnf-cb48742354v",
+   "loai": "ban-do",
    "ten": "Hué",
    "trach_nhiem": "Feuille dressée par M.r le Lieut.t Balagny d'après les travaux des Officiers et les Cartes Marines ... ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -3758,6 +5770,7 @@
   },
   {
    "id": "bnf-cb48742348x",
+   "loai": "ban-do",
    "ten": "Khanh Hoa",
    "trach_nhiem": "Feuille dressée par le L.t Balagny d'après les Travaux des Officiers et les Cartes Marines ... ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -3779,6 +5792,7 @@
   },
   {
    "id": "bnf-cb48742419m",
+   "loai": "ban-do",
    "ten": "Lai Chau",
    "trach_nhiem": "Feuille rédigée par le Lieutenant Pentel d'après les travaux des Officiers ; Bureau Topographique des Troupes de l'Indo-Chine Juillet 1890",
    "tac_gia": [
@@ -3800,6 +5814,7 @@
   },
   {
    "id": "bnf-cb48742410h",
+   "loai": "ban-do",
    "ten": "Lang Son",
    "trach_nhiem": "Feuille dressée par le Lieutenant Balagny d'après les travaux des Officiers et les Cartes Marines ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -3824,6 +5839,7 @@
   },
   {
    "id": "bnf-cb487424188",
+   "loai": "ban-do",
    "ten": "Lao Kay",
    "trach_nhiem": "Feuille rédigée par le Lieut.t Pentel d'après ses travaux et ceux des Officiers ; Bureau Topographique des Troupes de l'Indo-Chine Mars 90",
    "tac_gia": [
@@ -3848,6 +5864,7 @@
   },
   {
    "id": "bnf-cb48742347k",
+   "loai": "ban-do",
    "ten": "My-Tho",
    "trach_nhiem": "Feuille dressée par le Lieutenant Balagny, d'après les Cartes du Cadastre, les Cartes Marines et les Travaux des Officiers ; Bureau Topographique des Troupes de l'Indo-Chine Mars, 1890",
    "tac_gia": [
@@ -3869,6 +5886,7 @@
   },
   {
    "id": "bnf-cb456767319",
+   "loai": "ban-do",
    "ten": "Plan de Hanoï et de ses Environs",
    "trach_nhiem": "Dressée sous la direction de Charles Halais Ancien Résident-Maire de Hanoï ; Dessiné par Raphaël Enguehard Géographe ; Gravé par A. Simon, 13 Rue du Val-de-Grâce, Paris",
    "tac_gia": [
@@ -3896,6 +5914,7 @@
   },
   {
    "id": "bnf-cb45676726q",
+   "loai": "ban-do",
    "ten": "Plan de la Ville de Hanoi",
    "trach_nhiem": "Dressé par le personnel de la Voirie Municipale Sous la direction de M. V. Leclanger, chef du Service",
    "tac_gia": [
@@ -3920,6 +5939,7 @@
   },
   {
    "id": "bnf-cb40692822c",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï à l'échelle de 1/10 000, conforme au plan d'ensemble d'alignement approuvé le 9 avril 1890, dressé par le personnel de la voirie municipale, sous la direction de M. V. Leclancher,...",
    "nam": 1890,
    "nam_ghi": "août 1890",
@@ -3942,6 +5962,7 @@
   },
   {
    "id": "bnf-cb487423587",
+   "loai": "ban-do",
    "ten": "Quang Tri",
    "trach_nhiem": "Feuille dressée par le Lieutenant Balagny d'après les Travaux des Officiers et les Cartes Marines ... ; Le Quang Binh a été levé par MM.rs le Capitaine Boulangier et le L.t Martinet ; Le Quang Tri a été levé par MM.rs les Lieutenants Chastang et Baruzy ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -3963,6 +5984,7 @@
   },
   {
    "id": "bnf-cb487423498",
+   "loai": "ban-do",
    "ten": "Qui Nhon",
    "trach_nhiem": "Feuille dressée par le Lieutenant Balagny d'après les Travaux des Officiers et les Cartes Marines ... ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -3984,6 +6006,7 @@
   },
   {
    "id": "bnf-cb487423467",
+   "loai": "ban-do",
    "ten": "Saigon",
    "trach_nhiem": "Feuille dressée par le Lieutenant Balagny, d'après les Cartes du Cadastre, les Travaux des Officiers et les Cartes Marines ; Bureau Topographique des Troupes de l'Indo Chine",
    "tac_gia": [
@@ -4008,6 +6031,7 @@
   },
   {
    "id": "bnf-cb487424157",
+   "loai": "ban-do",
    "ten": "Son-La",
    "trach_nhiem": "Feuille rédigée par le lieut.t Pentel d'après ses travaux et ceux des Officiers ; Bureau Topographique des Troupes de l'Indo-Chine Juillet 90",
    "tac_gia": [
@@ -4029,6 +6053,7 @@
   },
   {
    "id": "bnf-cb48742383f",
+   "loai": "ban-do",
    "ten": "Thanh Hoa",
    "trach_nhiem": "Feuille dressée au Bureau Topographique des Troupes de l'Indo Chine par M.r le Capitaine Friquegnon Mars 1890",
    "tac_gia": [
@@ -4050,6 +6075,7 @@
   },
   {
    "id": "bnf-cb40671209v",
+   "loai": "ban-do",
    "ten": "Tonkin",
    "tac_gia": [
     "Schneider, F. H."
@@ -4073,6 +6099,7 @@
   },
   {
    "id": "bnf-cb48742353h",
+   "loai": "ban-do",
    "ten": "Tourane",
    "trach_nhiem": "Feuille dressée par le Lieutenant Balagny d'après les Travaux des Officiers et les Cartes Marines ... ; Le levé du Quang Nan a été exécuté par le Lieutenant Valentin ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -4097,6 +6124,7 @@
   },
   {
    "id": "bnf-cb487423645",
+   "loai": "ban-do",
    "ten": "Vinh",
    "trach_nhiem": "Feuille dressée par Mr le Lieutenant Rivière d'après les Cartes Marines et les Travaux des Officiers ; Bureau Topographique des Troupes de l'Indo-Chine",
    "tac_gia": [
@@ -4118,6 +6146,7 @@
   },
   {
    "id": "bnf-cb48742341h",
+   "loai": "ban-do",
    "ten": "Vinh-Long",
    "trach_nhiem": "Feuille redigee par le L.t Balagny d'après les Cartes du Cadastre, les travaux des Officiers et les Cartes Marines ; Bureau Topographique des Troupes de l'Indo Chine",
    "tac_gia": [
@@ -4139,6 +6168,7 @@
   },
   {
    "id": "bnf-cb406525817",
+   "loai": "ban-do",
    "ten": "Vue générale des montagnes prise à 4 kilomètres M.E. de Traou, rive droite du Lagna... (Massif du Bang-Gia). -Vue des montagnes, des vallées du Damré et du Tapoo. prise au N. du village de Dalou... [signé : ]. B.Heimann",
    "tac_gia": [
     "Heimann, B."
@@ -4159,6 +6189,7 @@
   },
   {
    "id": "bnf-cb40672725q",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong, 1891]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1891,
@@ -4180,6 +6211,7 @@
   },
   {
    "id": "bnf-cb40640966r",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Bac-Ninh",
    "tac_gia": [
     "Schneider, F. H."
@@ -4205,6 +6237,7 @@
   },
   {
    "id": "bnf-cb452479413",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Bac-Ninh",
    "tac_gia": [
     "Schneider, F. H."
@@ -4228,6 +6261,7 @@
   },
   {
    "id": "bnf-cb452478901",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Cao-Bang",
    "tac_gia": [
     "Schneider, F. H."
@@ -4250,6 +6284,7 @@
   },
   {
    "id": "bnf-cb40769792h",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Cho-Bo",
    "tac_gia": [
     "Schneider, F. H."
@@ -4272,6 +6307,7 @@
   },
   {
    "id": "bnf-cb45247873f",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Cho-Bo",
    "tac_gia": [
     "Schneider, F. H."
@@ -4294,6 +6330,7 @@
   },
   {
    "id": "bnf-cb452479146",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Ha-Nam",
    "tac_gia": [
     "Schneider, F. H."
@@ -4316,6 +6353,7 @@
   },
   {
    "id": "bnf-cb45247922t",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Haiduong",
    "tac_gia": [
     "Schneider, F. H."
@@ -4339,6 +6377,7 @@
   },
   {
    "id": "bnf-cb406645979",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Haîduong",
    "tac_gia": [
     "Schneider, F. H."
@@ -4365,6 +6404,7 @@
   },
   {
    "id": "bnf-cb45251066q",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Haiphong",
    "tac_gia": [
     "Schneider, F. H."
@@ -4388,6 +6428,7 @@
   },
   {
    "id": "bnf-cb40646883h",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Haïphong",
    "tac_gia": [
     "Schneider, F. H."
@@ -4414,6 +6455,7 @@
   },
   {
    "id": "bnf-cb406259923",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Hanoï",
    "tac_gia": [
     "Schneider, F. H."
@@ -4440,6 +6482,7 @@
   },
   {
    "id": "bnf-cb45247897f",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Hung-Hoa",
    "tac_gia": [
     "Schneider, F. H."
@@ -4462,6 +6505,7 @@
   },
   {
    "id": "bnf-cb406647239",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Hung-Yen",
    "tac_gia": [
     "Schneider, F. H."
@@ -4484,6 +6528,7 @@
   },
   {
    "id": "bnf-cb45247918k",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Hung-Yen",
    "tac_gia": [
     "Schneider, F. H."
@@ -4506,6 +6551,7 @@
   },
   {
    "id": "bnf-cb40636448p",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Lang-Son",
    "tac_gia": [
     "Imp. F.H. Schneider"
@@ -4532,6 +6578,7 @@
   },
   {
    "id": "bnf-cb45247895r",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Lang-Son",
    "tac_gia": [
     "Schneider, F. H."
@@ -4555,6 +6602,7 @@
   },
   {
    "id": "bnf-cb452479204",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Lao-Kay",
    "tac_gia": [
     "Schneider, F. H."
@@ -4578,6 +6626,7 @@
   },
   {
    "id": "bnf-cb45247937v",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Nam-Dinh",
    "tac_gia": [
     "Schneider, F. H."
@@ -4601,6 +6650,7 @@
   },
   {
    "id": "bnf-cb45247925v",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Ninh-Binh",
    "tac_gia": [
     "Schneider, F. H."
@@ -4624,6 +6674,7 @@
   },
   {
    "id": "bnf-cb45247904w",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Son-La",
    "tac_gia": [
     "Schneider, F. H."
@@ -4646,6 +6697,7 @@
   },
   {
    "id": "bnf-cb45247940r",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Son-Tay",
    "tac_gia": [
     "Schneider, F. H."
@@ -4668,6 +6720,7 @@
   },
   {
    "id": "bnf-cb45247939j",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Thai-Binh",
    "tac_gia": [
     "Schneider, F. H."
@@ -4690,6 +6743,7 @@
   },
   {
    "id": "bnf-cb45247898s",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Thai-Nguyen",
    "tac_gia": [
     "Schneider, F. H."
@@ -4712,6 +6766,7 @@
   },
   {
    "id": "bnf-cb40652524d",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Tuyen-Quan",
    "tac_gia": [
     "Schneider, F. H."
@@ -4737,6 +6792,7 @@
   },
   {
    "id": "bnf-cb45247900h",
+   "loai": "ban-do",
    "ten": "Carte administrative de la province de Tuyen-Quan",
    "tac_gia": [
     "Schneider, F. H."
@@ -4759,6 +6815,7 @@
   },
   {
    "id": "bnf-cb45247912h",
+   "loai": "ban-do",
    "ten": "Carte administrative du dao de Dich-Lam",
    "tac_gia": [
     "Schneider, F. H."
@@ -4781,6 +6838,7 @@
   },
   {
    "id": "bnf-cb40636008b",
+   "loai": "ban-do",
    "ten": "Carte administrative du dao de Dong-Trieu",
    "tac_gia": [
     "Schneider, F. H."
@@ -4803,6 +6861,7 @@
   },
   {
    "id": "bnf-cb452479088",
+   "loai": "ban-do",
    "ten": "Carte administrative du dao de Dong-Trieu",
    "tac_gia": [
     "Schneider, F. H."
@@ -4825,6 +6884,7 @@
   },
   {
    "id": "bnf-cb40657133g",
+   "loai": "ban-do",
    "ten": "Carte administrative du dao de My-Duc",
    "tac_gia": [
     "Schneider, F. H."
@@ -4847,6 +6907,7 @@
   },
   {
    "id": "bnf-cb45247916w",
+   "loai": "ban-do",
    "ten": "Carte administrative du dao de Vinh-Yen",
    "tac_gia": [
     "Schneider, F. H."
@@ -4869,6 +6930,7 @@
   },
   {
    "id": "bnf-cb406339428",
+   "loai": "ban-do",
    "ten": "Carte de la province de Ninh-Binh",
    "tac_gia": [
     "Schneider, F. H."
@@ -4894,6 +6956,7 @@
   },
   {
    "id": "bnf-cb454398794",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Chaudoc ancien Hatien",
    "trach_nhiem": "publié sous la direction de M. Courteaud et Bertaux... ; gravé par J. Geisendörfer",
    "tac_gia": [
@@ -4916,6 +6979,7 @@
   },
   {
    "id": "bnf-cb48742408z",
+   "loai": "ban-do",
    "ten": "Hanoi",
    "trach_nhiem": "Rédigée par le Lieutenant Bouffez d'après les travaux des Officiers et les Cartes Marines ; Bureau Topographique des Troupes de l'Indo-Chine Fevrier 1891",
    "tac_gia": [
@@ -4940,6 +7004,7 @@
   },
   {
    "id": "bnf-cb40725415f",
+   "loai": "ban-do",
    "ten": "Plan de Hanoï et de ses Environs",
    "trach_nhiem": "Dressée sous la direction de Charles Halais Ancien Résident-Maire de Hanoï ; Dessiné par Raphaël Enguehard Géographe ; Gravé par A. Simon, 13 Rue du Val-de-Grâce, Paris",
    "tac_gia": [
@@ -4968,6 +7033,7 @@
   },
   {
    "id": "bnf-cb407656312",
+   "loai": "ban-do",
    "ten": "Plan de Hanoï et de ses Environs",
    "trach_nhiem": "Dressée sous la direction de Charles Halais Ancien Résident-Maire de Hanoï ; Dessiné par Raphaël Enguehard Géographe ; Gravé par A. Simon, 13 Rue du Val-de-Grâce, Paris",
    "tac_gia": [
@@ -4996,6 +7062,7 @@
   },
   {
    "id": "bnf-cb48742413j",
+   "loai": "ban-do",
    "ten": "Thai-Nguyen",
    "trach_nhiem": "Bureau Topographique des Troupes de l'Indo-Chine Août 1891",
    "tac_gia": [
@@ -5016,6 +7083,7 @@
   },
   {
    "id": "bnf-cb42610907w",
+   "loai": "ban-do",
    "ten": "Carte de l'Indo-Chine",
    "tac_gia": [
     "France, Armée"
@@ -5035,6 +7103,7 @@
   },
   {
    "id": "bnf-cb426110665",
+   "loai": "ban-do",
    "ten": "Cochinchine",
    "tac_gia": [
     "France, Armée"
@@ -5060,6 +7129,7 @@
   },
   {
    "id": "bnf-cb40768808t",
+   "loai": "ban-do",
    "ten": "Environs de Hung-Hoa",
    "tac_gia": [
     "Pailly"
@@ -5082,6 +7152,7 @@
   },
   {
    "id": "bnf-cb40736261h",
+   "loai": "ban-do",
    "ten": "Environs de Yen-Bay, levé à vue",
    "nam": 1893,
    "nam_ghi": "[1893]",
@@ -5101,6 +7172,7 @@
   },
   {
    "id": "bnf-cb40768168r",
+   "loai": "ban-do",
    "ten": "Les grottes de Pung, plan et profil schématiques",
    "tac_gia": [
     "Mirande, Rem"
@@ -5120,6 +7192,7 @@
   },
   {
    "id": "bnf-cb40763014b",
+   "loai": "ban-do",
    "ten": "Les Grottes de Pung. Notes pour contribuer à l'étude de la géographie du Tonkin (région des Ba-Bé)...",
    "trach_nhiem": "par le Dr Rem Mirande,...",
    "tac_gia": [
@@ -5139,6 +7212,7 @@
   },
   {
    "id": "bnf-cb40728667z",
+   "loai": "ban-do",
    "ten": "Carte des étapes du Tonkin",
    "tac_gia": [
     "France, Armée"
@@ -5164,6 +7238,7 @@
   },
   {
    "id": "bnf-cb407450717",
+   "loai": "ban-do",
    "ten": "Croquis de la région ouest de Cam-Lô et Aï-Lao, province de Quang-Tri (Annam), novembre, 1892, restituée par le traité du 1er octobre 1893",
    "nam": 1894,
    "nam_ghi": "1894",
@@ -5180,6 +7255,7 @@
   },
   {
    "id": "bnf-cb40628011h",
+   "loai": "ban-do",
    "ten": "Essai de carte géologique du Haut Fleuve Rouge par Beauverie, ing. civil des mines à Yen-Bay",
    "tac_gia": [
     "Beauverie, Édouard"
@@ -5203,6 +7279,7 @@
   },
   {
    "id": "bnf-cb450256907",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "tac_gia": [
     "France, Armée"
@@ -5228,6 +7305,7 @@
   },
   {
    "id": "bnf-cb407285650",
+   "loai": "ban-do",
    "ten": "Tonkin",
    "tac_gia": [
     "France, Armée"
@@ -5253,6 +7331,7 @@
   },
   {
    "id": "bnf-cb406280078",
+   "loai": "ban-do",
    "ten": "[Ébauche d'une carte du cours du Fleuve Rouge entre Man-Hao et Laokay]",
    "trach_nhiem": "[Cl. Madrolle]",
    "tac_gia": [
@@ -5277,6 +7356,7 @@
   },
   {
    "id": "bnf-cb42611082d",
+   "loai": "ban-do",
    "ten": "Annam",
    "tac_gia": [
     "France, Armée"
@@ -5302,6 +7382,7 @@
   },
   {
    "id": "bnf-cb426110723",
+   "loai": "ban-do",
    "ten": "Carte de l'Indo-Chine",
    "tac_gia": [
     "France, Armée"
@@ -5321,6 +7402,7 @@
   },
   {
    "id": "bnf-cb42611074s",
+   "loai": "ban-do",
    "ten": "Cochinchine",
    "tac_gia": [
     "France, Armée"
@@ -5346,6 +7428,7 @@
   },
   {
    "id": "bnf-cb407608918",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Rach Gia",
    "trach_nhiem": "publié sous la direction de M. Bertaux, géomètre en chef... 1895",
    "tac_gia": [
@@ -5373,6 +7456,7 @@
   },
   {
    "id": "bnf-cb407175061",
+   "loai": "ban-do",
    "ten": "Plan des environs de Saïgon",
    "trach_nhiem": "dressé par le service du cadastre ; mis à jour par le lieutenant Joly,...",
    "tac_gia": [
@@ -5399,6 +7483,7 @@
   },
   {
    "id": "bnf-cb454430530",
+   "loai": "ban-do",
    "ten": "[Cartes provisoires de l'Indo-Chine]",
    "ten_phu": "Bac-Ninh et Hai-Duong",
    "tac_gia": [
@@ -5426,6 +7511,7 @@
   },
   {
    "id": "bnf-cb451247359",
+   "loai": "ban-do",
    "ten": "[Itinéraires du cours du Yang-Tzé-Kiang, du fleuve Bleu au fleuve Rouge et de Séoul à Gensan]",
    "trach_nhiem": "par Marcel Monnier",
    "tac_gia": [
@@ -5453,6 +7539,7 @@
   },
   {
    "id": "bnf-cb40727472r",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Bac-Lieu... 1896",
    "tac_gia": [
     "E. Dufrénoy"
@@ -5475,6 +7562,7 @@
   },
   {
    "id": "bnf-cb40692823q",
+   "loai": "ban-do",
    "ten": "Plan d'Hanoï (Tonkin)",
    "nam": 1896,
    "nam_ghi": "[1896]",
@@ -5492,6 +7580,7 @@
   },
   {
    "id": "bnf-cb38793915s",
+   "loai": "ban-do",
    "ten": "[Cartes]. Mission J.-M. Bel au Laos et en Annam, 1897 (1/200 000, imprimée)",
    "tac_gia": [
     "Bel, Jean-Marc"
@@ -5516,6 +7605,7 @@
   },
   {
    "id": "bnf-cb40734597v",
+   "loai": "hai-do",
    "ten": "Cochinchine française. Arrondissement d'Hatien. Plan topographique de l'ile de Phu-Quoc. .. 1897",
    "tac_gia": [
     "Barrère, Henry",
@@ -5530,10 +7620,6 @@
     "GE C-2660",
     "GE SH 19 PF 1 QUATER DIV 21 P 91/1"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b530297960",
-    "https://gallica.bnf.fr/ark:/12148/btv1b53167072j"
-   ],
    "ngay_ban_ghi": "20020213",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40734597v"
@@ -5541,6 +7627,7 @@
   },
   {
    "id": "bnf-cb406727293",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1898]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1898,
@@ -5562,6 +7649,7 @@
   },
   {
    "id": "bnf-cb40731545w",
+   "loai": "ban-do",
    "ten": "Atlas des cartes marines du Haut-Mékong",
    "trach_nhiem": "d'après les travaux de la Mission Hydrographique composée de M. M. Simon G. E. Lieutenant de Vaisseau, Chef de la Mission Commandant le \"La Grandière\" Le Vay Enseigne de Vaisseau, Second Commandant le \"Massie\" Pi, Henri Enseigne de Vaisseau Commandant le \"Ham Luong\" Avril 1893 à Janvier 1896 ; Dessiné au Service Géographique du Ministère des Colonies par Victor Tourdias, Stagiaire adjoint du Génie",
    "tac_gia": [
@@ -5591,6 +7679,7 @@
   },
   {
    "id": "bnf-cb48510159k",
+   "loai": "ban-do",
    "ten": "Atlas des cartes marines du Haut-Mékong",
    "trach_nhiem": "d'après les travaux de la Mission Hydrographique composée de M. M. Mazeran C.H. Lieutenant de Vaisseau, Chef de la Mission Commandant le “La Grandière” Leblévec G.V. Enseigne de Vaisseau, Second Commandant le “Massie” Août 1895 à Avril 1898 ; Dessiné au Service Géographique du Ministère des Colonies par Michel et Jourdan, Dessinateurs",
    "tac_gia": [
@@ -5613,6 +7702,7 @@
   },
   {
    "id": "bnf-cb40768874m",
+   "loai": "hai-do",
    "ten": "Carte de l'île Ké-Bao",
    "trach_nhiem": "levée et dessinée par Mr le lieutenant de Bosredon, ... du 1er octobre au 30 novembre 1897",
    "tac_gia": [
@@ -5628,9 +7718,6 @@
     "GE CC-564",
     "GE SH 19 PF 1 QUATER DIV 21 P 99 (1) D"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b531473455"
-   ],
    "ngay_ban_ghi": "20020213",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40768874m"
@@ -5638,6 +7725,7 @@
   },
   {
    "id": "bnf-cb48510175t",
+   "loai": "ban-do",
    "ten": "Carte de la navigabilité commerciale à vapeur du Mékong",
    "trach_nhiem": "Dressée par M. Mazeran Lieutenant de Vaisseau",
    "tac_gia": [
@@ -5664,6 +7752,7 @@
   },
   {
    "id": "bnf-cb40769058d",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan topographique de l'arrondissement de Tayninh...",
    "tac_gia": [
     "E. Dufrénoy"
@@ -5686,6 +7775,7 @@
   },
   {
    "id": "bnf-cb40768507n",
+   "loai": "ban-do",
    "ten": "Environs de Doson. 1/10.000. Levé, exécuté en décembre 1897 et janvier 1898",
    "trach_nhiem": "par M. le capitaine Friquegnon",
    "tac_gia": [
@@ -5712,6 +7802,7 @@
   },
   {
    "id": "bnf-cb40729262c",
+   "loai": "hai-do",
    "ten": "Environs de Ké-Bao. Environs de Port Wallul",
    "tac_gia": [
     "France, Armée"
@@ -5725,9 +7816,6 @@
     "GE C-4264",
     "GE SH 19 PF 1 QUATER DIV 21 P 99 D"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b53063317s"
-   ],
    "ngay_ban_ghi": "20020213",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb40729262c"
@@ -5735,6 +7823,7 @@
   },
   {
    "id": "bnf-cb40732763m",
+   "loai": "ban-do",
    "ten": "Environs de Tuyen-Quang",
    "tac_gia": [
     "France, Armée"
@@ -5757,6 +7846,7 @@
   },
   {
    "id": "bnf-cb407278349",
+   "loai": "hai-do",
    "ten": "Hongay - Port Courbet",
    "trach_nhiem": "levé, exécuté en décembre 1897 et janvier 1898 par M. le capitaine Friquegnon",
    "tac_gia": [
@@ -5770,9 +7860,6 @@
    "ky_hieu": [
     "GE C-4262 (1-2)"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b530637948"
-   ],
    "ngay_ban_ghi": "20020213",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb407278349"
@@ -5780,6 +7867,7 @@
   },
   {
    "id": "bnf-cb40758934f",
+   "loai": "ban-do",
    "ten": "Itinéraires au Tonkin et dans le nord de l'Annam",
    "trach_nhiem": "[signés :] C.lle Paris ; [avec visa du Docteur Ernest Hamy, pour le Bulletin de géographie]",
    "tac_gia": [
@@ -5806,6 +7894,7 @@
   },
   {
    "id": "bnf-cb406468856",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haïphong. 1 : 10 000 Levé et exécuté",
    "trach_nhiem": "par M. le Capitaine Friquegnon en Mars 1898",
    "tac_gia": [
@@ -5834,6 +7923,7 @@
   },
   {
    "id": "bnf-cb45443024d",
+   "loai": "ban-do",
    "ten": "[Environs de Haï-Phong]",
    "nam": 1899,
    "ti_le": "1:50 000",
@@ -5856,6 +7946,7 @@
   },
   {
    "id": "bnf-cb45449472t",
+   "loai": "ban-do",
    "ten": "[Itinéraire de Lao-Kay à Yunnam Fou]",
    "nam": 1899,
    "ti_le": "1:100 000",
@@ -5876,6 +7967,7 @@
   },
   {
    "id": "bnf-cb40758935s",
+   "loai": "ban-do",
    "ten": "Itinéraires au Tonkin, et dans le nord de l'Annam",
    "trach_nhiem": "Ch. Emonts, del.t ; d'après C.lle Paris",
    "tac_gia": [
@@ -5904,6 +7996,7 @@
   },
   {
    "id": "bnf-cb40714733r",
+   "loai": "ban-do",
    "ten": "Itinéraires dans le Quáng-Binh, au sud de Dong-Hoi. 1/200.000",
    "trach_nhiem": "par Clle Paris",
    "tac_gia": [
@@ -5927,6 +8020,7 @@
   },
   {
    "id": "bnf-cb40714732d",
+   "loai": "ban-do",
    "ten": "Itinéraires dans le Quáng-Binh, au sud de Dong-Hoi. 1/200.000 ; (signés :) Clle Paris",
    "nam": 1899,
    "nam_ghi": "[1899]",
@@ -5945,6 +8039,7 @@
   },
   {
    "id": "bnf-cb40714738g",
+   "loai": "ban-do",
    "ten": "Itinéraires dans le Quáng-Tri",
    "trach_nhiem": "Clle Paris",
    "tac_gia": [
@@ -5963,6 +8058,7 @@
   },
   {
    "id": "bnf-cb40714739t",
+   "loai": "ban-do",
    "ten": "Itinéraires dans le Quàng-Tri. 1/200.000",
    "trach_nhiem": "par Clle Paris",
    "tac_gia": [
@@ -5986,6 +8082,7 @@
   },
   {
    "id": "bnf-cb40737049b",
+   "loai": "ban-do",
    "ten": "Le Fleuve Rouge entre Yen-Bay et Lac-Kay divisé en 5 sections 1/100 000...",
    "trach_nhiem": "d'après les travaux de M. Perre ; M. Larbitray, del",
    "tac_gia": [
@@ -6014,6 +8111,7 @@
   },
   {
    "id": "bnf-cb40768120r",
+   "loai": "ban-do",
    "ten": "Ruines de Ha-Trung",
    "ten_phu": "Plan au 1/2 000e",
    "trach_nhiem": "C.lle Paris",
@@ -6039,6 +8137,7 @@
   },
   {
    "id": "bnf-cb40768119j",
+   "loai": "ban-do",
    "ten": "Ruines de Ha-Trung. 1/1 000",
    "trach_nhiem": "(Signées :) C.lle Paris",
    "tac_gia": [
@@ -6058,6 +8157,7 @@
   },
   {
    "id": "bnf-cb40655991c",
+   "loai": "ban-do",
    "ten": "Carte ethnique du Quang-Binh [Province de Dong-Hoï. 1 : 100 000 environ]",
    "nam": 1900,
    "nam_ghi": "[ca 1900]",
@@ -6072,6 +8172,7 @@
   },
   {
    "id": "bnf-cb40664553p",
+   "loai": "ban-do",
    "ten": "Carte ethnographique du 3° Territoire Militaire [Province de Ha-Giang, Tonkin]",
    "nam": 1900,
    "nam_ghi": "[ca 1900]",
@@ -6087,6 +8188,7 @@
   },
   {
    "id": "bnf-cb40761161n",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Service du cadastre et de la topographique. Saïgon-Cholon et leurs environs. 1897",
    "trach_nhiem": "(Signé A. Bonnefoy.)",
    "tac_gia": [
@@ -6109,6 +8211,7 @@
   },
   {
    "id": "bnf-cb40628006x",
+   "loai": "ban-do",
    "ten": "Cours du Fleuve Rouge, du Long-Pô à Ba-Xat",
    "trach_nhiem": "[Par le] Sous-Lieutenant Combet, du 1er Tirailleur Tonkinois",
    "tac_gia": [
@@ -6133,6 +8236,7 @@
   },
   {
    "id": "bnf-cb40625990d",
+   "loai": "ban-do",
    "ten": "Environs de Hanoï",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -6158,6 +8262,7 @@
   },
   {
    "id": "bnf-cb40717507c",
+   "loai": "ban-do",
    "ten": "Environs de Saïgon",
    "nam": 1900,
    "ti_le": "1:20 000",
@@ -6179,6 +8284,7 @@
   },
   {
    "id": "bnf-cb407608213",
+   "loai": "hai-do",
    "ten": "Ile de Poulo Condore",
    "nam": 1900,
    "ti_le": "1:25 000",
@@ -6190,9 +8296,6 @@
    "dia_danh": [
     "Côn Đảo"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b530637429"
-   ],
    "ngay_ban_ghi": "20020213",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb407608213"
@@ -6200,6 +8303,7 @@
   },
   {
    "id": "bnf-cb40636472j",
+   "loai": "ban-do",
    "ten": "Itinéraire de Laskay à Mong Tzé par la vallée du Sin Chienn Ho",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -6225,6 +8329,7 @@
   },
   {
    "id": "bnf-cb407611593",
+   "loai": "ban-do",
    "ten": "Plan cadastral de la ville de Saïgon",
    "ten_phu": "Cochinchine française",
    "trach_nhiem": "publié sous la direction de M. Bertaux, géomètre en chef, ... 1898 ; Réduit et dessiné par A. Chauvet, ...",
@@ -6254,6 +8359,7 @@
   },
   {
    "id": "bnf-cb40641174d",
+   "loai": "ban-do",
    "ten": "Province de Bac-Giang",
    "trach_nhiem": "Dessiné par Pham vān Thānh, ...",
    "tac_gia": [
@@ -6277,6 +8383,7 @@
   },
   {
    "id": "bnf-cb40729951n",
+   "loai": "ban-do",
    "ten": "Environs de Lang-Son",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -6302,6 +8409,7 @@
   },
   {
    "id": "bnf-cb407299520",
+   "loai": "ban-do",
    "ten": "Environs de Lang-Son",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -6327,6 +8435,7 @@
   },
   {
    "id": "bnf-cb454431418",
+   "loai": "hai-do",
    "ten": "Plan de la baie de Tourane",
    "trach_nhiem": "[par les travaux publics]",
    "nam": 1901,
@@ -6338,16 +8447,38 @@
    "dia_danh": [
     "Đà Nẵng"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b53167086r"
-   ],
    "ngay_ban_ghi": "20180208",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb454431418"
    ]
   },
   {
+   "id": "bnf-cb406726274",
+   "loai": "hai-do",
+   "ten": "Carte des deltas du Tonkin et du Thanh-Hoa",
+   "tac_gia": [
+    "Indochine française, Service géographique"
+   ],
+   "nam": 1902,
+   "nam_ghi": "1902-1953",
+   "ti_le": "1:25 000",
+   "xuat_ban": "[Hanoï] : Service géographique de l'Indochine",
+   "vat_ly": "cartes en ... flles",
+   "ky_hieu": [
+    "GE CC-551"
+   ],
+   "dia_danh": [
+    "Đông Dương",
+    "Bắc Kỳ"
+   ],
+   "ngay_ban_ghi": "20020208",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406726274"
+   ]
+  },
+  {
    "id": "bnf-cb40625972g",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "trach_nhiem": "levé sur le terrain et dessiné par le Sergent Lécureur",
    "tac_gia": [
@@ -6375,6 +8506,7 @@
   },
   {
    "id": "bnf-cb40663884j",
+   "loai": "ban-do",
    "ten": "Carte des manoeuvres exécutées en 1904 sous la direction du Général de Division Coronnat, ...",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -6400,6 +8532,7 @@
   },
   {
    "id": "bnf-cb45123653q",
+   "loai": "hai-do",
    "ten": "Port-Dayot",
    "ten_phu": "dressée par ordre de Mr Beau, gouverneur général de l'Indo-Chine",
    "trach_nhiem": "d'après les travaux du lieutenant de vaisseau Jacquemart, chef de mission",
@@ -6418,9 +8551,6 @@
    "dia_danh": [
     "Đông Dương"
    ],
-   "ban_so_hoa": [
-    "https://gallica.bnf.fr/ark:/12148/btv1b53146723m"
-   ],
    "ngay_ban_ghi": "20160922",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb45123653q"
@@ -6428,6 +8558,7 @@
   },
   {
    "id": "bnf-cb40628008m",
+   "loai": "ban-do",
    "ten": "[Carte du cours du Fleuve Rouge entre Nam-Ping et Yen-Bay. 1 : 400 000 ]",
    "nam": 1905,
    "nam_ghi": "[ca 1905]",
@@ -6448,6 +8579,7 @@
   },
   {
    "id": "bnf-cb40672724c",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1905]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1905,
@@ -6469,6 +8601,7 @@
   },
   {
    "id": "bnf-cb406559932",
+   "loai": "ban-do",
    "ten": "Carte sommaire au 1 : 100 000 de la province de Quañg-Tri (Annam) jointe au rapport n° 77 en date du 7 octobre 1905, concernant une étude ethnologique de la province. Le Résident. Valentin",
    "tac_gia": [
     "Valentin"
@@ -6490,6 +8623,7 @@
   },
   {
    "id": "bnf-cb406641438",
+   "loai": "ban-do",
    "ten": "Le Mékong en 1905",
    "nam": 1905,
    "nam_ghi": "1905",
@@ -6512,6 +8646,7 @@
   },
   {
    "id": "bnf-cb40657839g",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Saïgon (Cochinchine). 1 : 14 000 Drawn and Engraved for the Directory & Chronicle",
    "tac_gia": [
     "Bartholomew"
@@ -6533,6 +8668,7 @@
   },
   {
    "id": "bnf-cb40655992q",
+   "loai": "ban-do",
    "ten": "Province de Quang-Nam. 1 : 200 000 [Carte ethnographique]",
    "nam": 1905,
    "nam_ghi": "[ca 1905]",
@@ -6547,6 +8683,7 @@
   },
   {
    "id": "bnf-cb46946300z",
+   "loai": "ban-do",
    "ten": "Carte minière de l'Indochine (Feuille Nord).",
    "trach_nhiem": "Gouvernement général de l'Indochine. Service des mines",
    "tac_gia": [
@@ -6572,6 +8709,7 @@
   },
   {
    "id": "bnf-cb40717500z",
+   "loai": "ban-do",
    "ten": "Plan der Stadt Saigon",
    "nam": 1906,
    "nam_ghi": "[1906]",
@@ -6589,6 +8727,7 @@
   },
   {
    "id": "bnf-cb40692654f",
+   "loai": "ban-do",
    "ten": "Environs de Haï-Phong",
    "nam": 1907,
    "nam_ghi": "août 1907",
@@ -6611,6 +8750,7 @@
   },
   {
    "id": "bnf-cb40692655s",
+   "loai": "ban-do",
    "ten": "Environs de Haï-Phong",
    "nam": 1907,
    "nam_ghi": "août 1907",
@@ -6633,6 +8773,7 @@
   },
   {
    "id": "bnf-cb407627606",
+   "loai": "ban-do",
    "ten": "That-Khé",
    "nam": 1907,
    "nam_ghi": "[1907]",
@@ -6646,6 +8787,7 @@
   },
   {
    "id": "bnf-cb45447109r",
+   "loai": "ban-do",
    "ten": "[Phantiet]",
    "nam": 1908,
    "ti_le": "[Echelles diverses]",
@@ -6668,6 +8810,7 @@
   },
   {
    "id": "bnf-cb407345986",
+   "loai": "ban-do",
    "ten": "Région du Pia Ouac",
    "ten_phu": "concessions minières",
    "trach_nhiem": "Levé du Service des mines",
@@ -6692,6 +8835,7 @@
   },
   {
    "id": "bnf-cb406384334",
+   "loai": "ban-do",
    "ten": "Carte de la province de Cantho",
    "nam": 1910,
    "nam_ghi": "[ca 1910]",
@@ -6709,7 +8853,25 @@
    ]
   },
   {
+   "id": "bnf-cb407654576",
+   "loai": "hai-do",
+   "ten": "Chine (mers de), marées",
+   "nam": 1910,
+   "nam_ghi": "[1910]",
+   "ky_hieu": [
+    "GE FF-78 (918)"
+   ],
+   "dia_danh": [
+    "Đà Nẵng"
+   ],
+   "ngay_ban_ghi": "20020213",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb407654576"
+   ]
+  },
+  {
    "id": "bnf-cb406928331",
+   "loai": "ban-do",
    "ten": "Environs de Hanoï",
    "nam": 1910,
    "nam_ghi": "janvier 1910",
@@ -6732,6 +8894,7 @@
   },
   {
    "id": "bnf-cb406926564",
+   "loai": "ban-do",
    "ten": "Plan de Haïphong",
    "nam": 1910,
    "nam_ghi": "1910",
@@ -6754,6 +8917,7 @@
   },
   {
    "id": "bnf-cb40763520n",
+   "loai": "ban-do",
    "ten": "Saïgon (Rivière)",
    "nam": 1910,
    "nam_ghi": "[1910]",
@@ -6770,6 +8934,7 @@
   },
   {
    "id": "bnf-cb405695035",
+   "loai": "ban-do",
    "ten": "Voies d'eau de la Cochinchine",
    "ten_phu": "atlas",
    "trach_nhiem": "A. Pouyanne",
@@ -6793,6 +8958,7 @@
   },
   {
    "id": "bnf-cb407611620",
+   "loai": "ban-do",
    "ten": "Environs de Saïgon. 1/50.000",
    "trach_nhiem": "Dressée et dessinée sous la direction du capitaine du génie Genez ; par le sergent Pernel, ,...",
    "tac_gia": [
@@ -6820,6 +8986,7 @@
   },
   {
    "id": "bnf-cb406928242",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "nam": 1911,
    "nam_ghi": "mars 1911",
@@ -6842,6 +9009,7 @@
   },
   {
    "id": "bnf-cb40723859p",
+   "loai": "ban-do",
    "ten": "Carte du projet d'irrigation du Song-Cau...",
    "nam": 1912,
    "nam_ghi": "1912",
@@ -6857,6 +9025,7 @@
   },
   {
    "id": "bnf-cb406259745",
+   "loai": "ban-do",
    "ten": "Ha-noï",
    "tac_gia": [
     "Madrolle, Claudius"
@@ -6877,6 +9046,7 @@
   },
   {
    "id": "bnf-cb40657843q",
+   "loai": "ban-do",
    "ten": "Saïgon-Cholon et environs. Dressée sur les ordres de Mr. Gourbeil, gouverneur",
    "trach_nhiem": "d'après les travaux des Géomètres du Service sous la direction de M. Le Bret, ...",
    "tac_gia": [
@@ -6904,6 +9074,7 @@
   },
   {
    "id": "bnf-cb40698698h",
+   "loai": "ban-do",
    "ten": "\"Exemples de formation de dos d'âne\" [dans le delta du Mékong]",
    "nam": 1914,
    "nam_ghi": "1914",
@@ -6923,6 +9094,7 @@
   },
   {
    "id": "bnf-cb406591558",
+   "loai": "ban-do",
    "ten": "Carte des routes du Tonkin et du Nord-Annam accessibles aux automobiles",
    "nam": 1914,
    "nam_ghi": "1914",
@@ -6946,6 +9118,7 @@
   },
   {
    "id": "bnf-cb40672719s",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1915]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1915,
@@ -6967,6 +9140,7 @@
   },
   {
    "id": "bnf-cb40734851c",
+   "loai": "ban-do",
    "ten": "Carte des environs de Mong-Tse",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -6989,6 +9163,7 @@
   },
   {
    "id": "bnf-cb40646886j",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haïphong d'après le plan levé en 1915",
    "trach_nhiem": "par Mr. Fouqueray, géomètre de la ville de Haïphong",
    "tac_gia": [
@@ -7016,6 +9191,7 @@
   },
   {
    "id": "bnf-cb407299509",
+   "loai": "ban-do",
    "ten": "Plan du centre urbain de Lang-Son et des environs, dressé par le Service du Cadastre en 1917, suivant les indications de M. l'Administrateur résident de France à Lang-Son",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -7041,6 +9217,7 @@
   },
   {
    "id": "bnf-cb40765312z",
+   "loai": "ban-do",
    "ten": "Croquis tectonique des feuilles de That-Khé et de Pro-Binh-Gia (Tonkin)",
    "trach_nhiem": "d'après G. Zeil, 1907...",
    "tac_gia": [
@@ -7065,6 +9242,7 @@
   },
   {
    "id": "bnf-cb454470173",
+   "loai": "ban-do",
    "ten": "Gouvernement de Cochinchine. Service du cadastre. Plan topographique de la province de Soctrang",
    "nam": 1920,
    "nam_ghi": "1920",
@@ -7083,6 +9261,7 @@
   },
   {
    "id": "bnf-cb408784381",
+   "loai": "ban-do",
    "ten": "Province de Bac-Ninh",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7102,6 +9281,7 @@
   },
   {
    "id": "bnf-cb40878446n",
+   "loai": "ban-do",
    "ten": "Province de Bag-Giang",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7118,6 +9298,7 @@
   },
   {
    "id": "bnf-cb408784428",
+   "loai": "ban-do",
    "ten": "Province de Ha-Dong",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7137,6 +9318,7 @@
   },
   {
    "id": "bnf-cb408784459",
+   "loai": "ban-do",
    "ten": "Province de Ha-Nam",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7153,6 +9335,7 @@
   },
   {
    "id": "bnf-cb40878444z",
+   "loai": "ban-do",
    "ten": "Province de Haidijong",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7172,6 +9355,7 @@
   },
   {
    "id": "bnf-cb40878434n",
+   "loai": "ban-do",
    "ten": "Province de Hung-Yen",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7188,6 +9372,7 @@
   },
   {
    "id": "bnf-cb408784350",
+   "loai": "ban-do",
    "ten": "Province de Kien-An",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7207,6 +9392,7 @@
   },
   {
    "id": "bnf-cb40878441x",
+   "loai": "ban-do",
    "ten": "Province de Nam-Dinh",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7226,6 +9412,7 @@
   },
   {
    "id": "bnf-cb40878432z",
+   "loai": "ban-do",
    "ten": "Province de Nghe-An",
    "ten_phu": "Annam",
    "nam": 1920,
@@ -7242,6 +9429,7 @@
   },
   {
    "id": "bnf-cb40878440k",
+   "loai": "ban-do",
    "ten": "Province de Ninh-Binh",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7261,6 +9449,7 @@
   },
   {
    "id": "bnf-cb40878448b",
+   "loai": "ban-do",
    "ten": "Province de Phu-Tho",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7277,6 +9466,7 @@
   },
   {
    "id": "bnf-cb40878436b",
+   "loai": "ban-do",
    "ten": "Province de Phuc-Yên",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7293,6 +9483,7 @@
   },
   {
    "id": "bnf-cb40878439c",
+   "loai": "ban-do",
    "ten": "Province de Son-Tay",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7309,6 +9500,7 @@
   },
   {
    "id": "bnf-cb40878443m",
+   "loai": "ban-do",
    "ten": "Province de Thai-Binh",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7325,6 +9517,7 @@
   },
   {
    "id": "bnf-cb408784339",
+   "loai": "ban-do",
    "ten": "Province de Thanh-Hoa",
    "ten_phu": "Annam",
    "nam": 1920,
@@ -7341,6 +9534,7 @@
   },
   {
    "id": "bnf-cb408784470",
+   "loai": "ban-do",
    "ten": "Province de Tuyên-Quang",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7357,6 +9551,7 @@
   },
   {
    "id": "bnf-cb40878437p",
+   "loai": "ban-do",
    "ten": "Province de Vinh-Yen",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7373,6 +9568,7 @@
   },
   {
    "id": "bnf-cb40878449p",
+   "loai": "ban-do",
    "ten": "Province deLang-Son",
    "ten_phu": "Tonkin",
    "nam": 1920,
@@ -7392,6 +9588,7 @@
   },
   {
    "id": "bnf-cb40878431m",
+   "loai": "ban-do",
    "ten": "Tonkin et Nord Annam",
    "ten_phu": "cartes rizicoles des provinces",
    "nam": 1920,
@@ -7409,6 +9606,7 @@
   },
   {
    "id": "bnf-cb40657842c",
+   "loai": "ban-do",
    "ten": "Cochinchine française. Plan de la ville de Saïgon",
    "nam": 1921,
    "nam_ghi": "18 mars 1921",
@@ -7427,6 +9625,7 @@
   },
   {
    "id": "bnf-cb45443395r",
+   "loai": "ban-do",
    "ten": "[Ville de Haïphong]",
    "nam": 1922,
    "nam_ghi": "1922-1925",
@@ -7451,6 +9650,7 @@
   },
   {
    "id": "bnf-cb40717511m",
+   "loai": "ban-do",
    "ten": "Carte routière des environs de Saïgon",
    "nam": 1922,
    "nam_ghi": "1922",
@@ -7473,6 +9673,7 @@
   },
   {
    "id": "bnf-cb40570872v",
+   "loai": "ban-do",
    "ten": "Indochine",
    "ten_phu": "Carte de la mission Pavie",
    "trach_nhiem": "A. Pavie, Capitaines Cupet, Friquegnon, De Malglaive et SEAUVE ; Chef d'escadron Tixier et Colonel Friquegnon",
@@ -7504,6 +9705,7 @@
   },
   {
    "id": "bnf-cb40692825d",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "nam": 1922,
    "nam_ghi": "1922",
@@ -7527,6 +9729,7 @@
   },
   {
    "id": "bnf-cb40728835w",
+   "loai": "ban-do",
    "ten": "Carte schématique des communications de l'Indochine septentrionale",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -7551,6 +9754,7 @@
   },
   {
    "id": "bnf-cb407175019",
+   "loai": "ban-do",
    "ten": "Plan de Saïgon-Cholon",
    "nam": 1923,
    "nam_ghi": "décembre 1923",
@@ -7573,6 +9777,7 @@
   },
   {
    "id": "bnf-cb40672728r",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1924]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1924,
@@ -7591,6 +9796,7 @@
   },
   {
    "id": "bnf-cb40625975h",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï à l'échelle de 1 : 10 000 , conforme au plan d'ensemble d'alignement approuvé le 9 avril 1890",
    "trach_nhiem": "dressé par le personnel de la Voirie Municipale sous la direction de M. V. Leclanger, .. .",
    "tac_gia": [
@@ -7617,6 +9823,7 @@
   },
   {
    "id": "bnf-cb40676873t",
+   "loai": "ban-do",
    "ten": "[Carte économique de l'Annam]",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -7639,6 +9846,7 @@
   },
   {
    "id": "bnf-cb407197469",
+   "loai": "ban-do",
    "ten": "Carte des Charbonnages d'Along et de Dong-Dang (Tonkin)",
    "nam": 1925,
    "nam_ghi": "[1925]",
@@ -7658,6 +9866,7 @@
   },
   {
    "id": "bnf-cb40732475s",
+   "loai": "ban-do",
    "ten": "Carte économique de l'Annam. Province de Binh Dinh, dressée par les Services Agricoles suivant les instructions de M. Pasquier,...",
    "trach_nhiem": "par Mr Gilbert,...",
    "tac_gia": [
@@ -7681,6 +9890,7 @@
   },
   {
    "id": "bnf-cb407147343",
+   "loai": "ban-do",
    "ten": "Carte économique de l'Annam. Province de Quang-Binh",
    "trach_nhiem": "dressée par les Services Agricoles suivant les instructions de M. Pasquier,... par Gilbert,...",
    "tac_gia": [
@@ -7704,6 +9914,7 @@
   },
   {
    "id": "bnf-cb40768420k",
+   "loai": "ban-do",
    "ten": "Environs de Chapa",
    "tac_gia": [
     "Lavallée, Théophile"
@@ -7726,6 +9937,7 @@
   },
   {
    "id": "bnf-cb40717508q",
+   "loai": "ban-do",
    "ten": "Environs de Saïgon",
    "nam": 1925,
    "nam_ghi": "février 1925",
@@ -7748,6 +9960,7 @@
   },
   {
    "id": "bnf-cb40692657g",
+   "loai": "ban-do",
    "ten": "Hai-Phòng. 1/5.000...",
    "trach_nhiem": "Dressé le 1er novembre 1924, par R. Monot,.. .",
    "tac_gia": [
@@ -7774,6 +9987,7 @@
   },
   {
    "id": "bnf-cb454472169",
+   "loai": "ban-do",
    "ten": "Long-Xuyên",
    "ten_phu": "carte provisoire",
    "trach_nhiem": "d'après les levés du Service du Cadastre de Cochinchine",
@@ -7796,6 +10010,7 @@
   },
   {
    "id": "bnf-cb40725314t",
+   "loai": "ban-do",
    "ten": "Plan de Haiduong",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -7821,6 +10036,7 @@
   },
   {
    "id": "bnf-cb406468887",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haïphong dressé... en février 1925",
    "trach_nhiem": "par R. Monot, ...",
    "tac_gia": [
@@ -7843,6 +10059,7 @@
   },
   {
    "id": "bnf-cb40646887w",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haïphong, dressé sur l'ordre de M. Krautheimer, Résident supérieur, en février 1925",
    "trach_nhiem": "par R. Monot, géomètre...",
    "tac_gia": [
@@ -7869,6 +10086,7 @@
   },
   {
    "id": "bnf-cb40692658t",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haiphong, dressé... en février 1925",
    "trach_nhiem": "par R. Monot,...",
    "tac_gia": [
@@ -7895,6 +10113,7 @@
   },
   {
    "id": "bnf-cb40692826r",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "nam": 1925,
    "nam_ghi": "novembre 1925",
@@ -7917,6 +10136,7 @@
   },
   {
    "id": "bnf-cb406442732",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hué",
    "nam": 1925,
    "nam_ghi": "[ca 1925]",
@@ -7935,6 +10155,7 @@
   },
   {
    "id": "bnf-cb40657840p",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Saïgon",
    "trach_nhiem": "Gouvernement de Cochinchine, Service du Cadastre",
    "tac_gia": [
@@ -7958,6 +10179,7 @@
   },
   {
    "id": "bnf-cb40768616w",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Vinh-Ben Thuy",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -7980,6 +10202,7 @@
   },
   {
    "id": "bnf-cb40644274d",
+   "loai": "ban-do",
    "ten": "Ville de Hué",
    "nam": 1925,
    "nam_ghi": "mai 1925.",
@@ -7999,6 +10222,7 @@
   },
   {
    "id": "bnf-cb40714736s",
+   "loai": "ban-do",
    "ten": "Carte économique de l'Annam. Province de Quang-Nam",
    "trach_nhiem": "dressée par les Services Agricoles suivant les instructions de M. Pasquier,... par Gilbert,...",
    "tac_gia": [
@@ -8022,6 +10246,7 @@
   },
   {
    "id": "bnf-cb407147374",
+   "loai": "ban-do",
    "ten": "Carte économique de l'Annam. Province de Quang-Ngai",
    "trach_nhiem": "dressée par les Services Agricoles suivant les instructions de M. Pasquier,... par Gilbert,...",
    "tac_gia": [
@@ -8045,6 +10270,7 @@
   },
   {
    "id": "bnf-cb40768419c",
+   "loai": "ban-do",
    "ten": "Environs de Chapa",
    "tac_gia": [
     "Lavallée, Théophile"
@@ -8067,6 +10293,7 @@
   },
   {
    "id": "bnf-cb40692834c",
+   "loai": "ban-do",
    "ten": "Environs de Hanoï",
    "nam": 1926,
    "nam_ghi": "novembre 1926",
@@ -8089,6 +10316,7 @@
   },
   {
    "id": "bnf-cb40692835q",
+   "loai": "ban-do",
    "ten": "Environs de Hanoï. Dressé, héliogravé et publié par le Service géographique de l'Indochine, d'après la carte au 25 000e",
    "nam": 1926,
    "nam_ghi": "Novembre 1926",
@@ -8111,6 +10339,7 @@
   },
   {
    "id": "bnf-cb40646889k",
+   "loai": "ban-do",
    "ten": "Plan de Haïphong en 1926. Plan établi",
    "trach_nhiem": "d'après le plan dressé en 1925 par M. Monot, ...",
    "tac_gia": [
@@ -8136,6 +10365,7 @@
   },
   {
    "id": "bnf-cb407023000",
+   "loai": "ban-do",
    "ten": "Cochinchine, Sud-Annam et partie du Cambodge. Carte économique",
    "trach_nhiem": "dressée par la Direction des Affaires Economiques",
    "tac_gia": [
@@ -8163,6 +10393,7 @@
   },
   {
    "id": "bnf-cb406578411",
+   "loai": "ban-do",
    "ten": "Plan de Saïgon publié par le Bureau officiel du Tourisme en Cochinchine",
    "tac_gia": [
     "Cochinchine, Bureau du tourisme"
@@ -8185,6 +10416,7 @@
   },
   {
    "id": "bnf-cb40726292k",
+   "loai": "ban-do",
    "ten": "Tonkin et Nord-Annam",
    "trach_nhiem": "dressée par la Direction des Affaires Economiques",
    "tac_gia": [
@@ -8212,6 +10444,7 @@
   },
   {
    "id": "bnf-cb40576434n",
+   "loai": "ban-do",
    "ten": "Détail des rizières du Tonkin et du Nord Annam",
    "trach_nhiem": "dressée par MMrs. Y. Henry et M. de Visme ; Héliogravé et imprimé par le Service géographique de l'Indochine",
    "tac_gia": [
@@ -8241,6 +10474,7 @@
   },
   {
    "id": "bnf-cb406727262",
+   "loai": "ban-do",
    "ten": "[Ville d'Haiphong 1929]",
    "trach_nhiem": "Ingénieur-géomètre principal au cadastre",
    "nam": 1929,
@@ -8259,6 +10493,7 @@
   },
   {
    "id": "bnf-cb406926595",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haiphong, dressé... en février 1925",
    "trach_nhiem": "par R. Monot,...",
    "tac_gia": [
@@ -8285,6 +10520,7 @@
   },
   {
    "id": "bnf-cb406928273",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï...",
    "nam": 1929,
    "nam_ghi": "novembre 1929",
@@ -8307,6 +10543,7 @@
   },
   {
    "id": "bnf-cb40672745b",
+   "loai": "ban-do",
    "ten": "Ville de Saigon",
    "nam": 1929,
    "ti_le": "1:5 000",
@@ -8324,6 +10561,7 @@
   },
   {
    "id": "bnf-cb407654398",
+   "loai": "ban-do",
    "ten": "Champ de tir de Tong",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -8349,6 +10587,7 @@
   },
   {
    "id": "bnf-cb40721683h",
+   "loai": "ban-do",
    "ten": "Exposition coloniale internationale. Paris 1931. Indochine française. Section des sciences. Service météorologique. Atlas",
    "trach_nhiem": "publié sous la direction de E. Bruzon... ; dessiné, héliogravé et imprimé par le Service géographique de l'Indochine",
    "tac_gia": [
@@ -8377,6 +10616,7 @@
   },
   {
    "id": "bnf-cb40742501q",
+   "loai": "ban-do",
    "ten": "Gouvernement de Cochinchine. Service du cadastre. Plan topographique de la province de Giadinh",
    "tac_gia": [
     "Cochinchine, Service du cadastre et de la topographie"
@@ -8402,6 +10642,7 @@
   },
   {
    "id": "bnf-cb407647809",
+   "loai": "ban-do",
    "ten": "Gouvernement de Cochinchine. Service du cadastre. Plan topographique de la province de Soctrang",
    "nam": 1930,
    "nam_ghi": "1930",
@@ -8421,6 +10662,7 @@
   },
   {
    "id": "bnf-cb406935087",
+   "loai": "ban-do",
    "ten": "Hué et ses environs",
    "nam": 1930,
    "nam_ghi": "1930",
@@ -8443,6 +10685,7 @@
   },
   {
    "id": "bnf-cb40625988v",
+   "loai": "ban-do",
    "ten": "Ville de Hanoï [1 : 9 000 environ]",
    "tac_gia": [
     "Bureau du tourisme en Indochine"
@@ -8464,6 +10707,7 @@
   },
   {
    "id": "bnf-cb40765440g",
+   "loai": "ban-do",
    "ten": "Champ de tir de Tong",
    "nam": 1931,
    "nam_ghi": "Octobre 1931",
@@ -8486,6 +10730,7 @@
   },
   {
    "id": "bnf-cb40729953b",
+   "loai": "ban-do",
    "ten": "Environs de Lang-Son",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -8511,6 +10756,7 @@
   },
   {
    "id": "bnf-cb46944983n",
+   "loai": "ban-do",
    "ten": "Le relief du Delta [du Tonkin]",
    "trach_nhiem": "Pierre Gourou",
    "tac_gia": [
@@ -8534,6 +10780,7 @@
   },
   {
    "id": "bnf-cb406661683",
+   "loai": "ban-do",
    "ten": "Aménagement des voies ferrées aux abords de Saïgon. Plan d'ensemble des gares projetées",
    "tac_gia": [
     "Cochinchine, Service des travaux publics"
@@ -8559,6 +10806,7 @@
   },
   {
    "id": "bnf-cb406456157",
+   "loai": "ban-do",
    "ten": "Hué et ses environs",
    "tac_gia": [
     "Imprimerie Dac-Lap",
@@ -8585,6 +10833,7 @@
   },
   {
    "id": "bnf-cb40703740k",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Nam Dinh et projet d'aménagement",
    "trach_nhiem": "Dressé par le Service du cadastre en 1924 ; Héliogravé et imprimé par le Service géographique de l'Indochine",
    "nam": 1933,
@@ -8608,6 +10857,7 @@
   },
   {
    "id": "bnf-cb40738554j",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Nhatrang",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -8629,6 +10879,7 @@
   },
   {
    "id": "bnf-cb40725322f",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haïphong dressé par ordre de M. A. Bouchet, administrateur-maire, en janvier 1934, d'après les levés exécutés de 1900 à 1933,...",
    "trach_nhiem": "sous la direction de M. Rény...",
    "tac_gia": [
@@ -8655,6 +10906,7 @@
   },
   {
    "id": "bnf-cb40624273n",
+   "loai": "ban-do",
    "ten": "[Plan d'Hanoï. 1 : 16 000 environ]",
    "nam": 1935,
    "nam_ghi": "[ca 1935]",
@@ -8672,6 +10924,7 @@
   },
   {
    "id": "bnf-cb406928362",
+   "loai": "ban-do",
    "ten": "Hanoï. Echelle 1/50 000e. Dressé, héliogravé et publié par le Service géographique de l'Indochine, d'après la carte au 25 000e. Le colonel Grossard, chef de service",
    "tac_gia": [
     "Grossard"
@@ -8697,6 +10950,7 @@
   },
   {
    "id": "bnf-cb40625278m",
+   "loai": "ban-do",
    "ten": "1 : 20 000 [Limites de 1886 à 1936]",
    "trach_nhiem": "Ville de Hanoï",
    "tac_gia": [
@@ -8719,6 +10973,7 @@
   },
   {
    "id": "bnf-cb407175092",
+   "loai": "ban-do",
    "ten": "Environs de Saïgon. D'après la carte au 1/25 000e.",
    "nam": 1936,
    "nam_ghi": "Août 1936",
@@ -8741,6 +10996,7 @@
   },
   {
    "id": "bnf-cb40639981m",
+   "loai": "ban-do",
    "ten": "Hanoï. 1873",
    "tac_gia": [
     "Imprimerie photo-lithographique du Cadastre du Tonkin"
@@ -8763,6 +11019,7 @@
   },
   {
    "id": "bnf-cb40692828f",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "nam": 1936,
    "nam_ghi": "juillet 1936",
@@ -8784,6 +11041,7 @@
   },
   {
    "id": "bnf-cb40692829s",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "nam": 1936,
    "nam_ghi": "Septembre 1936",
@@ -8806,6 +11064,7 @@
   },
   {
    "id": "bnf-cb40639982z",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï en 1885",
    "tac_gia": [
     "Babonneau, L.",
@@ -8832,6 +11091,7 @@
   },
   {
    "id": "bnf-cb40625973t",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï en 1902",
    "tac_gia": [
     "Babonneau, L.",
@@ -8855,6 +11115,7 @@
   },
   {
    "id": "bnf-cb40735515x",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Vinh-Benthuy",
    "nam": 1936,
    "nam_ghi": "Juillet 1936",
@@ -8874,6 +11135,7 @@
   },
   {
    "id": "bnf-cb40625979w",
+   "loai": "ban-do",
    "ten": "Projet d'extension et d'aménagement",
    "trach_nhiem": "Ville de Hanoï",
    "tac_gia": [
@@ -8900,6 +11162,7 @@
   },
   {
    "id": "bnf-cb40702966k",
+   "loai": "ban-do",
    "ten": "Hanoï, 1873",
    "trach_nhiem": "Plan dessiné par Pham-Dinh-Bach...",
    "tac_gia": [
@@ -8927,6 +11190,7 @@
   },
   {
    "id": "bnf-cb40702967x",
+   "loai": "ban-do",
    "ten": "Hanoï, 20 août 1883. Amplification d'un levé",
    "trach_nhiem": "expédié, exécuté par le sous-lieutenant Launay...",
    "tac_gia": [
@@ -8951,6 +11215,7 @@
   },
   {
    "id": "bnf-cb40702885k",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haïphong, dressé... en janvier 1934, d'après les levés exécutés de 1906 à 1933",
    "trach_nhiem": "par le Service du Cadastre et de la Topographie du Tonkin",
    "tac_gia": [
@@ -8975,6 +11240,7 @@
   },
   {
    "id": "bnf-cb40692651d",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Haïphong, dressé... en janvier 1934, d'après les levés exécutés de 1906 à 1933 par le Service du cadastre...",
    "trach_nhiem": "sous la direction de M. Rény...",
    "tac_gia": [
@@ -9001,6 +11267,7 @@
   },
   {
    "id": "bnf-cb40734443n",
+   "loai": "ban-do",
    "ten": "Mission du Kontum (1935-36). Edition provisoire",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -9020,6 +11287,7 @@
   },
   {
    "id": "bnf-cb40693991q",
+   "loai": "ban-do",
    "ten": "Infrastructure aérienne de l'Indo-Chine",
    "trach_nhiem": "dressé et publié par le Service géographique de l'Indo-Chine",
    "tac_gia": [
@@ -9047,6 +11315,7 @@
   },
   {
    "id": "bnf-cb40682376q",
+   "loai": "ban-do",
    "ten": "Plan de Saïgon-Cholon",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -9069,6 +11338,7 @@
   },
   {
    "id": "bnf-cb40717502n",
+   "loai": "ban-do",
    "ten": "Plan de Saïgon-Cholon",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -9091,6 +11361,7 @@
   },
   {
    "id": "bnf-cb406280047",
+   "loai": "ban-do",
    "ten": "Plan hydrographique du fleuve Rouge devant Hanoï entre Phu-Gia et Thanh-Tri. 1 : 25 000 Année 1939",
    "nam": 1939,
    "nam_ghi": "1939",
@@ -9108,6 +11379,7 @@
   },
   {
    "id": "bnf-cb40726268q",
+   "loai": "ban-do",
    "ten": "Champ de tir de Tong",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -9130,6 +11402,7 @@
   },
   {
    "id": "bnf-cb406928300",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "tac_gia": [
     "Taupin, G."
@@ -9153,6 +11426,7 @@
   },
   {
    "id": "bnf-cb40625993f",
+   "loai": "ban-do",
    "ten": "Vicariat de Hanoï",
    "tac_gia": [
     "Imprimerie G. Taupin & Co"
@@ -9175,6 +11449,7 @@
   },
   {
    "id": "bnf-cb406650019",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï et du Huyen de Hoan-Long. 1 : 4 000",
    "trach_nhiem": "Dressé en 1941 par le Service du cadastre du Tonkin",
    "tac_gia": [
@@ -9197,6 +11472,7 @@
   },
   {
    "id": "bnf-cb405730324",
+   "loai": "ban-do",
    "ten": "[Levé topographique de la région de Lao-Cai, Vietnam]",
    "trach_nhiem": "[Louis Cuisinier]",
    "tac_gia": [
@@ -9220,6 +11496,7 @@
   },
   {
    "id": "bnf-cb406823772",
+   "loai": "ban-do",
    "ten": "Plan de Cholon",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -9245,6 +11522,7 @@
   },
   {
    "id": "bnf-cb40692831b",
+   "loai": "ban-do",
    "ten": "Plan de la ville de Hanoï",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -9270,6 +11548,7 @@
   },
   {
    "id": "bnf-cb407175030",
+   "loai": "ban-do",
    "ten": "Plan de Saïgon",
    "tac_gia": [
     "Indochine française, Service géographique"
@@ -9295,6 +11574,7 @@
   },
   {
    "id": "bnf-cb457368041",
+   "loai": "ban-do",
    "ten": "Indochina roads",
    "trach_nhiem": "OSS",
    "tac_gia": [
@@ -9317,6 +11597,588 @@
    "ngay_ban_ghi": "20190527",
    "nguon": [
     "https://catalogue.bnf.fr/ark:/12148/cb457368041"
+   ]
+  },
+  {
+   "id": "bnf-cb40705971w",
+   "loai": "ban-do",
+   "ten": "Environs de Lang-Son",
+   "tac_gia": [
+    "Indochine française, Service géographique"
+   ],
+   "nam": 1946,
+   "nam_ghi": "1946",
+   "ti_le": "1:20 000",
+   "xuat_ban": "[Dalat] : Service géographique de l'Indochine",
+   "vat_ly": "4 flles ; 54 x 63 cm",
+   "ky_hieu": [
+    "GE C-18314"
+   ],
+   "dia_danh": [
+    "Lạng Sơn"
+   ],
+   "ban_so_hoa": [
+    "https://gallica.bnf.fr/ark:/12148/btv1b531970857"
+   ],
+   "ngay_ban_ghi": "20020213",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40705971w"
+   ]
+  },
+  {
+   "id": "bnf-cb40732538v",
+   "loai": "ban-do",
+   "ten": "Cam Rahn",
+   "tac_gia": [
+    "Indochine française, Service géographique"
+   ],
+   "nam": 1947,
+   "nam_ghi": "1947",
+   "ti_le": "1:20 000",
+   "xuat_ban": "[Dalat] : [Service géographique de l'Indochine]",
+   "vat_ly": "4 flles ; de formats divers",
+   "ky_hieu": [
+    "GE CC-3970"
+   ],
+   "ngay_ban_ghi": "20020213",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40732538v"
+   ]
+  },
+  {
+   "id": "bnf-cb407175108",
+   "loai": "ban-do",
+   "ten": "Environs de Saïgon",
+   "ten_phu": "d'après la carte au 1:25 000",
+   "trach_nhiem": "dressé, héliogravé et publié par le Service géographique de l'Indochine",
+   "tac_gia": [
+    "Indochine française, Service géographique"
+   ],
+   "nam": 1947,
+   "nam_ghi": "1947",
+   "ti_le": "1 : 50.000",
+   "xuat_ban": "[Dalat] : Service géographique de l'Indochine",
+   "vat_ly": "2 flles ; 39 x 76 cm",
+   "ky_hieu": [
+    "GE C-18018"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ban_so_hoa": [
+    "https://gallica.bnf.fr/ark:/12148/btv1b531954244"
+   ],
+   "ngay_ban_ghi": "20020213",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb407175108"
+   ]
+  },
+  {
+   "id": "bnf-cb40717504b",
+   "loai": "ban-do",
+   "ten": "Plan de Saigon-Cholon",
+   "tac_gia": [
+    "Indochine française, Service géographique"
+   ],
+   "nam": 1947,
+   "nam_ghi": "1947",
+   "ti_le": "1:10 000",
+   "xuat_ban": "[Dalat] : Service géographique de l'Indochine",
+   "vat_ly": "1 carte en 2 flles ; 61 x 84 cm",
+   "ky_hieu": [
+    "GE C-18296"
+   ],
+   "dia_danh": [
+    "Sài Gòn – Chợ Lớn (TP. Hồ Chí Minh)"
+   ],
+   "ban_so_hoa": [
+    "https://gallica.bnf.fr/ark:/12148/btv1b531970679"
+   ],
+   "ngay_ban_ghi": "20020213",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40717504b"
+   ]
+  },
+  {
+   "id": "bnf-cb40628005k",
+   "loai": "ban-do",
+   "ten": "Hydraulique fluviale. Régularisation des berges du Fleuve Rouge au droit d'Hanoï",
+   "tac_gia": [
+    "Indochine française, Service géographique"
+   ],
+   "nam": 1948,
+   "nam_ghi": "1948-1949",
+   "ti_le": "1:25 000",
+   "xuat_ban": "Hanoï : Service géographique de l'Indochine",
+   "vat_ly": "2 flles assemblées avec surcharges ms. en bleu et rouge ; 112 x 72 cm",
+   "ky_hieu": [
+    "GE B-12475"
+   ],
+   "dia_danh": [
+    "Sông Hồng"
+   ],
+   "ban_so_hoa": [
+    "https://gallica.bnf.fr/ark:/12148/btv1b53212192r"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40628005k"
+   ]
+  },
+  {
+   "id": "bnf-cb40625984g",
+   "loai": "ban-do",
+   "ten": "[Réception du Maréchal de Lattre de Tassigny à Hanoï à son retour des Etats Unis]",
+   "nam": 1950,
+   "nam_ghi": "1950-1952 ; 30 x 62 cm",
+   "ti_le": "1:4 000",
+   "xuat_ban": "tracés en coul.",
+   "ky_hieu": [
+    "GE D-26383"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625984g"
+   ]
+  },
+  {
+   "id": "bnf-cb406243539",
+   "loai": "ban-do",
+   "ten": "HANOI",
+   "nam": 1950,
+   "nam_ghi": "[ca 1950 ?]",
+   "ti_le": "1:4 000",
+   "vat_ly": "1 flle en coul. ; 1050 x 1410",
+   "ky_hieu": [
+    "GE A-1138"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ban_so_hoa": [
+    "https://gallica.bnf.fr/ark:/12148/btv1b55013288p"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406243539"
+   ]
+  },
+  {
+   "id": "bnf-cb40625981f",
+   "loai": "ban-do",
+   "ten": "Place de Hanoï. Citadelle. Plan général",
+   "tac_gia": [
+    "Chefferie du Génie"
+   ],
+   "nam": 1950,
+   "nam_ghi": "1-12-1950",
+   "ti_le": "1:2 000",
+   "xuat_ban": "Hanoï : Chefferie du génie, Bureau d'études",
+   "vat_ly": "1 flle ; 370 x 635",
+   "ky_hieu": [
+    "GE D-26114"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625981f"
+   ]
+  },
+  {
+   "id": "bnf-cb406280105",
+   "loai": "ban-do",
+   "ten": "Plan hydrographique entre Pont-Doumer et Vinh-Tuy",
+   "trach_nhiem": "Port d'Hanoï",
+   "nam": 1950,
+   "nam_ghi": "Nov. 1950",
+   "ti_le": "1:10 000",
+   "vat_ly": "1 flle en coul. ; 500 x 270",
+   "ky_hieu": [
+    "GE D-26115"
+   ],
+   "dia_danh": [
+    "Sông Hồng",
+    "Hà Nội"
+   ],
+   "ban_so_hoa": [
+    "https://gallica.bnf.fr/ark:/12148/btv1b530753113"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406280105"
+   ]
+  },
+  {
+   "id": "bnf-cb40624354n",
+   "loai": "ban-do",
+   "ten": "Thàn-Phô Hà-Nôi",
+   "nam": 1950,
+   "nam_ghi": "[ 1954 ?]",
+   "ti_le": "1:5 000",
+   "xuat_ban": "In tai phong Ãn-Loát So'Dia-Chinh Bac-Viêt",
+   "vat_ly": "1 flle en coul. ; 840 x 1110",
+   "ky_hieu": [
+    "GE AA-3299"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40624354n"
+   ]
+  },
+  {
+   "id": "bnf-cb40625982s",
+   "loai": "ban-do",
+   "ten": "Thàn-Phô'Hà-Nôi. Bán Dô thi-hinh-tuyên. (Plan des courbes de niveau)",
+   "nam": 1950,
+   "nam_ghi": "[ca 1950]",
+   "ti_le": "1:4 000",
+   "vat_ly": "1 flle ; 840 x 1120",
+   "ky_hieu": [
+    "GE AA-3298"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625982s"
+   ]
+  },
+  {
+   "id": "bnf-cb40648424c",
+   "loai": "ban-do",
+   "ten": "Viet-Nam",
+   "nam": 1950,
+   "nam_ghi": "1950",
+   "ti_le": "1:1 000 000",
+   "vat_ly": "1 flle ; 1700 x 840",
+   "ky_hieu": [
+    "GE AA-3234"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40648424c"
+   ]
+  },
+  {
+   "id": "bnf-cb40625985t",
+   "loai": "ban-do",
+   "ten": "Ville de Hanoï = THANH-PHÔ HA-NÔI",
+   "nam": 1950,
+   "ti_le": "1:1 000",
+   "vat_ly": "8 photographies ; 21 x 26 cm",
+   "ky_hieu": [
+    "GE F CARTE-9556"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625985t"
+   ]
+  },
+  {
+   "id": "bnf-cb40625976v",
+   "loai": "ban-do",
+   "ten": "Thành phö Hanoi trên 9 bàn dô chap lai. Hanoi en 9 coupures",
+   "tac_gia": [
+    "Papeterie imprimerie militaire administrative"
+   ],
+   "nam": 1951,
+   "nam_ghi": "1951",
+   "xuat_ban": "Hanoi : Papeterie Imprimerie Militaire Administrative",
+   "vat_ly": "cartes en 9 pl. avec index en 36 p. ; In-8°",
+   "ky_hieu": [
+    "GE F CARTE-6708"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625976v"
+   ]
+  },
+  {
+   "id": "bnf-cb40628009z",
+   "loai": "ban-do",
+   "ten": "Plan hydrographique du Fleuve Rouge devant Hanoï [de Phu-Gia à Pont Doumer]. 1 : 5 000 (Levé en mai 1952)",
+   "nam": 1952,
+   "nam_ghi": "Mai 1952",
+   "xuat_ban": "[Hanoï]",
+   "vat_ly": "1 flle col. ; 2100 x 920",
+   "ky_hieu": [
+    "GE B-12476"
+   ],
+   "dia_danh": [
+    "Sông Hồng"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40628009z"
+   ]
+  },
+  {
+   "id": "bnf-cb40639770d",
+   "loai": "ban-do",
+   "ten": "(Région de Binh-Dinh, Indochine)",
+   "trach_nhiem": "publié par le Service géographique de l'Indochine",
+   "tac_gia": [
+    "Indochine française, Service géographique",
+    "Service géographique national"
+   ],
+   "nam": 1953,
+   "nam_ghi": "1953",
+   "ti_le": "1:100 000",
+   "xuat_ban": "[Hanoï] : Service géographique national du Viet-Nam",
+   "vat_ly": "12 flles en coul. assemblées en 1 flle ; 153 x 153 montée en rouleau",
+   "ky_hieu": [
+    "GE A-1136"
+   ],
+   "dia_danh": [
+    "Đông Dương"
+   ],
+   "ngay_ban_ghi": "19961227",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40639770d"
+   ]
+  },
+  {
+   "id": "bnf-cb406259865",
+   "loai": "ban-do",
+   "ten": "(Photo du plan de terrain sis à Hanoï cédé",
+   "trach_nhiem": "par le Protectorat à MM. Schroeder & Daurelle)",
+   "tac_gia": [
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "ti_le": "1:2 000",
+   "xuat_ban": "Hanoï : Bibliothèque générale",
+   "vat_ly": "165 x 75",
+   "ky_hieu": [
+    "GE F CARTE-8859"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406259865"
+   ]
+  },
+  {
+   "id": "bnf-cb406259776",
+   "loai": "ban-do",
+   "ten": "[Photo de la carte de Hanoi avec nomenclature en caractères (traductions Quoc-ngu et française)]",
+   "tac_gia": [
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "ti_le": "[Echelle non déterminée]",
+   "xuat_ban": "Hanoi : Bibliothèque générale, 13 janv",
+   "vat_ly": "1 plan ; 21 x 14, 5 cm",
+   "ky_hieu": [
+    "GE F CARTE-9443"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406259776"
+   ]
+  },
+  {
+   "id": "bnf-cb40625978j",
+   "loai": "ban-do",
+   "ten": "[Photo de la carte de Hanoi avec nomenclature en caractères (traductions Quoc-Ngu et française)]",
+   "tac_gia": [
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "ti_le": "[Echelle non déterminée]",
+   "xuat_ban": "Hanoï : Bibliothèque générale, 13 janv",
+   "vat_ly": "1 plan ; 21, 5 x 16, 5 cm",
+   "ky_hieu": [
+    "GE F CARTE-9444"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625978j"
+   ]
+  },
+  {
+   "id": "bnf-cb406399792",
+   "loai": "ban-do",
+   "ten": "[Plan d'Hanoï] extrait de la carte au 1 : 20 000",
+   "tac_gia": [
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "xuat_ban": "Hanoï : Bibliothèque générale",
+   "vat_ly": "150 x 110",
+   "ky_hieu": [
+    "GE F CARTE-9389"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406399792"
+   ]
+  },
+  {
+   "id": "bnf-cb406259803",
+   "loai": "ban-do",
+   "ten": "[Plan de la citadelle de Hanoï sous le règne de Tu-Duc, 1864, réalisé en 1913]",
+   "tac_gia": [
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954 ; 180 x 240",
+   "xuat_ban": "Hanoï : Bibliothèque générale",
+   "ky_hieu": [
+    "GE F CARTE-9387"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406259803"
+   ]
+  },
+  {
+   "id": "bnf-cb406259896",
+   "loai": "ban-do",
+   "ten": "Carte des environs de Hanoï. 1 : 25 000 Hanoï, le 1er septembre 1888",
+   "tac_gia": [
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "xuat_ban": "Hanoï : Bibliothèque générale",
+   "vat_ly": "flle impr. avec surcharges ms ; 285 x 365 d'1",
+   "ky_hieu": [
+    "GE D-26142"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406259896"
+   ]
+  },
+  {
+   "id": "bnf-cb40625991r",
+   "loai": "ban-do",
+   "ten": "Hanoï. Ville, citadelle, environs",
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "ti_le": "1500 mètres [=0, 028 m. ; 1:53 000 ca]",
+   "xuat_ban": "Hanoï",
+   "vat_ly": "flle ms ; 140 x 115 d'une",
+   "ky_hieu": [
+    "GE F CARTE-8839"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625991r"
+   ]
+  },
+  {
+   "id": "bnf-cb40625987h",
+   "loai": "ban-do",
+   "ten": "Photo du plan de terrain sis à Hanoi (rue des Teinturiers)",
+   "trach_nhiem": "cédé par M. Querelle au Protectorat",
+   "tac_gia": [
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "23 juillet 1954",
+   "ti_le": "[Echelle non déterminée]",
+   "xuat_ban": "Hanoï : Bibliothèque générale",
+   "vat_ly": "1 plan ; 16 x 18 cm",
+   "ky_hieu": [
+    "GE F CARTE-9442"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ban_so_hoa": [
+    "https://gallica.bnf.fr/ark:/12148/btv1b52526416n"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625987h"
+   ]
+  },
+  {
+   "id": "bnf-cb40625279z",
+   "loai": "ban-do",
+   "ten": "Plan de Hanoï",
+   "trach_nhiem": "Dressé à la Résidence supérieure. Bureau, section des travaux publics. 1 : 20 000 Mars 1889",
+   "tac_gia": [
+    "Section des travaux publics de la Résidence Supérieure"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "xuat_ban": "Hanoï",
+   "vat_ly": "200 x 270",
+   "ky_hieu": [
+    "GE F CARTE-8840"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb40625279z"
+   ]
+  },
+  {
+   "id": "bnf-cb406252805",
+   "loai": "ban-do",
+   "ten": "Plan de la ville de Hanoï dressé...",
+   "trach_nhiem": "par l'Architecte chef de service... Henri Vildieu. 1 : 5 000 Hanoï, le 29 novembre 1899",
+   "tac_gia": [
+    "Vildieu, Henri",
+    "Bibliothèque générale"
+   ],
+   "nam": 1954,
+   "nam_ghi": "1954",
+   "xuat_ban": "Hanoï : Bibliothèque générale",
+   "vat_ly": "1 photographie ; 185 x 165 d'l flle ms",
+   "ky_hieu": [
+    "GE F CARTE-8841"
+   ],
+   "dia_danh": [
+    "Hà Nội"
+   ],
+   "ngay_ban_ghi": "19970416",
+   "nguon": [
+    "https://catalogue.bnf.fr/ark:/12148/cb406252805"
    ]
   }
  ]

@@ -1,8 +1,8 @@
 {
   "tong": {
-    "so_file": 405,
-    "so_muc": 7873,
-    "so_byte": 15089135,
+    "so_file": 407,
+    "so_muc": 8133,
+    "so_byte": 15344461,
     "ngay_sinh": "2026-12-24"
   },
   "files": [
@@ -8614,13 +8614,13 @@
       "file": "geo/don-vi-hanh-chinh-xua.json",
       "mien": "geo",
       "so_muc": 0,
-      "byte": 91820,
+      "byte": 94218,
       "kieu_boc_ngoai": "FeatureCollection",
       "truong_nguon_cap_muc": null,
       "truong_nguon_cap_file": "sources",
       "phu_nguon_cap_muc_pct": 0,
       "truong_pho_bien": [],
-      "sha256": "365f2f7630eae21e434688e384397add92ed1944fc4448de4d6736f28bec5b30",
+      "sha256": "fdcadb4a060c6c549cc322b2e6f431f954ab6eae6a07dac0001dd38475bb206f",
       "mo_ta": "ĐƠN VỊ HÀNH CHÍNH QUA CÁC THỜI KỲ — quận · châu · phủ · lộ · trấn · thừa tuyên · tỉnh."
     },
     {
@@ -9231,7 +9231,7 @@
       "file": "media/ban-do-co.json",
       "mien": "media",
       "so_muc": 22,
-      "byte": 75619,
+      "byte": 78518,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9253,7 +9253,7 @@
         "anh",
         "anh_nguon"
       ],
-      "sha256": "1dabf04d446479480b854da911b8f9d18e0e9b47847c8ea30a0eaff345f41f7a",
+      "sha256": "16210aca1133ac5042e0e785441478ff0929a7b897e3506291a6bd09be256b68",
       "mo_ta": "Bản đồ cổ về lãnh thổ Việt Nam qua các thời kỳ."
     },
     {
@@ -9298,6 +9298,35 @@
       "mo_ta": "Manifest ảnh — mỗi asset BẮT BUỘC có url https + nguon[] + giay_phep hợp lệ (cổng license media, plan §9)."
     },
     {
+      "file": "media/kho-ban-do-xua.json",
+      "mien": "media",
+      "so_muc": 77,
+      "byte": 103563,
+      "kieu_boc_ngoai": "items[]",
+      "truong_nguon_cap_muc": "nguon",
+      "truong_nguon_cap_file": "sources",
+      "phu_nguon_cap_muc_pct": 100,
+      "truong_pho_bien": [
+        "id",
+        "ten",
+        "nam",
+        "nam_hien_thi",
+        "tac_gia",
+        "noi_luu_giu",
+        "pham_vi",
+        "anh",
+        "anh_rong",
+        "trang_commons",
+        "anh_giay_phep",
+        "anh_nguon",
+        "nguon",
+        "khung_hinh",
+        "ngay_xem_khung"
+      ],
+      "sha256": "85efbc1d2522caafc74a88a28b326f51fc41fa86e9e6f5858e3174078e6ff522",
+      "mo_ta": "Kho ảnh gồm bản quét các bản đồ lập đến hết năm 1954 vẽ một phần Việt Nam: đô thị, tỉnh, Bắc Kỳ, Trung Kỳ, Nam Kỳ."
+    },
+    {
       "file": "media/nhac-yeu-nuoc.json",
       "mien": "media",
       "so_muc": 17,
@@ -9321,14 +9350,15 @@
     {
       "file": "media/thu-muc-ban-do-bnf.json",
       "mien": "media",
-      "so_muc": 409,
-      "byte": 234245,
+      "so_muc": 525,
+      "byte": 308805,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
       "phu_nguon_cap_muc_pct": 100,
       "truong_pho_bien": [
         "id",
+        "loai",
         "ten",
         "nam",
         "ngay_ban_ghi",
@@ -9336,14 +9366,13 @@
         "ky_hieu",
         "vat_ly",
         "ti_le",
-        "nam_ghi",
         "dia_danh",
+        "nam_ghi",
         "tac_gia",
-        "xuat_ban",
-        "ban_so_hoa"
+        "xuat_ban"
       ],
-      "sha256": "d013d6d80d6dd1d1d366ba8fffe9b77005245c7e97950ba8da861401fb09a474",
-      "mo_ta": "Thư mục tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1945 đang lưu ở Thư viện Quốc gia Pháp (BnF)."
+      "sha256": "fac8b6b0da399016c0055850eb8bcdd8c710d0dbc2624a70586f16b85f45c34a",
+      "mo_ta": "Thư mục tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1954 đang lưu ở Thư viện Quốc gia Pháp (BnF)."
     },
     {
       "file": "overlays/anh-hung-can-hien-dai.json",
@@ -9375,7 +9404,7 @@
       "file": "overlays/ban-do-co.json",
       "mien": "overlays",
       "so_muc": 15,
-      "byte": 28486,
+      "byte": 33149,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": null,
       "truong_nguon_cap_file": "sources",
@@ -9392,7 +9421,7 @@
         "ban_do_ghi",
         "do_tin_cay_toa_do"
       ],
-      "sha256": "e9b0ab0af3b9c2e6a2decf3ec5a6c5de8accee44c0aaa8ff5531878967d87534",
+      "sha256": "d44b37de64f96a6e8575e597ad35b0daad8e3d46badd248bb06a675a80e1c832",
       "mo_ta": "SINH TỰ ĐỘNG từ media/ban-do-co.json bởi scripts/build_ban_do_co_overlay.mjs — ĐỪNG SỬA TAY, sửa bản gốc rồi chạy lại."
     },
     {
@@ -9759,7 +9788,7 @@
       "file": "overlays/di-tich-qgdb.json",
       "mien": "overlays",
       "so_muc": 153,
-      "byte": 315119,
+      "byte": 317783,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "nguon_chinh",
@@ -9780,7 +9809,7 @@
         "trang_thai",
         "nguon"
       ],
-      "sha256": "702dc6c70df8f23c3fbe4c5f994cb259c93b8663213164f0f13b9d0a1bce4509",
+      "sha256": "62d3bde53ca0305050f90e141963ffa9397da57e69841a0bf6eba34fb9b25ac9",
       "mo_ta": "Dữ liệu miền «overlays» — tệp di-tich-qgdb."
     },
     {
@@ -11270,7 +11299,7 @@
       "file": "timeline/moc-lich-su.json",
       "mien": "timeline",
       "so_muc": 201,
-      "byte": 149170,
+      "byte": 173639,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -11288,14 +11317,14 @@
         "lon",
         "lat"
       ],
-      "sha256": "15efe6c8ef8cc6285a4dc0a1e476a002e86e5dd07222ab8876d2c1d789e31632",
+      "sha256": "c12e60f105b38ce6d65820f1ae6e719fa4ca831330c7bdddfcc18806aa655aaf",
       "mo_ta": "Mốc lịch sử đính lên thanh thời gian: kéo thanh trượt thì mốc của thời kỳ đó hiện ra dưới dạng note nhỏ phía trên thanh (src/moc-lich-su.ts)."
     },
     {
       "file": "timeline/nien-hieu.json",
       "mien": "timeline",
       "so_muc": 146,
-      "byte": 37926,
+      "byte": 38273,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": null,
       "truong_nguon_cap_file": "nguon",
@@ -11307,8 +11336,30 @@
         "tu_nam",
         "den_nam"
       ],
-      "sha256": "b0510cbeaa2f1eeaaa911142510fe5697f24a8419097e1381642c1133478500e",
+      "sha256": "a6659c301c50ec21429c716d8a3b517626673003040c5a16ad51ec14c296edfa",
       "mo_ta": "Dữ liệu miền «timeline» — tệp nien-hieu."
+    },
+    {
+      "file": "timeline/the-gioi-cung-thoi.json",
+      "mien": "timeline",
+      "so_muc": 67,
+      "byte": 39763,
+      "kieu_boc_ngoai": "items[]",
+      "truong_nguon_cap_muc": "nguon",
+      "truong_nguon_cap_file": null,
+      "phu_nguon_cap_muc_pct": 100,
+      "truong_pho_bien": [
+        "id",
+        "nam",
+        "nam_hien_thi",
+        "khu_vuc",
+        "ten",
+        "mo_ta",
+        "nguon",
+        "trang_thai"
+      ],
+      "sha256": "f93d1843c4571f83206d3d8f69c574daca1ef252722a6cb46107e41de29303b8",
+      "mo_ta": "Các mốc lịch sử thế giới được chọn để đối chiếu với mốc lịch sử Việt Nam cùng thời; đây là danh sách chọn lọc, không phải niên biểu đầy đủ."
     }
   ]
 }
