@@ -937,3 +937,89 @@
   background: #0000001f;
   background: color-mix(in srgb, currentColor 18%, transparent);
 }
+
+/* ═══ Thư mục bản đồ ở Thư viện Quốc gia Pháp (thu-muc-ban-do.ts) ═════════ */
+
+.lib-tm-loc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s-2);
+  margin: var(--s-2) 0;
+}
+
+.lib-tm-o {
+  display: grid;
+  gap: 0.2rem;
+  font-size: var(--co-sm);
+  color: var(--chu-mem);
+}
+
+.lib-tm-o input,
+.lib-tm-o select {
+  min-height: var(--lib-cham);
+  min-width: 14rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--lib-vien);
+  border-radius: var(--bo-nho);
+  background: var(--mat);
+  color: var(--chu);
+  font-family: var(--font);
+  font-size: var(--co-sm);
+}
+
+.lib-tm-chon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--lib-cham);
+  font-size: var(--co-sm);
+  color: var(--chu);
+}
+
+.lib-tm-hang {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--vien);
+}
+
+.lib-tm-chinh {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.lib-tm-chinh p { margin: 0; overflow-wrap: anywhere; }
+.lib-tm-ten { font-weight: var(--dam-vua); color: var(--chu); }
+
+.lib-tm-lks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: 0.2rem;
+}
+
+.lib-tm-lk {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--lib-cham);
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--lib-vien);
+  border-radius: var(--bo-nho);
+  background: var(--mat);
+  color: var(--chu);
+  font-size: var(--co-sm);
+  font-weight: var(--dam-vua);
+  text-decoration: none;
+}
+
+.lib-tm-lk:hover { background: var(--lop-brand-nhe); }
+
+.lib-tm-lk-chinh,
+.lib-tm-lk-chinh:hover {
+  background: var(--lib-tab-chon-nen);
+  border-color: var(--lib-tab-chon-nen);
+  color: var(--chu-tren-dac);
+}

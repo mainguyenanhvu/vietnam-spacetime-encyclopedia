@@ -402,6 +402,19 @@ const TRANG_THAI = [
         return !!p && !p.hidden && getComputedStyle(p).display !== "none"; })()`);
     },
   })),
+  {
+    // Tab thư mục bản đồ có ô lọc và nút liên kết riêng, lại chỉ hiện sau một
+    // cú bấm: trạng thái «panel library» không bao giờ đo tới nó.
+    ten: "thư mục bản đồ",
+    lam: async (cdp) => {
+      await cdp.evaluate(`document.getElementById("library-btn")?.click()`);
+      await sleep(2500);
+      await cdp.evaluate(`document.querySelector('#library-content [data-chu-de="thu-muc-ban-do-bnf"]')?.click()`);
+      await sleep(3000);
+      return cdp.evaluate(`document.querySelectorAll("#tm-ds > li.lib-tm-hang").length > 100 &&
+        !!document.querySelector("#tm-ds a.lib-tm-lk-chinh")`);
+    },
+  },
   // Năm panel trong menu «Khám phá» — nút nằm trong <details> đóng, nhưng
   // .click() bằng JS vẫn chạy như người bấm.
   ...["battle", "journey", "olympia", "quocgia", "namtien"].map((id) => ({

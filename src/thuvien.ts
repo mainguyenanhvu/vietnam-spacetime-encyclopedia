@@ -24,6 +24,7 @@ import { showOnly } from "./panels";
 // Trình đọc toàn văn — lớp phủ riêng, KHÔNG phải panel. Xem đầu doc-sach.ts
 // giải thích vì sao nó không đi qua sổ đăng ký panel.
 import { moTrinhDoc, dangDaiSach, type SachDoc } from "./doc-sach";
+import { CHU_DE_THU_MUC, TEN_TAB_THU_MUC, thuMucKhungHtml, noiThuMuc } from "./thu-muc-ban-do";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 1. Kiểu dữ liệu nguồn + parser (chuyển nguyên từ main.ts)
@@ -1507,6 +1508,8 @@ function danhSachHtml(): string {
            data-chu-de="${esc(k.id)}" aria-pressed="${k.id === chuDeDangXem}">${esc(k.ten)}
            <span class="lib-tab-so">${k.muc.length}</span></button>`,
     ),
+    `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_THU_MUC ? " lib-tab-chon" : ""}"
+       data-chu-de="${CHU_DE_THU_MUC}" aria-pressed="${chuDeDangXem === CHU_DE_THU_MUC}">${esc(TEN_TAB_THU_MUC)}</button>`,
     `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_CONG_CU ? " lib-tab-chon" : ""}"
        data-chu-de="${CHU_DE_CONG_CU}" aria-pressed="${chuDeDangXem === CHU_DE_CONG_CU}">Công cụ tra cứu</button>`,
   ].join("");
@@ -1520,12 +1523,14 @@ function danhSachHtml(): string {
   const than =
     chuDeDangXem === CHU_DE_CONG_CU
       ? `<div class="lib-cong-cu">${congCuHtml()}</div>`
-      : khoi
-        ? `<p class="lib-chu-de-mo-ta">${escVan(khoi.moTa)}</p>
-           <ol class="lib-ds">${sapXep(khoi.muc, boThat).map(hangHtml).join("")}</ol>`
-        : `<p class="lib-phu">Chưa có tác phẩm nào trong chủ đề này.</p>`;
+      : chuDeDangXem === CHU_DE_THU_MUC
+        ? `<div class="lib-cong-cu">${thuMucKhungHtml()}</div>`
+        : khoi
+          ? `<p class="lib-chu-de-mo-ta">${escVan(khoi.moTa)}</p>
+             <ol class="lib-ds">${sapXep(khoi.muc, boThat).map(hangHtml).join("")}</ol>`
+          : `<p class="lib-phu">Chưa có tác phẩm nào trong chủ đề này.</p>`;
 
-  const anSapXep = chuDeDangXem === CHU_DE_CONG_CU;
+  const anSapXep = chuDeDangXem === CHU_DE_CONG_CU || chuDeDangXem === CHU_DE_THU_MUC;
   return `
     <div class="lib-list">
       <header class="lib-head">
@@ -1877,6 +1882,7 @@ function veDanhSach(): void {
   mucDangDoc = null;
   goc.innerHTML = danhSachHtml();
   if (chuDeDangXem === CHU_DE_CONG_CU) noiCongCu(goc);
+  if (chuDeDangXem === CHU_DE_THU_MUC) void noiThuMuc(goc);
   goc.querySelector<HTMLSelectElement>("#lib-sap-xep")?.addEventListener("change", (e) => {
     boSapXep = oneOf(
       (e.target as HTMLSelectElement).value,

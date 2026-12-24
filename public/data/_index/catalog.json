@@ -1,9 +1,9 @@
 {
   "tong": {
-    "so_file": 404,
-    "so_muc": 7464,
-    "so_byte": 14853898,
-    "ngay_sinh": "2026-09-23"
+    "so_file": 405,
+    "so_muc": 7873,
+    "so_byte": 15089956,
+    "ngay_sinh": "2026-12-24"
   },
   "files": [
     {
@@ -9231,7 +9231,7 @@
       "file": "media/ban-do-co.json",
       "mien": "media",
       "so_muc": 22,
-      "byte": 74627,
+      "byte": 76440,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9253,7 +9253,7 @@
         "anh",
         "anh_nguon"
       ],
-      "sha256": "2f1708247cb58e5bad808e94570bfa6fd7e0d6fbe49046a8d31d967f8ef2ec06",
+      "sha256": "129d4ef5f125cd322348f30b4848306b25b237c657950d710c169862e97e4f5c",
       "mo_ta": "Bản đồ cổ về lãnh thổ Việt Nam qua các thời kỳ."
     },
     {
@@ -9317,6 +9317,33 @@
       ],
       "sha256": "f9aff2ab1b18d3901c5bdc49be8f9ebc5a3ed777f27b7d12a278c0342575a532",
       "mo_ta": "Nhạc yêu nước / quê hương đương đại tầm quốc gia — nguồn: playlist «Việt Nam trong tôi» do người dùng tuyển chọn."
+    },
+    {
+      "file": "media/thu-muc-ban-do-bnf.json",
+      "mien": "media",
+      "so_muc": 409,
+      "byte": 234245,
+      "kieu_boc_ngoai": "items[]",
+      "truong_nguon_cap_muc": "nguon",
+      "truong_nguon_cap_file": "sources",
+      "phu_nguon_cap_muc_pct": 100,
+      "truong_pho_bien": [
+        "id",
+        "ten",
+        "nam",
+        "ngay_ban_ghi",
+        "nguon",
+        "ky_hieu",
+        "vat_ly",
+        "ti_le",
+        "nam_ghi",
+        "dia_danh",
+        "tac_gia",
+        "xuat_ban",
+        "ban_so_hoa"
+      ],
+      "sha256": "d013d6d80d6dd1d1d366ba8fffe9b77005245c7e97950ba8da861401fb09a474",
+      "mo_ta": "Thư mục tài liệu bản đồ về Việt Nam xuất bản đến hết năm 1945 đang lưu ở Thư viện Quốc gia Pháp (BnF)."
     },
     {
       "file": "overlays/anh-hung-can-hien-dai.json",

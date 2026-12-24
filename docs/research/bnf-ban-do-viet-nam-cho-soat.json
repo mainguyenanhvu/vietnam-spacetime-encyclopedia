@@ -1,0 +1,2825 @@
+{
+ "ghi_chu": "Bản ghi bản đồ Việt Nam của BnF bị HOÃN công bố, kèm lý do. Hoãn để soát tay từng tấm, không phải loại bỏ. Nội bộ nghiên cứu — không render. Sinh bằng scripts/build_thu_muc_ban_do_bnf.mjs.",
+ "truy_van": "bib.subject all \"Viêt Nam\" and bib.doctype all \"e\"",
+ "ngay_thu": "2026-12-24",
+ "ly_do": {
+  "hai-do-bien-dao": {
+   "mo_ta": "Hải đồ hoặc bản đồ có Biển Đông, vịnh Bắc Bộ, Hoàng Sa, Trường Sa: phải đọc mặt giấy từng tấm trước khi công bố (bất biến chủ quyền).",
+   "so_ban_ghi": 117
+  },
+  "sau-1945": {
+   "mo_ta": "Xuất bản sau 1945: thời kỳ chiến tranh và bản đồ hiện đại của nước ngoài, cần soát theo tầng T2 và Luật Đo đạc và Bản đồ 2018.",
+   "so_ban_ghi": 130
+  },
+  "khong-nam": {
+   "mo_ta": "Bản ghi không có năm đọc được.",
+   "so_ban_ghi": 49
+  },
+  "chia-cat": {
+   "mo_ta": "Nhan đề hoặc đề mục thuộc giai đoạn đất nước bị chia cắt 1954–1975 (tầng T2).",
+   "so_ban_ghi": 13
+  },
+  "bien-gioi": {
+   "mo_ta": "Bản đồ biên giới, phân giới: bề mặt pháp lý, phải soát cùng docs/ranh-gioi-1887-1895-phan-quyet.md.",
+   "so_ban_ghi": 11
+  },
+  "ngoai-pham-vi": {
+   "mo_ta": "Chỉ dính Việt Nam qua đề mục sông Mê Kông dùng chung; nội dung là đoạn sông ngoài lãnh thổ Việt Nam.",
+   "so_ban_ghi": 68
+  },
+  "pham-vi-rong": {
+   "mo_ta": "Bản đồ thế giới, Đông Á hoặc nhiều nước: vẽ cả biển và lãnh thổ nước khác, phải đọc mặt giấy trước khi công bố.",
+   "so_ban_ghi": 26
+  },
+  "ban-ghi-khong-do-bnf-lap": {
+   "mo_ta": "Bản ghi do cơ quan khác lập (vùng 801$b khác FR-751131015): Licence Ouverte của BnF không chắc phủ.",
+   "so_ban_ghi": 6
+  },
+  "thieu-nhan-de": {
+   "mo_ta": "Bản ghi không có nhan đề.",
+   "so_ban_ghi": 1
+  }
+ },
+ "items": [
+  {
+   "ark": "ark:/12148/cb40606501p",
+   "ten": "Ch'ŏnha yŏjido ; 天下輿地圖",
+   "nam": 1637,
+   "ly_do": [
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46775467j",
+   "ten": "[Carte hollandaise des mers de Chine depuis Malaca jusqu'au Japon avec les îles de Bornéo et des Philippines]",
+   "nam": 1666,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46776212z",
+   "ten": "[Carte hollandaise des mers de Chine depuis Malaca jusqu'au Japon avec les îles de Bornéo et des Philippines]",
+   "nam": 1666,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46765970m",
+   "ten": "[Carte comprenant une partie des côtes de Siam, du Cambodge, de la Malaisie]",
+   "nam": 1687,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46766068t",
+   "ten": "[Carte plate du golfe de Siam, Malaya, Cambodia et Tsiompa]",
+   "nam": 1687,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46766311p",
+   "ten": "[Carte de la côte et des rivières du Cambodge avec la route du Senau la Jenny ?]",
+   "nam": 1687,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467664380",
+   "ten": "[Carte de la côte et des rivières du Cambodge avec la route du Senau la Jenny ?]",
+   "nam": 1687,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467452781",
+   "ten": "[Partie des mers de Chine comprenant les côtes du Cambodge et Cochinchine, avec une partie de Bornéo...]",
+   "nam": 1699,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467774493",
+   "ten": "[Carte hollandaise comprenant les côtes de Cochinchine, de Chine avec une partie des îles Luçon et Formose]",
+   "nam": 1699,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467778287",
+   "ten": "[Carte hollandaise comprenant les côtes de Malaisie, du Siam, du Cambodge, de la Cochinchine et une partie de Bornéo]",
+   "nam": 1699,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46777988c",
+   "ten": "[Carte française comprenant les côtes de Malaisie, du Siam, du Cambodge, de la Cochinchine et une partie de Bornéo]",
+   "nam": 1699,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46759592k",
+   "ten": "[Carte des côtes du Siam, Cambodge, Cochin-chine]",
+   "nam": 1701,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46736644v",
+   "ten": "Plan de Lisle de Pulo Condore ou Lisle d'Orléans",
+   "nam": 1720,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467370402",
+   "ten": "Plan de la rade foraine de pulo Condore du Costee de l'Est",
+   "nam": 1720,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46737310z",
+   "ten": "Plan de la rade foraine de pulo Condore du Costee de l'Est",
+   "nam": 1720,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46737354k",
+   "ten": "Plan du havre de Lisle d'Horleand cy devant polcondor",
+   "nam": 1721,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46737862k",
+   "ten": "Plan du havre de Lisle d'Orleand cy devant Pulo Condon",
+   "nam": 1721,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46736151r",
+   "ten": "Plan de Lisle de Pulo Condore ou Isle d'Orléans",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46736716w",
+   "ten": "Plan de L'Isle d'Orléans ou pulo Condor",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467367951",
+   "ten": "Plan général de l'Isle d'Orléans ou Pulo Condor",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46736898b",
+   "ten": "Plan de Pulo Condor ou Isle Condor",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46737023g",
+   "ten": "Plan de Pulo Condor ou Isle Condor",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46737875x",
+   "ten": "Plan particulier du Haure de Polo Condor",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46738143m",
+   "ten": "[Plan particulier du Haure de Polo Condor]",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46738417w",
+   "ten": "Plan de Lisle de Poulo Condor ou Isle Dorleans",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467671310",
+   "ten": "Plan de Lisle de Pulo Condon ou Isle d'Orléans",
+   "nam": 1722,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467440489",
+   "ten": "La rivière de Tonquin ou rivière [?] RocBou",
+   "nam": 1728,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467795057",
+   "ten": "Carte plate contenant partie de la coste de Malaya, de l'Isle Bornéo, les Anambas, les Natuna, la coste de Cambodia, de la Cochinchine, du Tunquin, de la Chine, partie de l'Isle Formosa, les Isles Luconia, les Manilles, Minora, l'isle du Paragoa, l'isle d'Ainam, le Banc du Paracel...",
+   "nam": 1742,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467428977",
+   "ten": "Plan du port Turon à la côte de Cochinchine",
+   "nam": 1764,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467740974",
+   "ten": "Baye extérieure du port appellé par les naturels Puntaõ dans la Province de Qui-Ny-Ong",
+   "nam": 1778,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46774450k",
+   "ten": "Autre baye du grand port  appellée par les naturels Puntaõ dans la Province de Quinyong",
+   "nam": 1778,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46774691q",
+   "ten": "The other bay of the harbour called by the natives Puntaõ in the  province of Qui-ny-ong",
+   "nam": 1778,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467398115",
+   "ten": "Padaran bay on the coast of Tsiompa in lat. 11° 30'N. from Vankeulen",
+   "nam": 1782,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46739936s",
+   "ten": "Padaran bay on the coast of Tsiompa in lat. 11° 30'N. from Vankeulen",
+   "nam": 1782,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46759736n",
+   "ten": "Carte de la Cochinchine",
+   "nam": 1786,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467597626",
+   "ten": "Carte de la Cochinchine",
+   "nam": 1786,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46774864c",
+   "ten": "Plan figuratif du port de Touranne",
+   "nam": 1786,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467381668",
+   "ten": "Plan de l'Isle Coucoute situe a la cote de Camboge ; Plan de l'Isle Pansang situe au large de la cote de Camboge",
+   "nam": 1787,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb470422218",
+   "ten": "[Itinéraire de la flûte \"Marquis de Castries\" commandé par Joseph de Richery entre Pondichéry et Manille, du 4 juillet 1786 au 6 mai 1787]",
+   "nam": 1787,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46735619d",
+   "ten": "Carte  réduitte d'une partie du Golphe de Tunkin",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46738326k",
+   "ten": "Plan of P[uol]o Condor",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46738635c",
+   "ten": "[Vues diverses des îles Pulo Condor, Pulo Sapatte et Rivang]",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46738778x",
+   "ten": "Plan du port de Candieu ou Saint Jacques",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46738841v",
+   "ten": "Plan du port de Candieu ou Saint Jacques",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467598943",
+   "ten": "[Carte en 3 feuilles des côtes de Cochinchine depuis la baie de Saigon jusqu'à l'île des Tigres]",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46760020c",
+   "ten": "[Carte en 3 feuilles des côtes de Cochinchine depuis la baie de Saigon jusqu'à l'île des Tigres]",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46760113c",
+   "ten": "[Carte en 3 feuilles des côtes de Cochinchine depuis la baie de Saigon jusqu'à l'île des Tigres]",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46767361g",
+   "ten": "Nouveau plan de P[ul]o Condor et des isles qui l'entourent",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb468051872",
+   "ten": "Vues prises par la frégate la Calypso dans les mers de Chine en 1788",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46807999r",
+   "ten": "[Vues de diverses îles des mers de Chine en 1788 par la frégate la Calypso]",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46809303q",
+   "ten": "Plan de la route d'un vaisseau anglais partant de Pulo Sapatte pour Manille",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46809342m",
+   "ten": "[Routes de vaisseaux entre Pulo Condor, Macao, Formose et les Philippines, vers 1788]",
+   "nam": 1788,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467388457",
+   "ten": "Plan du port de Candiu ou Saint Jacques",
+   "nam": 1790,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46739505d",
+   "ten": "Apperçu de la rivière de Saïgon en Cochinchine",
+   "nam": 1790,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46739506r",
+   "ten": "Apperçu de la rivière de Saïgon en Cochinchine",
+   "nam": 1790,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467680925",
+   "ten": "Plan dea possession de Hanh Roi de Cochinchine",
+   "nam": 1790,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467395073",
+   "ten": "Plan de la rivière de Saïgon",
+   "nam": 1791,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467395162",
+   "ten": "Plan de la rivière de Saigon",
+   "nam": 1791,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46855138w",
+   "ten": "A new chart of the China, with its several entrances",
+   "nam": 1791,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb468733569",
+   "ten": "Route d'un vaisseau anglais depuis Pulo Sapate jusques à la côte de Luçon",
+   "nam": 1791,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46873370v",
+   "ten": "Route d'un vaisseau anglais depuis Sapate jusque la côte de Luçon",
+   "nam": 1791,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46740839k",
+   "ten": "Plan de la côte de Cochinchine",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46740908k",
+   "ten": "Plan de la côte de Cochinchine",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467409166",
+   "ten": "Plan de la côte de Cochinchine",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467414658",
+   "ten": "Plan des ports de Quan-Dai, Vung-Lam et Vung Chao",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46741968p",
+   "ten": "Plan des ports de Quan-Dai, Vung-Lam et Vung Chao",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467419780",
+   "ten": "Plan des ports de Xuandai, Vung-Lam et Vung-Chao",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46742264m",
+   "ten": "Port de Cou-Mong situé le travers de l'isle Cambir ; Port de Quinhon",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467424943",
+   "ten": "Port de Cou-Mong situé le travers de l'isle Cambir ; Port de Quinhon",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46742519m",
+   "ten": "Port de Cou-Mong situé par le travers de l'île Cambir ; Port de Quinhone",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46743016f",
+   "ten": "Le port de Touran",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467437151",
+   "ten": "Le port de Touran",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46743784v",
+   "ten": "Le port de Touran",
+   "nam": 1793,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467348934",
+   "ten": "Partie de la Côte de Cochinchine",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46735134x",
+   "ten": "Partie de la Côte de Cochinchine",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46735178j",
+   "ten": "Carte particulière de la côte de Cochinchine",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467354411",
+   "ten": "Partie de la Côte de Cochinchine",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46735491k",
+   "ten": "Partie de la Côte de Cochinchine",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46735502d",
+   "ten": "Carte particulière de la Côte de Cochinchine",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46740036b",
+   "ten": "Plan de la baie et du port de Camraigne avec la rivière qui sy rend",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46740479q",
+   "ten": "Plan de la baie et du port de Camraigne avec la rivière qui sy rend",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46740485n",
+   "ten": "Plan de la baie et du port de Camraigne avec la rivière qui s'y rend",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467406767",
+   "ten": "Plan de la baie de Nhiatrang et de l'enfoncement de Binkang",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46740707p",
+   "ten": "Plan de la baie de Nhiatrang et de l'enfoncement de Binkang",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467407170",
+   "ten": "Plan de la baie de Niatrang et du golfe de Binkang",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46872256s",
+   "ten": "A new chart of the China, with its several entrances",
+   "nam": 1794,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467606054",
+   "ten": "Première feuille des côtes de la Cochinchine, depuis la Baye de Saigon jusqu'à la Baye de Buil ; Seconde feuille des côtes de la Cochinchine, depuis l'île de Buil jusqu'au Cap Boxhornen ; Troisième feuille des côtes de la Cochinchine depuis le Cap Boxhornen jusqu'au Cap Choumay",
+   "nam": 1798,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467610407",
+   "ten": "Carte d'une partie de la Mer de Chine",
+   "nam": 1798,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467639317",
+   "ten": "Première feuille des côtes de la Cochinchine, depuis la Baye de Saigon jusqu'à la Baye de Buil ; Seconde feuille des côtes de la Cochinchine, depuis l'île de Buil jusqu'au Cap Boxhornen ; Troisième feuille des côtes de la Cochinchine depuis le Cap Boxhornen jusqu'au Cap Choumay",
+   "nam": 1798,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46872528c",
+   "ten": "[Carte d'une partie de la Mer de Chine, comprenant les côtes de la Chine méridionale, du Tonkin, de la Cochinchine, du Cambodge et les îles Paracels]",
+   "nam": 1798,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46766728h",
+   "ten": "Côte de la Cochinchine",
+   "nam": 1799,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467670562",
+   "ten": "Côte de la Cochinchine",
+   "nam": 1799,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46872619p",
+   "ten": "Carte d'une partie de la Mer de Chine",
+   "nam": 1799,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46872649m",
+   "ten": "Chart of the China seas",
+   "nam": 1799,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467412004",
+   "ten": "Plan of the coast of Cochin China",
+   "nam": 1800,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46742158d",
+   "ten": "Plan of the ports of Xum Day, Vung Lain, and Vung on the coast of Cochin",
+   "nam": 1800,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467425513",
+   "ten": "Plan of the port of Coumong opposite Pulo Combir",
+   "nam": 1800,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40606762f",
+   "ten": "[Carte militaire de la frontière sino-vietnamienne face à Lang-son, vue du côté de l'armée chinoise]",
+   "nam": 1850,
+   "ly_do": [
+    "bien-gioi",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb453539912",
+   "ten": "Cours du Mé Khong de sa source à son embouchure",
+   "nam": 1861,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40731544j",
+   "ten": "Carte de la vallée du Mekong, levée de Cratieh à Paklaie, du 13 juillet 1866 au 22 avril 1867, par l'expédition du Mekong... publiée par ordre du vice-amiral de La Grandière, gouverneur de Cochinchine",
+   "nam": 1866,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45353809r",
+   "ten": "[Cartes de la vallée du Mékong]",
+   "nam": 1867,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb470027972",
+   "ten": "Französische Aufnahme des Me-khong, 1866-67, und Übersicht der geographischen Kenntniss von Hinterindien 1. Januar 1868",
+   "nam": 1868,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45467264k",
+   "ten": "Embouchure du fleuve Postérieur [Mékong]",
+   "nam": 1869,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47004860g",
+   "ten": "Übersichtskarte der Französischen Expedition in Hinterindien vom Me-khong bis zum Jang-tse-kiang 1867-1868",
+   "nam": 1869,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40731009n",
+   "ten": "Carte du delta du Tonkin (sic), exécutée au Dépôt de la guerre d'après les travaux des officiers du corps expéditionnaire, 1885",
+   "nam": 1885,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45690841v",
+   "ten": "Plan de quelques villes du Tonkin et de leurs environs",
+   "nam": 1885,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47599768w",
+   "ten": "Plans de quelques villes du Tonkin et de leurs environs",
+   "nam": 1885,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40768318r",
+   "ten": "Carte de la frontière Sino-Annamite, dressée à l'état-major des troupes de l'Indo-Chine, d'après les travaux des brigades topographiques de la commission d'abornement, 1890-91",
+   "nam": 1892,
+   "ly_do": [
+    "bien-gioi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407315467",
+   "ten": "Itinéraires des explorateurs anglais et français dans les bassins du Mekong et du Ménam",
+   "nam": 1893,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40734849t",
+   "ten": "Plan de Mong-Tzé. Commission d'abornement des frontières sino-annamites, 1892-93. Levé approximatif exécuté du 1er au 10 mai 1893",
+   "nam": 1893,
+   "ly_do": [
+    "bien-gioi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407348501",
+   "ten": "Environs de Mong-Tzé. Commission d'abornement des frontières sino-annamites",
+   "nam": 1893,
+   "ly_do": [
+    "bien-gioi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406536347",
+   "ten": "Carte générale du Mékong, de Khone à Kratié, exécutée de Janvier à Mai 1894 d'après les ordres de M. le Capitaine de Vaisseau Couy, ...",
+   "nam": 1894,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40636447b",
+   "ten": "Commandant Lecomte, ... Langson. Cartes et planches",
+   "nam": 1895,
+   "ly_do": [
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb487039616",
+   "ten": "Mission Hydrographique du Haut-Mékong Années 1893-96",
+   "nam": 1896,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510181r",
+   "ten": "Cours du Mékong, Rapide du Keng Kabao",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485101885",
+   "ten": "Cours du Mékong, Rapides du Keng Kapouang et du Keng Nam Kam",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485101912",
+   "ten": "Cours de la Sé Bang Faï de son embouchure au confluent de la Sé Noï",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510193r",
+   "ten": "Rapide du Keng Kassec Feuille N°1, Du Keng Kinac au barrage de Don Na Ke",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510195f",
+   "ten": "Rapide du Keng Kassec Feuille N°2, De Ban Panom Neua au Keng Kinac",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510196s",
+   "ten": "Cours du Nam San",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510199t",
+   "ten": "Cours du N' Gum de son embouchure a Woeun Kabao",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510201j",
+   "ten": "Cours du N' Gum de Ban Woen Kabao a Ban Tha Din Deng",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510202w",
+   "ten": "Cours du N' Gum de Ban Tha Na Té a Ban Hat Kien",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510204k",
+   "ten": "Cours du N' Gum de Ban Hat Kien a Ban Thien",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510205x",
+   "ten": "Cours du N' Gum de Ban Thien Keng Soc",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510207m",
+   "ten": "Cours du N' Gum du Keng Soc a Ban Som Di",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485102099",
+   "ten": "Plaine du Mékong Région de Pon Pissai Nong Khay et Vien Tiane",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48510962p",
+   "ten": "Cours du Mékong de Luang Prabang a la frontière chinoise",
+   "nam": 1898,
+   "ly_do": [
+    "bien-gioi",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485109751",
+   "ten": "Cours du Mékong de Luang Prabang a Ban Lat Han",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485109840",
+   "ten": "Cours du Mékong de Ban Lat Han a Ban Pak Kôn",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485109918",
+   "ten": "Cours du Mékong de Ban Pak Kôn a Ban Panang",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485109960",
+   "ten": "Cours du Mékong de Panang a Ban Keng Kho",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485110048",
+   "ten": "Cours du Mékong de Ban Keng Kho au Keng Tok Leuk",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511011j",
+   "ten": "Cours du Mékong du Keng Tok Leuk au Nam Beng",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511017m",
+   "ten": "Cours du Mékong du Nam Beng a Ban Long Tong",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485110226",
+   "ten": "Cours du Mékong de Ban Long Tong au Keng Péo",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511029m",
+   "ten": "Cours du Mékong du Keng Péo au Houey Senen",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511038k",
+   "ten": "Cours du Mékong de Ban Houey Senen a Ban Pak Tha",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485110466",
+   "ten": "Cours du Mékong de Ban Pak Tha a Ban Dane Tine Noï",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511054t",
+   "ten": "Cours du Mékong de Ban Dane Tine Noï a Ban Houey Men",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511062f",
+   "ten": "Cours du Mékong de Ban Tang Ho a Ban Mi",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485110795",
+   "ten": "Cours du Mékong de Ban Mi au Nam Vane",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511086f",
+   "ten": "Cours du Mékong du Nam Vane Dao a Ban Xieng Dao",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511098f",
+   "ten": "Cours du Mékong de Ban Xieng Dao au Tang Salam",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485111036",
+   "ten": "Cours du Mékong du Tang Salam au Poung Tao",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485111125",
+   "ten": "Cours du Mékong du Poung Tao au Nam Toung",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511132s",
+   "ten": "Cours du Mékong du Nam Toung au Long Sum",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485111396",
+   "ten": "Cours du Mékong du Long Sum au Khok Kouaï Ké",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48511144s",
+   "ten": "Cours du Mékong de Khok Kouai Ké a Ban Sang",
+   "nam": 1898,
+   "ly_do": [
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40664207p",
+   "ten": "[Carte de la région située entre Tay-Ninh et la frontière du Cambodge avec les routes, chemins et sentiers forestiers]",
+   "nam": 1900,
+   "ly_do": [
+    "bien-gioi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406726274",
+   "ten": "Carte des deltas du Tonkin et du Thanh-Hoa",
+   "nam": 1902,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb44932220v",
+   "ten": "Plan de la ville de hanoï",
+   "nam": 1902,
+   "ly_do": [
+    "ban-ghi-khong-do-bnf-lap"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407654576",
+   "ten": "Chine (mers de), marées",
+   "nam": 1910,
+   "ly_do": [
+    "hai-do-bien-dao"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40734848g",
+   "ten": "Commission d'abornement des frontières sino-annamites. 1892-93. Plan de Mong-Tse. Levé approximatif exécuté en mai 1893, rectifié en 1916",
+   "nam": 1916,
+   "ly_do": [
+    "bien-gioi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40698696t",
+   "ten": "Carte de la frontière de Mékong",
+   "nam": 1942,
+   "ly_do": [
+    "bien-gioi",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb457367173",
+   "ten": "Thailand and French Indochina ethnic groups",
+   "nam": 1944,
+   "ly_do": [
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45736761k",
+   "ten": "Thailand and French Indochina territorial changes 1867-1907",
+   "nam": 1944,
+   "ly_do": [
+    "bien-gioi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45736795w",
+   "ten": "Thailand and French Indochina territorial retrocessions 1941",
+   "nam": 1944,
+   "ly_do": [
+    "bien-gioi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40705971w",
+   "ten": "Environs de Lang-Son",
+   "nam": 1946,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40717504b",
+   "ten": "Plan de Saigon-Cholon",
+   "nam": 1947,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407175108",
+   "ten": "Environs de Saïgon",
+   "nam": 1947,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40732538v",
+   "ten": "Cam Rahn",
+   "nam": 1947,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40628005k",
+   "ten": "Hydraulique fluviale. Régularisation des berges du Fleuve Rouge au droit d'Hanoï",
+   "nam": 1948,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48635926m",
+   "ten": "[Atlas et Bulletins de mise à jour des manuels et aérodromes d'Indochine et Asie du Sud de 1954 à 1964]",
+   "nam": 1949,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406243539",
+   "ten": "HANOI",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40624354n",
+   "ten": "Thàn-Phô Hà-Nôi",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625981f",
+   "ten": "Place de Hanoï. Citadelle. Plan général",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625982s",
+   "ten": "Thàn-Phô'Hà-Nôi. Bán Dô thi-hinh-tuyên. (Plan des courbes de niveau)",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625984g",
+   "ten": "[Réception du Maréchal de Lattre de Tassigny à Hanoï à son retour des Etats Unis]",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625985t",
+   "ten": "Ville de Hanoï = THANH-PHÔ HA-NÔI",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406280105",
+   "ten": "Plan hydrographique entre Pont-Doumer et Vinh-Tuy",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40648424c",
+   "ten": "Viet-Nam",
+   "nam": 1950,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625976v",
+   "ten": "Thành phö Hanoi trên 9 bàn dô chap lai. Hanoi en 9 coupures",
+   "nam": 1951,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40703344v",
+   "ten": "Hanoi economique",
+   "nam": 1951,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40628009z",
+   "ten": "Plan hydrographique du Fleuve Rouge devant Hanoï [de Phu-Gia à Pont Doumer]. 1 : 5 000 (Levé en mai 1952)",
+   "nam": 1952,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40639770d",
+   "ten": "(Région de Binh-Dinh, Indochine)",
+   "nam": 1953,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625279z",
+   "ten": "Plan de Hanoï",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406252805",
+   "ten": "Plan de la ville de Hanoï dressé...",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406259776",
+   "ten": "[Photo de la carte de Hanoi avec nomenclature en caractères (traductions Quoc-ngu et française)]",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625978j",
+   "ten": "[Photo de la carte de Hanoi avec nomenclature en caractères (traductions Quoc-Ngu et française)]",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406259803",
+   "ten": "[Plan de la citadelle de Hanoï sous le règne de Tu-Duc, 1864, réalisé en 1913]",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406259865",
+   "ten": "(Photo du plan de terrain sis à Hanoï cédé",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625987h",
+   "ten": "Photo du plan de terrain sis à Hanoi (rue des Teinturiers)",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406259896",
+   "ten": "Carte des environs de Hanoï. 1 : 25 000 Hanoï, le 1er septembre 1888",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40625991r",
+   "ten": "Hanoï. Ville, citadelle, environs",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406399792",
+   "ten": "[Plan d'Hanoï] extrait de la carte au 1 : 20 000",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb42141798g",
+   "ten": "Viet-Nam Sud - Cambodge - Laos - République Démocratique du Viet-Nam (1954)",
+   "nam": 1954,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40633480f",
+   "ten": "[Indochine. 1 : 100 000 Assemblage des feuilles : 182 E. Ban-Mé-Thuot ; 183 WE Van-Gia ; 184 Tô-Bông ; 192 E Poste-Maitre ; 193 WE Darlac ; 194 W Nha-Trang ; 202 E Haut-Donnai ; 203 WE Dalat ; 204 W Cam-Ranh ; 212 E Blao ; 213 WE Djiring ; 214 W Phan-Rang]",
+   "nam": 1955,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40648428r",
+   "ten": "Bac Viêt-Nam",
+   "nam": 1955,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40665000z",
+   "ten": "Than-Phô'Hà-Nôi. Ty-lè",
+   "nam": 1955,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40735313p",
+   "ten": "Vietnam, Laos, Cambodge, carte physique et politique",
+   "nam": 1955,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40569670k",
+   "ten": "Sʿai Gʿon",
+   "nam": 1959,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40648425q",
+   "ten": "Bán Dõ, Viêt-Nam. Lúóc-Dô Hình-Thê Và Dúóng-Sá",
+   "nam": 1959,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40648422p",
+   "ten": "[Carte du Viet-Nam]",
+   "nam": 1960,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406484231",
+   "ten": "Viet Nam",
+   "nam": 1960,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40648427d",
+   "ten": "Tâp Ban Do Viet Nam",
+   "nam": 1964,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40603396x",
+   "ten": "Viet nam, Cambodia, Laos and eastern Thailand",
+   "nam": 1965,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406484262",
+   "ten": "Viet Nam, Cambodia, Laos and Eastern Thailand compiled and Drawn in the Cartographic Division of the National Geographic Society for the National Geographic Magazine... Wellman Chamberlin, Chief Cartographer...",
+   "nam": 1965,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40773899z",
+   "ten": "Vietnam 1:50 000",
+   "nam": 1965,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40612518n",
+   "ten": "Cambodge Laos Viêt Nam",
+   "nam": 1966,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40659755x",
+   "ten": "Viet Nam, Cambodia, Laos and Thailand. Compiled and Drawn in the Cartographic Division of the National geographic Magazine, Melville Bell Gros venor, Editor, Wellman Chamberlin, Chief cartographer",
+   "nam": 1967,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40569886h",
+   "ten": "Sud Viet Nam",
+   "nam": 1968,
+   "ly_do": [
+    "sau-1945",
+    "chia-cat"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40653635k",
+   "ten": "Géomorphologie du delta du Mékong. étude comparative avec les deltas du fleuve Rouge et du Chao Phraya = Géomorphology of the Mekong delta : comparative study with Red River and Chao Phraya deltas",
+   "nam": 1982,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb42642909p",
+   "ten": "Thành phố Hồ Chí Minh",
+   "nam": 1982,
+   "ly_do": [
+    "sau-1945",
+    "ban-ghi-khong-do-bnf-lap"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40569718r",
+   "ten": "Faites connaissance avec Hanoi",
+   "nam": 1984,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794477",
+   "ten": "Pakxe",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794504",
+   "ten": "Không",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794566",
+   "ten": "B[an] Khon",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879457j",
+   "ten": "Xaignabouli",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879458w",
+   "ten": "Paklay",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794597",
+   "ten": "M[uang] Kènthao",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879460f",
+   "ten": "Louangphabang",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879466h",
+   "ten": "B[an] Keun",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879467v",
+   "ten": "Pakxan",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794686",
+   "ten": "M[uang] Khamkeut",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879470r",
+   "ten": "Vientiane",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794713",
+   "ten": "Thakhek",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794744",
+   "ten": "Xenô",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb408794775",
+   "ten": "Savannakhét",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879478h",
+   "ten": "B[an] Kengkok",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40879485s",
+   "ten": "Houayxai",
+   "nam": 1987,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb405803135",
+   "ten": "Vietnam où est la vérité?",
+   "nam": 1989,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb405794707",
+   "ten": "Vietnam",
+   "nam": 1990,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40580425f",
+   "ten": "Problemi di sviluppo del bacino inferiore del baciono inferiore del Mékong",
+   "nam": 1993,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb405837924",
+   "ten": "Viêt Nam",
+   "nam": 1994,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40585311p",
+   "ten": "L'exploration du Mékong",
+   "nam": 1994,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40655567d",
+   "ten": "Atlas du Viêt-Nam",
+   "nam": 1994,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47347284w",
+   "ten": "Viet Nam",
+   "nam": 1994,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40646573c",
+   "ten": "Cambodge ; Laos ; Viêt Nam",
+   "nam": 1995,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40604975v",
+   "ten": "Viêt Nam",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40605097x",
+   "ten": "Vietnam - Kambodscha - Laos",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40606802v",
+   "ten": "Vietnam - Laos - Cambodia",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406075833",
+   "ten": "South east Asia",
+   "nam": 1996,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40646922k",
+   "ten": "India ; Indochina",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40665853r",
+   "ten": "Viet Nam",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40665856s",
+   "ten": "Laos",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40666368n",
+   "ten": "Sai Gon / Ho Chi Minh City",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406663690",
+   "ten": "Ha Noi",
+   "nam": 1996,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40598341j",
+   "ten": "Viêt Nam - Laos",
+   "nam": 1997,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40617577c",
+   "ten": "Viêt-Nam - Laos",
+   "nam": 1997,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40667268m",
+   "ten": "Viêt Nam",
+   "nam": 1997,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406587519",
+   "ten": "Viêt Nam - Laos - Cambodge",
+   "nam": 1999,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40665976p",
+   "ten": "South East Asia",
+   "nam": 1999,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406722120",
+   "ten": "Viêt Nam",
+   "nam": 1999,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40723306q",
+   "ten": "Thailand ; Vietnam ; Laos ; Cambodia",
+   "nam": 2000,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47344564c",
+   "ten": "Vietnam",
+   "nam": 2000,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40669705k",
+   "ten": "Viêt-Nam - Laos - Cambodge",
+   "nam": 2001,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407538208",
+   "ten": "Viet Nam ; Laos ; Cambodia",
+   "nam": 2002,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40775448f",
+   "ten": "Vietnam tourist map",
+   "nam": 2002,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40768720d",
+   "ten": "Malaisie - Indonésie - Philippines",
+   "nam": 2003,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47574546d",
+   "ten": "Vietnam",
+   "nam": 2003,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407769916",
+   "ten": "Atlas des guerres d'Indochine, 1940-1990",
+   "nam": 2004,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40783323j",
+   "ten": "Tap ban do kinh te-xa hoi viet nam",
+   "nam": 2004,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb42137938d",
+   "ten": "Greater Mekong subregion atlas of the environment",
+   "nam": 2004,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb473395097",
+   "ten": "Vietnam, Laos, Cambodia",
+   "nam": 2004,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407804651",
+   "ten": "Thailand - Vietnam - Laos",
+   "nam": 2005,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407839596",
+   "ten": "Thaïlande - Viêt Nam - Laos - Cambodge",
+   "nam": 2005,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47574526s",
+   "ten": "Vietnam",
+   "nam": 2005,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40785135g",
+   "ten": "Vietnam - Laos - Kambodscha",
+   "nam": 2006,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb43731000z",
+   "ten": "Carte archéologique du Cambodge",
+   "nam": 2006,
+   "ly_do": [
+    "sau-1945",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb470645183",
+   "ten": "Mekong Delta and southern Vietnam",
+   "nam": 2007,
+   "ly_do": [
+    "sau-1945",
+    "ban-ghi-khong-do-bnf-lap"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47616913z",
+   "ten": "Mekong delta & southern Vietnam",
+   "nam": 2007,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb42205361b",
+   "ten": "Thaïlande - Malaisie - Vietnam - Cambodge - Laos - Myanmar",
+   "nam": 2009,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb42550603b",
+   "ten": "Viêt Nam",
+   "nam": 2009,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb42371565x",
+   "ten": "Thaïlande - Malaisie - Vietnam - Cambodge - Laos - Myanmar",
+   "nam": 2010,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb43643999v",
+   "ten": "越南, 老挝, 柬埔寨",
+   "nam": 2010,
+   "ly_do": [
+    "sau-1945",
+    "ban-ghi-khong-do-bnf-lap"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb470644749",
+   "ten": "Thailand, Vietnam, Laos and Cambodia",
+   "nam": 2012,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong",
+    "ban-ghi-khong-do-bnf-lap"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb43530001q",
+   "ten": "Thaïlande - Viêt Nam - Laos - Cambodge",
+   "nam": 2013,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb43623909n",
+   "ten": "Vietnam",
+   "nam": 2013,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb457824191",
+   "ten": "Tập bản đồ hành chính Việt Nam",
+   "nam": 2013,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb43808013j",
+   "ten": "Vietnam - Laos - Kambodscha",
+   "nam": 2014,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45163251r",
+   "ten": "Vietnam, Laos, Cambodia 1:1.400,000",
+   "nam": 2014,
+   "ly_do": [
+    "sau-1945",
+    "ban-ghi-khong-do-bnf-lap"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb44473772p",
+   "ten": "Phènti PrumDèn Kampuchea-vietnam, Kampuchea-Siem, Kampuchea-Laos",
+   "nam": 2015,
+   "ly_do": [
+    "sau-1945",
+    "bien-gioi",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb445191058",
+   "ten": "Hà Nôi, future métropole",
+   "nam": 2015,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45465173s",
+   "ten": "Cộng hòa xã hội chủ nghĩa Việt Nam",
+   "nam": 2016,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47144831w",
+   "ten": "Hà Nội, a metropolis in the making",
+   "nam": 2016,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45252363r",
+   "ten": "Thaïlande - Laos - Viêt Nam - Birmanie - Cambodge",
+   "nam": 2017,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb456535141",
+   "ten": "Vietnam - Laos - Cambodia",
+   "nam": 2018,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45737746x",
+   "ten": "Vietnam",
+   "nam": 2019,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47064580h",
+   "ten": "Hue, Da Nang and central Vietnam",
+   "nam": 2020,
+   "ly_do": [
+    "sau-1945",
+    "pham-vi-rong"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47340153n",
+   "ten": "Vietnam, Laos, Cambodia",
+   "nam": 2022,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47327053n",
+   "ten": "Vietnam, Laos, Cambodia",
+   "nam": 2023,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb485520855",
+   "ten": "Vietnam",
+   "nam": 2025,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb486233190",
+   "ten": "Vietnam, Laos & Cambodia",
+   "nam": 2025,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb486265821",
+   "ten": "Vietnam",
+   "nam": 2025,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb486419423",
+   "ten": "Vietnam",
+   "nam": 2025,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48642503b",
+   "ten": "Tout pour préparer son voyage au Vietnam",
+   "nam": 2025,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48868065q",
+   "ten": "Vietnam",
+   "nam": 2026,
+   "ly_do": [
+    "sau-1945"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406259834",
+   "ten": "Plan des conduites d'eau de Hanoï",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb406372022",
+   "ten": "Royaume d'Annan comprenant les Royaumes de Tumkin et de la Cocinchine",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40714735f",
+   "ten": "Itinéraires dans le Quang-Binh au nord de Dong-hoï. 1/200 000",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40725416s",
+   "ten": "Plans de quelques villes du Tonkin et de leurs environs",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407262750",
+   "ten": "Carte du Tonkin et de la Cochinchine",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40732220z",
+   "ten": "Cochinchine française (d'après les cartes de la marine)",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40736262v",
+   "ten": "Yen Bay et environs",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb407382014",
+   "ten": "Ho Chi Minh city tourist map",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40763519f",
+   "ten": "Plan d'une partie du cours de la rivière de Saïgon depuis cette ville jusqu'à son embouchure. Plan du port de Candiu situé à la côte de Tsiompar",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb40768582d",
+   "ten": "Van-Yen et environs",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb43759954q",
+   "ten": "Hải Phòng du lịch",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb44479103n",
+   "ten": "[Calque d'une carte annamite des environs de Thái Nguyên (Tonkin)]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb450129083",
+   "ten": "[Division 21 du portefeuille 1 QUATER du Service hydrographique de la marine consacrée à l'Indochine]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45251098b",
+   "ten": "Carte administrative de la province de Luc Nam",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb452511184",
+   "ten": "Carte administrative de la province de Hanoi",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45353626s",
+   "ten": "[Portefeuille 180 du Service hydrographique de la Marine consacré au Cambodge, à la Cochinchine, à Annam et au Tonkin]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb453536483",
+   "ten": "[Division 2 du portefeuille 180 du Service hydrographique de la Marine consacrée au Cambodge, à la Cochinchine, au royaume d'Annam et au Tonkin : cartes générales]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45355438q",
+   "ten": "[Collection de cartes annamites sur le Tonquin]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb454373438",
+   "ten": "[Série de 12 croquis sur les environs de Bac-Ninh et Ha-Noï]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb45437672p",
+   "ten": "Itinéraire de Tourane à Hué",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46733137g",
+   "ten": "[Division 1 du portefeuille 180 du Service hydrographique de la Marine consacrée aux côtes de Cochinchine et Tonkin]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46734238b",
+   "ten": "[Division 4 du portefeuille 180 du Service hydrographique de la Marine consacrée aux cartes particulières des côtes et de l'intérieur de la Cochinchine]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46734425j",
+   "ten": "Carte Planne de la Coste de la Cochinchine depuis lea Islea Cham-Collao ou Champello jusqu'à la rivière de la Cour présenté à M. Dapréa de Mannevillette",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46735585x",
+   "ten": "[Division 5 du portefeuille 180 du Service hydrographique de la Marine consacrée aux cartes particulières des côtes du Tonkin]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467361287",
+   "ten": "[Division 6 du portefeuille 180 du Service hydrographique de la Marine consacrée aux îles sur la côte du Cambodge : Pulo Condor, Pansang...  ]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46738681j",
+   "ten": "[Division 7 du portefeuille 180 du Service hydrographique de la Marine consacrée au port de Candieu, au fleuve Cambodge, à la rivière de Saïgon]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46739560j",
+   "ten": "[Division 8 du portefeuille 180 du Service hydrographique de la Marine consacrée aux ports de Cochinchine du 10e jusqu'au 13e latitude Nord]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467412949",
+   "ten": "[Division 9 du portefeuille 180 du Service hydrographique de la Marine consacrée aux côtes et ports de Cochinchine entre 13 et 16 degré latitude Nord]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467413879",
+   "ten": "[Plan de l'embouchure de la rivière Fayfo avec les sondes]",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467426772",
+   "ten": "[Division 10 du portefeuille 180 du Service hydrographique de la Marine consacrée à la Baye de Touranne en Cochin-Chine]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467428121",
+   "ten": "Plan figuratif du port de Touranne",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467428481",
+   "ten": "Plan du port de Tourame",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467438933",
+   "ten": "[Division 12 du portefeuille 180 du Service hydrographique de la Marine consacrée aux côtes et ports du Tonkin]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46747841t",
+   "ten": "[Partie méridionale des mers de Chine avec une partie des îles de Bornéo et des Philippines]",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46747966f",
+   "ten": "Tracé des routes, vray et estimée de la Resolution, depuis Macao jusqu'à Poulo Timon",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam",
+    "ngoai-pham-vi"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46767843x",
+   "ten": "Plan du port de Candiu situé à la côte de Tsiompa ; Plan d'une partie du cours de la rivière Saïgon depuis cette ville jusqu'à son embouchure",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46775070b",
+   "ten": "[Division 11 du portefeuille 180 du Service hydrographique de la Marine consacrée à la rivière de Huë ou du Roi et baye de Chumey ? ]",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46775145d",
+   "ten": "Plan de l'entrée du Nord de la rivière du Roy dans la Cochinchine, appellée par les portugais Boca Grande",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467752163",
+   "ten": "Plan de l'entrée Nord de la rivière du Roy dans la Cochinchine, appellée par les portugais Boca Grande",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46778721s",
+   "ten": "Carte plate qui comprend les costes de Tsiompa, de la Cochinchine, le Golfe de Tunquin, une partie des costes de la Chine avec une partie de l'Archipel des Isles Philippines",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46778927d",
+   "ten": "Carte plate qui comprend les costes de Tsiompa, de la Cochinchine, le Golfe de Tunquin, une partie des costes de la Chine avec une partie de l'Archipel des Isles Philippines",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb467797122",
+   "ten": "[Partie méridionale comprenant les côtes du Cambodge, Cochinchine et Chine, les îles Philippines et une partie de l'île Formose]",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46779779b",
+   "ten": "[Carte générale des mers de Chine depuis le détroit de Malacca jusqu'à l'île Formose, avec une partie des Philippines et de Bornéo]",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb46854832h",
+   "ten": "A new and correct chart of the coast of China from latitude 12° north to 26° including Formosa, Hayman and the Philippine islands",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb474318664",
+   "ten": "Carte du Vietnam",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47499022g",
+   "ten": "Việt Nam - Lào - Cam Pu Chia",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb476162987",
+   "ten": "Hydrog[raphie] française",
+   "nam": null,
+   "ly_do": [
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb47710048v",
+   "ten": "[Carte des Philippines, d'une partie du golfe du Tonkin et du nord de l'île de Bornéo]",
+   "nam": null,
+   "ly_do": [
+    "hai-do-bien-dao",
+    "khong-nam"
+   ]
+  },
+  {
+   "ark": "ark:/12148/cb48526428s",
+   "ten": "",
+   "nam": null,
+   "ly_do": [
+    "khong-nam",
+    "thieu-nhan-de"
+   ]
+  }
+ ]
+}
