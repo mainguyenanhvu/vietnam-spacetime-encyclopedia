@@ -8,6 +8,32 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-25 (đợt 2) — Ray điều hướng · danh bạ nhân vật · Học sử · Truyện tranh · 292 người và 60 truyện mới
+
+⏳ **Trên nhánh `feat/mo-rong-noi-dung-dot4`, chưa lên trang công khai.**
+
+**Chủ dự án chỉ ra 2026-12-25:** trang kém hấp dẫn so với hoclichsu.com và maparchive.vn; thiếu Mai An Tiêm, nhân vật thời Bắc thuộc, anh hùng lực lượng vũ trang, Mẹ Việt Nam Anh hùng; phần kiến thức nên học giao diện Duolingo.
+
+**Nguyên nhân.** Hơn 2.000 mục về người chỉ mở được bằng cách bật từng lớp trên bản đồ; Mai An Tiêm đã có trong kho mà không có màn nào dẫn tới. Lược đồ lớp phủ đòi toạ độ nên người và truyện không rõ địa điểm không vào kho được. «Ôn tập» là một ô nhỏ với 89 thẻ về sáp nhập tỉnh.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Lối vào tính năng | menu «Khám phá» | ray 9 mục luôn hiện tên, thẻ lối vào ở trang mở đầu |
+| Nhân vật | bật lớp trên bản đồ rồi tìm chấm | danh bạ 2.365 người, lọc theo 14 nhóm thời kỳ và 17 vai trò, tìm không dấu, hồ sơ có nguồn, trận liên quan, người cùng thời |
+| Học | 89 thẻ về sáp nhập tỉnh | 14 chương, 42 bài, 336 thẻ, 6 kiểu câu, tim, điểm, chuỗi ngày, ôn giãn cách |
+| Truyện dân gian | chấm trên bản đồ | màn «Truyện tranh», thêm 60 truyện có nguồn, tranh dựng từ lời kể |
+| Người mới | 0 | 292: 22 người thời Bắc thuộc, 72 vua, quan, tướng, nhà sư và học giả thời khác, 106 anh hùng lực lượng vũ trang, 92 Mẹ Việt Nam Anh hùng |
+| Phông chữ thân bài | phông hệ thống | Be Vietnam Pro, tự lưu |
+
+- **Soát độc lập: BLOCKERS**, đã sửa: vai trò suy bằng mẫu chữ gán sai (Chủ tịch Hồ Chí Minh vào nhóm «Anh hùng, liệt sĩ»); 65 hồ sơ không hiện nguồn; nhãn «Quần đảo Trường Sa» bị cắt ở mép bản đồ nhỏ; đặc công Trần Quang Khải sinh 1952 được gắn trận năm 1285; khoảng 65 người có hai thẻ; hai người chung một id. Vai trò, giới tính, thời kỳ và người trùng nay chốt tay ở `scripts/nhan-vat-chot-tay.mjs`; danh bạ không dựng được khi thiếu vai hoặc khoá đã cũ.
+- **Cổng mới**: `validate_nhan_vat.mjs` (nguồn hiện được, id duy nhất, chỉ mục khớp dữ liệu), `validate_bai_hoc.mjs`, kịch bản smoke S11; `validate_nguon_cam.mjs` bắt thêm chữ «Wikipedia» không kèm địa chỉ. Sáu lượt phá dữ liệu có chủ đích đều làm cổng báo lỗi.
+- **Ảnh tư liệu**: thêm 20 ảnh Wikimedia Commons có ghi công (Chủ tịch Hồ Chí Minh, Tôn Đức Thắng, Phạm Văn Đồng, Lê Duẩn, Trường Chinh, Trần Phú…); danh bạ có 371 người có ảnh.
+- **Dữ liệu cũ đã sửa**: 17 chỗ sai (`docs/backlog/sua-du-lieu-2026-12-25.json`); La Văn Cầu 1932–2026; Kim Đồng 1929–1943; gỡ 47 dòng nguồn Wikipedia.
+- **Kiểm chứng**: `npm run validate` 23/23 · `npm run build` rc=0 · `npm run smoke` rc=0, 13 đạt, 0 trượt, 1 kịch bản chỉ ghi số đo · `verify:chuquyen` rc=0 · `verify:khunghinh` 17/17 · `verify:tuongphan` rc=0, 75 trạng thái ở 3 chế độ, 0 trượt. Chrome thật 1536×674, WebGL tắt: đã xem trang mở đầu, hồ sơ nhân vật, Học sử, Truyện tranh, mục lục sa đồ (hai nhãn quần đảo nằm trọn trong khung).
+- **Chưa kết luận:** thời gian mở trang bản mới bằng Chrome thật. Lúc máy tải nặng đo được 248 giây, một khung hình kéo dài 64 giây, và 1,1 giây tới nội dung đầu tiên; bản công khai đo cùng lúc: 1,6 giây. Cần đo lại khi máy rảnh trước khi xuất bản.
+
+---
+
 ## 2026-12-25 — Panel hết bị thanh trên che · sa đồ và hành trình dựng lại · cách gọi người được tôn vinh
 
 ✅ **Đã lên trang công khai 2026-12-25**: `main` = `ef53a95`; lượt `deploy.yml` 51734958338 đạt ở `build` và `deploy`. Mở trang công khai bằng Chrome thật của máy làm việc (1536×730, WebGL tắt) sau triển khai: thanh trên cao 123px và `--topbar-h` = 123px; «Việt Nam trong tôi» ở [298,134,1238,672]; hành trình tải 23/23 ảnh, bản đồ lộ trình có nhãn «Quần đảo Hoàng Sa» và «Quần đảo Trường Sa»; mục lục sa đồ có 290 chấm, 290 thẻ và hai nhãn quần đảo; sa đồ Bạch Đằng 1288 ở [0,123,1536,684], 284 khung hình trong 2 giây.

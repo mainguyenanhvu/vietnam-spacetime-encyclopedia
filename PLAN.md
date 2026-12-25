@@ -26,7 +26,7 @@ Gộp từ 17 file kế hoạch rời của các phiên 2026-07-17 → 2026-07-2
 **Còn mở sau đợt 3.**
 - Bản đồ thay thế chưa có: tên nước ở 10 thời kỳ không có ranh giới số hoá, ô «Đối chiếu», Nam tiến, ảnh bản đồ cổ phủ lên bản đồ. `verify:tuongphan` chưa đo trạng thái không WebGL (thông báo «Bản đồ giản lược», nhãn SVG).
 - Nguyên nhân Chrome thật mất WebGL trong ngày 2026-12-24 (có lúc 05:47 UTC, mất lúc 13:21 UTC) chưa xác định; `chrome://gpu` chưa đọc.
-- Giao diện học từ hoclichsu.com và maparchive.vn, chưa làm: (1) thanh điều hướng luôn hiện tên 8 mục thay menu «Khám phá»; (2) trang riêng cho từng tờ bản đồ xưa với bảng lọc và sắp xếp được, trục thập niên; (3) dòng thời gian có dải chip năm dính và bộ lọc theo dòng sự kiện; (4) trang tình trạng dữ liệu: số mục có nguồn, số mục `draft`, số tờ chờ đọc mặt giấy.
+- Giao diện học từ hoclichsu.com và maparchive.vn, chưa làm: ~~(1) thanh điều hướng luôn hiện tên 8 mục thay menu «Khám phá»~~ (xong 2026-12-25); (2) trang riêng cho từng tờ bản đồ xưa với bảng lọc và sắp xếp được, trục thập niên; (3) dòng thời gian có dải chip năm dính và bộ lọc theo dòng sự kiện; (4) trang tình trạng dữ liệu: số mục có nguồn, số mục `draft`, số tờ chờ đọc mặt giấy.
 
 ✅ **2026-12-24 (đợt 2) — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `89e7f62`; lượt `deploy.yml` 51593632440 đạt ở cả `build` lẫn `deploy`, tự kích hoạt sau lượt đẩy. Kiểm trang công khai bằng Chrome headless sau triển khai (Chrome thật trên máy làm việc không có WebGL): trang mở đầu hiện 13 thẻ thời kỳ và 17/17 ảnh, số liệu 8.133 · 13 · 201 · 290 · 89 · 525; bản đồ hiện nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)»; kho ảnh 77 tờ; dòng thời gian 201 mốc, 67 sự kiện thế giới, 38 ảnh; 0 lỗi trang.
 
@@ -190,6 +190,47 @@ Ca thật: mục «Đình, chùa **Hổ** Lao» (Đông Triều) khớp giả **
 | Duyệt cổng §9 | ✅ 2026-08-11 nâng 1.413 (nguyên tắc chủ dự án); còn 16 giữ chủ ý + 155 video kênh ngoài nhà nước |
 | Ranh giới lịch sử 602–1887 | 🔄 lối VÙNG chạy tốt — **43/54 đơn vị có vùng** (2026-08-25); còn 5 đơn vị bí nguồn, xem mục 4 |
 | Vá lỗ hổng Tây Bắc trong lớp phủ | 🔄 đang làm — chặn ở GEOCODE chứ không phải nguồn |
+
+---
+
+## PLAN_nhan-vat-hoc-su-truyen — 2026-12-25
+
+```yaml
+status: done-on-branch     # trạng thái xuất bản ghi ở việc 9
+merge_base: bd94328
+security_required: false
+test_tier: T2
+version_impact: MINOR
+```
+
+**Mục tiêu.** Chủ dự án chỉ ra 2026-12-25: trang kém hấp dẫn so với hoclichsu.com và maparchive.vn; thiếu dữ kiện và con người (Mai An Tiêm, nghìn năm Bắc thuộc, anh hùng lực lượng vũ trang, Mẹ Việt Nam Anh hùng); phần kiến thức cần giao diện học tập kiểu Duolingo; giao diện cần chỉn chu.
+
+**Nguyên nhân đã đo.**
+- **Dữ liệu có mà người đọc không tới được.** Hơn 2.000 mục về người chỉ mở được bằng cách bật từng lớp trên bản đồ. Mai An Tiêm đã có trong `huyen-su-khai-quoc.json` từ trước.
+- **Không có màn «Nhân vật».** Tính năng chính nằm trong menu «Khám phá»; «Ôn tập» là một ô nhỏ với 89 thẻ về sáp nhập tỉnh.
+- **Lược đồ lớp phủ đòi `lon`/`lat`** nên người và truyện không rõ địa điểm không vào kho được.
+- **Phông chữ hệ thống** ở phần thân.
+
+**Việc và tiêu chí nghiệm thu.**
+- [x] 1 · Ray điều hướng luôn hiện tên khu vực (`src/ray-dieu-huong.ts`), thẻ lối vào ở trang mở đầu.
+- [x] 2 · Màn «Nhân vật»: danh bạ hợp nhất mọi lớp về người, lọc theo thời kỳ, vai trò, giới tính, tìm không dấu, hồ sơ có nguồn và trận liên quan (`src/nhan-vat.ts`, `scripts/build_nhan_vat.mjs`).
+- [x] 3 · Màn «Học sử»: 14 chương, 42 bài, 336 thẻ, 6 kiểu câu, tim, điểm, chuỗi ngày, ôn giãn cách (`src/hoc.ts`, `public/data/games/bai-hoc.json`).
+- [x] 4 · Màn «Truyện tranh»: 60 truyện có nguồn; tranh dựng từ từ khoá của lời kể (`src/truyen.ts`, `src/truyen-canh.ts`).
+- [x] 5 · Dữ liệu người: 292 người mới ở `figures/nhan-vat-bo-sung.json`; 17 chỗ sai ở mục cũ đã sửa, bằng chứng ở `docs/backlog/sua-du-lieu-2026-12-25.json`.
+- [x] 6 · Soát độc lập: kết luận BLOCKERS; vai trò, giới tính, thời kỳ và người trùng nay chốt tay ở `scripts/nhan-vat-chot-tay.mjs`.
+- [x] 7 · Cổng `validate_nhan_vat.mjs`, `validate_bai_hoc.mjs`, kịch bản smoke S11 (`--man`), 7 trạng thái «màn …» của `verify:tuongphan`, 3 màn của `verify:khunghinh`.
+- [ ] 8 · Cổng chốt: số đo ở `RELEASE.md`; còn đo thời gian mở trang bằng Chrome thật khi máy rảnh.
+- [ ] 9 · Xuất bản: chờ chủ dự án.
+
+**Còn mở sau đợt này.**
+- **46 mục `figures/danh-nhan.json`** từng ghi «Wikipedia tiếng Việt» cạnh một nguồn khác. Dòng đó đã gỡ, nội dung chưa đối chiếu lại với trang nhà nước.
+- **Mẹ Việt Nam Anh hùng** chưa có mục nào ở Yên Bái, Bắc Kạn, Hòa Bình, Hà Nam, Nam Định, Kon Tum, Ninh Thuận, Bình Phước, Trà Vinh (tên tỉnh cũ). Cần đối chiếu thêm: Nguyễn Thị Kim, Lê Thị Đắc, Vũ Thị Sen.
+- **Anh hùng lực lượng vũ trang còn mỏng:** phi công, tên lửa, ra đa, quân y, biên giới 1979. Mục mới của đợt chỉ đọc lại một phần với trang gốc; mọi mục mới ở trạng thái `draft`.
+- **Nguồn yếu:** Lê Cung Hoàng, Lê Duy Phường, Vũ Quỳnh; mục Khúc Thừa Dụ chỉ dựa trên Znews. Nguồn vênh nhau: Đô đốc Tuyết, Lê Văn Khôi.
+- **Toạ độ của sa đồ `hung-linh-1885`** còn đặt ở Trịnh Vạn.
+- **Truyện của dân tộc Giáy** chưa có nguồn mở được.
+- **Facebook `deartue`** đòi đăng nhập nên chưa xem được; phim hoạt hình và phim lịch sử mới đọc qua bài viết, chưa xem phim.
+- **Học từ hoclichsu.com và maparchive.vn, chưa làm:** trang riêng cho từng tờ bản đồ xưa, dải chip năm của dòng thời gian, trang tình trạng dữ liệu.
 
 ---
 

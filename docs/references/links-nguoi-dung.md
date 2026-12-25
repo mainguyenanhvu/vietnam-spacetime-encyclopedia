@@ -137,3 +137,19 @@ Nơi lưu vĩnh viễn các link chủ dự án gửi trong quá trình làm vi�
 - Ảnh minh hoạ lịch sử do AI vẽ: trái bất biến #4 (chính xác lịch sử trước sức hút trình bày).
 - Trợ lý tra Wikipedia: trái danh sách nguồn bị bác (`scripts/validate_nguon_cam.mjs`).
 - Công bố toạ độ kèm dòng «cần đối chiếu»: dự án đã có luật neo tâm xã kèm nhãn (PLAN §7.17), không hạ chuẩn.
+
+## 2026-12-25 — gửi lại ba đường dẫn, yêu cầu học tính năng, cách viết, cách tạo hình
+
+| Nguồn | Xem được gì | Đã áp dụng |
+|---|---|---|
+| hoclichsu.com/dong-thoi-gian-su-viet | mở được bằng Chrome | thanh khu vực luôn hiện tên, danh bạ nhân vật có bộ lọc, thẻ lối vào ở trang mở đầu |
+| maparchive.vn (bộ Indochine 1:100.000) | mở được | chưa làm trang riêng cho từng tờ bản đồ, ghi ở `PLAN.md` |
+| facebook.com/deartue | ⛔ Facebook đòi đăng nhập | chưa |
+
+Nguồn tự tìm cùng đợt:
+
+| Nguồn | Rút ra |
+|---|---|
+| Bài phân tích giao diện Duolingo trên mascofast.com | lộ trình, tim, điểm, chuỗi ngày, «N câu đúng liên tiếp» → màn «Học sử» |
+| Bài về hoạ tiết truyền thống trong hoạt hình Việt Nam trên tapchimythuat.vn | mảng phẳng, màu tranh Đông Hồ; đối chiếu với tranh của màn «Truyện tranh», không đổi mã |
+| github.com/mohitagw15856/historyscapes (MIT) | ba giọng đọc cho một sự kiện; không dùng mã |

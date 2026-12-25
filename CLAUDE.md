@@ -49,6 +49,8 @@ npm run validate   # node scripts/run_validators.mjs — data integrity
 ## Layout
 
 - `src/` — flat TS modules by feature: `timeline`, `quocgia`, `panels`, `search`, `story`, `journey`, `battle`, `quiz`, `olympia`, and the 3D set (`models3d`, `landmarks3d`, `figures3d`, `ocean3d`).
+- Large screens (`man-hinh.ts` frame + `ray-dieu-huong.ts` nav rail): `nhan-vat.ts` (people), `hoc.ts` (lessons), `truyen.ts` + `truyen-canh.ts` (illustrated tales; scenes drawn from keywords in the text). Routes: `#nhan-vat[/id]`, `#hoc[/bài]`, `#truyen[/id]`.
+- People without a known place go in `public/data/figures/nhan-vat-bo-sung.json` (no lon/lat required); people with a place stay in their overlay. `build_nhan_vat.mjs` merges both into `_index/nhan-vat.json`, which the «Nhân vật» screen reads. Role, sex, period and same-person merges that cannot be derived from the entry are fixed by hand in `scripts/nhan-vat-chot-tay.mjs`; the build stops when a key there no longer exists.
 - `scripts/` — validators and data tooling.
 - `docs/` — `image-generation-spec.xml`, `section9-sensitive.json`, `ranh-gioi-1887-1895-phan-quyet.md`, `references/`, `research/`. Superseded material is under `docs/lich-su/`.
 - `public/` · `dist/` (generated) · `.github/`
@@ -59,7 +61,7 @@ npm run validate   # node scripts/run_validators.mjs — data integrity
 
 Read `public/data/_index/catalog.json` first — one file per data file, with entry count, wrapper shape, source-field name, and a one-line description. Then `public/data/_index/entries-index.json` for entry-level lookup (~4.500 entries, flat) and its `trung_ten` / `trung_toa_do` blocks for duplicate detection. Open the source JSON only once you have narrowed the target. Globbing 98 files blind is the thing these indexes exist to replace.
 
-Both are generated: `node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs`. `validate_catalog_freshness.mjs` fails the data gate if they drift from the real files — regenerate rather than hand-editing them.
+Both are generated: `node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs`; people changes also need `node scripts/build_nhan_vat.mjs` first. `validate_catalog_freshness.mjs` fails the data gate if they drift from the real files — regenerate rather than hand-editing them.
 
 ## Verification — what proves a change works
 
