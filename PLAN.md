@@ -193,6 +193,50 @@ Ca thật: mục «Đình, chùa **Hổ** Lao» (Đông Triều) khớp giả **
 
 ---
 
+## PLAN_sa-do-hanh-trinh-xung-ho — 2026-12-25
+
+```yaml
+status: in_progress   # mã và dữ liệu đã xong trên nhánh; xuất bản lên main chờ chủ dự án
+merge_base: d38ec65
+security_required: false
+test_tier: T2
+version_impact: MINOR
+```
+
+**Mục tiêu.** Chủ dự án chỉ ra 2026-12-25: câu hỏi «Chiến công nào gắn với tên này?» thiếu tôn trọng anh hùng; «Hành trình lịch sử» và «Sa đồ chiến dịch» xấu, thiếu sinh động; phần đầu của «Việt Nam trong tôi» bị che.
+
+**Nguyên nhân đã đo.**
+- **Phần đầu bị che.** `--topbar-h` giữ giá trị 64px trong khi thanh trên cao 123px trên Chrome 1536×730 của chủ dự án: mã chỉ đo lại khi cửa sổ đổi cỡ, không đo khi hàng chip xuống dòng. Mọi panel vì vậy bắt đầu ở y=75, dưới thanh trên.
+- **Panel dài quá thanh dưới.** Mỗi panel trừ một số cứng khác nhau cho thanh dòng thời gian (4rem, 4,5rem, 4,75rem, 6rem); thanh thật cao 48px ở 1536px và 70px ở 390px.
+- **Sa đồ.** Mở tính năng ra là một danh sách chữ; trong một trận, sa đồ nằm dưới bảng thông tin và bảng lực lượng của một panel 760px; sông là ống thẳng có vạch tim, núi là tam giác, 40 trong 67 vùng biển khai bằng đường 3 điểm nên vẽ ra một dải mảnh.
+- **Hành trình.** Khi không có WebGL, màn hình hiện câu báo lỗi 3D và một cột chữ; 22 chặng không có ảnh.
+- **Cách gọi.** `nhoChung` trong `src/overlays-config.ts` dùng một mẫu câu cho mọi lớp, nên danh từ trung tính «tên này» rơi vào mục là người.
+- **Vì sao các đợt trước không thấy.** Các lượt kiểm chạy bằng Chrome headless có GPU mềm và có sự kiện đổi cỡ cửa sổ; không lượt nào mở màn hình đầu của từng tính năng trên Chrome 1536×730 không có WebGL của chủ dự án.
+
+**Việc và tiêu chí nghiệm thu.**
+- [x] 1 · `--topbar-h` và `--thanh-duoi-h` đo bằng `ResizeObserver` (`src/main.ts`); panel dùng `--panel-maxh` chung. Kịch bản smoke S10 (`--panel`) mở 12 panel bằng nút thật, hai lượt có và không có WebGL; đỏ khi gỡ hai dòng `observe`.
+- [x] 2 · Câu hỏi gợi nhớ nêu họ tên (`goiTen`); danh hiệu đứng trước tên khi `loai` và lời văn của chính mục đó cùng nêu danh hiệu (134 mục của `anh-hung-can-hien-dai`), 34 mục mà lời văn không nêu thì câu hỏi chỉ nêu họ tên; 11 lớp không phải người có chủ ngữ riêng. Cổng `validate_xung_ho.mjs`: đỏ 4 chỗ trên bản đã commit, xanh sau khi sửa 3 chuỗi dữ liệu và mẫu câu.
+- [x] 3 · Sa đồ: màn mục lục có bản đồ Việt Nam với một chấm cho mỗi trận, ô tìm, chip thời kỳ; màn trận đánh đặt sa đồ, lời dẫn từng bước và chú giải trong màn hình đầu; địa hình vẽ theo hạt giống là mã trận (`src/sado-dia-hinh.ts`): sông uốn, núi có sườn sáng và sườn tối, rừng cây, biển có dải nước nông. Nút «Toàn màn hình»: khi trình duyệt từ chối yêu cầu (Chrome của máy làm việc trả «not granted»), khung sa đồ phủ kín trang; kịch bản S10 đỏ khi gỡ nhánh thay thế. Đóng panel thì dừng «Phát».
+- [x] 4 · Hành trình: ba cột ảnh tư liệu, bản đồ lộ trình 22 chấm, lời dẫn; dải 22 ảnh theo 5 thời kỳ; nút «Tự phát». 19 ảnh đọc từ mục dữ liệu đã có, 3 ảnh Commons mới (bản ghi mở ngày 2026-12-25). `validate_journey.mjs` kiểm tham chiếu, ghi công, giấy phép, bề rộng ảnh, vị trí; đỏ 6 lỗi khi phá 5 chỗ.
+- [x] 5 · Cổng khung hình `npm run verify:khunghinh`: 14 lượt đo trên Chrome headless `--disable-gpu`, ngưỡng 90 khung hình trong 3 giây: 9 màn hình không có WebGL và 5 màn hình có chuyển động lặp với WebGL chạy bằng phần mềm. Không có WebGL: đỏ 5/8 trước khi tắt chuyển động lặp theo lớp `khong-webgl`. WebGL phần mềm: `src/do-khung-hinh.ts` đếm khung hình 10 giây sau mỗi lần mở, hai giây liên tiếp dưới 45 thì gắn `chuyen-dong-nhe` (tắt chuyển động lặp, gỡ ô mô hình 3D của hành trình); đỏ 2/5 khi tắt phép đo, xanh 14/14 sau.
+- [x] 6 · 13 chuỗi hiển thị mang văn quy trình hoặc khẩu ngữ đã viết lại (`battle.ts`, `main.ts`, `timeline.ts`, `quocgia.ts`, `trang-dau.ts`, `olympia.ts`, `huong-dan.ts`, `quiz.ts`).
+- [x] 7 · Cổng chốt: `npm run validate` 21/21 · `npm run build` rc=0 · `npm run smoke` 12 đạt, 0 hỏng, 1 bỏ qua · `verify:chuquyen` rc=0 · `verify:tuongphan` 53 trạng thái đạt, 1 trượt (vòng focus của nút mô hình 3D ở chế độ trẻ em, 2,96:1) đã sửa và đạt ở cả 3 chế độ · `verify:khunghinh` 14/14 · Chrome thật 1536×730 không có WebGL: ba màn hình mở đủ, số đo ở `RELEASE.md`.
+- [x] 8 · Soát độc lập (`plan-reviewer`, 2026-12-25), kết luận CONCERNS với 6 phát hiện: danh hiệu suy từ `loai` (sửa ở việc 2), cổng khung hình bỏ sót WebGL phần mềm (sửa ở việc 5), ba bản đồ nhỏ chưa có cổng cho nhãn hai quần đảo (thêm vào S10, đỏ khi phá), «Phát» chạy tiếp sau khi đóng panel (sửa), sông 1 điểm làm gãy sa đồ (chặn trong mã và trong `validate_battles.mjs`, đỏ khi phá), `validate_journey.mjs` đạt khi tệp rỗng (sửa). Một điểm đo lại không phải lỗi: hai ảnh tải bản gốc có bề ngang 442 và 225 px.
+- [ ] 9 · Xuất bản lên `main` sau khi chủ dự án đồng ý; mở trang công khai bằng Chrome thật sau khi triển khai.
+
+**Còn mở sau đợt này.**
+- **Chuyển động lặp dừng trên máy dựng hình bằng CPU.** Gợn sông, sóng biển, vạch hành quân của sa đồ, hiệu ứng lia ảnh và ô mô hình 3D của hành trình chỉ chạy khi máy đo được từ 45 khung hình mỗi giây trở lên. Số đo ở sa đồ Bạch Đằng 1288 (Chrome headless `--disable-gpu`): bản công khai trước đợt 132 khung hình trong 3 giây, bản mới có chuyển động lặp 27, không có 161 đến 182. Luồng chính rảnh; thời gian nằm ở khâu ghép lớp bằng CPU (khoảng 80 ô ghép mỗi khung hình, 31 lớp). Đã thử và chưa đạt ngưỡng: bỏ `will-change` của `.sd-cam` (27), tách địa hình sang SVG riêng (35), bỏ bộ lọc mờ của `.sd-dh-loang` cùng ẩn bảng lớp có `backdrop-filter` (59). Hướng chưa thử: đưa các nét chuyển động sang một SVG phủ riêng và gỡ hết lớp ghép bên trong SVG chính.
+- **Học từ hoclichsu.com, chưa làm:** địa chỉ riêng cho từng trận và nút chia sẻ; ba cỡ khung Vừa, Rộng, Toàn màn hình (mới có nút toàn màn hình); phim tự chạy có lời đọc.
+- **Bản đồ định vị trong một trận** ghi «QĐ. Hoàng Sa», «QĐ. Trường Sa» vì bề ngang 148px; bản đồ mục lục sa đồ và bản đồ lộ trình của hành trình ghi đủ «Quần đảo»; cả ba chưa có «(Việt Nam)» như bản đồ chính.
+- **34 mục của `anh-hung-can-hien-dai`** có `loai` nêu danh hiệu (`anh-hung-llvt` 18, `liet-si-tieu-bieu` 15, `ah-lao-dong` 1) mà tên, mô tả và chiến công không nêu: cần đối chiếu nguồn của từng mục rồi bổ sung lời văn hoặc đổi `loai` (cùng việc với mục «129 khẳng định» ở trên).
+- **Chuỗi gợi ý của ô tìm đổi thành «null»** sau khi tiện ích điều khiển Chrome gửi phím Escape. Mã của trang không có lệnh nào ghi thuộc tính này (0 kết quả tìm, hai móc bắt lệnh ghi trong trang không ghi nhận gì), và Chrome headless không có tiện ích nhận phím Escape thật thì chuỗi giữ nguyên. Chưa kiểm bằng bàn phím của chủ dự án.
+- **Màn hình 390px:** nút đóng của sa đồ đè lên bản đồ nhỏ; nút đóng của panel dài trôi khỏi tầm nhìn khi cuộn; thông báo «Bản đồ giản lược» lúc mở rộng che nhãn Hoàng Sa.
+- **Sa đồ:** thu phóng theo bước cắt nhãn ở mép khung; 4 đối tượng địa hình kiểu `thanh` chưa được vẽ; ký hiệu đặt sát góc khung bị cắt ở một số trận.
+- **Hành trình:** ảnh chặng 17 có chữ in sẵn và bị cắt mép; nhánh «chặng không có ảnh» có mã nhưng chưa chụp vì cả 22 chặng đều có ảnh; hai mục dữ liệu (`phan-boi-chau`, `ly-nam-de`) có trường tác giả «Unknown author», màn hình hiện «Tác giả chưa rõ».
+- **10 chuỗi dữ liệu** dùng «ông ta», «hắn», «y»: cổng chỉ đếm, chưa có quyết định của chủ dự án.
+
+---
+
 ## PLAN_trinh-bay-va-tu-lieu — 2026-12-24
 
 ```yaml
@@ -241,7 +285,6 @@ version_impact: MINOR
 **Mã commit trong tài liệu.** Sau lượt viết lại lịch sử, 60 mã commit dẫn trong `RELEASE.md` (31) và `PLAN.md` (29) không còn nằm trong lịch sử; đã đổi sang mã mới, khớp theo tiêu đề + giờ tác giả (69 chỗ). Còn 1 mã không tìm thấy đối tượng: `2fb6b29` (`RELEASE.md`).
 
 **Còn mở sau đợt này.**
-- **Smoke S5 hỏng khi chạy nối sau các cổng khác.** 2026-12-24, hai lượt: chạy ngay sau `verify:chuquyen` thì một lượt báo «MapLibre không sẵn sàng sau 60s», một lượt báo «không thấy .dtx-silhouette» ở S5; chạy riêng thì cả hai lượt cho 8 đạt · 1 hỏng (S1) · 1 bỏ qua. S5 chờ cố định 1,5 giây sau khi bấm nút. Giả thuyết chưa kiểm: máy còn tải nặng nên phần câu đố nạp chậm hơn mức chờ. Việc cần làm: đo thời gian `.dtx-silhouette` xuất hiện khi máy tải nặng, rồi thay mức chờ cố định bằng vòng chờ có hạn chót.
 - **73 tờ bản đồ chờ đọc mặt giấy** (`docs/research/kho-ban-do-xua-cho-doc-mat-giay.json`): 47 tờ phạm vi toàn quốc, Đông Dương, ven biển + 3 tờ toàn Trung Kỳ chưa xem; 23 tờ đã xem bản 1280 px và còn điểm cần chủ dự án quyết (bản đồ phụ toàn Đông Dương hoặc toàn Trung Kỳ 6 tờ · đường vẽ trên biển chưa rõ loại 11 tờ · khung hình tới hoặc có thể tới vùng quần đảo 2 tờ · nhãn Phú Quốc in kèm tên gọi của người Xiêm 2 tờ · chú thích nhượng đất 1 tờ · bản đồ phụ không đọc được 1 tờ). Kết quả xem 52 tờ nằm ở `docs/research/kho-ban-do-xua-ket-qua-doc-mat-giay.json`. Cổng `validate_kho_ban_do_xua` buộc mỗi tờ hiện ảnh mang `khung_hinh` + `ngay_xem_khung` hoặc `da_doc_mat_giay`, và đối chiếu từng tờ với tệp kết quả đọc. Tờ Vandermaelen 1827 («Partie de la Cochinchine», có Paracels) là chứng cứ chủ quyền: vào `ban-do-co.json` sau khi soát, không vào kho ảnh.
 - **Giới hạn của lượt đọc mặt giấy 2026-12-24:** đọc trên bản 1280 px nên xác định được phạm vi khung hình, bản đồ phụ và đường vẽ trên biển, không đọc được chữ nhỏ. 28 tờ có vùng biển được hiện ảnh theo kết quả đó; phiên điều phối xem lại 3 tờ (số 13, 87, 88) và khớp.
 - **221 bản ghi BnF còn hoãn** (`docs/research/bnf-ban-do-viet-nam-cho-soat.json`): sau 1954 101 · hải đồ cần đọc mặt giấy 13 · các luật khác. 112 bản ghi công bố ở dạng chỉ ghi thư mục (hải đồ hoặc nhan đề nêu biển, đảo, bờ biển); 225 bản ghi dẫn tới bản quét trên Gallica, chưa mở kiểm được vì Gallica chặn máy.
@@ -306,11 +349,11 @@ Token hai chế độ (`src/theme.css`), nút chuyển + `localStorage` (`src/ch
 ### 🔜 Gom 34 nguồn → 1 nguồn cluster — ĐÃ THIẾT KẾ, chưa thi công
 Chi phí cấu trúc còn lại (34 nguồn + 68 lớp) chỉ chữa được bằng gom nguồn + cluster toàn cục. **Chặn bởi**: `capNhatMoHinhDiem()` (mô hình 3D) đọc/ghi từng lớp `overlay-${id}` riêng (visibility, paint, queryRenderedFeatures theo danh sách lớp) — gom nguồn là phải viết lại tích hợp 3D, mà 3D chỉ nghiệm thu được trên Chrome GPU thật. Thiết kế đề xuất: 1 nguồn `overlay-gop` (cluster:true) + 4 lớp (cluster / đếm / điểm / icon), màu = mega-expression `["match",["get","lop"], …confExpr từng lớp]` (expression lồng được), popup = 1 handler đọc prop `lop` → conf. Làm ở phiên riêng, nghiệm thu 3D đầy đủ. **L**
 
-### 🔴 2026-12-24 — ba chỗ kém hẳn so với hoclichsu.com (chủ dự án chỉ ra, đã đối chiếu bằng ảnh chụp hai trang)
+### ✅ 2026-12-24 — ba chỗ kém hẳn so với hoclichsu.com: đã xong trong đợt 2 ngày 2026-12-24, xem `RELEASE.md`
 
-- [ ] **Màn hình đầu không có hình tư liệu nào.** Trang kia mở ra là 43 thẻ thời kỳ có ảnh; trang này mở ra là bản đồ + 2 hàng nút. Việc: một dải «thời kỳ» có ảnh tư liệu thật (Commons hoặc cổng nhà nước, đủ `anh_nguon` + `anh_giay_phep`), bấm vào thì kéo thanh thời gian tới thời kỳ đó. KHÔNG dùng ảnh AI vẽ. **M**
-- [ ] **Dòng thời gian chỉ có chữ, một cột.** `moc-lich-su.json` 201 mốc không có trường ảnh. Việc (a): thêm `anh` + `anh_nguon` + `anh_giay_phep` cho mốc, bắt đầu từ các mốc đã có ảnh trong `media/images.json`. Việc (b): cột đối chiếu «cùng thời trên thế giới» — mỗi mốc nước ngoài phải có nguồn chính thống riêng, không chép từ trang kia. **L**
-- [ ] **Không có bản sắc chữ.** Thanh công cụ dùng emoji làm biểu tượng, tiêu đề dùng phông hệ thống. Việc: một phông tiêu đề tự lưu trong repo (giấy phép OFL, đủ dấu tiếng Việt), thay emoji thanh công cụ bằng bộ icon vẽ tay đã có (`src/icon-ve-tay.ts`). Chạy `verify:tuongphan` sau khi đổi. **M**
+- [x] **Màn hình đầu không có hình tư liệu nào.** Trang kia mở ra là 43 thẻ thời kỳ có ảnh; trang này mở ra là bản đồ + 2 hàng nút. Việc: một dải «thời kỳ» có ảnh tư liệu thật (Commons hoặc cổng nhà nước, đủ `anh_nguon` + `anh_giay_phep`), bấm vào thì kéo thanh thời gian tới thời kỳ đó. KHÔNG dùng ảnh AI vẽ. **M**
+- [x] **Dòng thời gian chỉ có chữ, một cột.** `moc-lich-su.json` 201 mốc không có trường ảnh. Việc (a): thêm `anh` + `anh_nguon` + `anh_giay_phep` cho mốc, bắt đầu từ các mốc đã có ảnh trong `media/images.json`. Việc (b): cột đối chiếu «cùng thời trên thế giới» — mỗi mốc nước ngoài phải có nguồn chính thống riêng, không chép từ trang kia. **L**
+- [x] **Không có bản sắc chữ.** Thanh công cụ dùng emoji làm biểu tượng, tiêu đề dùng phông hệ thống. Việc: một phông tiêu đề tự lưu trong repo (giấy phép OFL, đủ dấu tiếng Việt), thay emoji thanh công cụ bằng bộ icon vẽ tay đã có (`src/icon-ve-tay.ts`). Chạy `verify:tuongphan` sau khi đổi. **M**
 
 ### Còn lại
 - [ ] **Chế độ trẻ em: phần KHUNG xong, phần CHỮ chưa.** 🔄 **Thu hẹp 2026-08-24** — mảng «không ai chỉ đường» đã đóng bằng `src/huong-dan.ts` (cầm tay chỉ việc 10 bước + sổ tay 17 nhiệm vụ, xem `RELEASE.md`). Phần CÒN LẠI vẫn nguyên và vẫn là việc **nội dung**, không phải CSS: giảm mật độ chữ trong hồ sơ tỉnh, minh hoạ thay khối chữ dài, ngôn ngữ đơn giản hơn cho `mo_ta`. **L**

@@ -8,6 +8,35 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-25 — Panel hết bị thanh trên che · sa đồ và hành trình dựng lại · cách gọi người được tôn vinh
+
+⏳ **Trên nhánh `feat/mo-rong-noi-dung-dot4`, chưa lên trang công khai.** Dòng này được thay bằng mã commit của `main` và số lượt `deploy.yml` sau khi xuất bản.
+
+**Chủ dự án chỉ ra 2026-12-25:** câu «Chiến công nào gắn với tên này?» thiếu tôn trọng anh hùng; «Hành trình lịch sử» và «Sa đồ chiến dịch» xấu, thiếu sinh động; phần đầu của «Việt Nam trong tôi» bị che.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Đỉnh panel so với đáy thanh trên (Chrome 1536×730) | panel ở y=75, thanh trên cao 123px | 12 panel nằm giữa thanh trên và thanh dòng thời gian, đo ở cả hai trường hợp có và không có WebGL |
+| Câu hỏi gợi nhớ ở mục là người | «Chiến công nào gắn với tên này?» | nêu họ tên; 134 mục kèm danh hiệu mà lời văn của mục xác nhận |
+| Màn mở đầu của sa đồ | danh sách chữ | bản đồ Việt Nam 290 chấm, ô tìm, chip 5 thời kỳ, 290 thẻ |
+| Sa đồ một trận | sa đồ nằm dưới hai bảng của panel 760px | sa đồ, lời dẫn từng bước và chú giải trong màn hình đầu; địa hình có sông uốn, núi hai sườn, rừng, dải nước nông |
+| Hành trình khi không có WebGL | câu báo lỗi 3D và một cột chữ, 0 ảnh | ảnh tư liệu, bản đồ lộ trình 22 chấm, lời dẫn; dải 22 ảnh; nút «Tự phát» |
+| Số khung hình của sa đồ Bạch Đằng 1288, Chrome dựng hình bằng CPU | 27 trong 3 giây (bản dựng lại, chưa tắt chuyển động lặp) | 182 trong 3 giây ở cả hai trường hợp không có WebGL và WebGL phần mềm |
+| Cổng mới | 0 | `validate_xung_ho.mjs`, `verify:khunghinh` (14 lượt đo), kịch bản smoke S10 |
+
+- **Nguyên nhân «phần đầu bị che»:** `--topbar-h` giữ 64px trong khi thanh trên cao 123px; mã chỉ đo lại khi cửa sổ đổi cỡ. Nay `ResizeObserver` đo `#topbar` và `#timeline-bar` (`src/main.ts`), mọi panel dùng chung `--panel-maxh`. Cùng lớp lỗi, sửa trong đợt: 4 số cứng khác nhau cho thanh dưới, cả trang cuộn theo panel dài, thông báo WebGL nằm trên panel, khay «Khám phá» ở 390px, bảng lớp ở màn hình hẹp.
+- **Cách gọi:** `nhoChung` dùng một mẫu câu cho mọi lớp. Nay `goiTen` nêu họ tên; danh hiệu chỉ thêm khi `loai` và lời văn của mục cùng nêu. 3 chuỗi dữ liệu và 13 chuỗi giao diện mang khẩu ngữ hoặc văn quy trình đã viết lại. Quy tắc ghi vào skill viết của chủ dự án (lớp lỗi X21) và cổng `validate_xung_ho.mjs` (93.378 chuỗi).
+- **Sa đồ** (`src/battle.ts`, `src/sado.css`, `src/sado-dia-hinh.ts`, `src/ban-do-nho.ts`): địa hình dựng theo hạt giống là mã trận nên mỗi lần mở cho cùng một hình. Nút «Toàn màn hình» phủ kín trang khi trình duyệt từ chối yêu cầu. Đóng panel thì dừng «Phát».
+- **Hành trình** (`src/journey.ts`, `src/hanhtrinh.css`): 19 ảnh đọc từ mục dữ liệu đã có, 3 ảnh Commons mới có ghi công và giấy phép (CC BY 3.0, CC BY-SA 3.0, CC BY-SA 2.0).
+- **Máy dựng hình bằng CPU:** chuyển động lặp tắt theo lớp `khong-webgl`; máy có WebGL phần mềm (đo 21 đến 36 khung hình mỗi giây khi chuyển động lặp chạy) được `src/do-khung-hinh.ts` đếm khung hình rồi tắt chuyển động lặp và gỡ ô mô hình 3D.
+- **Hoàng Sa, Trường Sa trên ba bản đồ nhỏ** (mục lục sa đồ, định vị trong một trận, lộ trình hành trình): kịch bản S10 kiểm nhãn của cả hai quần đảo nằm trong khung; đỏ khi bỏ một nhãn và khi đẩy nhãn ra ngoài khung.
+- **Smoke S5** chờ theo điều kiện (tối đa 30 giây) thay cho mức chờ cố định 1,5 giây; mục «Smoke S5 hỏng khi chạy nối sau các cổng khác» của `PLAN.md` đóng. S2 nay đòi mỗi lượt dựng một mô hình 3D (đỏ với «created tăng 0» trước khi đầu dò chặn lớp `chuyen-dong-nhe`).
+- **Soát độc lập** (`plan-reviewer`): CONCERNS, 6 phát hiện; 5 đã sửa, 1 đo lại không phải lỗi (hai ảnh tải bản gốc rộng 442 và 225 px).
+- **Kiểm chứng**: `npm run validate` 21/21 · `npm run build` rc=0 · `npm run smoke` rc=0, 12 đạt · 0 hỏng · 1 bỏ qua · `verify:chuquyen` rc=0 · `verify:khunghinh` 14/14 · `verify:tuongphan` lượt đủ 53 đạt, 1 trượt (vòng focus của nút mô hình 3D, 2,96:1); sau khi sửa, trạng thái «panel journey» đạt ở cả 3 chế độ. Chrome thật của máy làm việc, 1536×730, WebGL tắt: «Việt Nam trong tôi» ở [298,134,1238,672] dưới thanh trên 123px; hành trình hiện ảnh, bản đồ lộ trình và lời dẫn; sa đồ mục lục 290 chấm; sa đồ Bạch Đằng 1288 đo 289 khung hình trong 2 giây lúc nghỉ và 76 đến 150 trong 2 giây sau mỗi lượt bấm «Bước sau».
+- **Chưa làm, ghi ở `PLAN.md`:** địa chỉ riêng cho từng trận, ba cỡ khung, phim có lời đọc; «(Việt Nam)» trên ba bản đồ nhỏ; 34 mục có `loai` nêu danh hiệu mà lời văn không nêu; các điểm ở màn hình 390px.
+
+---
+
 ## 2026-12-24 (đợt 3) — Trang khởi động được khi trình duyệt không có WebGL · ô tìm, dải bản đồ xưa và mục lục ở trang mở đầu
 
 ✅ **Đã lên trang công khai 2026-12-24**: `main` = `c23524e`; lượt `deploy.yml` 51629450394 đạt ở `build` và `deploy`. Mở trang công khai bằng Chrome thật của máy làm việc (WebGL đang tắt) sau triển khai: trang mở đầu hiện, 36 ảnh tải đủ, nhãn thời kỳ «Việt Nam · 34 tỉnh (từ 1/7/2025)», bản đồ thay thế có 39 đơn vị và hai nhãn «Quần đảo Hoàng Sa (Việt Nam)», «Quần đảo Trường Sa (Việt Nam)», bấm một tỉnh mở hồ sơ tỉnh, console không có lỗi.
