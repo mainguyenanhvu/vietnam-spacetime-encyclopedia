@@ -6,6 +6,7 @@
 //
 // Chạy:  npm run smoke
 //        node --experimental-websocket scripts/smoke.mjs --keep   (không tắt Chrome)
+//        node --experimental-websocket scripts/smoke.mjs --panel  (chỉ S10: vị trí mọi panel)
 //
 // Node 20 BẮT BUỘC cờ --experimental-websocket (repo đang ghim Node 20 ở .nvmrc);
 // Node >= 22 có WebSocket ổn định nên bỏ được cờ.
@@ -28,6 +29,8 @@ const CDP_PORT = 9333;
 const KEEP = process.argv.includes("--keep");
 // `--du-phong`: chỉ chạy hai lượt E và F (trang khi thiếu WebGL, khi mất nền bản đồ).
 const CHI_DU_PHONG = process.argv.includes("--du-phong");
+// `--panel`: chỉ chạy S10 (vị trí mọi panel). Chạy riêng cho nhanh khi sửa CSS panel.
+const CHI_PANEL = process.argv.includes("--panel");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
 // Chrome ở /usr/bin/google-chrome. Không có nó thì cổng smoke chỉ chạy được
 // trên máy Windows của người viết, tức là không chạy ở chỗ cần nhất.
@@ -87,6 +90,13 @@ function quizBank() {
 // context mà không cần API nội bộ của trình duyệt.
 const GL_PROBE = `(() => {
   window.__gl = { created: 0, lost: 0, lostTuNguyen: 0, restored: 0 };
+  // SwiftShader vẽ dưới 45 khung hình mỗi giây, nên src/do-khung-hinh.ts gắn
+  // \`chuyen-dong-nhe\` và hành trình thôi dựng mô hình 3D: S2 đo ra 0 context
+  // (lượt 2026-12-25). Chặn riêng lớp đó để S2 còn mô hình mà đo rò rỉ.
+  const themLop = DOMTokenList.prototype.add;
+  DOMTokenList.prototype.add = function (...ds) {
+    return themLop.apply(this, ds.filter((d) => d !== "chuyen-dong-nhe"));
+  };
   const orig = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
     const ctx = orig.call(this, type, ...rest);
@@ -295,7 +305,11 @@ async function s2(cdp, cycles = 20) {
   // Probe đã tách sẵn hai bộ đếm: `lostTuNguyen` và `lost`. Đừng trừ thêm lần
   // nữa, nếu không số «bị thu hồi» ra âm — vô nghĩa và che mất rò rỉ thật.
   const biThuHoi = after.lost - truoc.lost;
-  const ok = biThuHoi === 0 && tooMany.length === 0;
+  // Mỗi lượt phải dựng một mô hình 3D. src/do-khung-hinh.ts gỡ mô hình khi
+  // máy đo ra dưới 45 khung hình mỗi giây; lúc đó «0 context bị thu hồi» là
+  // kết quả của việc không dựng gì, không phải của việc dọn đúng.
+  const soDung = after.created - truoc.created;
+  const ok = biThuHoi === 0 && tooMany.length === 0 && soDung >= cycles;
   record(
     "S2",
     `Rò WebGL context sau ${cycles} lượt Hành trình↔Sa đồ`,
@@ -306,7 +320,7 @@ async function s2(cdp, cycles = 20) {
       `context TỰ NGUYỆN nhả: ${tuNguyen} (forceContextLoss — càng nhiều càng tốt)`,
       `context bị Chrome THU HỒI ngoài ý muốn: ${biThuHoi} (đây mới là rò)`,
       `cảnh báo "Too many active WebGL contexts": ${tooMany.length}`,
-      `→ created tăng ${after.created - truoc.created} sau ${cycles} lượt`,
+      `→ created tăng ${soDung} sau ${cycles} lượt${soDung < cycles ? " — THIẾU: có lượt không dựng mô hình 3D" : ""}`,
     ].join("\n"),
   );
   return after;
@@ -480,10 +494,22 @@ async function s4(cdp) {
 /** S5 — hình bóng câu đố không bị quần đảo xa kéo giãn khung. */
 async function s5(cdp, tinh, mongDoi) {
   const out = await cdp.evaluate(`(async () => {
-    document.getElementById("game-btn").click();
-    await new Promise(r => setTimeout(r, 1500));
-    const svg = document.querySelector(".dtx-silhouette");
-    if (!svg) throw new Error("không thấy .dtx-silhouette");
+    // Chờ theo điều kiện, không theo thời gian cố định: máy đang bận thì trang
+    // dựng nút và hình bóng chậm hơn 1,5 giây (đo 2026-12-25, CPU 100%: S5 hỏng
+    // với «không thấy .dtx-silhouette», chạy lại lúc máy rảnh thì đạt).
+    const cho = async (lay) => {
+      for (let i = 0; i < 150; i++) {
+        const v = lay();
+        if (v) return v;
+        await new Promise(r => setTimeout(r, 200));
+      }
+      return null;
+    };
+    const nut = await cho(() => document.getElementById("game-btn"));
+    if (!nut) throw new Error("không thấy #game-btn sau 30 giây");
+    nut.click();
+    const svg = await cho(() => document.querySelector(".dtx-silhouette"));
+    if (!svg) throw new Error("không thấy .dtx-silhouette sau 30 giây");
     const vb = svg.getAttribute("viewBox").split(/\\s+/).map(Number);
     const h2 = document.querySelector("#game-content h2");
     return { viewBox: vb, tieu_de: h2 ? h2.textContent.trim() : "" };
@@ -646,6 +672,216 @@ async function s9(cdp) {
     `nhãn thời kỳ = «${r.nhan}» · bảng lớp=${r.coBang} · lớp chu-quyen-labels=${r.chuQuyen} · thanh trượt bật=${r.thanhTruot} · thông báo=${r.thongBao}`);
 }
 
+// Danh sách panel đọc thẳng từ src/panels.ts: panel mới đăng ký mà chưa có lối mở
+// trong LOI_MO_PANEL thì S10 đỏ, không lặng lẽ bỏ qua.
+const PANEL_IDS = [
+  ...readFileSync(path.join(ROOT, "src/panels.ts"), "utf8")
+    .match(/export const PANEL_IDS = \[([\s\S]*?)\]/)[1]
+    .matchAll(/"([a-z0-9-]+)"/g),
+].map((m) => m[1]);
+
+const bamNut = (id) => `(() => { const n = document.getElementById("${id}"); n?.click(); return !!n; })()`;
+// Mỗi panel mở bằng đúng nút mà người xem bấm. Hồ sơ tỉnh chỉ mở được từ bản đồ
+// SVG (lượt không WebGL); Nam tiến chỉ có nút khi có WebGL: hai lượt bù cho nhau.
+const LOI_MO_PANEL = {
+  "province-panel": `(() => {
+    const t = document.querySelector("#map svg [data-tinh]");
+    t?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    return !!t;
+  })()`,
+  "library-panel": bamNut("library-btn"),
+  "game-panel": bamNut("game-btn"),
+  "quiz-panel": bamNut("quiz-btn"),
+  "story-panel": bamNut("story-btn"),
+  "namtien-panel": bamNut("namtien-btn"),
+  "olympia-panel": bamNut("olympia-btn"),
+  "battle-panel": bamNut("battle-btn"),
+  "journey-panel": bamNut("journey-btn"),
+  "quocgia-panel": bamNut("quocgia-btn"),
+  "timeline-panel": bamNut("period-label"),
+  "huongdan-panel": bamNut("huongdan-btn"),
+};
+
+// Màn hình của chủ dự án đo 2026-12-25: 1536×730 px CSS. Ở cỡ này topbar cao
+// 124px (hai hàng) nên một biến chiều cao lệch là panel chui dưới topbar.
+const MAN_HINH_S10 = { width: 1536, height: 730, deviceScaleFactor: 1, mobile: false };
+
+async function doPanelMotLuot(cdp) {
+  await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    await cho(() => nhan() !== "" && !/Đang tải/.test(nhan()), 30000);
+    await cho(() => (document.getElementById("chip-bar")?.offsetHeight ?? 0) > 0, 20000);
+    // Nút của nhiều panel được gắn vào topbar sau một lượt fetch: chờ tới khi số
+    // nút đứng yên 2 giây, nếu không lượt đo bỏ sót panel vì «chưa có lối mở».
+    let soNut = -1, tu = Date.now();
+    await cho(() => {
+      const n = document.querySelectorAll("#topbar-nav button").length;
+      if (n !== soNut) { soNut = n; tu = Date.now(); }
+      return Date.now() - tu > 2000;
+    }, 25000);
+  })()`);
+  const ra = {};
+  for (const id of PANEL_IDS) {
+    if (!LOI_MO_PANEL[id]) continue;
+    ra[id] = await cdp.evaluate(`(async () => {
+      ${CHO_TRONG_TRANG}
+      const lay = () => document.getElementById("${id}");
+      if (!(${LOI_MO_PANEL[id]})) return { khongCoLoiMo: true };
+      if (!(await cho(() => lay() && !lay().hidden, 6000))) return { loi: ["bấm lối mở mà panel không hiện"] };
+      const p = lay();
+      // Đo trạng thái cuối: hiệu ứng mở (scale 0,985) làm nút đóng 44px đo ra 43px,
+      // và nội dung tải sau làm panel cao dần. Kết thúc hiệu ứng, chờ khung đứng yên.
+      const ketThucHieuUng = () => p.getAnimations().forEach((a) => a.finish());
+      let khungCu = "", tuLuc = Date.now();
+      await cho(() => {
+        ketThucHieuUng();
+        const k = JSON.stringify(p.getBoundingClientRect());
+        if (k !== khungCu) { khungCu = k; tuLuc = Date.now(); }
+        return Date.now() - tuLuc > 800;
+      }, 8000);
+      const r = p.getBoundingClientRect();
+      const tb = document.getElementById("topbar").getBoundingClientRect();
+      const bar = document.getElementById("timeline-bar").getBoundingClientRect();
+      const loi = [];
+      if (r.top < tb.bottom - 0.5) loi.push("đỉnh " + Math.round(r.top) + " < đáy topbar " + Math.round(tb.bottom));
+      if (r.bottom > bar.top + 0.5) loi.push("đáy " + Math.round(r.bottom) + " > đỉnh thanh dưới " + Math.round(bar.top));
+      if (r.left < -0.5 || r.right > innerWidth + 0.5) loi.push("tràn ngang " + Math.round(r.left) + ".." + Math.round(r.right));
+      const dong = p.querySelector('[id$="-close"], [aria-label^="Đóng"]');
+      if (!dong) loi.push("không có nút đóng");
+      else {
+        const d = dong.getBoundingClientRect();
+        const tren = document.elementFromPoint(d.left + d.width / 2, d.top + d.height / 2);
+        if (d.width < 43.5 || d.height < 43.5) loi.push("nút đóng " + Math.round(d.width) + "×" + Math.round(d.height) + " < 44");
+        if (!tren || !(tren === dong || dong.contains(tren))) loi.push("nút đóng bị che");
+      }
+      // Cuộn phần tử cuối vào tầm nhìn: chỉ panel được cuộn, trang phải đứng yên.
+      p.lastElementChild?.scrollIntoView({ block: "end" });
+      const tbSau = document.getElementById("topbar").getBoundingClientRect().top;
+      if (scrollY !== 0 || Math.abs(tbSau) > 0.5) loi.push("cả trang cuộn theo: scrollY=" + scrollY + ", đỉnh topbar=" + Math.round(tbSau));
+      p.scrollTop = 0;
+      dong?.click();
+      if (!(await cho(() => p.hidden, 2000))) p.hidden = true;
+      return { khung: [r.left, r.top, r.right, r.bottom].map(Math.round), loi };
+    })()`);
+  }
+  return ra;
+}
+
+/**
+ * Nút «Toàn màn hình» của sa đồ khi trình duyệt từ chối yêu cầu (Chrome trả
+ * «not granted», đo 2026-12-25): khung phải phủ kín trang, bấm lần hai thì về chỗ cũ.
+ */
+async function doToanManHinhBiTuChoi(cdp) {
+  return cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    Element.prototype.requestFullscreen = () => Promise.reject(new TypeError("not granted"));
+    window.dispatchEvent(new CustomEvent("sado:mo-tran", { detail: { id: "bach-dang-1288" } }));
+    const nut = () => document.getElementById("battle-toan");
+    if (!(await cho(() => nut() && document.querySelector(".sd-svg-tq"), 30000))) return ["sa đồ Bạch Đằng 1288 không mở"];
+    const p = document.getElementById("battle-panel");
+    const khung = () => { const r = p.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round).join(","); };
+    const truoc = khung();
+    const kin = [0, 0, innerWidth, innerHeight].join(",");
+    const loi = [];
+    nut().click();
+    if (!(await cho(() => khung() === kin, 3000))) loi.push("bấm «Toàn màn hình» bị từ chối: khung " + khung() + ", cần " + kin);
+    else {
+      const giua = document.elementFromPoint(innerWidth / 2, 8);
+      if (!giua || !p.contains(giua)) loi.push("khung phủ trang nằm dưới thanh đầu");
+      if (nut().getAttribute("aria-pressed") !== "true") loi.push("nút không báo trạng thái đang bật");
+    }
+    nut().click();
+    if (!(await cho(() => khung() === truoc, 3000))) loi.push("bấm lần hai không trả khung về " + truoc + ": " + khung());
+    document.getElementById("battle-close")?.click();
+    return loi;
+  })()`);
+}
+
+/**
+ * 🔴 Bất biến #1 trên ba bản đồ nhỏ dựng bằng SVG (mục lục sa đồ, bản đồ định
+ * vị trong một trận, lộ trình của hành trình): mỗi bản đồ có nhãn chữ của cả
+ * hai quần đảo, nằm trong khung. `verify:chuquyen` chỉ đo bản đồ chính.
+ */
+async function doNhanQuanDaoBanDoNho(cdp) {
+  return cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const loi = [];
+    const kiem = (ten, chon) => {
+      const nhan = [...document.querySelectorAll(chon)];
+      for (const qd of ["Hoàng Sa", "Trường Sa"]) {
+        const t = nhan.find((n) => n.textContent.includes(qd));
+        if (!t) { loi.push(ten + ": thiếu nhãn «" + qd + "»"); continue; }
+        const r = t.getBoundingClientRect();
+        const k = t.ownerSVGElement.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) loi.push(ten + ": nhãn «" + qd + "» không được vẽ");
+        else if (r.left < k.left - 0.5 || r.right > k.right + 0.5 || r.top < k.top - 0.5 || r.bottom > k.bottom + 0.5)
+          loi.push(ten + ": nhãn «" + qd + "» tràn khỏi khung bản đồ");
+      }
+    };
+    document.getElementById("battle-btn")?.click();
+    if (!(await cho(() => document.querySelector(".sd-ix-svg .sd-mm-dao-cham"), 20000))) loi.push("mục lục sa đồ: bản đồ không dựng");
+    else kiem("mục lục sa đồ", ".sd-ix-svg .sd-mm-nhan-dao");
+    window.dispatchEvent(new CustomEvent("sado:mo-tran", { detail: { id: "bach-dang-1288" } }));
+    if (!(await cho(() => document.querySelector(".sd-mm-svg:not(.sd-ix-svg) .sd-mm-dao-cham"), 30000))) loi.push("sa đồ một trận: bản đồ định vị không dựng");
+    else kiem("sa đồ một trận", ".sd-mm-svg:not(.sd-ix-svg) .sd-mm-nhan-dao");
+    document.getElementById("journey-btn")?.click();
+    if (!(await cho(() => document.querySelector("#journey-panel .jn-bd-dao-cham"), 30000))) loi.push("hành trình: bản đồ lộ trình không dựng");
+    else kiem("hành trình", "#journey-panel .jn-bd-nhan-dao");
+    document.getElementById("journey-close")?.click();
+    return loi;
+  })()`);
+}
+
+/** S10 — mọi panel đã đăng ký, khi mở, nằm trọn giữa topbar và thanh dòng thời gian. */
+async function s10(cdp) {
+  await cdp.send("Emulation.setDeviceMetricsOverride", MAN_HINH_S10);
+  const luot = [];
+  let loiToan = ["chưa đo"];
+  let loiDao = ["chưa đo"];
+  for (const tatWebgl of [true, false]) {
+    const ma = tatWebgl
+      ? await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: KHONG_WEBGL })
+      : null;
+    cdp.reset();
+    await cdp.send("Page.navigate", { url: "about:blank" });
+    await sleep(400);
+    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
+    luot.push({ ten: tatWebgl ? "không WebGL" : "có WebGL", do: await doPanelMotLuot(cdp) });
+    if (tatWebgl) {
+      loiToan = await doToanManHinhBiTuChoi(cdp);
+      loiDao = await doNhanQuanDaoBanDoNho(cdp);
+    }
+    if (ma) await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: ma.result.identifier });
+  }
+  await cdp.send("Emulation.clearDeviceMetricsOverride");
+
+  const dong = [];
+  let dat = true;
+  for (const id of PANEL_IDS) {
+    const daDo = luot.filter((l) => l.do[id] && !l.do[id].khongCoLoiMo);
+    if (daDo.length === 0) {
+      dat = false;
+      dong.push(`${id.padEnd(16)} CHƯA ĐO: ${LOI_MO_PANEL[id] ? "không lượt nào có lối mở" : "thiếu lối mở trong LOI_MO_PANEL"}`);
+      continue;
+    }
+    for (const l of daDo) {
+      const d = l.do[id];
+      if (d.loi.length) dat = false;
+      dong.push(`${id.padEnd(16)} ${l.ten.padEnd(11)} khung=${JSON.stringify(d.khung ?? null)} ${d.loi.length ? "LỖI: " + d.loi.join(" · ") : "đạt"}`);
+    }
+  }
+  if (loiToan.length) dat = false;
+  dong.push(`sa đồ, toàn màn hình bị từ chối: ${loiToan.length ? "LỖI: " + loiToan.join(" · ") : "khung phủ kín trang, bấm lần hai về chỗ cũ — đạt"}`);
+  if (loiDao.length) dat = false;
+  dong.push(`ba bản đồ nhỏ, nhãn hai quần đảo: ${loiDao.length ? "LỖI: " + loiDao.join(" · ") : "đủ «Hoàng Sa» và «Trường Sa», nằm trong khung — đạt"}`);
+  record(
+    "S10",
+    `Panel nằm giữa topbar và thanh dưới (${PANEL_IDS.length} panel, ${MAN_HINH_S10.width}×${MAN_HINH_S10.height})`,
+    dat,
+    dong.join("\n"),
+  );
+}
+
 // ── Điều phối ────────────────────────────────────────────────────────────────
 async function main() {
   if (!CHROME) {
@@ -708,7 +944,7 @@ async function main() {
     await cdp.send("Page.enable");
     await cdp.send("HeapProfiler.enable");
 
-    if (!CHI_DU_PHONG) {
+    if (!CHI_DU_PHONG && !CHI_PANEL) {
       // ── Lượt tải A: ngày thật ──
       const glScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: GL_PROBE });
       cdp.reset();
@@ -770,26 +1006,34 @@ async function main() {
       }
     }
 
-    // ── Lượt E: trình duyệt không tạo được ngữ cảnh WebGL ──
-    // Mở địa chỉ KHÔNG có `#…`: đúng lượt vào đầu tiên của người mới tới.
-    console.log("\n──────── LƯỢT E (không có WebGL) ────────");
-    const tatGl = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: KHONG_WEBGL });
-    cdp.reset();
-    await cdp.send("Page.navigate", { url: "about:blank" });
-    await sleep(400);
-    await cdp.send("Page.navigate", { url: ORIGIN });
-    await s8(cdp);
-    await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
+    if (!CHI_PANEL) {
+      // ── Lượt E: trình duyệt không tạo được ngữ cảnh WebGL ──
+      // Mở địa chỉ KHÔNG có `#…`: đúng lượt vào đầu tiên của người mới tới.
+      console.log("\n──────── LƯỢT E (không có WebGL) ────────");
+      const tatGl = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: KHONG_WEBGL });
+      cdp.reset();
+      await cdp.send("Page.navigate", { url: "about:blank" });
+      await sleep(400);
+      await cdp.send("Page.navigate", { url: ORIGIN });
+      await s8(cdp);
+      await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
 
-    // ── Lượt F: máy chủ nền bản đồ không tới được ──
-    console.log("\n──────── LƯỢT F (nền bản đồ bị chặn) ────────");
-    await cdp.send("Network.setBlockedURLs", { urls: ["*tiles.openfreemap.org*"] });
-    cdp.reset();
-    await cdp.send("Page.navigate", { url: "about:blank" });
-    await sleep(400);
-    await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
-    await s9(cdp);
-    await cdp.send("Network.setBlockedURLs", { urls: [] });
+      // ── Lượt F: máy chủ nền bản đồ không tới được ──
+      console.log("\n──────── LƯỢT F (nền bản đồ bị chặn) ────────");
+      await cdp.send("Network.setBlockedURLs", { urls: ["*tiles.openfreemap.org*"] });
+      cdp.reset();
+      await cdp.send("Page.navigate", { url: "about:blank" });
+      await sleep(400);
+      await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
+      await s9(cdp);
+      await cdp.send("Network.setBlockedURLs", { urls: [] });
+    }
+
+    // ── Lượt G: vị trí panel ở cỡ màn hình của chủ dự án, hai lượt tải riêng ──
+    if (!CHI_DU_PHONG) {
+      console.log("\n──────── LƯỢT G (vị trí panel) ────────");
+      await s10(cdp);
+    }
 
     const shot = await cdp.send("Page.captureScreenshot", { format: "png" });
     if (shot.result?.data) {

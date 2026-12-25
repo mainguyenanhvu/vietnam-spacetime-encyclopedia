@@ -106,10 +106,15 @@ function khungToanCanh(): KhungNhin {
   const cao = Math.max(tt?.svg.clientHeight ?? 1, 1);
   const leTren = Math.min(phanBiChe("#chip-bar", "bottom"), cao / 3) + 14;
   const leTrai = rong >= 900 ? Math.min(phanBiChe("#layer-control", "right"), rong / 3) + 14 : 14;
-  const dvPx = Math.max(RONG / Math.max(rong - leTrai - 14, 50), CAO / Math.max(cao - leTren - 14, 50));
+  // Màn hình hẹp: cụm nút thu phóng ở góc phải-dưới che chữ cuối của nhãn «Quần
+  // đảo Trường Sa (Việt Nam)», đo 2026-12-25 ở bề ngang 390px. Chừa lề phải bằng
+  // bề rộng cụm nút để nhãn chủ quyền nằm trọn ngoài nó.
+  const cumNut = tt?.hop.querySelector<HTMLElement>(".bdtt-nut");
+  const lePhai = rong < 900 && cumNut ? cumNut.offsetWidth + 24 : 14;
+  const dvPx = Math.max(RONG / Math.max(rong - leTrai - lePhai, 50), CAO / Math.max(cao - leTren - 14, 50));
   const w = rong * dvPx;
   const h = cao * dvPx;
-  const x = -leTrai * dvPx - ((rong - leTrai - 14) * dvPx - RONG) / 2;
+  const x = -leTrai * dvPx - ((rong - leTrai - lePhai) * dvPx - RONG) / 2;
   const y = -leTren * dvPx - ((cao - leTren - 14) * dvPx - CAO) / 2;
   return { x, y, w, h };
 }

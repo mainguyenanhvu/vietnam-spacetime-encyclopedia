@@ -108,7 +108,9 @@
   border-radius: var(--bo-nho);
   box-shadow: var(--bong-2);
   padding: 1rem;
-  z-index: 10;
+  /* Trên #layer-control (z 10): ở bề ngang 390px hai bảng chồng lên nhau và
+     bảng lớp, đứng sau trong DOM, che gần hết hồ sơ tỉnh. */
+  z-index: 11;
 }
 
 #panel-close {
@@ -1035,7 +1037,7 @@ body.kid-mode #topbar {
   left: 50%;
   transform: translateX(-50%);
   width: min(940px, 96vw);
-  max-height: calc(100% - 6rem);
+  max-height: var(--panel-maxh);
   overflow-y: auto;
   background: var(--mat);
   border: 1px solid var(--vien-ro);
@@ -1188,7 +1190,7 @@ body.kid-mode #topbar {
 /* === Dòng thời gian 4000 năm (timeline.ts) === */
 #timeline-panel {
   position: absolute; top: var(--panel-top); left: 50%; transform: translateX(-50%);
-  width: min(720px, 96vw); max-height: calc(100% - 6rem); overflow-y: auto;
+  width: min(720px, 96vw); max-height: var(--panel-maxh); overflow-y: auto;
   background: var(--mat); border: 1px solid var(--vien-ro); border-radius: var(--bo-nho);
   box-shadow: var(--bong-2); padding: 1rem 1.1rem 1.4rem; z-index: 20;
 }
@@ -1259,7 +1261,7 @@ body.kid-mode #topbar {
   top: var(--panel-top);
   left: 0.75rem;
   width: min(340px, 88vw);
-  max-height: calc(100vh - var(--panel-top) - 4rem);
+  max-height: var(--panel-maxh);
   overflow-y: auto;
   background: var(--mat);
   border: 1px solid var(--vien-ro);
@@ -1402,9 +1404,8 @@ body.kid-mode #topbar {
 #layer-control {
   padding: 0.8rem 0.9rem 0;
   font-size: var(--co-sm);
-  /* Trừ thêm ~4.75rem cho chiều cao #timeline-bar để panel không tràn xuống che
-     dòng thời gian (#2). */
-  max-height: calc(100vh - var(--panel-top) - 4.75rem);
+  /* Cùng đáy với mọi panel khác: đỉnh #timeline-bar − 0,75rem (#2). */
+  max-height: var(--panel-maxh);
   /* Hết lag khi kéo danh sách lớp (2026-08-03). Hai nguyên nhân cộng lại:
      1. Hai vùng cuộn LỒNG NHAU (#layer-control và .lc-overlays) — con lăn phải
         chọn vùng nào ăn, chạm mép vùng trong lại nhảy sang vùng ngoài.
@@ -1415,7 +1416,8 @@ body.kid-mode #topbar {
   overflow: hidden;
 }
 #lc-than {
-  max-height: calc(100vh - var(--panel-top) - 8.5rem);
+  /* 3,75rem = đầu bảng «Lớp bản đồ» nằm trên vùng cuộn này. */
+  max-height: calc(100vh - var(--panel-top) - var(--thanh-duoi-h) - 4.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   /* Cắt chuỗi ảnh hưởng layout/paint ra ngoài — cuộn 34 lớp không bắt trình
@@ -1787,6 +1789,36 @@ input[type="range"] {
   #topbar-nav button {
     flex: 0 0 auto;
     white-space: nowrap;
+  }
+  /* #topbar-nav cuộn ngang nên cắt mọi thứ tràn khỏi nó: khay «Khám phá» neo
+     absolute vào nút bị cắt mất, đo 2026-12-25 ở 390px khay nằm tại x 328–554.
+     Neo fixed theo màn hình thì thoát khỏi vùng cắt. */
+  #topbar-nav .nav-menu {
+    flex: 0 0 auto;
+  }
+  .nav-menu > summary {
+    white-space: nowrap;
+  }
+  .nav-menu-khay {
+    position: fixed;
+    top: calc(var(--topbar-h) + 0.25rem);
+    left: 0.5rem;
+    right: 0.5rem;
+    max-height: calc(100vh - var(--topbar-h) - var(--thanh-duoi-h) - 1rem);
+    overflow-y: auto;
+  }
+  /* Nhãn + tên thời kỳ chiếm hết 390px, thanh trượt co còn vài pixel. Cho
+     thanh trượt một hàng riêng; --thanh-duoi-h tự theo chiều cao mới. */
+  #timeline-bar {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  #timeline-wrap {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  #period-label {
+    margin-left: auto;
   }
 }
 /* === /TOPBAR DI ĐỘNG === */

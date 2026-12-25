@@ -140,6 +140,22 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
+/* Góc phải-trên của bản đồ cũng là chỗ hồ sơ tỉnh mở ra và sát mép các panel
+   giữa: panel mở thì thông báo chỉ còn thò ra một dải 16px. Ẩn trong lúc đó,
+   và cả lúc popup của một điểm đang mở đè lên nửa trái thông báo. */
+#app:has(> aside:not([hidden])) .bdtt-bao,
+#app:has(.bdtt-popup) .bdtt-bao {
+  visibility: hidden;
+}
+
+/* Màn hình hẹp: thông báo rộng gần hết bề ngang nên nằm chung góc với bảng lớp
+   đã thu gọn (cao 60px). Đặt nó ngay dưới bảng đó. */
+@media (max-width: 640px) {
+  .bdtt-bao {
+    top: calc(var(--bdtt-le-tren, 0.75rem) + 4.25rem);
+  }
+}
+
 .bdtt-bao strong {
   color: var(--luu-chu);
 }

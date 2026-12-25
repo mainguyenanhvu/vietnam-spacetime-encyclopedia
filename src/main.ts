@@ -532,14 +532,27 @@ if (import.meta.env.DEV) (window as unknown as { __map: maplibregl.Map }).__map 
 // khi tab chạy nền); resize bắt (2). Giữ tham chiếu ở scope module để không bị GC.
 const topbarEl = document.getElementById("topbar");
 const topbarNavEl = document.getElementById("topbar-nav");
+const thanhDuoiEl = document.getElementById("timeline-bar");
 const syncTopbarH = (): void => {
-  if (topbarEl)
-    document.documentElement.style.setProperty("--topbar-h", `${topbarEl.offsetHeight}px`);
+  const goc = document.documentElement.style;
+  if (topbarEl) goc.setProperty("--topbar-h", `${topbarEl.offsetHeight}px`);
+  // Thanh dưới cao lên khi nhãn thời kỳ xuống dòng (màn hình hẹp); --panel-maxh
+  // trừ đúng số này để đáy panel không chui xuống dưới thanh.
+  if (thanhDuoiEl) goc.setProperty("--thanh-duoi-h", `${thanhDuoiEl.offsetHeight}px`);
 };
 const topbarNavObserver = topbarNavEl ? new MutationObserver(syncTopbarH) : null;
 if (topbarNavEl && topbarNavObserver)
   topbarNavObserver.observe(topbarNavEl, { childList: true });
+// Hàng chip (chip-bar.ts) gắn vào #topbar, không phải #topbar-nav, và cao lên
+// sau lượt tải lớp phủ: observer trên chỉ thấy con của nav nên bỏ sót. Đo
+// 2026-12-25 trên Chrome thật: topbar cao 123px, --topbar-h vẫn 64px, mọi
+// panel bị topbar che 48px đầu. ResizeObserver bắt mọi nguyên nhân đổi chiều cao.
+const topbarResizeObserver =
+  topbarEl && typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncTopbarH) : null;
+if (topbarEl) topbarResizeObserver?.observe(topbarEl);
+if (thanhDuoiEl) topbarResizeObserver?.observe(thanhDuoiEl);
 window.addEventListener("resize", syncTopbarH);
+document.addEventListener("visibilitychange", syncTopbarH);
 syncTopbarH();
 
 let currentEra = ERAS.length - 1; // era hành chính đang hiện (hoặc -1 = ẩn hết)
@@ -2691,6 +2704,10 @@ function buildLayerControl(): void {
     b.textContent = mo ? "‹" : "›";
     b.setAttribute("title", mo ? "Thu gọn bảng lớp bản đồ" : "Mở bảng lớp bản đồ");
   });
+  // Bảng rộng 280px trên màn hình 390px che 72% bản đồ: màn hình hẹp mở đầu ở
+  // trạng thái thu gọn, người xem bấm «›» khi cần.
+  if (window.matchMedia("(max-width: 640px)").matches)
+    el.querySelector<HTMLElement>("#lc-thu-gon")?.click();
   el.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === "period") {
@@ -2737,7 +2754,7 @@ function apTuVungTheoCheDo(): void {
 // đây lại là câu KHÔNG được phép hiểu sai. Nên viết hẳn hai bản, giữ nguyên hai
 // điều bắt buộc: đây là phỏng dựng, và nó KHÔNG phải bản đồ chủ quyền.
 const GHI_CHU_CUONG_VUC_NGUOI_LON =
-  "⚠️ Cương vực cổ là phỏng dựng xấp xỉ — KHÔNG phải bản đồ chủ quyền. Nam Việt→Đại Nam hiện mới có TÊN NƯỚC (đường biên chính xác đang tra nguồn).";
+  "⚠️ Cương vực cổ là hình phỏng dựng gần đúng, không phải bản đồ chủ quyền. Từ Nam Việt đến Đại Nam, bản đồ chỉ ghi tên nước vì chưa có nguồn đủ chính xác để vẽ đường biên.";
 const GHI_CHU_CUONG_VUC: Record<CheDo, string> = {
   "nguoi-lon": GHI_CHU_CUONG_VUC_NGUOI_LON,
   toi: GHI_CHU_CUONG_VUC_NGUOI_LON,

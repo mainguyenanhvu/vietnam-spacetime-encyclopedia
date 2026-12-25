@@ -31,8 +31,13 @@
   /* Chiều cao thật của topbar, JS ghi qua ResizeObserver (main.ts). Topbar
      xuống 2 hàng khi cửa sổ hẹp → panel nổi phải bám theo, không dùng số cứng. */
   --topbar-h: 3.5rem;
+  /* Chiều cao thật của #timeline-bar ở đáy, main.ts ghi cùng chỗ với --topbar-h.
+     Trước 2026-12-25 panel trừ một số cứng (4,5rem / 6rem / 4rem tuỳ panel): hai
+     panel dùng 6rem dài quá đáy màn hình 45px ở cỡ 1536×730. */
+  --thanh-duoi-h: 3.25rem;
   --panel-top: calc(var(--topbar-h) + 0.75rem);
-  --panel-maxh: calc(100% - var(--topbar-h) - 4.5rem);
+  /* Đáy panel = đỉnh thanh dưới − 0,75rem, cùng khoảng hở với phía trên. */
+  --panel-maxh: calc(100% - var(--topbar-h) - var(--thanh-duoi-h) - 1.5rem);
 
   /* Thang khoảng cách — bội số 4px. Trước đây spacing viết tay 0,2→1,1rem
      không theo quy luật nào. */
@@ -502,6 +507,9 @@ body,
 #app {
   display: flex;
   flex-direction: column;
+  /* Một panel dài quá đáy #app từng làm cả trang cuộn được: scrollIntoView trong
+     panel đẩy topbar lên 45px (đo 2026-12-25). clip chặn cả lượt cuộn bằng mã. */
+  overflow: clip;
 }
 
 /* Đổi chế độ không được nháy trắng cả trang. Chỉ chuyển màu — KHÔNG chuyển
