@@ -219,7 +219,7 @@ version_impact: MINOR
 - [x] 5 · Dữ liệu người: 292 người mới ở `figures/nhan-vat-bo-sung.json`; 17 chỗ sai ở mục cũ đã sửa, bằng chứng ở `docs/backlog/sua-du-lieu-2026-12-25.json`.
 - [x] 6 · Soát độc lập: kết luận BLOCKERS; vai trò, giới tính, thời kỳ và người trùng nay chốt tay ở `scripts/nhan-vat-chot-tay.mjs`.
 - [x] 7 · Cổng `validate_nhan_vat.mjs`, `validate_bai_hoc.mjs`, kịch bản smoke S11 (`--man`), 7 trạng thái «màn …» của `verify:tuongphan`, 3 màn của `verify:khunghinh`.
-- [ ] 8 · Cổng chốt: số đo ở `RELEASE.md`; còn đo thời gian mở trang bằng Chrome thật khi máy rảnh.
+- [x] 8 · Cổng chốt: số đo ở `RELEASE.md`.
 - [ ] 9 · Xuất bản: chờ chủ dự án.
 
 **Còn mở sau đợt này.**

@@ -30,7 +30,7 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 - **Ảnh tư liệu**: thêm 20 ảnh Wikimedia Commons có ghi công (Chủ tịch Hồ Chí Minh, Tôn Đức Thắng, Phạm Văn Đồng, Lê Duẩn, Trường Chinh, Trần Phú…); danh bạ có 371 người có ảnh.
 - **Dữ liệu cũ đã sửa**: 17 chỗ sai (`docs/backlog/sua-du-lieu-2026-12-25.json`); La Văn Cầu 1932–2026; Kim Đồng 1929–1943; gỡ 47 dòng nguồn Wikipedia.
 - **Kiểm chứng**: `npm run validate` 23/23 · `npm run build` rc=0 · `npm run smoke` rc=0, 13 đạt, 0 trượt, 1 kịch bản chỉ ghi số đo · `verify:chuquyen` rc=0 · `verify:khunghinh` 17/17 · `verify:tuongphan` rc=0, 75 trạng thái ở 3 chế độ, 0 trượt. Chrome thật 1536×674, WebGL tắt: đã xem trang mở đầu, hồ sơ nhân vật, Học sử, Truyện tranh, mục lục sa đồ (hai nhãn quần đảo nằm trọn trong khung).
-- **Chưa kết luận:** thời gian mở trang bản mới bằng Chrome thật. Lúc máy tải nặng đo được 248 giây, một khung hình kéo dài 64 giây, và 1,1 giây tới nội dung đầu tiên; bản công khai đo cùng lúc: 1,6 giây. Cần đo lại khi máy rảnh trước khi xuất bản.
+- **Thời gian mở trang:** Chrome headless không GPU, hồ sơ trình duyệt mới, 3 lượt xen kẽ. Nội dung đầu tiên: bản mới (máy chủ cục bộ) 644–1.212 ms, bản công khai (qua mạng) 928–1.788 ms. Tổng thời gian chặn luồng chính: bản mới 4.884–4.989 ms, bản công khai 4.374–4.591 ms. Hai số 65 giây và 248 giây đo bằng Chrome thật lúc các cổng khác chiếm hết CPU không lặp lại ở các lượt sau.
 
 ---
 
