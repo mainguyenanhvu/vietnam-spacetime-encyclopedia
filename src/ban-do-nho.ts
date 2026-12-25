@@ -34,17 +34,21 @@ export function chieuBanDoNho(lon: number, lat: number): [number, number] {
   ];
 }
 
-let banDo: BanDoNho | null | undefined; // undefined = chưa thử · null = nạp hỏng
+let banDo: BanDoNho | undefined;
 
-/** Nạp một lần; trả `null` khi tệp hỏng để màn hình gọi nó vẫn dựng được. */
+/**
+ * Trả `null` khi nạp hỏng để màn hình gọi nó vẫn dựng được. Chỉ lưu lượt nạp
+ * thành công: một lượt mạng hỏng mà lưu lại thì bản đồ nhỏ (kèm nhãn Hoàng Sa,
+ * Trường Sa) vắng mặt tới khi tải lại trang.
+ */
 export async function napBanDoNho(): Promise<BanDoNho | null> {
-  if (banDo !== undefined) return banDo;
+  if (banDo) return banDo;
   try {
     const res = await fetch(MINIMAP_URL);
     if (!res.ok) throw new Error(String(res.status));
     banDo = (await res.json()) as BanDoNho;
+    return banDo;
   } catch {
-    banDo = null;
+    return null;
   }
-  return banDo;
 }

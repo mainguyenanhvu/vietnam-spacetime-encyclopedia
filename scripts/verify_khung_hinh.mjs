@@ -94,6 +94,12 @@ const choCong = async (url) => {
 
 let server = null;
 if (!process.env.KH_URL) {
+  // Cổng đã có máy chủ khác thì vite thoát vì --strictPort và phép đo sẽ chạy
+  // trên mã của máy chủ đó, không phải của thư mục này.
+  if (await fetch(GOC).then(() => true, () => false)) {
+    console.error(`❌ verify_khung_hinh: ${GOC} đã có máy chủ trả lời. Đặt KH_URL để đo máy chủ đó, hoặc KH_PORT để dùng cổng khác.`);
+    process.exit(1);
+  }
   server = spawn(
     process.execPath,
     [path.join(ROOT, "node_modules/vite/bin/vite.js"), "--port", String(PORT), "--strictPort"],
