@@ -422,15 +422,56 @@ const khoiNho = (cauHoi: string, dapAn: string): string =>
  * một trường không được bày ra thì người đọc không có cơ hội nhớ, chỉ còn cách
  * đoán mò.
  */
-const nhoChung = (o: OverlayItem): string => {
-  if (o.chien_cong) return khoiNho("Chiến công nào gắn với tên này?", o.chien_cong);
+const nhoChung = (o: OverlayItem, goi?: string): string => {
+  const ai = goi ?? goiTen(o);
+  if (o.chien_cong) return khoiNho(`${ai} đã lập chiến công nào?`, o.chien_cong);
   // Ba nhánh nơi chốn hỏi ba câu khác nhau vì ba trường nói ba chuyện khác
   // nhau; gộp thành một câu «gắn với nơi nào» thì đúng nhưng nhạt, và với
   // `noi_luu_giu` còn sai trọng tâm — hiện vật không «gắn với» nơi lưu giữ.
-  if (o.dia_diem) return khoiNho("Mục này gắn với nơi nào?", o.dia_diem);
-  if (o.noi_tho) return khoiNho("Nơi thờ ở đâu?", o.noi_tho);
-  if (o.noi_luu_giu) return khoiNho("Hiện vật này đang được lưu giữ ở đâu?", o.noi_luu_giu);
-  return khoiNho("Mốc thời gian của mục này là gì?", o.nam_hien_thi || o.nam || o.thoi_ky);
+  if (o.dia_diem) return khoiNho(`${ai} gắn với địa danh nào?`, o.dia_diem);
+  if (o.noi_tho)
+    return khoiNho(goi ? `Nơi thờ gắn với ${goi.toLowerCase()} ở đâu?` : `Nơi thờ ${ai} ở đâu?`, o.noi_tho);
+  if (o.noi_luu_giu) return khoiNho(`${ai} đang được lưu giữ ở đâu?`, o.noi_luu_giu);
+  return khoiNho(`${ai} gắn với mốc thời gian nào?`, o.nam_hien_thi || o.nam || o.thoi_ky);
+};
+
+/**
+ * Danh hiệu đứng trước tên: `loai` nêu danh hiệu VÀ lời văn của chính mục đó
+ * (tên, mô tả, chiến công) cũng nêu danh hiệu ấy.
+ *
+ * `loai` một mình chưa đủ: `PLAN.md` («129 khẳng định») ghi trường này tự nó
+ * là một khẳng định danh hiệu chưa đối chiếu hết với quyết định phong. Mục mà
+ * lời văn không nêu danh hiệu thì câu hỏi chỉ nêu họ tên. `bieu-tuong-khang-chien`,
+ * `bien-phong`, `hai-quan`… không có ở đây vì các `loai` đó không phải danh hiệu.
+ */
+const DANH_HIEU_THEO_LOAI: Record<string, { goi: string; vanNeu: RegExp }> = {
+  "anh-hung-llvt": { goi: "Anh hùng", vanNeu: /anh hùng (?:lực lượng vũ trang|llvt|quân đội)|danh hiệu anh hùng/i },
+  "anh-hung-cand": { goi: "Anh hùng", vanNeu: /anh hùng (?:lực lượng vũ trang|llvt|công an|cand)|danh hiệu anh hùng/i },
+  "ah-lao-dong": { goi: "Anh hùng Lao động", vanNeu: /anh hùng lao động/i },
+  "liet-si-tieu-bieu": { goi: "Liệt sĩ", vanNeu: /liệt s[ĩỹ]/i },
+};
+
+// Khớp nguyên chữ: «ba », «hai », «úy » dạng chuỗi con từng khớp trong «Minh
+// Khai», «Thuý Ba» và làm mất danh hiệu của 7 mục. Số từ chỉ tập thể («Ba»,
+// «Hai», «Mười», «Các») chỉ tính khi đứng đầu tên.
+const DA_CO_DANH_XUNG =
+  /(?:^|[^\p{L}])(?:anh hùng|liệt sĩ|tướng|tá|úy|uý|giáo sư|bác sĩ|mẹ|đại đội|tập thể|tiểu đội|trung đội|đơn vị)(?!\p{L})|^(?:các|mười|ba|hai)(?!\p{L})/iu;
+
+/**
+ * Cách gọi chủ thể của một mục trong câu hỏi «Bạn có nhớ?».
+ *
+ * Câu hỏi nêu đích danh, không dùng «tên này» hay «mục này»: chủ dự án bác
+ * câu «Chiến công nào gắn với tên này?» ngày 2026-12-25 vì «tên này» là cách
+ * gọi hạ thấp, không dùng cho anh hùng và các bậc tiền bối.
+ *
+ * Lấy phần tên đứng trước dấu « — » (phần sau là lời chú, đặt vào giữa câu hỏi
+ * thì câu gãy), và thêm danh hiệu theo điều kiện của `DANH_HIEU_THEO_LOAI`.
+ */
+export const goiTen = (o: Pick<OverlayItem, "ten" | "loai" | "mo_ta" | "chien_cong">): string => {
+  const ten = o.ten.split(" — ")[0].trim();
+  const dh = DANH_HIEU_THEO_LOAI[o.loai];
+  if (!dh || DA_CO_DANH_XUNG.test(ten)) return ten;
+  return dh.vanNeu.test(`${o.ten} ${o.mo_ta} ${o.chien_cong}`) ? `${dh.goi} ${ten}` : ten;
 };
 
 /**
@@ -488,8 +529,16 @@ const gomNguon = (o: OverlayItem, nguonLop: string): string =>
  *
  * @param nhanToaDo cụm danh từ trong dải cảnh báo — mỗi lớp nói rõ toạ độ NÀO
  *                  đang bị nghi ngờ (nơi thờ, quê, đền/đình…).
+ * @param goi       cách gọi chủ thể trong câu hỏi «Bạn có nhớ?» của lớp KHÔNG
+ *                  phải lớp nhân vật («Di tích này», «Lễ hội này»). Lớp nhân
+ *                  vật bỏ trống: câu hỏi nêu đích danh qua `goiTen`.
  */
-const popupChung = (o: OverlayItem, nguonLop: string, nhanToaDo = "Toạ độ"): string =>
+const popupChung = (
+  o: OverlayItem,
+  nguonLop: string,
+  nhanToaDo = "Toạ độ",
+  goi?: string,
+): string =>
   dungPopup({
     anh: anhHopLe(o),
     anh_chu: chuAnh(o),
@@ -515,7 +564,7 @@ const popupChung = (o: OverlayItem, nguonLop: string, nhanToaDo = "Toạ độ")
       o.phuong_phap_toa_do === "tam-xa"
         ? `📍 Vị trí gần đúng — đặt ở tâm ${o.don_vi_neo || "xã/phường"}, chưa có toạ độ chính xác`
         : canhBaoToaDo(o.do_tin_cay_toa_do, nhanToaDo),
-    them: khoiTrich(o) + khoiCanTra(o) + khoiChoTrong(o) + nhoChung(o),
+    them: khoiTrich(o) + khoiCanTra(o) + khoiChoTrong(o) + nhoChung(o, goi),
     nguon: o.nguon.join(" · ") || nguonLop,
   });
 
@@ -842,7 +891,7 @@ export const OVERLAYS: OverlayConf[] = [
     ],
     nguon:
       "Đại Việt Sử Ký Toàn Thư · Hoàng Lê nhất thống chí · Lịch sử Việt Nam (Viện Sử học) · Cục Di sản Văn hoá (dsvh.gov.vn)",
-    popup: (p, nguonLop) => popupChung(p, nguonLop, "Toạ độ địa điểm"),
+    popup: (p, nguonLop) => popupChung(p, nguonLop, "Toạ độ địa điểm", "Sự kiện này"),
   },
   {
     id: "anh-hung-can-hien-dai",
@@ -956,7 +1005,7 @@ export const OVERLAYS: OverlayConf[] = [
     ],
     nguon:
       "Cục Di sản văn hóa · Báo điện tử Đảng Cộng sản · Bảo tàng Lịch sử Quốc gia · Cục Du lịch Quốc gia (vietnamtourism.vn) · cổng tỉnh",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Di tích này"),
   },
   {
     id: "nghia-trang-liet-si",
@@ -981,7 +1030,7 @@ export const OVERLAYS: OverlayConf[] = [
     ],
     nguon:
       "Cục Người có công (Bộ Nội vụ) · Báo Quân đội nhân dân · Báo Nhân Dân · Báo điện tử Đảng Cộng sản · cổng TTĐT tỉnh/huyện",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Nơi tưởng niệm này"),
   },
   {
     id: "nghe-nhan-di-san",
@@ -1011,7 +1060,7 @@ export const OVERLAYS: OverlayConf[] = [
     ],
     nguon:
       "Cục Di sản văn hóa (dsvh.gov.vn) · Báo Đảng các tỉnh · Cổng TTĐT tỉnh",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Di tích này"),
   },
   {
     // Lớp mở 2026-08-11 (quyết định chủ dự án, phương án A): di tích do UBND
@@ -1035,7 +1084,7 @@ export const OVERLAYS: OverlayConf[] = [
     ],
     nguon:
       "Cổng TTĐT tỉnh/thành phố · Báo Đảng các tỉnh · Phòng VH&TT cấp huyện",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Di tích này"),
   },
   {
     id: "le-hoi-truyen-thong",
@@ -1045,7 +1094,7 @@ export const OVERLAYS: OverlayConf[] = [
     circleColor: "#ea580c",
     nguon:
       "Cục Di sản văn hóa · Cục Du lịch Quốc gia · Sở VHTT các tỉnh · cổng tỉnh",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Lễ hội này"),
   },
   {
     id: "cong-trinh-ky-luc",
@@ -1055,7 +1104,7 @@ export const OVERLAYS: OverlayConf[] = [
     circleColor: "#d97706",
     nguon:
       "Cổng Chính phủ (chinhphu.vn) · TTXVN · Nhân Dân · báo Đảng các tỉnh · cổng bộ ngành",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Công trình này"),
   },
   {
     id: "truyen-thuyet-dan-gian",
@@ -1065,7 +1114,7 @@ export const OVERLAYS: OverlayConf[] = [
     circleColor: "#7c3aed",
     nguon:
       "Cổng TTĐT tỉnh/huyện · báo Đảng bộ tỉnh · Cục Di sản văn hoá · Sở VHTTDL · TTXVN",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Câu chuyện dân gian này"),
   },
   {
     id: "danh-thang-thien-nhien",
@@ -1075,7 +1124,7 @@ export const OVERLAYS: OverlayConf[] = [
     circleColor: "#059669",
     nguon:
       "Cục Du lịch Quốc gia (vietnamtourism.gov.vn) · Cục Di sản văn hóa (dsvh.gov.vn) · cổng TTĐT các tỉnh · báo Đảng",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Danh thắng này"),
   },
   {
     id: "bao-tang",
@@ -1085,7 +1134,7 @@ export const OVERLAYS: OverlayConf[] = [
     circleColor: "#0891b2",
     nguon:
       "Website chính thức các bảo tàng công lập · Cục Di sản văn hóa (dsvh.gov.vn)",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Bảo tàng này"),
   },
   {
     id: "di-san-phi-vat-the",
@@ -1101,7 +1150,7 @@ export const OVERLAYS: OverlayConf[] = [
     ],
     nguon:
       "UNESCO (ich.unesco.org) · Cục Di sản văn hóa (dsvh.gov.vn) · báo Đảng các tỉnh",
-    popup: popupChung,
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Di sản này"),
   },
   {
     id: "su-than-ngoai-giao",

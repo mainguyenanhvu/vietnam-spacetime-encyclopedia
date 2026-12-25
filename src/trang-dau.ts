@@ -105,7 +105,7 @@ function parseDuLieu(raw: unknown): DuLieuTrangDau {
 }
 
 const LOI_VAO_KHAC: LoiVao[] = [
-  { nut: "journey-btn", ten: "Hành trình lịch sử", mo_ta: "Đi qua các mốc dựng nước và giữ nước; mỗi chặng có lời dẫn và mô hình 3D.", bieu_tuong: "duong-di" },
+  { nut: "journey-btn", ten: "Hành trình lịch sử", mo_ta: "Đi qua các mốc dựng nước và giữ nước; mỗi chặng có ảnh tư liệu, bản đồ lộ trình và lời dẫn.", bieu_tuong: "duong-di" },
   { nut: "namtien-btn", ten: "Nam tiến", mo_ta: "Lãnh thổ mở dần về phương Nam qua các thế kỷ.", bieu_tuong: "ve-nam" },
   { nut: "quocgia-btn", ten: "Việt Nam trong tôi", mo_ta: "Danh nhân và phim tài liệu theo từng tỉnh; nhạc về đất nước, quê hương.", bieu_tuong: "co" },
   { nut: "threed-btn", ten: "Bản đồ 3D", mo_ta: "Địa hình nổi khối, nghiêng và xoay được.", bieu_tuong: "nui" },

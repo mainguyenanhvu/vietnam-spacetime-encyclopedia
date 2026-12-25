@@ -414,7 +414,7 @@ const VIEC: Viec[] = [
     id: "olympia",
     icon: "🏔️",
     nhan: "Leo một câu Olympia",
-    loiBe: "Thử sức với câu đố kiểu Đường lên đỉnh Olympia xem sao!",
+    loiBe: "Em hãy thử sức với câu đố theo thể thức Đường lên đỉnh Olympia!",
     loiNguoiLon: "Mở phần câu đố Olympia.",
     goiY: "Nút Olympia nằm trong menu «Khám phá».",
     trongTour: false,

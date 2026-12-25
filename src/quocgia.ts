@@ -97,7 +97,7 @@ const KENH_BADGE: Record<string, string> = {
   verified: "✅ Kênh tích xanh",
   "official-name": "🎤 Kênh «Official»",
   topic: "🎵 Art Track",
-  khac: "⚠️ Chưa rõ chính chủ",
+  khac: "⚠️ Chưa xác định được chủ kênh",
 };
 
 const YT = /^[A-Za-z0-9_-]{11}$/;
@@ -110,7 +110,7 @@ function embed(vid: string, title: string): string {
 function badge(kenh_loai: string, draft?: boolean): string {
   const k = KENH_BADGE[kenh_loai] ?? "";
   return `<div class="qg-badges">${k ? `<span class="qg-badge qg-badge-${esc(kenh_loai)}">${k}</span>` : ""}${
-    draft ? `<span class="qg-badge qg-draft">Bản nháp — chờ duyệt</span>` : ""
+    draft ? `<span class="qg-badge qg-draft">Bản nháp — chưa thẩm định</span>` : ""
   }</div>`;
 }
 
@@ -161,7 +161,7 @@ function danhNhanCard(d: DanhNhan): string {
     ${meta ? `<p class="qg-meta">${meta}</p>` : ""}
     ${d.gioi_thieu ? `<p class="qg-bio">${escVanKho(d.gioi_thieu)}</p>` : ""}
     ${badge(d.kenh_loai ?? "khac", d.trang_thai === "draft")}
-    ${hasVid ? embed(d.youtube_id as string, d.ten) : `<p class="qg-nophim">🎬 Chưa có phim tài liệu — đang tìm bổ sung.</p>`}
+    ${hasVid ? embed(d.youtube_id as string, d.ten) : `<p class="qg-nophim">🎬 Chưa có phim tài liệu về danh nhân này.</p>`}
     ${sourcesHtml(d.nguon, "qg-sources")}
   </article>`;
 }
@@ -237,7 +237,7 @@ function renderPhimTab(host: HTMLElement): void {
   const tong = danhnhan?.items.length ?? 0;
   const coPhim = danhnhan?.items.filter((d) => d.youtube_id).length ?? 0;
   host.innerHTML = `
-    <p class="qg-note">${tong} danh nhân theo 34 tỉnh · ${coPhim} có phim tài liệu. Phim do bên thứ ba sản xuất, nhúng từ YouTube; bản nháp — chờ người duyệt. Chủ quyền Hoàng Sa & Trường Sa của Việt Nam.</p>
+    <p class="qg-note">${tong} danh nhân theo 34 tỉnh · ${coPhim} có phim tài liệu. Phim do bên thứ ba sản xuất, nhúng từ YouTube. Danh sách là bản nháp, chưa qua thẩm định. Quần đảo Hoàng Sa và quần đảo Trường Sa thuộc chủ quyền Việt Nam.</p>
     ${renderGiaoDucSection()}
     ${renderQuocGiaSection()}
     <section class="qg-section">
@@ -276,7 +276,7 @@ function renderNhacTab(host: HTMLElement): void {
     return;
   }
   const cards = nhac.items.map(nhacCard).join("");
-  host.innerHTML = `<p class="qg-note">Nguồn: playlist «Việt Nam trong tôi» (người dùng tuyển chọn). Chỉ nhúng, không chép lời (Điều 25 Luật SHTT).</p><div class="qg-grid">${cards}</div>`;
+  host.innerHTML = `<p class="qg-note">Nguồn: danh sách phát «Việt Nam trong tôi» do người dùng tuyển chọn trên YouTube. Trang nhúng video từ YouTube và không chép lời bài hát (Điều 25 Luật Sở hữu trí tuệ).</p><div class="qg-grid">${cards}</div>`;
 }
 
 function renderDiaDanhTab(host: HTMLElement): void {
@@ -287,7 +287,7 @@ function renderDiaDanhTab(host: HTMLElement): void {
     .map((s) => `<option value="${s}">${esc(TINH_TEN[s])} (${ddByTinh?.get(s)?.length ?? 0})</option>`)
     .join("");
   host.innerHTML = `
-    <p class="qg-note">Địa danh/di tích hiển thị bằng NHÚNG Google Maps chính thức (không tải/rehost ảnh — tuân thủ bản quyền). Chủ quyền Hoàng Sa & Trường Sa của Việt Nam.</p>
+    <p class="qg-note">Địa danh và di tích hiển thị qua khung nhúng chính thức của Google Maps; trang không tải ảnh về để lưu lại. Quần đảo Hoàng Sa và quần đảo Trường Sa thuộc chủ quyền Việt Nam.</p>
     <label class="qg-select-label">Chọn tỉnh:
       <select id="qg-dd-select"><option value="">— Chọn tỉnh —</option>${opts}</select>
     </label>

@@ -110,7 +110,7 @@ function renderIntro(): void {
   const c = content();
   if (!c) return;
   c.innerHTML = `
-    <h2>🏔️ Leo núi kiến thức <span class="muted">— mô phỏng Olympia</span></h2>
+    <h2>🏔️ Leo núi kiến thức <span class="muted">— theo thể thức Đường lên đỉnh Olympia</span></h2>
     ${scoreBar()}
     <p class="muted">Bốn vòng thi kiến thức lịch sử – địa lý – văn hoá Việt Nam:</p>
     <ol class="ol-rules">

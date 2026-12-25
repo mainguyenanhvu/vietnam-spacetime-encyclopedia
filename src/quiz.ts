@@ -188,7 +188,7 @@ function renderQuestion(): void {
         const fb = content.querySelector(".muted");
         if (fb)
           fb.textContent =
-            "🎉 Bạn đã ôn hết mọi thẻ và chưa có thẻ nào đến hạn — quay lại vào ngày mai nhé!";
+            "🎉 Bạn đã ôn hết mọi thẻ và chưa có thẻ nào đến hạn. Hãy quay lại vào ngày mai.";
         return;
       }
       session = next;
