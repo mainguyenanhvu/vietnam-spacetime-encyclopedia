@@ -31,7 +31,7 @@ const KEEP = process.argv.includes("--keep");
 const CHI_DU_PHONG = process.argv.includes("--du-phong");
 // `--panel`: chỉ chạy S10 (vị trí mọi panel). Chạy riêng cho nhanh khi sửa CSS panel.
 const CHI_PANEL = process.argv.includes("--panel");
-// `--man`: chỉ chạy S11 (ba màn Nhân vật, Học sử, Truyện tranh).
+// `--man`: chỉ chạy S11 và S12 (các màn trên ray điều hướng).
 const CHI_MAN = process.argv.includes("--man");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
 // Chrome ở /usr/bin/google-chrome. Không có nó thì cổng smoke chỉ chạy được
@@ -737,6 +737,82 @@ async function s11(cdp) {
     [...r.loi, `số lượt trả lời: ${r.luot}`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
 }
 
+/**
+ * S12 — màn «Mô hình 3D» khi không có WebGL: thẻ có hình, mọi mô hình trong danh
+ * mục dựng và vẽ được, khung xoay theo thời gian và theo phím, có nguồn, có lối đi
+ * từ truyện và từ hồ sơ nhân vật.
+ */
+async function s12(cdp) {
+  cdp.reset();
+  const r = await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const w = (ms) => new Promise((x) => setTimeout(x, ms));
+    const q = (s) => document.querySelector(s);
+    const loi = [];
+    const can = async (dieu, chu) => { if (!(await cho(dieu, 15000))) loi.push(chu); };
+    const mau = document.createElement("canvas");
+    mau.width = 96; mau.height = 72;
+    const x = mau.getContext("2d", { willReadFrequently: true });
+    const diem = (c) => { x.clearRect(0, 0, 96, 72); x.drawImage(c, 0, 0, 96, 72); return x.getImageData(0, 0, 96, 72).data; };
+    // Ảnh trống hoặc một màu (canvas bị thu về 1 px) cho dưới 12 màu.
+    const soMau = (c) => { const d = diem(c), t = new Set(); for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) t.add((d[i] >> 3) * 1024 + (d[i + 1] >> 3) * 32 + (d[i + 2] >> 3)); return t.size; };
+    const khac = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 3] - b[i + 3]) > 24) n++; return n; };
+    const kho = (await (await fetch("data/_index/mo-hinh.json")).json()).items;
+
+    q('[data-ray="mo-hinh"]').click();
+    await can(() => document.querySelectorAll(".m3-the").length === kho.length, "kho không hiện đủ " + kho.length + " thẻ");
+    await can(() => { const c = q(".m3-hinh canvas"); return c && soMau(c) >= 12; }, "thẻ đầu không có hình");
+    const o = q("#m3-o"); o.value = "trong dong"; o.dispatchEvent(new Event("input", { bubbles: true }));
+    await can(() => q('[data-mo="trong-dong"]') && document.querySelectorAll(".m3-the").length < 8, "tìm không dấu «trong dong» sai");
+    o.value = ""; o.dispatchEvent(new Event("input", { bubbles: true }));
+
+    let ve = 0, lau = 0, lauNhat = "";
+    for (const m of kho) {
+      const t0 = performance.now();
+      // Đo: SwiftShader của lượt chạy này giữ khung hình đầu tiên 6 đến 8 giây trong
+      // tiến trình GPU, luồng chính rảnh; Chrome tắt GPU vẽ khung đầu sau 1 đến 2 giây.
+      location.hash = "#mo-hinh/" + m.id;
+      const dat = await cho(() => q(".m3-loi h2")?.textContent === m.ten && q(".m3-khung canvas") && soMau(q(".m3-khung canvas")) >= 12, 15000);
+      const ms = Math.round(performance.now() - t0);
+      if (ms > lau) { lau = ms; lauNhat = m.id; }
+      if (!dat) loi.push("mô hình không vẽ được: " + m.id + " · tiêu đề «" + q(".m3-loi h2")?.textContent + "» · số màu " + (q(".m3-khung canvas") ? soMau(q(".m3-khung canvas")) : "không có canvas") + " · địa chỉ " + location.hash);
+      else if (!document.querySelectorAll(".m3-loi .nv-nguon li").length) loi.push("không hiện nguồn: " + m.id);
+      else ve++;
+    }
+    location.hash = "#mo-hinh/khue-van-cac";
+    await can(() => q(".m3-loi h2")?.textContent === "Khuê Văn Các" && q(".m3-khung canvas") && soMau(q(".m3-khung canvas")) >= 12, "Khuê Văn Các không mở lại được");
+    let c = q(".m3-khung canvas"), truoc = diem(c);
+    await w(1500);
+    const tuXoay = khac(truoc, diem(c));
+    if (tuXoay < 60) loi.push("mô hình không tự xoay: " + tuXoay);
+    q("[data-lam=xoay]").click();
+    await w(400);
+    truoc = diem(c); await w(700);
+    const dung = khac(truoc, diem(c));
+    if (dung > 0) loi.push("nút «Dừng xoay» không dừng: " + dung);
+    for (let i = 0; i < 4; i++) c.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    await w(400);
+    const phim = khac(truoc, diem(c));
+    if (phim < 60) loi.push("phím mũi tên không xoay mô hình: " + phim);
+
+    location.hash = "#truyen/su-tich-dua-hau";
+    await can(() => q(".tr-cham button"), "truyện không mở");
+    [...document.querySelectorAll(".tr-cham button")].pop()?.click();
+    q(".tr-loi [data-khoi]")?.click();
+    await can(() => /Mai An Tiêm/.test(q(".m3-loi h2")?.textContent ?? ""), "từ truyện không sang được mô hình");
+    location.hash = "#nhan-vat/ngo-quyen";
+    await can(() => q(".nv-hs [data-khoi]"), "hồ sơ Ngô Quyền không có lối sang mô hình");
+    q(".nv-hs [data-khoi]")?.click();
+    await can(() => /Ngô Quyền/.test(q(".m3-loi h2")?.textContent ?? ""), "từ hồ sơ không sang được mô hình");
+    for (let i = 0; i < 2; i++) document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    if (q("#mh-lop")) loi.push("Escape không đóng màn");
+    return { loi, ve, lau, lauNhat, tong: kho.length, tuXoay, phim };
+  })()`);
+  const nem = cdp.consoleMsgs.filter((s) => /\[uncaught\]/.test(s));
+  record("S12", "Mô hình 3D không cần WebGL: mọi mô hình vẽ được, xoay được, có nguồn và lối vào", r.loi.length === 0 && nem.length === 0,
+    [...r.loi, `vẽ được ${r.ve}/${r.tong} mô hình, lâu nhất ${r.lau} ms (${r.lauNhat}) · điểm ảnh đổi khi tự xoay ${r.tuXoay}, khi bấm phím ${r.phim}`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
+}
+
 /** S9 — nền bản đồ không tải được: giao diện vẫn dựng xong, nhãn chủ quyền vẫn có. */
 async function s9(cdp) {
   const r = await cdp.evaluate(`(async () => {
@@ -1115,13 +1191,14 @@ async function main() {
 
     // ── Lượt G: vị trí panel ở cỡ màn hình của chủ dự án, hai lượt tải riêng ──
     if (!CHI_DU_PHONG && !CHI_PANEL) {
-      console.log("\n──────── LƯỢT H (ba màn lớn) ────────");
+      console.log("\n──────── LƯỢT H (các màn lớn) ────────");
       const tatGl = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: KHONG_WEBGL });
       cdp.reset();
       await cdp.send("Page.navigate", { url: "about:blank" });
       await sleep(400);
       await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
       await s11(cdp);
+      await s12(cdp);
       await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
     }
 

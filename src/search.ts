@@ -112,17 +112,18 @@ export function normalizeVi(s: string): string {
 
 let indexPromise: Promise<SearchIndexItem[]> | null = null;
 
-/** Nhân vật chưa có vị trí trên bản đồ và truyện kể: chọn thì mở hồ sơ hoặc truyện. */
+/** Nhân vật chưa có vị trí trên bản đồ, truyện kể, mô hình 3D: chọn thì mở màn tương ứng. */
 async function mucKhongToaDo(): Promise<SearchIndexItem[]> {
-  const [{ napDanhBa }, { napTenTruyen }] = await Promise.all([import("./nhan-vat"), import("./truyen")]);
-  const [d, truyen] = await Promise.all([napDanhBa(), napTenTruyen()]);
+  const [{ napDanhBa }, { napTenTruyen }, { napDanhMuc3D }] = await Promise.all([import("./nhan-vat"), import("./truyen"), import("./mo-hinh-kho")]);
+  const [d, truyen, d3] = await Promise.all([napDanhBa(), napTenTruyen(), napDanhMuc3D()]);
   const muc = (man: string, id: string, ten: string, nhan: string): SearchIndexItem => ({
     key: `${man}/${id}`, ten, norm: normalizeVi(ten), lon: 0, lat: 0, diaDiem: nhan,
-    overlayId: "", overlayLabel: nhan, overlayIcon: man === "truyen" ? "📖" : "👤", man, manId: id,
+    overlayId: "", overlayLabel: nhan, overlayIcon: ({ truyen: "📖", "mo-hinh": "🧊" })[man] ?? "👤", man, manId: id,
   });
   return [
     ...(d?.nguoi ?? []).filter((n) => n.tep.startsWith("figures/")).map((n) => muc("nhan-vat", n.id, n.ten, d?.thoiKy[n.tk]?.ten ?? "Nhân vật")),
     ...truyen.map((t) => muc("truyen", t.id, t.ten, "Truyện tranh")),
+    ...(d3?.muc ?? []).map((m) => muc("mo-hinh", m.id, m.ten, "Mô hình 3D")),
   ];
 }
 

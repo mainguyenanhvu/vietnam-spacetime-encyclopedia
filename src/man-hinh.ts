@@ -1,4 +1,5 @@
-// Khung chung của các màn hình lớn: «Nhân vật», «Học sử», «Truyện tranh».
+// Khung chung của các màn hình lớn: «Nhân vật», «Học sử», «Truyện tranh»,
+// «Mô hình 3D».
 //
 // Mỗi màn là một lớp phủ nằm cạnh ray điều hướng (ray-dieu-huong.ts), có địa chỉ
 // riêng trên thanh địa chỉ (`#nhan-vat/<id>`, `#hoc`, `#truyen/<id>`) để gửi cho

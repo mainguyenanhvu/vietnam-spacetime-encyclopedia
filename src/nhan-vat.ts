@@ -12,7 +12,8 @@ import { ghiCongAnh } from "./ghi-cong-anh";
 import { svgChanDung } from "./chan-dung";
 import { svgNet } from "./bieu-tuong";
 import { normalizeVi } from "./search";
-import { dangKyManHinh, dongManHinh, ghiDiaChi } from "./man-hinh";
+import { dangKyManHinh, dongManHinh, ghiDiaChi, moManHinh } from "./man-hinh";
+import { napDanhMuc3D } from "./mo-hinh-kho";
 
 export interface NguoiGon {
   id: string;
@@ -201,6 +202,7 @@ async function veHoSo(d: DanhBa, id: string): Promise<void> {
   // Mục rút từ hồ sơ tỉnh: nguồn là danh sách nguồn của chính hồ sơ đó.
   const tinh = nguon.length ? "" : (hs.flatMap((h) => h.nguon).map((x) => HO_SO_TINH.exec(x)?.[1]).find(Boolean) ?? "");
   const nguonTinh = tinh ? ((await fetchJson(`data/provinces/${tinh}.json`, (r) => ({ ten: str(rec(r).ten), nguon: strs(rec(r).sources) }))) ?? null) : null;
+  const khoi = ((await napDanhMuc3D())?.muc ?? []).filter((m) => m.nguoi === n.id).sort((a, b) => Number(b.nhom === "nhan-vat") - Number(a.nhom === "nhan-vat"));
   // Mạng chậm: người dùng có thể đã mở hồ sơ khác trong lúc chờ.
   if (!goc?.isConnected || !dangHoSo || luot !== luotHoSo) return;
   const chinh = hs[0];
@@ -220,6 +222,7 @@ async function veHoSo(d: DanhBa, id: string): Promise<void> {
       ${hs.slice(1).flatMap((h) => h.loiVan).map((v) => `<p class="nv-van">${escVanKho(v)}</p>`).join("")}
       ${chinh?.diaDiem ? `<p>${svgNet("ghim", 16)} ${escVan(chinh.diaDiem)}</p>` : ""}
       <div class="nv-hs-nut">${diem && CFG ? `<button type="button" class="nv-nut nv-nut-chinh" data-lam="ban-do" data-lon="${diem.lon}" data-lat="${diem.lat}">${svgNet("ban-do", 18)} Xem trên bản đồ</button>` : ""}
+        ${khoi.map((m) => `<button type="button" class="nv-nut" data-khoi="${esc(m.id)}">${svgNet("khoi", 18)} Mô hình 3D: ${escVan(m.ten)}</button>`).join("")}
         <button type="button" class="nv-nut" data-lam="chia-se">Chép liên kết</button></div>
       ${diem && diem.tinCay && diem.tinCay !== "cao" ? `<p class="nv-nam">Vị trí trên bản đồ là vị trí gần đúng.</p>` : ""}
     </div></div>
@@ -260,6 +263,8 @@ function noi(g: HTMLElement, d: DanhBa): void {
       hien = LO;
       return veDanhSach(d);
     }
+    const khoi = t.closest<HTMLElement>("[data-khoi]");
+    if (khoi) return moManHinh("mo-hinh", khoi.dataset.khoi);
     const tran = t.closest<HTMLElement>("[data-tran]");
     if (tran) {
       dongManHinh();

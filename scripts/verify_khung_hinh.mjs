@@ -43,6 +43,7 @@ const MAN_HINH = [
   { ten: "nhan-vat", hash: "#nhan-vat", js: "", kiem: "document.querySelectorAll('.nv-the').length === 60" },
   { ten: "hoc-su", hash: "#hoc", js: "", kiem: "!!document.querySelector('.hs-nut')" },
   { ten: "truyen-doc", hash: "#truyen/su-tich-dua-hau", js: "", kiem: "!!document.querySelector('.tr-san .tc-vat')" },
+  { ten: "mo-hinh-3d", hash: "#mo-hinh/khue-van-cac", js: "", kiem: "!!document.querySelector('.m3-khung canvas')" },
   { ten: "viet-nam-trong-toi", hash: "#ban-do", js: bam("quocgia-btn"), kiem: "(() => { const p = document.getElementById('quocgia-panel'); return !!p && !p.hidden; })()" },
 ];
 

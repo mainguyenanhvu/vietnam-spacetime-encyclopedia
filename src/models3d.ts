@@ -1,22 +1,19 @@
 // Trình xem model 3D low-poly ĐỘC LẬP cho panel hồ sơ tỉnh.
 //
 // Khác với landmarks3d.ts (chạy trong MapLibre custom layer, chia sẻ WebGL
-// context của bản đồ), module NÀY tự tạo renderer / camera / scene / ánh sáng
-// riêng, gắn canvas vào một <div> container bất kỳ, tự animate xoay nhẹ và cho
-// kéo chuột để xoay. Dùng để nhúng mô hình đặc trưng tỉnh (con vật, trái cây,
-// món ăn, biểu tượng) vào giao diện hồ sơ.
+// context của bản đồ), mô hình ở đây hiện trong khung xem riêng (khung-3d.ts):
+// mô hình đặc trưng tỉnh (con vật, trái cây, món ăn, biểu tượng).
 //
 // TOÀN BỘ hình khối là mã gốc dựng từ primitive Three.js — KHÔNG tải asset
 // ngoài (.glb/.obj/texture). Màu hoàn toàn bằng material.
 
 import * as THREE from "three";
+import { trau3D, voi3D } from "./con-vat-3d";
+import { cau, dat, dun, gom, hop, luoi, ong, thanh, tru, vong, xoay, xoayTron, type Diem } from "./khoi-3d";
+import { moKhung3D, type Khung3D, type MoHinh } from "./khung-3d";
 
 // ── Bảng màu low-poly ────────────────────────────────────────────────────
 const BRONZE = 0xb08d3e; // đồng (trống đồng, chim lạc)
-const BUFFALO = 0x4a4f57; // da trâu xám đen
-const HORN = 0xe8e2d0; // sừng ngà
-const ELEPHANT = 0x8a8f98; // da voi xám
-const IVORY = 0xf4efe2; // ngà voi
 const LYCHEE = 0xc0392b; // vỏ vải đỏ
 const DRAGON = 0xe4467f; // vỏ thanh long hồng
 const LEAF = 0x3f9d5a; // xanh lá (vảy thanh long, lá sen)
@@ -46,109 +43,6 @@ function ball(r: number, color: number, detail = 1): THREE.Mesh {
 }
 
 // ── Con vật ────────────────────────────────────────────────────────────────
-
-// Con trâu — thân trụ ngang, đầu, cặp sừng cong, bốn chân, đuôi.
-function conTrau(): THREE.Group {
-  const g = new THREE.Group();
-  const body = ball(0.62, BUFFALO);
-  body.scale.set(1.5, 0.85, 0.85);
-  body.position.y = 0.9;
-  body.name = "trau-body";
-  g.add(body);
-
-  const head = ball(0.42, BUFFALO);
-  head.scale.set(1, 0.85, 1.1);
-  head.position.set(1.05, 1.0, 0);
-  head.name = "trau-head";
-  g.add(head);
-
-  const snout = box(0.42, 0.3, 0.4, BUFFALO);
-  snout.position.set(1.4, 0.82, 0);
-  g.add(snout);
-
-  // Cặp sừng cong: nửa vòng xuyến hướng ra hai bên.
-  for (const sz of [-1, 1]) {
-    const horn = new THREE.Mesh(
-      new THREE.TorusGeometry(0.32, 0.05, 6, 10, Math.PI * 0.85),
-      mat(HORN),
-    );
-    horn.position.set(1.05, 1.35, sz * 0.28);
-    horn.rotation.set(Math.PI / 2, 0, sz > 0 ? -0.5 : 0.5 + Math.PI);
-    g.add(horn);
-  }
-
-  for (const [sx, sz] of [
-    [0.55, 0.32],
-    [0.55, -0.32],
-    [-0.55, 0.32],
-    [-0.55, -0.32],
-  ]) {
-    const leg = cyl(0.11, 0.13, 0.9, BUFFALO, 6);
-    leg.position.set(sx, 0.45, sz);
-    g.add(leg);
-  }
-
-  const tail = cyl(0.03, 0.06, 0.7, BUFFALO, 5);
-  tail.position.set(-1.05, 0.75, 0);
-  tail.rotation.z = 0.5;
-  tail.name = "trau-tail";
-  g.add(tail);
-  return g;
-}
-
-// Con voi — thân lớn, đầu, vòi cong thuôn dần, ngà, tai bẹt, bốn chân trụ.
-function conVoi(): THREE.Group {
-  const g = new THREE.Group();
-  const body = ball(0.85, ELEPHANT);
-  body.scale.set(1.35, 1, 0.95);
-  body.position.y = 1.35;
-  body.name = "voi-body";
-  g.add(body);
-
-  const head = ball(0.6, ELEPHANT);
-  head.position.set(1.15, 1.5, 0);
-  g.add(head);
-
-  // Vòi: chuỗi trụ nhỏ dần uốn xuống.
-  const trunkSegs = 5;
-  let tx = 1.6;
-  let ty = 1.4;
-  for (let i = 0; i < trunkSegs; i++) {
-    const r = 0.22 - i * 0.03;
-    const seg = cyl(r, r + 0.03, 0.34, ELEPHANT, 6);
-    seg.position.set(tx, ty, 0);
-    seg.rotation.z = -0.4 - i * 0.28;
-    seg.name = `voi-trunk-${i}`;
-    g.add(seg);
-    tx += 0.16;
-    ty -= 0.28;
-  }
-
-  for (const sz of [-1, 1]) {
-    const ear = box(0.12, 0.7, 0.55, ELEPHANT);
-    ear.position.set(0.95, 1.55, sz * 0.55);
-    ear.rotation.x = sz * 0.3;
-    ear.name = `voi-ear-${sz < 0 ? "L" : "R"}`;
-    g.add(ear);
-
-    const tusk = cyl(0.02, 0.06, 0.5, IVORY, 5);
-    tusk.position.set(1.6, 1.15, sz * 0.22);
-    tusk.rotation.set(0, 0, Math.PI / 2 - 0.3);
-    g.add(tusk);
-  }
-
-  for (const [sx, sz] of [
-    [0.7, 0.42],
-    [0.7, -0.42],
-    [-0.7, 0.42],
-    [-0.7, -0.42],
-  ]) {
-    const leg = cyl(0.22, 0.26, 1.0, ELEPHANT, 6);
-    leg.position.set(sx, 0.5, sz);
-    g.add(leg);
-  }
-  return g;
-}
 
 // Chim lạc — chim mỏ dài bay ngang (họa tiết trên trống đồng Đông Sơn).
 function chimLac(): THREE.Group {
@@ -202,55 +96,38 @@ function chimLac(): THREE.Group {
 
 // ── Trái cây ─────────────────────────────────────────────────────────────
 
-// Quả vải — chùm hai quả sần đỏ (icosahedron facet) trên cuống.
+// Chùm vải: năm quả sần, hai lá, một quả bóc nửa vỏ.
 function quaVai(): THREE.Group {
-  const g = new THREE.Group();
-  const positions: Array<[number, number, number]> = [
-    [-0.35, 1.1, 0],
-    [0.35, 0.95, 0.1],
-  ];
-  for (const [x, y, z] of positions) {
-    const fruit = ball(0.55, LYCHEE, 1);
-    fruit.position.set(x, y, z);
-    g.add(fruit);
-    const stalk = cyl(0.03, 0.03, 0.5, STEM, 5);
-    stalk.position.set(x * 0.5, y + 0.55, z);
-    stalk.rotation.z = -x * 0.4;
-    g.add(stalk);
+  const g = gom(ong([[0, 2.2, 0], [0.05, 1.85, 0], [0, 1.6, 0]], 0.045, WOOD, 8, 6));
+  const qua: Diem[] = [[-0.5, 1.05, 0.1], [0.48, 1.1, 0.05], [0, 0.95, 0.5], [0.02, 1.15, -0.45]];
+  for (const [x, y, z] of qua) {
+    g.add(cau(0.42, LYCHEE, x, y, z, [1, 1.08, 1], 2), thanh([x, y + 0.4, z], [0, 1.72, 0], 0.025, STEM));
+    for (let i = 0; i < 34; i++) {
+      const cao = 1 - (2 * (i + 0.5)) / 34;
+      const r = Math.sqrt(1 - cao * cao);
+      g.add(cau(0.05, 0xa32a22, x + Math.cos(i * 2.4) * r * 0.42, y + cao * 0.45, z + Math.sin(i * 2.4) * r * 0.42, [1, 1, 1], 0));
+    }
   }
-  const leaf = box(0.08, 0.35, 0.22, LEAF);
-  leaf.position.set(0.1, 1.7, 0);
-  leaf.rotation.z = 0.4;
-  g.add(leaf);
+  g.add(cau(0.36, 0xf7f3ec, 0.95, 0.4, 0.75, [1, 1.05, 1], 2), cau(0.4, LYCHEE, 0.95, 0.28, 0.75, [1, 0.72, 1], 2));
+  for (const s of [-1, 1]) g.add(xoay(cau(0.5, LEAF, s * 0.55, 1.95, -0.1, [1.15, 0.07, 0.42], 2), 0.2, 0, s * -0.35));
   return g;
 }
 
-// Quả thanh long — thân bầu hồng với các vảy (tai) xanh nhọn nhô ra.
+// Quả thanh long: vỏ hồng, tai lá xanh uốn cong ra ngoài, kèm một lát cắt.
 function thanhLong(): THREE.Group {
-  const g = new THREE.Group();
-  const body = ball(0.75, DRAGON);
-  body.scale.set(0.9, 1.3, 0.9);
-  body.position.y = 1.2;
-  g.add(body);
-
-  // Vảy xanh xếp xoắn quanh thân.
-  const scales = 10;
-  for (let i = 0; i < scales; i++) {
-    const t = i / scales;
-    const ang = t * Math.PI * 3;
-    const y = 0.6 + t * 1.3;
-    const r = 0.7 * Math.sin(t * Math.PI) + 0.35;
-    const scale = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.5, 4), mat(LEAF));
-    scale.position.set(Math.cos(ang) * r, y, Math.sin(ang) * r);
-    scale.rotation.set(Math.PI / 2, 0, -ang + Math.PI / 2);
-    scale.rotation.x = 1.2;
-    g.add(scale);
+  const g = gom(cau(0.75, DRAGON, 0, 1.05, 0, [0.95, 1.25, 0.95], 3));
+  for (let i = 0; i < 20; i++) {
+    const t = (i + 0.5) / 20;
+    const goc = i * 2.4;
+    const y = 1.05 + (t * 1.7 - 0.8) * 0.94;
+    const r = 0.71 * Math.sqrt(Math.max(0.06, 1 - ((y - 1.05) / 0.94) ** 2));
+    const [c, s] = [Math.cos(goc), Math.sin(goc)];
+    g.add(thanh([c * r * 0.92, y - 0.08, s * r * 0.92], [c * (r + 0.1), y + 0.2, s * (r + 0.1)], 0.13, 0xd84a7c, 4, 0.07));
+    g.add(thanh([c * (r + 0.09), y + 0.17, s * (r + 0.09)], [c * (r + 0.24), y + 0.42, s * (r + 0.24)], 0.07, 0x5fae54, 4, 0.01));
   }
-
-  // Chỏm vảy trên đỉnh.
-  const crown = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 4), mat(LEAF));
-  crown.position.y = 2.05;
-  g.add(crown);
+  const lat = gom(tru(0.55, 0.55, 0.16, DRAGON, 0, 0, 0, 28), tru(0.49, 0.49, 0.17, 0xfbf8f4, 0, 0, 0, 28));
+  for (let i = 0; i < 40; i++) lat.add(cau(0.018, 0x1d1b1a, Math.cos(i * 2.4) * 0.07 * Math.sqrt(i), 0.09, Math.sin(i * 2.4) * 0.07 * Math.sqrt(i), [1, 1, 1], 0));
+  g.add(xoay(dat(lat, 0.95, 0.5, 0.85), 1.1, 0, -0.35));
   return g;
 }
 
@@ -318,65 +195,62 @@ function batPho(): THREE.Group {
 
 // ── Biểu tượng ───────────────────────────────────────────────────────────
 
-// Trống đồng Đông Sơn — thân trống (lathe: mặt phẳng, tang phình, lưng thắt,
-// chân loe) với ngôi sao nổi giữa mặt.
+// Trống đồng Đông Sơn: tang phình, lưng thắt, chân choãi; mặt trống có ngôi
+// sao 14 cánh như trống Ngọc Lũ, các vành hoa văn và chim bay ngược kim đồng hồ.
 function trongDong(): THREE.Group {
-  const g = new THREE.Group();
-  const profile: THREE.Vector2[] = [
-    new THREE.Vector2(0, 0),
-    new THREE.Vector2(0.95, 0),
-    new THREE.Vector2(0.95, 0.05),
-    new THREE.Vector2(0.75, 0.35),
-    new THREE.Vector2(0.6, 0.85),
-    new THREE.Vector2(0.62, 1.25),
-    new THREE.Vector2(0.82, 1.6),
-    new THREE.Vector2(0.82, 1.66),
-  ];
-  const drum = new THREE.Mesh(new THREE.LatheGeometry(profile, 24), mat(BRONZE, 0.5));
-  drum.material.side = THREE.DoubleSide;
-  g.add(drum);
-
-  // Ngôi sao nhiều cánh ở tâm mặt trống.
-  const star = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.08, 12), mat(0xd8b24a, 0.4));
-  star.position.y = 0.06;
-  g.add(star);
-
-  // Vành tròn nổi quanh sao.
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.03, 6, 24), mat(0xcaa23f, 0.4));
-  ring.rotation.x = Math.PI / 2;
-  ring.position.y = 0.05;
-  g.add(ring);
+  const S = 0xd9b45a;
+  const g = gom(xoayTron([[0.98, 0], [1, 0.05], [0.86, 0.32], [0.74, 0.6], [0.74, 0.98], [0.94, 1.18], [1.02, 1.42], [0.96, 1.58], [1.06, 1.62], [1.06, 1.67], [0, 1.67]], BRONZE, 36));
+  for (const [r, y] of [[0.755, 0.66], [0.755, 0.9], [1.02, 1.36], [0.98, 1.24]]) g.add(xoay(vong(r, 0.014, S, 0, y, 0, 36), Math.PI / 2, 0, 0));
+  const saoMat = dun(Array.from({ length: 28 }, (_, i): [number, number] => {
+    const k = i % 2 ? 0.1 : 0.27;
+    return [Math.cos((i * Math.PI) / 14) * k, Math.sin((i * Math.PI) / 14) * k];
+  }), 0.03, S);
+  g.add(xoay(dat(saoMat, 0, 1.68, 0), Math.PI / 2, 0, 0));
+  for (const r of [0.33, 0.45, 0.76, 0.86, 0.96]) g.add(xoay(vong(r, 0.011, S, 0, 1.675, 0, 48), Math.PI / 2, 0, 0));
+  for (let i = 0; i < 10; i++) {
+    const chim = dun([[-0.13, 0], [-0.03, 0.03], [0.02, 0.09], [0.05, 0.02], [0.17, 0], [0.05, -0.02], [0.02, -0.08], [-0.03, -0.03]], 0.02, S);
+    g.add(xoay(dat(gom(xoay(dat(chim, 0, 0, 0.605), Math.PI / 2, 0, 0)), 0, 1.68, 0), 0, (i * Math.PI) / 5, 0));
+  }
+  for (let i = 0; i < 40; i++) g.add(cau(0.022, S, Math.cos((i * Math.PI) / 20) * 0.91, 1.675, Math.sin((i * Math.PI) / 20) * 0.91, [1, 0.6, 1], 0));
+  // Thuyền chạm quanh tang và bốn quai kép.
+  for (let i = 0; i < 6; i++) {
+    const thuyen = gom(dat(dun([[-0.24, 0.07], [-0.15, 0], [0.15, 0], [0.24, 0.07], [0.15, 0.04], [-0.15, 0.04]], 0.02, S), 0, 1.27, 1), ...[-0.08, 0, 0.08].map((x) => hop(0.02, 0.08, 0.02, S, x, 1.34, 1.01)));
+    g.add(xoay(thuyen, 0, (i * Math.PI) / 3, 0));
+  }
+  for (const s of [-1, 1]) for (const z of [-0.12, 0.12]) g.add(ong([[s * 0.96, 1.2, z], [s * 1.14, 1.08, z], [s * 1.02, 0.84, z], [s * 0.76, 0.8, z]], 0.035, BRONZE, 12, 6));
   return g;
 }
 
-// Hoa sen — vòng cánh hồng xòe, gương sen vàng ở giữa, lá sen xanh dưới đáy.
+// Hoa sen: ba lớp cánh khum, gương sen có hạt, lá và nụ.
 function hoaSen(): THREE.Group {
-  const g = new THREE.Group();
-
-  const pad = new THREE.Mesh(new THREE.CircleGeometry(1.05, 16), mat(LEAF));
-  pad.rotation.x = -Math.PI / 2;
-  pad.position.y = 0.05;
-  g.add(pad);
-
-  // Hai vòng cánh (ngoài xòe, trong dựng).
-  const rings: Array<[number, number, number, number]> = [
-    [8, 0.55, 0.9, 1.15],
-    [6, 0.35, 1.1, 0.6],
-  ];
-  for (const [count, radius, tilt, y] of rings) {
-    for (let i = 0; i < count; i++) {
-      const ang = (i / count) * Math.PI * 2;
-      const petal = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.9, 4), mat(LOTUS));
-      petal.scale.set(1, 1, 0.35);
-      petal.position.set(Math.cos(ang) * radius, y, Math.sin(ang) * radius);
-      petal.rotation.set(Math.PI / 2 - tilt, -ang, 0);
-      g.add(petal);
+  const g = gom(ong([[0, 0, 0], [0.06, 0.5, 0], [0, 1.02, 0]], 0.05, LEAF, 10, 7), xoayTron([[0, 0.98], [0.16, 1], [0.3, 1.32], [0.3, 1.36], [0, 1.36]], LOTUS_CORE, 16));
+  for (let i = 0; i < 7; i++) g.add(cau(0.035, 0x8a8a3a, i ? Math.cos(i * 1.047) * 0.18 : 0, 1.37, i ? Math.sin(i * 1.047) * 0.18 : 0, [1, 0.6, 1], 1));
+  const lop: [number, number, number, number][] = [[9, 1.02, 0.95, 0xf7bcd2], [8, 0.62, 0.95, LOTUS], [7, 0.25, 0.88, 0xee8fb3]];
+  lop.forEach(([n, xoe, dai, mau], k) => {
+    for (let i = 0; i < n; i++) {
+      // Cánh là mặt cong: khum theo chiều ngang, uốn vào ở đầu cánh.
+      const vi: number[] = [];
+      const cs: number[] = [];
+      for (let a = 0; a <= 6; a++)
+        for (let b = 0; b <= 4; b++) {
+          const t = a / 6;
+          const u = b / 2 - 1;
+          const nghieng = xoe * (1 - 0.45 * t * t);
+          const x = u * 0.27 * Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.88)) ** 0.7;
+          vi.push(x, t * dai * Math.cos(nghieng), 0.12 + t * dai * Math.sin(nghieng) - 0.12 * u * u * Math.sin(Math.PI * t));
+        }
+      for (let a = 0; a < 6; a++) for (let b = 0; b < 4; b++) {
+        const p = a * 5 + b;
+        cs.push(p, p + 1, p + 6, p, p + 6, p + 5);
+      }
+      const bg = new THREE.BufferGeometry();
+      bg.setAttribute("position", new THREE.Float32BufferAttribute(vi, 3));
+      bg.setIndex(cs);
+      g.add(xoay(dat(luoi(bg, mau, true), 0, 1, 0), 0, (i * 2 * Math.PI) / n + k * 0.35, 0));
     }
-  }
-
-  const core = cyl(0.32, 0.24, 0.28, LOTUS_CORE, 10);
-  core.position.y = 1.25;
-  g.add(core);
+  });
+  const la = (r: number, x: number, y: number, z: number): THREE.Group => gom(dat(xoayTron([[0, 0], [r * 0.5, 0.05], [r * 0.85, 0.04], [r, 0.16]], LEAF, 18), x, y, z), thanh([x, 0, z], [x, y, z], 0.04, STEM));
+  g.add(la(0.75, -0.95, 0.42, 0.45), la(0.6, 0.95, 0.25, -0.5), thanh([0.75, 0, 0.6], [0.85, 1.05, 0.7], 0.035, STEM), cau(0.17, 0xee8fb3, 0.86, 1.22, 0.71, [1, 1.5, 1], 2), tru(1.75, 1.7, 0.06, 0x4f8f97, 0, 0, 0, 36));
   return g;
 }
 
@@ -428,17 +302,13 @@ function animTrau(g: THREE.Group, t: number): void {
   if (head) head.position.y = restOf(head).py + Math.sin(t * 1.6 + 1) * 0.03;
 }
 
-// Con voi: thân thở, hai tai phe phẩy, vòi đung đưa dạng sóng theo từng đốt.
+// Con voi: thân thở, hai tai phe phẩy.
 function animVoi(g: THREE.Group, t: number): void {
   const body = g.getObjectByName("voi-body");
   if (body) body.scale.y = restOf(body).sy * (1 + Math.sin(t * 1.3) * 0.025);
   for (const s of [-1, 1]) {
     const ear = g.getObjectByName(`voi-ear-${s < 0 ? "L" : "R"}`);
-    if (ear) ear.rotation.x = restOf(ear).rx + s * (Math.sin(t * 2.5) * 0.22 + 0.22);
-  }
-  for (let i = 0; i < 5; i++) {
-    const seg = g.getObjectByName(`voi-trunk-${i}`);
-    if (seg) seg.rotation.z = restOf(seg).rz + Math.sin(t * 2 + i * 0.6) * 0.05 * ((i + 1) / 5);
+    if (ear) ear.rotation.y = s * (0.5 + Math.sin(t * 2.5) * 0.22);
   }
 }
 
@@ -483,196 +353,29 @@ export interface SketchfabCc {
   author: string;
 }
 
-export interface Model3DDef {
+export interface Model3DDef extends MoHinh {
   id: string;
   ten: string;
   nhom: ModelGroup;
-  build(): THREE.Group;
-  /** Hoạt cảnh thủ tục chạy mỗi frame: nhận (model, t giây) để cử động tự nhiên. */
-  animate?: (g: THREE.Group, t: number) => void;
   /** Mô hình 3D thật (license tự do) nhúng qua Sketchfab iframe — có thì UI cho xem «mô hình thật». */
   sketchfab?: SketchfabCc;
 }
 
 export const MODELS3D: Model3DDef[] = [
-  { id: "con-trau", ten: "Con trâu", nhom: "con-vat", build: conTrau, animate: animTrau, sketchfab: { uid: "52704a4f28eb437694affaed27dec3cb", license: "by", author: "kenchoo" } },
-  { id: "con-voi", ten: "Con voi", nhom: "con-vat", build: conVoi, animate: animVoi, sketchfab: { uid: "2aeeb8958bc64240962b093705abffdf", license: "by-nc", author: "Jérémie Louvetz" } },
+  { id: "con-trau", ten: "Con trâu", nhom: "con-vat", build: trau3D, animate: animTrau, sketchfab: { uid: "52704a4f28eb437694affaed27dec3cb", license: "by", author: "kenchoo" } },
+  { id: "con-voi", ten: "Con voi", nhom: "con-vat", build: () => voi3D(false), animate: animVoi, sketchfab: { uid: "2aeeb8958bc64240962b093705abffdf", license: "by-nc", author: "Jérémie Louvetz" } },
   { id: "chim-lac", ten: "Chim lạc", nhom: "con-vat", build: chimLac, animate: animChim },
   { id: "qua-vai", ten: "Quả vải", nhom: "trai-cay", build: quaVai, animate: animSway },
   { id: "thanh-long", ten: "Quả thanh long", nhom: "trai-cay", build: thanhLong, animate: animSway },
   { id: "bat-pho", ten: "Bát phở", nhom: "am-thuc", build: batPho, animate: animPho },
-  { id: "trong-dong", ten: "Trống đồng Đông Sơn", nhom: "bieu-tuong", build: trongDong, sketchfab: { uid: "c91e55f6db8742f09ad2d5815ca6b749", license: "by", author: "Aaannnn" } },
+  { id: "trong-dong", ten: "Trống đồng Đông Sơn", nhom: "bieu-tuong", build: trongDong, pitch: 0.55, sketchfab: { uid: "c91e55f6db8742f09ad2d5815ca6b749", license: "by", author: "Aaannnn" } },
   { id: "hoa-sen", ten: "Hoa sen", nhom: "bieu-tuong", build: hoaSen, sketchfab: { uid: "771bfb8b865d47ba96b1ebb333029cfd", license: "by", author: "Alexander Ruletik" } },
   { id: "non-la", ten: "Nón lá", nhom: "bieu-tuong", build: nonLa },
 ];
 
 // ── Trình xem ────────────────────────────────────────────────────────────
 
-export interface Model3DHandle {
-  /** Dọn renderer, geometry/material, event và animation frame. Gọi khi đóng panel. */
-  dispose(): void;
-}
-
-/**
- * Nhúng một model 3D vào `container`, tự dựng renderer/camera/scene độc lập.
- *
- * Auto-rotate nhẹ và cho kéo chuột (pointer) để xoay. Chỉ animate khi canvas
- * đang hiển thị trong viewport (IntersectionObserver) để tiết kiệm GPU.
- *
- * @param container Phần tử bọc — canvas sẽ lấp đầy kích thước của nó.
- * @param modelId   id trong {@link MODELS3D}. Không khớp → dùng model đầu tiên.
- * @returns Handle có `dispose()` để dọn sạch khi gỡ panel.
- */
-export function mountModel3D(container: HTMLElement, modelId: string): Model3DHandle {
-  const def = MODELS3D.find((m) => m.id === modelId) ?? MODELS3D[0];
-
-  const width = Math.max(1, container.clientWidth || 320);
-  const height = Math.max(1, container.clientHeight || 320);
-
-  const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(width, height);
-  container.appendChild(renderer.domElement);
-  const canvas = renderer.domElement;
-  canvas.style.width = "100%";
-  canvas.style.height = "100%";
-  canvas.style.display = "block";
-  canvas.style.cursor = "grab";
-  canvas.style.touchAction = "none";
-
-  // Ánh sáng: ambient dịu + hai nguồn hướng để lộ mặt low-poly.
-  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-  const key = new THREE.DirectionalLight(0xffffff, 1.1);
-  key.position.set(3, 5, 4);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.5);
-  fill.position.set(-4, 2, -3);
-  scene.add(fill);
-
-  // Pivot quay quanh tâm model; model được dời để tâm trùng gốc pivot.
-  const pivot = new THREE.Group();
-  scene.add(pivot);
-  const model = def.build();
-  pivot.add(model);
-
-  // Căn giữa model và đặt camera vừa khung theo bounding box.
-  const bbox = new THREE.Box3().setFromObject(model);
-  const center = bbox.getCenter(new THREE.Vector3());
-  const size = bbox.getSize(new THREE.Vector3());
-  model.position.sub(center); // tâm model → gốc pivot
-
-  // Chụp trạng thái nghỉ SAU khi căn giữa để hoạt cảnh dao động quanh vị trí gốc.
-  model.traverse((o) => {
-    o.userData.rest = { py: o.position.y, rx: o.rotation.x, rz: o.rotation.z, sy: o.scale.y };
-  });
-
-  const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  const fitDist = (maxDim * 0.5) / Math.tan((camera.fov * Math.PI) / 360);
-  const camDist = fitDist * 1.7;
-  camera.position.set(0, maxDim * 0.15, camDist);
-  camera.lookAt(0, 0, 0);
-
-  // ── Tương tác kéo chuột + auto-rotate ──
-  let yaw = 0.4;
-  let pitch = 0.15;
-  let dragging = false;
-  let lastX = 0;
-  let lastY = 0;
-
-  const onPointerDown = (e: PointerEvent): void => {
-    dragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    canvas.style.cursor = "grabbing";
-    canvas.setPointerCapture(e.pointerId);
-  };
-  const onPointerMove = (e: PointerEvent): void => {
-    if (!dragging) return;
-    yaw += (e.clientX - lastX) * 0.01;
-    pitch += (e.clientY - lastY) * 0.01;
-    pitch = Math.max(-1.2, Math.min(1.2, pitch));
-    lastX = e.clientX;
-    lastY = e.clientY;
-  };
-  const onPointerUp = (e: PointerEvent): void => {
-    dragging = false;
-    canvas.style.cursor = "grab";
-    if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-  };
-  canvas.addEventListener("pointerdown", onPointerDown);
-  canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("pointerup", onPointerUp);
-  canvas.addEventListener("pointercancel", onPointerUp);
-
-  // ── Chỉ animate khi canvas hiển thị trong viewport ──
-  let onScreen = true;
-  const io = new IntersectionObserver(
-    (entries) => {
-      onScreen = entries[0]?.isIntersecting ?? true;
-      if (onScreen) start();
-    },
-    { threshold: 0.01 },
-  );
-  io.observe(container);
-
-  // ── Theo dõi thay đổi kích thước container ──
-  const ro = new ResizeObserver(() => {
-    const w = Math.max(1, container.clientWidth);
-    const h = Math.max(1, container.clientHeight);
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  });
-  ro.observe(container);
-
-  // ── Vòng lặp render ──
-  let raf = 0;
-  const t0 = performance.now();
-  const tick = (): void => {
-    if (!onScreen) {
-      raf = 0;
-      return; // dừng loop khi ẩn; IntersectionObserver sẽ khởi động lại
-    }
-    if (!dragging) yaw += 0.006; // auto-rotate nhẹ
-    pivot.rotation.y = yaw;
-    pivot.rotation.x = pitch;
-    // Hoạt cảnh thủ tục (vỗ cánh, thở, khói…) chạy cả khi đang kéo chuột.
-    if (def.animate) def.animate(model, (performance.now() - t0) / 1000);
-    renderer.render(scene, camera);
-    raf = requestAnimationFrame(tick);
-  };
-  const start = (): void => {
-    if (raf === 0) raf = requestAnimationFrame(tick);
-  };
-  start();
-
-  return {
-    dispose(): void {
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-      io.disconnect();
-      ro.disconnect();
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
-      // Giải phóng geometry + material của toàn bộ cây scene.
-      scene.traverse((obj) => {
-        const m = obj as THREE.Mesh;
-        if (m.geometry) m.geometry.dispose();
-        const mtl = m.material;
-        if (Array.isArray(mtl)) mtl.forEach((x) => x.dispose());
-        else if (mtl) mtl.dispose();
-      });
-      renderer.dispose();
-      // Xem giải thích ở figures3d.ts: dispose() không trả WebGL context về
-      // trình duyệt, phải gọi thêm forceContextLoss() mới hết rò.
-      renderer.forceContextLoss();
-      if (canvas.parentNode === container) container.removeChild(canvas);
-    },
-  };
+/** Nhúng một mô hình vào `container`. `modelId` không khớp thì dùng mô hình đầu tiên. */
+export function mountModel3D(container: HTMLElement, modelId: string): Khung3D {
+  return moKhung3D(container, MODELS3D.find((m) => m.id === modelId) ?? MODELS3D[0]);
 }

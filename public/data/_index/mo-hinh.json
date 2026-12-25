@@ -1,0 +1,946 @@
+{
+ "ghi_chu": "Tệp sinh tự động bởi scripts/build_mo_hinh.mjs — sửa scripts/mo-hinh-chot.mjs hoặc mục gốc, không sửa tay.",
+ "nhom": [
+  {
+   "id": "cong-trinh",
+   "ten": "Công trình"
+  },
+  {
+   "id": "bao-vat",
+   "ten": "Bảo vật, cổ vật"
+  },
+  {
+   "id": "giu-nuoc",
+   "ten": "Vũ khí, phương tiện"
+  },
+  {
+   "id": "truyen",
+   "ten": "Truyền thuyết, cổ tích"
+  },
+  {
+   "id": "nhan-vat",
+   "ten": "Nhân vật"
+  },
+  {
+   "id": "doi-song",
+   "ten": "Đời sống, lễ hội"
+  }
+ ],
+ "items": [
+  {
+   "id": "chua-mot-cot",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Chùa Một Cột (Diên Hựu tự)",
+   "nam": "1049 (Lý Thái Tông) — xếp hạng di tích quốc gia 1962",
+   "mo_ta": "Chùa dựng theo tích vua Lý Thái Tông mộng thấy Phật Quan Âm ngồi trên toà sen (1049), kiến trúc độc đáo trên một cột trụ đá giữa hồ, hình bông sen vươn khỏi mặt nước. Xếp hạng di tích lịch sử kiến trúc nghệ thuật cấp quốc gia năm 1962.",
+   "hinh": "Toà lầu vuông đặt trên một cột đá giữa hồ sen, có thang gạch dẫn lên cửa.",
+   "dia_diem": "Chùa Một Cột, phường Điện Biên, quận Ba Đình, Hà Nội",
+   "nguon": [
+    "Cổng TTĐT Chính phủ — https://baochinhphu.vn/chua-mot-cot-duoc-trao-ky-luc-chau-a-102134335.htm",
+    "Báo Nhân Dân — https://nhandan.vn/quan-tam-tu-bo-chua-mot-cot-post175340.html"
+   ],
+   "lon": 105.8336143,
+   "lat": 21.0358555
+  },
+  {
+   "id": "khue-van-cac",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Khuê Văn Các",
+   "nam": "",
+   "mo_ta": "Gác hai tầng trong khu Văn Miếu – Quốc Tử Giám (Hà Nội). Tầng dưới là bốn trụ gạch, bốn bề trống; tầng trên bằng gỗ, có hai tầng mái. Bốn cửa sổ tròn với các thanh gỗ toả ra tượng trưng cho tia sáng của sao Khuê.",
+   "hinh": "Bốn trụ vuông, gác gỗ, bốn cửa sổ tròn và hai tầng mái.",
+   "dia_diem": "58 Quốc Tử Giám, Đống Đa, Hà Nội",
+   "nguon": [
+    "Trung tâm Hoạt động Văn hoá Khoa học Văn Miếu – Quốc Tử Giám — Khuê Văn Các — https://vanmieu.gov.vn/vi/visit/architecture/khue-van-pavilion",
+    "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
+   ],
+   "lon": 105.8359533,
+   "lat": 21.0287903
+  },
+  {
+   "id": "cot-co-ha-noi",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Cột cờ Hà Nội (Kỳ Đài)",
+   "nam": "1805–1812 (Gia Long)",
+   "mo_ta": "Kỳ Đài thành Hà Nội cao 33,4 m gồm ba tầng đế và thân cột bát giác, xây trên nền cũ cửa Tam Môn thành Thăng Long thời Lê, xếp hạng di tích lịch sử văn hóa quốc gia năm 1989.",
+   "hinh": "Ba tầng đế, thân cột bát giác và lá cờ trên đỉnh.",
+   "dia_diem": "Đường Điện Biên Phủ, quận Ba Đình, thành phố Hà Nội",
+   "nguon": [
+    "Báo Nhân Dân — https://nhandan.vn/special/ditichkydai/index.html"
+   ],
+   "lon": 105.8398246,
+   "lat": 21.0325903
+  },
+  {
+   "id": "ngo-mon",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Ngọ Môn, Hoàng thành Huế",
+   "nam": "Xây dựng năm 1833",
+   "mo_ta": "Cổng chính phía nam của Hoàng thành Huế, xây năm 1833 dưới triều Minh Mạng. Nền đài hình chữ U có năm lối đi; phía trên là lầu Ngũ Phụng với chín bộ mái, bộ mái giữa lợp ngói hoàng lưu ly, các bộ mái khác lợp ngói thanh lưu ly. Vua Bảo Đại làm lễ thoái vị tại đây ngày 30/8/1945.",
+   "hinh": "Nền đài chữ U, ba cửa vuông ở giữa, hai cửa vòm ở hai cánh và chín bộ mái.",
+   "dia_diem": "TP Huế",
+   "nguon": [
+    "Cục Du lịch Quốc gia Việt Nam — Ngọ Môn - biểu tượng kiến trúc cung đình Huế — https://vietnamtourism.gov.vn/post/30042",
+    "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
+   ],
+   "lon": 107.5781266,
+   "lat": 16.4689726
+  },
+  {
+   "id": "chua-cau",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Chùa Cầu (Lai Viễn Kiều)",
+   "nam": "Thế kỷ XVII (~1617–1719), trùng tu lớn 2022–2024",
+   "mo_ta": "Cầu có mái che do thương nhân Nhật Bản góp xây khoảng 400 năm trước, biểu tượng của đô thị cổ Hội An; hoàn thành đợt trùng tu lớn tháng 7/2024 giữ lại phần lớn cấu kiện gốc.",
+   "hinh": "Cầu vòm có mái che trên các trụ đá, gian thờ ở cạnh cầu.",
+   "dia_diem": "Chùa Cầu, phường Minh An, thành phố Hội An (nay thuộc Đà Nẵng sau sáp nhập 2025; trước thuộc Quảng Nam)",
+   "nguon": [
+    "Bộ Văn hóa, Thể thao và Du lịch — https://bvhttdl.gov.vn/Pages/chi-tiet.aspx?url=/trung-tu-chua-cau-hoi-an-giu-yeu-to-goc-va-dam-bao-tinh-lau-ben-cua-cong-trinh-20240729094040633.htm"
+   ],
+   "lon": 108.3211843,
+   "lat": 15.8766689
+  },
+  {
+   "id": "thap-po-klong-garai",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Tháp Pô Klong Garai",
+   "nam": "Thế kỷ 13–14",
+   "mo_ta": "Cụm tháp Chăm còn nguyên vẹn nhất Việt Nam (thế kỷ 13-14), thờ vua Pô Klong Garai — vị vua có công lớn trong lịch sử Chăm Pa, trung tâm sinh hoạt tín ngưỡng của người Chăm hiện nay.",
+   "hinh": "Tháp chính bằng gạch, các tầng thu nhỏ dần, tháp nhỏ ở góc và tiền sảnh phía trước.",
+   "dia_diem": "TP Phan Rang - Tháp Chàm (cũ), tỉnh Khánh Hòa",
+   "nguon": [
+    "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
+   ],
+   "lon": 108.9464202,
+   "lat": 11.6018674
+  },
+  {
+   "id": "thap-pho-minh",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Tháp Phổ Minh",
+   "nam": "Thời Trần",
+   "mo_ta": "Khu di tích thờ 14 vị vua Trần, nơi phát tích và an nghỉ của vương triều Trần — triều đại ba lần đánh thắng quân Nguyên Mông; chùa Phổ Minh còn tháp cổ thời Trần.",
+   "hinh": "Tháp 14 tầng, bệ đá chạm cánh sen, đỉnh hình búp sen.",
+   "dia_diem": "phường Lộc Vượng, TP Nam Định, tỉnh Ninh Bình",
+   "nguon": [
+    "Cục Di sản văn hoá — Di tích lịch sử và kiến trúc nghệ thuật đền Trần và chùa Phổ Minh — https://dsvh.gov.vn/di-tich-lich-su-va-kien-truc-nghe-thuat-den-tran-va-chua-pho-minh-2959",
+    "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
+   ],
+   "lon": 106.1631943,
+   "lat": 20.4543034
+  },
+  {
+   "id": "nha-rong-cong-chieng",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Nhà rông và cồng chiêng Tây Nguyên",
+   "nam": "UNESCO ghi danh 2005 (công bố lại 2008)",
+   "mo_ta": "Không gian văn hoá cồng chiêng trải rộng trên năm tỉnh Tây Nguyên cũ (Kon Tum, Gia Lai, Đắk Lắk, Đắk Nông, Lâm Đồng), thuộc về hàng chục tộc người bản địa: Ba Na, Xơ Đăng, Mnông, Ê Đê, Gia Rai, Cơ Ho, Mạ, Brâu, Rơ Măm. Cồng chiêng không phải nhạc cụ giải trí mà là phương tiện giao tiếp với thần linh (Yang): tiếng chiêng theo suốt vòng đời con người từ lễ thổi tai cho trẻ sơ sinh, lễ mừng lúa mới, lễ bỏ mả cho tới lễ hiến sinh trâu. Mỗi bộ chiêng có thang âm và cách phân vai riêng, người đánh chiêng đứng thành vòng tròn quanh cây nêu và nhà rông. UNESCO công nhận năm 2005 và đưa vào Danh sách đại diện năm 2008. Do di sản mang tính vùng, điểm neo toạ độ đặt tại thành phố Buôn Ma Thuột (Đắk Lắk) – trung tâm địa lý và văn hoá của Tây Nguyên, nơi tổ chức các kỳ liên hoan văn hoá cồng chiêng cấp vùng; độ tin cậy toạ độ vì thế chỉ ở mức thấp.",
+   "hinh": "Nhà sàn mái cao, giàn chiêng và cây nêu trước sân. Kiểu dáng rút gọn, không theo riêng một buôn làng nào.",
+   "dia_diem": "Vùng Tây Nguyên",
+   "nguon": [
+    "UNESCO ICH — Viet Nam: elements on the Lists — https://ich.unesco.org/en/state/viet-nam-VN?info=elements-on-the-lists",
+    "Bộ Văn hoá, Thể thao và Du lịch — 17 Di sản được UNESCO ghi danh: Nền văn hóa phong phú, đồ sộ của dân tộc — https://bvhttdl.gov.vn/17-di-san-duoc-unesco-ghi-danh-nen-van-hoa-phong-phu-do-so-cua-dan-toc-20251212150617854.htm",
+    "Cục Di sản văn hoá — Danh mục di sản văn hoá phi vật thể quốc gia — https://dsvh.gov.vn/danh-muc-di-san-van-hoa-phi-vat-the-quoc-gia-1789"
+   ],
+   "lon": 108.0508,
+   "lat": 12.6843
+  },
+  {
+   "id": "cho-ben-thanh",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Chợ Bến Thành",
+   "nam": "Khánh thành 1914",
+   "mo_ta": "Ngôi chợ hiện diện từ trước thời Pháp thuộc ven rạch Bến Nghé; công trình hiện tại khánh thành năm 1914, cổng Nam trở thành biểu tượng của Sài Gòn - TP.HCM.",
+   "hinh": "Cổng Nam với tháp đồng hồ và các dãy nhà lồng.",
+   "dia_diem": "Chợ Bến Thành, phường Bến Thành, Quận 1, TP Hồ Chí Minh",
+   "nguon": [
+    "Báo Sài Gòn Giải Phóng — https://www.sggp.org.vn/mot-bieu-tuong-cua-tphcm-post70493.html"
+   ],
+   "lon": 106.7036269,
+   "lat": 10.7693312
+  },
+  {
+   "id": "cau-long-bien",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Cầu Long Biên",
+   "nam": "Xây 1899–1902",
+   "mo_ta": "Cầu thép do Pháp xây (tên cũ Paul Doumer) bắc qua sông Hồng, từng là một trong hai cầu thép lớn nhất thế giới đầu thế kỷ 20, chứng tích lịch sử qua hai cuộc kháng chiến.",
+   "hinh": "Ba nhịp dàn thép tiêu biểu, đường sắt ở giữa và đoàn tàu; cầu thật có nhiều nhịp hơn.",
+   "dia_diem": "Cầu Long Biên, nối quận Hoàn Kiếm và quận Long Biên, thành phố Hà Nội",
+   "nguon": [
+    "Báo Nhân Dân — https://nhandan.vn/cau-long-bien-duoc-de-nghi-xep-hang-di-tich-lich-su-nghe-thuat-post201152.html",
+    "Sở Văn hóa và Thể thao Hà Nội — https://sovhtt.hanoi.gov.vn/cau-long-bien-bieu-trung-mang-gia-tri-lich-su-van-hoa-cua-ha-noi/"
+   ],
+   "lon": 105.8580334,
+   "lat": 21.0430652
+  },
+  {
+   "id": "thanh-co-loa",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Thành Cổ Loa",
+   "nam": "Thế kỷ 3 TCN",
+   "mo_ta": "Kinh đô nước Âu Lạc thời An Dương Vương (thế kỷ 3 TCN), toà thành đất hình xoáy trôn ốc quy mô lớn, gắn với truyền thuyết nỏ thần và Mỵ Châu - Trọng Thủy.",
+   "hinh": "Ba vòng thành đất Nội, Trung, Ngoại và hào nước. Ba vòng vẽ thành hình đều; thành thật uốn theo gò và đầm tự nhiên.",
+   "dia_diem": "xã Cổ Loa, huyện Đông Anh, Hà Nội",
+   "nguon": [
+    "Ban Quản lý Khu di tích Cổ Loa — Kinh đô Cổ Loa, thành tựu đặc sắc của nhà nước Âu Lạc — https://thanhcoloa.vn/kinh-do-co-loa-thanh-tuu-dac-sac-cua-nha-nuoc-au-lac",
+    "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
+   ],
+   "lon": 105.8766209,
+   "lat": 21.113635
+  },
+  {
+   "id": "cot-co-lung-cu",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Cột cờ Lũng Cú — điểm cực Bắc Tổ quốc",
+   "nam": "Cột cờ bát giác khánh thành 25/9/2010",
+   "mo_ta": "Cột cờ trên đỉnh núi Rồng cao 1.470 m, biểu tượng điểm cực Bắc Tổ quốc. Thân bát giác cao trên 30 m, gắn phù điêu mặt trống đồng; quốc kỳ rộng 54 m² tượng trưng 54 dân tộc anh em. Bản trùng tu lớn khánh thành 25/9/2010. Cách đó 4–5 km về phía Bắc là mốc quốc gia 428, điểm đất liền vươn xa nhất, do Đồn Biên phòng Lũng Cú canh giữ, khẳng định chủ quyền lãnh thổ Việt Nam.",
+   "hinh": "Đỉnh núi Rồng, thân cột bát giác với phù điêu trống đồng và lá cờ.",
+   "dia_diem": "Xã Lũng Cú, huyện Đồng Văn, tỉnh Hà Giang",
+   "nguon": [
+    "Cục Du lịch Quốc gia Việt Nam — Cột cờ Lũng Cú — https://vietnamtourism.gov.vn/post/14932",
+    "Bộ đội Biên phòng — Đồn Biên phòng Lũng Cú - nơi địa đầu Tổ quốc — http://bienphongvietnam.gov.vn/don-bien-phong-lung-cu-noi-dia-dau-to-quoc.html",
+    "Báo Hànộimới — Ghi tại điểm cực bắc Tổ quốc — https://hanoimoi.vn/ghi-tai-diem-cuc-bac-to-quoc-339438.html"
+   ],
+   "lon": 105.3226,
+   "lat": 23.3664
+  },
+  {
+   "id": "dia-dao-cu-chi",
+   "ve": "di-san",
+   "nhom": "cong-trinh",
+   "ten": "Địa đạo Củ Chi",
+   "nam": "",
+   "mo_ta": "Hệ thống địa đạo dài hàng trăm km, căn cứ kháng chiến của quân dân Củ Chi \"đất thép thành đồng\" trong hai cuộc kháng chiến chống Pháp và Mỹ.",
+   "hinh": "Mặt cắt ngang ba tầng hầm: bếp, phòng họp, kho, chỗ nghỉ và giếng nước. Cách bố trí là minh hoạ.",
+   "dia_diem": "xã Củ Chi (khu di tích Bến Dược), TP. Hồ Chí Minh",
+   "nguon": [
+    "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
+   ],
+   "lon": 106.4632107,
+   "lat": 11.1432528
+  },
+  {
+   "id": "trong-dong",
+   "ve": "mau",
+   "nhom": "bao-vat",
+   "ten": "Trống đồng Ngọc Lũ",
+   "nam": "Khoảng thế kỷ 3–2 TCN",
+   "mo_ta": "Trống đồng tiêu biểu của văn hoá Đông Sơn (khoảng thế kỷ 3–2 TCN), đường kính mặt 79,3cm, hoa văn mặt trời và chim Lạc; phát hiện năm 1893 tại Hà Nam.",
+   "hinh": "Mặt trống có hình mặt trời 14 tia, chim bay và thuyền trên tang trống; số vành hoa văn đã rút gọn.",
+   "dia_diem": "Bảo tàng Lịch sử Quốc gia, Hà Nội",
+   "nguon": [
+    "https://baotanglichsu.vn/vi/Articles/1001/28538/bao-vat-quoc-gia-viet-nam-trong-djong-ngoc-lu.html"
+   ],
+   "lon": 105.858,
+   "lat": 21.027
+  },
+  {
+   "id": "dan-da-khanh-son",
+   "ve": "di-san",
+   "nhom": "bao-vat",
+   "ten": "Sưu tập đàn đá Khánh Sơn",
+   "nam": "Khoảng 2.500 – 3.000 năm cách ngày nay",
+   "mo_ta": "Bộ 12 thanh đá Rhyolite porphyre (ký hiệu A1–A6, B1–B6), chia hai bộ sáu thanh ghép thành thang âm 12 thanh — độc bản duy nhất ở Việt Nam; công bố nghiên cứu lần đầu ngày 12/9/1979 tại Nha Trang.",
+   "hinh": "Mười hai thanh đá xếp thành hai hàng, mỗi hàng sáu thanh.",
+   "dia_diem": "Bảo tàng tỉnh Khánh Hoà",
+   "nguon": [
+    "Cục Di sản văn hoá — https://dsvh.gov.vn/suu-tap-dan-da-khanh-son-khanh-hoa-22152",
+    "Cổng TTĐT Chính phủ (Xây dựng chính sách, pháp luật) — Danh sách 357 bảo vật quốc gia — https://xaydungchinhsach.chinhphu.vn/danh-sach-357-bao-vat-quoc-gia-119260204155643473.htm"
+   ],
+   "lon": 109.1967,
+   "lat": 12.25
+  },
+  {
+   "id": "bia-tien-si",
+   "ve": "di-san",
+   "nhom": "bao-vat",
+   "ten": "82 bia Tiến sĩ Văn Miếu – Quốc Tử Giám",
+   "nam": "1442–1779 (các khoa thi)",
+   "mo_ta": "82 tấm bia đá khắc tên các tiến sĩ đỗ đạt các khoa thi thời Lê – Mạc (1442–1779), dựng tại Văn Miếu – Quốc Tử Giám, Hà Nội; UNESCO công nhận Di sản tư liệu thế giới năm 2010.",
+   "hinh": "Một tấm bia đá đặt trên lưng rùa; dòng chữ được thay bằng vạch khắc.",
+   "dia_diem": "Văn Miếu – Quốc Tử Giám",
+   "nguon": [
+    "https://dsvh.gov.vn/bao-vat-quoc-gia-1758"
+   ],
+   "lon": 105.836,
+   "lat": 21.028
+  },
+  {
+   "id": "cuu-dinh",
+   "ve": "di-san",
+   "nhom": "bao-vat",
+   "ten": "Bộ Cửu đỉnh",
+   "nam": "Đúc 1835–1837",
+   "mo_ta": "Chín đỉnh đồng lớn đúc năm 1835–1837 dưới triều Minh Mạng, đặt trước Thế Miếu, chạm khắc 153 hình ảnh về cảnh vật và sản vật đất nước; năm 2024 được UNESCO ghi danh Di sản tư liệu thế giới.",
+   "hinh": "Một trong chín đỉnh đồng: hai quai, ba chân và các hình đúc nổi quanh thân.",
+   "dia_diem": "Thế Miếu, Đại Nội Huế",
+   "nguon": [
+    "https://dsvh.gov.vn/bao-vat-quoc-gia-1758"
+   ],
+   "lon": 107.577,
+   "lat": 16.47
+  },
+  {
+   "id": "cuu-vi-than-cong",
+   "ve": "di-san",
+   "nhom": "bao-vat",
+   "ten": "Bộ Cửu vị thần công",
+   "nam": "Đúc 1803–1804",
+   "mo_ta": "Chín khẩu súng thần công bằng đồng đúc thời Gia Long (1803–1804), đặt trước Hoàng thành Huế, biểu tượng sức mạnh quân sự triều Nguyễn.",
+   "hinh": "Một trong chín khẩu thần công đặt trên giá gỗ.",
+   "dia_diem": "Bảo tàng Cổ vật Cung đình Huế (Đại Nội Huế)",
+   "nguon": [
+    "https://dsvh.gov.vn/bao-vat-quoc-gia-1758"
+   ],
+   "lon": 107.577,
+   "lat": 16.47
+  },
+  {
+   "id": "no-lien-chau",
+   "ve": "di-san",
+   "nhom": "giu-nuoc",
+   "ten": "Nỏ liên châu của Cao Lỗ",
+   "nam": "thời An Dương Vương (thế kỷ III TCN)",
+   "mo_ta": "Tướng tài dưới thời An Dương Vương, tương truyền là người chế tạo nỏ thần (nỏ Liên Châu) giúp giữ thành Cổ Loa chống quân Triệu Đà. Được nhân dân nhiều địa phương lập đền thờ, tôn là Đại Vương; di tích đền Cao Lỗ tại Bắc Ninh đã được xếp hạng di tích lịch sử văn hóa quốc gia.",
+   "hinh": "Nỏ gỗ nhiều mũi tên và ống đựng tên. Hình dáng dựng theo truyền thuyết; chưa tìm thấy chiếc nỏ nguyên vẹn.",
+   "dia_diem": "Đền Cao Lỗ, thôn Đại Trung, xã Cao Đức, huyện Gia Bình, tỉnh Bắc Ninh",
+   "nguon": [
+    "Cổng TTĐT tỉnh Bắc Ninh — Về Bắc Ninh thăm đền Cao Lỗ Vương — https://bacninh.gov.vn/news/-/details/37632/ve-bac-ninh-tham-en-cao-lo-vuong-133764877"
+   ],
+   "lon": 106.1667,
+   "lat": 21.0667,
+   "nguoi": "thanh-hoang-cao-lo"
+  },
+  {
+   "id": "coc-bach-dang",
+   "ve": "di-san",
+   "nhom": "giu-nuoc",
+   "ten": "Bãi cọc sông Bạch Đằng năm 938",
+   "nam": "938",
+   "mo_ta": "Đóng cọc nhọn dưới lòng sông, lợi dụng thuỷ triều tiêu diệt đạo binh thuyền Nam Hán, giết chủ tướng Lưu Hoằng Tháo — chấm dứt hơn nghìn năm Bắc thuộc, mở nền độc lập.",
+   "hinh": "Mặt cắt lòng sông với cọc gỗ đầu bịt sắt và thuyền mắc cạn khi nước rút.",
+   "dia_diem": "Cửa sông Bạch Đằng (Tràng Kênh, Hải Phòng – Quảng Ninh)",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ Ngô Quyền",
+    "Cục Di sản Văn hoá (dsvh.gov.vn) — Khu di tích Bạch Đằng Giang, Tràng Kênh"
+   ],
+   "lon": 106.7897,
+   "lat": 20.9215,
+   "nguoi": "ngo-quyen",
+   "tran": "bach-dang-938"
+  },
+  {
+   "id": "thuyen-doi-hoang-sa",
+   "ve": "di-san",
+   "nhom": "giu-nuoc",
+   "ten": "Thuyền của đội Hoàng Sa",
+   "nam": "Thế kỷ 17–19",
+   "mo_ta": "Đội dân binh do các chúa Nguyễn rồi triều Nguyễn tổ chức, hằng năm ra quần đảo Hoàng Sa (kiêm quản Bắc Hải – Trường Sa) đo đạc, cắm mốc, thu lượm hải vật — bằng chứng Nhà nước Việt Nam thực thi chủ quyền liên tục. Lễ Khao lề thế lính Hoàng Sa (Lý Sơn) là DSVH phi vật thể quốc gia.",
+   "hinh": "Thuyền buồm gỗ chở lương thực ra quần đảo Hoàng Sa. Hình dáng thuyền là hình dung minh hoạ.",
+   "dia_diem": "Âm Linh Tự & Nhà trưng bày Hải đội Hoàng Sa Bắc Hải, huyện đảo Lý Sơn, Quảng Ngãi",
+   "nguon": [
+    "Phủ Biên Tạp Lục (Lê Quý Đôn, 1776) — mục đội Hoàng Sa",
+    "Đại Nam Thực Lục & Đại Nam Nhất Thống Chí — mục tỉnh Quảng Ngãi, đội Hoàng Sa",
+    "Cục Di sản Văn hoá (dsvh.gov.vn) — Âm Linh Tự và mộ lính Hoàng Sa, Di tích quốc gia; Châu bản triều Nguyễn"
+   ],
+   "lon": 109.1177,
+   "lat": 15.3711
+  },
+  {
+   "id": "tau-latouche-treville",
+   "ve": "nhan-vat",
+   "nhom": "giu-nuoc",
+   "ten": "Tàu Amiral Latouche-Tréville",
+   "nam": "5/6/1911",
+   "mo_ta": "Con tàu Amiral Latouche-Tréville rời bến Nhà Rồng, Sài Gòn, chở Nguyễn Tất Thành (Nguyễn Ái Quốc) ra đi tìm đường cứu nước, ngày 5/6/1911.",
+   "hinh": "Tàu hơi nước với ống khói và hai cột buồm, dựng rút gọn.",
+   "dia_diem": "",
+   "nguon": [
+    "Bảo tàng Hồ Chí Minh — trưng bày về ngày Bác ra đi tìm đường cứu nước (5/6/1911)",
+    "SGK Lịch sử 8 — NXB Giáo dục Việt Nam"
+   ]
+  },
+  {
+   "id": "le-dai-ba-dinh",
+   "ve": "nhan-vat",
+   "nhom": "cong-trinh",
+   "ten": "Lễ đài Ba Đình ngày 2/9/1945",
+   "nam": "2/9/1945",
+   "mo_ta": "Lễ đài dựng tạm tại vườn hoa Ba Đình, nơi Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, Hà Nội, ngày 2/9/1945.",
+   "hinh": "Lễ đài gỗ dựng tạm và lá cờ đỏ sao vàng, dựng rút gọn.",
+   "dia_diem": "",
+   "nguon": [
+    "Hồ Chí Minh toàn tập — Tuyên ngôn Độc lập (2/9/1945), NXB Chính trị quốc gia Sự thật",
+    "SGK Lịch sử 9 — NXB Giáo dục Việt Nam"
+   ]
+  },
+  {
+   "id": "phao-dien-bien",
+   "ve": "nhan-vat",
+   "nhom": "giu-nuoc",
+   "ten": "Pháo kéo tay ở Điện Biên Phủ",
+   "nam": "13/3 – 7/5/1954",
+   "mo_ta": "Pháo binh được kéo qua đèo dốc vào trận địa lòng chảo Điện Biên Phủ, chiến dịch 13/3 – 7/5/1954.",
+   "hinh": "Khẩu pháo trên hai bánh xe và dây kéo.",
+   "dia_diem": "",
+   "nguon": [
+    "SGK Lịch sử 9 — NXB Giáo dục Việt Nam",
+    "Thông tấn xã Việt Nam"
+   ],
+   "tran": "dien-bien-phu-1954"
+  },
+  {
+   "id": "xe-dap-tho",
+   "ve": "di-san",
+   "nhom": "giu-nuoc",
+   "ten": "Xe đạp thồ Điện Biên Phủ",
+   "nam": "1954",
+   "mo_ta": "Xe đạp Peugeot được dân công hoả tuyến cải tiến, gia cố khung sườn và tay lái để chở hàng nặng phục vụ Chiến dịch Điện Biên Phủ. Dân công Trịnh Ngọc (thị xã Thanh Hoá) lập kỷ lục chở 345,5kg lương thực trong một chuyến lên chiến trường bằng xe đạp thồ.",
+   "hinh": "Xe đạp có tay lái nối dài bằng tre, chất các bao lương thực.",
+   "dia_diem": "Bảo tàng Chiến thắng lịch sử Điện Biên Phủ, TP Điện Biên Phủ, tỉnh Điện Biên",
+   "nguon": [
+    "Báo Dân trí — https://dantri.com.vn/thoi-su/huyen-thoai-chiec-xe-dap-tho-gan-35-tachuyen-len-dien-bien-phu-20240429102604619.htm",
+    "Báo Văn hoá — https://baovanhoa.vn/van-hoa/doan-quan-xe-dap-tho-trong-ky-tich-chien-thang-dien-bien-phu-91481.html"
+   ],
+   "lon": 103.0157,
+   "lat": 21.3866,
+   "tran": "dien-bien-phu-1954"
+  },
+  {
+   "id": "tau-khong-so",
+   "ve": "di-san",
+   "nhom": "giu-nuoc",
+   "ten": "Tàu \"không số\" HQ-671",
+   "nam": "1964 – 1975",
+   "mo_ta": "Tàu vận tải quân sự vỏ sắt do Trung Quốc viện trợ từ năm 1964, dài 31m, lần lượt mang số hiệu C41, 641 rồi HQ-671. Trong kháng chiến chống Mỹ, tàu đã vận chuyển gần 1.000 tấn vũ khí và hơn 300 cán bộ chi viện chiến trường miền Nam theo Đường Hồ Chí Minh trên biển, là tàu \"không số\" duy nhất còn giữ được nguyên trạng đến nay.",
+   "hinh": "Tàu vỏ sắt mang số 671 với buồng lái phía sau và cần cẩu.",
+   "dia_diem": "Bảo tàng Hải quân",
+   "nguon": [
+    "Diễn đàn Doanh nghiệp — https://diendandoanhnghiep.vn/tau-khong-so-hq-671-bao-vat-quoc-gia-10053418.html",
+    "Dân Việt — https://danviet.vn/hq-671-con-tau-duy-nhat-con-lai-cua-doan-tau-khong-so-d1347431.html",
+    "Cổng TTĐT Chính phủ (Xây dựng chính sách, pháp luật) — Danh sách 357 bảo vật quốc gia — https://xaydungchinhsach.chinhphu.vn/danh-sach-357-bao-vat-quoc-gia-119260204155643473.htm"
+   ],
+   "lon": 106.681,
+   "lat": 20.798
+  },
+  {
+   "id": "mig-21-4324",
+   "ve": "di-san",
+   "nhom": "giu-nuoc",
+   "ten": "Máy bay MiG-21 số hiệu 4324",
+   "nam": "1965-1969",
+   "mo_ta": "Máy bay tiêm kích mang biệt danh \"Én bạc\", riêng năm 1967 thực hiện 69 lần xuất kích, 22 lần gặp địch, bắn hạ 14 máy bay Mỹ (9 F-105, 3 F-4, 1 A-4, 1 RF-101) qua nhiều phi công lái. Là chiếc MiG-21 có số lần bắn rơi máy bay địch nhiều nhất của Không quân Nhân dân Việt Nam.",
+   "hinh": "Máy bay cánh tam giác mang số hiệu 4324, đặt trên giá trưng bày.",
+   "dia_diem": "Bảo tàng Lịch sử quân sự Việt Nam",
+   "nguon": [
+    "Báo Chính phủ — https://baochinhphu.vn/may-bay-mig-21-f94-4324-la-bao-vat-quoc-gia-102180166.htm",
+    "VOV — https://vov.vn/van-hoa-giai-tri/may-bay-mig-21-so-hieu-4324-tro-thanh-bao-vat-quoc-gia-377483.vov",
+    "Cổng TTĐT Chính phủ (Xây dựng chính sách, pháp luật) — Danh sách 357 bảo vật quốc gia — https://xaydungchinhsach.chinhphu.vn/danh-sach-357-bao-vat-quoc-gia-119260204155643473.htm"
+   ],
+   "lon": 105.7434,
+   "lat": 21.0186
+  },
+  {
+   "id": "ten-lua-phong-khong",
+   "ve": "di-san",
+   "nhom": "giu-nuoc",
+   "ten": "Trận địa tên lửa phòng không, tháng 12/1972",
+   "nam": "21/12/1972",
+   "mo_ta": "Từ 5h09 đến 5h19 sáng 21/12/1972 (chỉ 10 phút), Tiểu đoàn 57 đối đầu 2 tốp B-52, bắn 2 quả đạn hạ 2 chiếc B-52 (đều rơi tại chỗ). Trong toàn chiến dịch 12 ngày đêm, lực lượng tên lửa bắn rơi 29/34 chiếc B-52 (16 chiếc rơi tại chỗ); riêng Tiểu đoàn 57 hạ tổng cộng 4 chiếc B-52 (2 rơi tại chỗ).",
+   "hinh": "Đạn tên lửa hai tầng trên bệ phóng, quanh trận địa có bờ công sự.",
+   "dia_diem": "Trận địa tên lửa khu vực ngoại thành Hà Nội",
+   "nguon": [
+    "Những vị tướng trực tiếp đối đầu B-52 - Bài 1: Trung tướng Nguyễn Văn Phiệt — Báo Quân đội nhân dân — https://media.qdnd.vn/long-form/nhung-vi-tuong-truc-tiep-doi-dau-b-52-bai-1-trung-tuong-nguyen-van-phiet-vi-tuong-pha-man-nhieu-ha-hai-b-52-trong-10-phut-56066"
+   ],
+   "lon": 105.85,
+   "lat": 21.15,
+   "tran": "tieu-doan-ten-lua-57-ha-2-b52-1972"
+  },
+  {
+   "id": "xe-tang-390",
+   "ve": "nhan-vat",
+   "nhom": "giu-nuoc",
+   "ten": "Xe tăng T-59 số hiệu 390",
+   "nam": "30/4/1975",
+   "mo_ta": "Xe tăng T-59 của Đại đội 4, Lữ đoàn 203, do Chính trị viên đại đội Vũ Đăng Toàn làm trưởng xe, lái xe Nguyễn Văn Tập. Trưa 30/4/1975 xe 390 húc đổ cổng chính Dinh Độc Lập, cùng xe 843 trở thành hai hiện vật biểu trưng cho thời khắc thống nhất đất nước.",
+   "hinh": "Xe tăng với tháp pháo, hai dải xích.",
+   "dia_diem": "Bảo tàng Tăng thiết giáp",
+   "nguon": [
+    "VietnamNet — https://vietnamnet.vn/chiem-nguong-hai-bao-vat-quoc-gia-huc-do-cong-dinh-doc-lap-ngay-304-637431.html",
+    "Nhân Dân — https://thongnhatdatnuoc.nhandan.vn/chuyen-ve-kip-xe-tang-390-va-duong-cua-dep-nhat-cuoc-doi-441.html",
+    "Cổng TTĐT Chính phủ (Xây dựng chính sách, pháp luật) — Danh sách 357 bảo vật quốc gia — https://xaydungchinhsach.chinhphu.vn/danh-sach-357-bao-vat-quoc-gia-119260204155643473.htm",
+    "Báo Nhân Dân — Chuyện về kíp xe tăng 390 và đường cua đẹp nhất cuộc đời — https://thongnhatdatnuoc.nhandan.vn/chuyen-ve-kip-xe-tang-390-va-duong-cua-dep-nhat-cuoc-doi-441.html"
+   ],
+   "lon": 105.7911,
+   "lat": 21.0478
+  },
+  {
+   "id": "thanh-giong",
+   "ve": "di-san",
+   "nhom": "truyen",
+   "ten": "Thánh Gióng",
+   "nam": "Đời Hùng Vương thứ 6 (truyền thuyết)",
+   "mo_ta": "Truyền thuyết đời Hùng Vương thứ 6. Cậu bé Gióng lên ba chưa biết nói, biết đi, nghe sứ giả tìm người đánh giặc Ân thì xin ngựa sắt, áo giáp sắt, roi sắt. Gióng vươn vai thành tráng sĩ, phá tan giặc rồi cưỡi ngựa bay về trời. Dân lập đền thờ và mở hội tưởng nhớ.",
+   "hinh": "Tráng sĩ cưỡi ngựa sắt phun lửa, tay cầm khóm tre, bay lên trên mây.",
+   "dia_diem": "Làng Phù Đổng; núi Sóc",
+   "nguon": [
+    "Trường Mầm non 1 (TP. Hồ Chí Minh) — Truyện: Thánh Gióng — https://mn1q3.hcm.edu.vn/5-6-tuoi/truyen-thanh-giong/ctmb/91335/555966"
+   ],
+   "truyen": "thanh-giong-truyen"
+  },
+  {
+   "id": "banh-chung-banh-giay",
+   "ve": "di-san",
+   "nhom": "truyen",
+   "ten": "Bánh chưng, bánh giầy",
+   "nam": "Đời Hùng Vương thứ 6 (truyền thuyết)",
+   "mo_ta": "Truyền thuyết đời Hùng Vương thứ 6. Vua muốn truyền ngôi cho người con tìm được món ăn ý nghĩa nhất. Hoàng tử thứ 18 là Lang Liêu được thần mách trong mộng rằng gạo là thứ quý nhất, liền làm bánh chưng vuông tượng Đất, bánh giầy tròn tượng Trời, và được vua truyền ngôi.",
+   "hinh": "Mâm bánh chưng vuông, bánh giầy tròn và một chiếc bánh chưng đã cắt.",
+   "dia_diem": "",
+   "nguon": [
+    "Trường Mầm non 10A (TP. Hồ Chí Minh) — Truyện: Sự tích bánh chưng bánh dày — https://mn10atanbinh.hcm.edu.vn/truyen/truyen-su-tich-banh-chung-banh-day/ctmb/71755/551127"
+   ],
+   "truyen": "su-tich-banh-chung-banh-giay"
+  },
+  {
+   "id": "dua-hau-mai-an-tiem",
+   "ve": "di-san",
+   "nhom": "truyen",
+   "ten": "Đảo dưa hấu của Mai An Tiêm",
+   "nam": "Đời Hùng Vương (truyền thuyết)",
+   "mo_ta": "Sự tích về Mai An Tiêm, con nuôi vua Hùng. Vì nói của mình làm ra mới quý, chàng bị đày ra đảo hoang. Tại đây, chàng trồng được giống dưa đỏ từ hạt do chim thả, đổi lấy gạo nuôi gia đình và được vua gọi về. Đền thờ chàng ở Nga Sơn.",
+   "hinh": "Đảo cát với những quả dưa đỏ, túp lều và đàn chim.",
+   "dia_diem": "Nga Sơn (Thanh Hóa)",
+   "nguon": [
+    "Báo Thiếu niên Tiền phong và Nhi đồng — Hòn đảo Mai An Tiêm bị đày — https://thieunien.vn/co-the-ban-chua-biet-hon-dao-mai-an-tiem-bi-day-co-that-ngoai-doi-va-van-con-ton-tai-tbd44213.html",
+    "Báo Thanh Hóa (Văn hóa và Đời sống) — Thăm đền thờ Mai An Tiêm — https://vhds.baothanhhoa.vn/tham-den-tho-mai-an-tiem-ong-to-cua-nghe-trong-dua-hau-29877.htm"
+   ],
+   "truyen": "su-tich-dua-hau"
+  },
+  {
+   "id": "rua-vang-ho-guom",
+   "ve": "di-san",
+   "nhom": "truyen",
+   "ten": "Rùa Vàng nhận gươm ở Hồ Gươm",
+   "nam": "Thời khởi nghĩa Lam Sơn (truyền thuyết)",
+   "mo_ta": "Truyền thuyết về gốc tích tên Hồ Gươm. Đức Long Quân cho nghĩa quân Lam Sơn mượn gươm thần: Lê Thận kéo lưới được lưỡi gươm, Lê Lợi nhặt được chuôi gươm trên cây, lắp vào thì vừa khít. Sau khi đánh thắng quân Minh, nhà vua đi thuyền trên hồ Tả Vọng và trả gươm cho Rùa Vàng.",
+   "hinh": "Rùa Vàng ngậm gươm giữa hồ. Tháp Rùa phía sau là công trình đời sau, thêm vào để nhận ra Hồ Gươm.",
+   "dia_diem": "Hồ Gươm (Hà Nội)",
+   "nguon": [
+    "Trường Tiểu học Nguyễn Thượng Hiền (Hải Phòng) — Sự tích hồ Gươm — https://thnguyenthuonghien.haiphong.edu.vn/truyen-thieu-nhi/su-tich-ho-guom-truyen-truyen-thuyet-viet-nam/ctmb/16851/45231"
+   ],
+   "truyen": "su-tich-ho-guom-truyen"
+  },
+  {
+   "id": "phuong-hoang-cay-khe",
+   "ve": "di-san",
+   "nhom": "truyen",
+   "ten": "Phượng hoàng và cây khế",
+   "nam": "Truyện dân gian",
+   "mo_ta": "Truyện cổ tích về hai anh em chia gia tài. Người anh tham lam lấy gần hết, người em chỉ được túp lều và cây khế ngọt. Chim phượng hoàng đến ăn khế, chở người em đi lấy vàng để đền ơn. Người anh đổi gia sản lấy cây khế, may túi quá to, tham vàng nên bị chim hất xuống biển.",
+   "hinh": "Phượng hoàng bay trên cây khế, dưới gốc có túi vàng.",
+   "dia_diem": "",
+   "nguon": [
+    "Trường Mầm non 10 (TP. Hồ Chí Minh) — Truyện cổ tích: Cây khế — https://mn10tanbinh.hcm.edu.vn/thu-vien-cua-be/truyen-co-tich-cay-khe/ctmb/28144/534996"
+   ],
+   "truyen": "cay-khe"
+  },
+  {
+   "id": "hung-vuong",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Các Vua Hùng (Hùng Vương)",
+   "nam": "Nước Văn Lang — 18 đời Hùng Vương (truyền thuyết)",
+   "mo_ta": "Dựng nước Văn Lang — nhà nước đầu tiên của người Việt, đóng đô Phong Châu. Giỗ Tổ Hùng Vương 10/3 âm lịch là quốc lễ; «Tín ngưỡng thờ cúng Hùng Vương» là DSVH phi vật thể đại diện của nhân loại (UNESCO 2012).",
+   "hinh": "",
+   "dia_diem": "Khu di tích lịch sử Đền Hùng, núi Nghĩa Lĩnh, xã Hy Cương, TP Việt Trì, Phú Thọ",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Ngoại kỷ, Kỷ Hồng Bàng thị (18 đời Hùng Vương)",
+    "Quyết định 105/2003/QĐ-TTg xếp hạng Khu di tích lịch sử Đền Hùng là Di tích quốc gia đặc biệt",
+    "Cổng thông tin điện tử tỉnh Phú Thọ (phutho.gov.vn) — Khu di tích lịch sử Đền Hùng, xã Hy Cương"
+   ],
+   "lon": 105.3214,
+   "lat": 21.3682,
+   "nguoi": "hung-vuong"
+  },
+  {
+   "id": "hai-ba-trung",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Hai Bà Trưng (Trưng Trắc – Trưng Nhị)",
+   "nam": "Khởi nghĩa 40–43 — chống Đông Hán",
+   "mo_ta": "Phát động khởi nghĩa năm 40 ở cửa sông Hát (Hát Môn), tụ nghĩa ở Mê Linh, chống ách đô hộ nhà Đông Hán (Thái thú Tô Định), giành 65 thành, Trưng Trắc xưng vương đóng đô Mê Linh — chính quyền độc lập đầu tiên sau khi mất nước. Thất bại trước Mã Viện năm 43, hai Bà gieo mình xuống sông Hát.",
+   "hinh": "Một vị nữ tướng cưỡi voi, tay cầm cờ và kiếm.",
+   "dia_diem": "Đền Hai Bà Trưng, thôn Hạ Lôi, xã Mê Linh, Hà Nội (DTQG đặc biệt)",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ Trưng Nữ Vương",
+    "Cục Di sản Văn hoá (dsvh.gov.vn) — Di tích Quốc gia đặc biệt Đền Hai Bà Trưng, Mê Linh",
+    "Sở Văn hoá & Thể thao Hà Nội (sovhtt.hanoi.gov.vn)",
+    "Bảo tàng Lịch sử Quốc gia — Cuộc khởi nghĩa Hai Bà Trưng (năm 40-43 sau Công nguyên) — https://baotanglichsu.vn/vi/Articles/3098/13485/cuoc-khoi-nghia-hai-ba-trung-nam-40-43-sau-cong-nguyen.html"
+   ],
+   "lon": 105.7333,
+   "lat": 21.1561,
+   "nguoi": "hai-ba-trung"
+  },
+  {
+   "id": "ba-trieu",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Bà Triệu (Triệu Thị Trinh)",
+   "nam": "Khởi nghĩa năm 248 — chống Đông Ngô",
+   "mo_ta": "Lãnh đạo khởi nghĩa ở Cửu Chân (Thanh Hoá) năm 248 chống quân Đông Ngô, cưỡi voi ra trận. Danh ngôn: «Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở Biển Đông… đâu chịu khom lưng làm tì thiếp người ta».",
+   "hinh": "Bà Triệu cưỡi voi ra trận.",
+   "dia_diem": "Đền Bà Triệu, làng Phú Điền, xã Triệu Lộc, Hậu Lộc, Thanh Hoá (DTQG đặc biệt)",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ thuộc Ngô; Đại Nam Nhất Thống Chí (Thanh Hoá)",
+    "Cục Di sản Văn hoá (dsvh.gov.vn) — Khu di tích Bà Triệu, DTQG đặc biệt (QĐ 2408/QĐ-TTg ngày 31/12/2014)"
+   ],
+   "lon": 105.8188,
+   "lat": 19.9308,
+   "nguoi": "ba-trieu"
+  },
+  {
+   "id": "ly-bi",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Lý Nam Đế (Lý Bí)",
+   "nam": "Khởi nghĩa 542 — lập nước Vạn Xuân 544",
+   "mo_ta": "Đánh đuổi thứ sử Tiêu Tư nhà Lương (542), lập nước Vạn Xuân năm 544 — nhà nước độc lập có QUỐC HIỆU và NIÊN HIỆU riêng (Thiên Đức), xưng Lý Nam Đế, dựng chùa Khai Quốc và điện Vạn Thọ.",
+   "hinh": "",
+   "dia_diem": "Đền thờ Lý Nam Đế (Đền Mục), phường Tiên Phong, TP Phổ Yên, Thái Nguyên",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ nhà Tiền Lý",
+    "Cổng TTĐT TP Phổ Yên (phoyen.thainguyen.gov.vn) — Đền thờ Lý Nam Đế (Đền Mục), phường Tiên Phong",
+    "Bộ Văn hoá, Thể thao và Du lịch (bvhttdl.gov.vn)"
+   ],
+   "lon": 105.8798823,
+   "lat": 21.4128336,
+   "nguoi": "ly-nam-de"
+  },
+  {
+   "id": "mai-thuc-loan",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Mai Hắc Đế (Mai Thúc Loan)",
+   "nam": "Khởi nghĩa 713–722 — chống nhà Đường",
+   "mo_ta": "Lãnh đạo khởi nghĩa ở Hoan Châu (Nghệ An) chống ách nhà Đường, xưng đế (Mai Hắc Đế — «Vua Đen»), xây thành Vạn An, liên kết Chăm-pa và Chân Lạp. Biểu tượng phản kháng của xứ Nghệ.",
+   "hinh": "",
+   "dia_diem": "Đền thờ & lăng Vua Mai, chân núi Đụn, Nam Đàn, Nghệ An (DTQG đặc biệt)",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ thuộc Đường; Việt Điện U Linh",
+    "Ban Quản lý di tích tỉnh Nghệ An (banquanlyditichnghean.gov.vn) — DTQG đặc biệt Đền thờ Vua Mai Hắc Đế"
+   ],
+   "lon": 105.4596,
+   "lat": 18.7197,
+   "nguoi": "mai-hac-de"
+  },
+  {
+   "id": "ngo-quyen",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Ngô Quyền",
+   "nam": "Chiến thắng Bạch Đằng 938 — xưng vương 939",
+   "mo_ta": "Đại thắng Bạch Đằng năm 938 (cọc ngầm, thuỷ triều) diệt quân Nam Hán, giết Hoằng Tháo — CHẤM DỨT hơn 1000 năm Bắc thuộc; xưng vương 939, đóng đô Cổ Loa, mở kỷ nguyên độc lập tự chủ. Phan Bội Châu tôn là «vua của các vua». Quê Đường Lâm.",
+   "hinh": "Ngô Quyền cầm kiếm bên những cọc gỗ của trận Bạch Đằng.",
+   "dia_diem": "Đền & lăng Ngô Quyền, đồi Cấm, thôn Cam Lâm, xã Đường Lâm, thị xã Sơn Tây, Hà Nội",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ Ngô (Tiền Ngô Vương)",
+    "Người Hà Nội (nguoihanoi.vn) — Đền và lăng Ngô Quyền, Đường Lâm",
+    "Xem thêm sa đồ trận Bạch Đằng 938 trong dự án (bach-dang-938.json)"
+   ],
+   "lon": 105.5005122,
+   "lat": 21.1430752,
+   "nguoi": "ngo-quyen"
+  },
+  {
+   "id": "dinh-bo-linh",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Đinh Tiên Hoàng (Đinh Bộ Lĩnh)",
+   "nam": "968–979",
+   "mo_ta": "Dẹp loạn 12 sứ quân, thống nhất đất nước, lên ngôi hoàng đế lập nước Đại Cồ Việt, đóng đô ở Hoa Lư — vị hoàng đế đầu tiên của nhà nước phong kiến độc lập tự chủ.",
+   "hinh": "Đinh Bộ Lĩnh bên bó cờ lau.",
+   "dia_diem": "Đền thờ vua Đinh Tiên Hoàng, khu di tích Cố đô Hoa Lư, xã Trường Yên, huyện Hoa Lư, tỉnh Ninh Bình",
+   "nguon": [
+    "Cục Di sản văn hóa (dsvh.gov.vn) — Bộ Phủ Việt đền thờ vua Đinh Tiên Hoàng — https://dsvh.gov.vn/bo-phu-viet-den-tho-vua-dinh-tien-hoang-3214"
+   ],
+   "lon": 105.90726,
+   "lat": 20.2905793,
+   "nguoi": "dinh-tien-hoang"
+  },
+  {
+   "id": "le-hoan",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Lê Đại Hành (Lê Hoàn)",
+   "nam": "980–1005",
+   "mo_ta": "Tướng thân tín của Đinh Tiên Hoàng, lên ngôi lập nhà Tiền Lê, đánh bại quân Tống xâm lược năm 981 và mở đầu công cuộc Nam tiến, giữ vững độc lập chủ quyền quốc gia.",
+   "hinh": "",
+   "dia_diem": "Đền thờ vua Lê Đại Hành, khu di tích Cố đô Hoa Lư, xã Trường Yên, huyện Hoa Lư, tỉnh Ninh Bình",
+   "nguon": [
+    "Sở Du lịch Ninh Bình — Đền thờ vua Lê Đại Hành, xã Trường Yên, huyện Hoa Lư — https://sodulich.ninhbinh.gov.vn/vi/tai-nguyen-du-lich-van-hoa/den-tho-vua-le-dai-hanh-xa-truong-yen-huyen-hoa-lu-121.html"
+   ],
+   "lon": 105.90726,
+   "lat": 20.2905793,
+   "nguoi": "le-dai-hanh"
+  },
+  {
+   "id": "ly-thai-to",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Lý Thái Tổ – Lý Công Uẩn",
+   "nam": "Khai sáng nhà Lý (974–1028)",
+   "mo_ta": "Sáng lập nhà Lý, năm 1010 dời đô từ Hoa Lư ra Đại La, đổi tên Thăng Long — mở nền văn hiến Thăng Long ngàn năm qua «Chiếu dời đô».",
+   "hinh": "Lý Thái Tổ cầm cuộn chiếu.",
+   "dia_diem": "Đền Đô (Đền Lý Bát Đế), Đình Bảng, Từ Sơn, Bắc Ninh",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ nhà Lý; Chiếu dời đô (nguyên tác)",
+    "Cục Di sản Văn hoá (dsvh.gov.vn) — Đền Đô, Đình Bảng"
+   ],
+   "lon": 105.9588,
+   "lat": 21.1081,
+   "nguoi": "ly-thai-to"
+  },
+  {
+   "id": "ly-thuong-kiet",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Lý Thường Kiệt",
+   "nam": "Kháng Tống — nhà Lý (1019–1105)",
+   "mo_ta": "Danh tướng nhà Lý, chủ trương «tiên phát chế nhân» tập kích Ung – Khâm – Liêm châu (1075), rồi lập phòng tuyến sông Như Nguyệt đánh tan quân Tống (1077). Gắn với bài «Nam quốc sơn hà» — bản tuyên ngôn độc lập đầu tiên.",
+   "hinh": "",
+   "dia_diem": "Đền thờ Lý Thường Kiệt, khu vực Hà Trung, Thanh Hoá (nơi ông trấn nhậm 19 năm)",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ nhà Lý; Việt sử lược",
+    "Sở VHTTDL Thanh Hoá / Cục Di sản Văn hoá (dsvh.gov.vn) — đền thờ Lý Thường Kiệt, Hà Trung (chờ soát toạ độ POI)"
+   ],
+   "lon": 105.84341,
+   "lat": 19.98086,
+   "nguoi": "ly-thuong-kiet"
+  },
+  {
+   "id": "tran-hung-dao",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Hưng Đạo Đại Vương Trần Quốc Tuấn",
+   "nam": "Kháng Nguyên–Mông — nhà Trần (1228–1300)",
+   "mo_ta": "Tổng chỉ huy ba lần đánh thắng quân Nguyên–Mông (1258, 1285, 1288), đỉnh cao là trận Bạch Đằng 1288 với bãi cọc diệt đạo quân Ô Mã Nhi. Tác giả «Hịch tướng sĩ» và «Binh thư yếu lược»; được nhân dân tôn là Đức Thánh Trần.",
+   "hinh": "",
+   "dia_diem": "Đền Kiếp Bạc, Chí Linh, Hải Dương (nay Hải Phòng) — quần thể DTQG đặc biệt & Di sản thế giới",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ nhà Trần; Hịch tướng sĩ (nguyên tác)",
+    "Cục Di sản Văn hoá (dsvh.gov.vn) — Côn Sơn – Kiếp Bạc, DTQG đặc biệt; quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc (Di sản thế giới UNESCO)"
+   ],
+   "lon": 106.32759,
+   "lat": 21.15105,
+   "nguoi": "tran-hung-dao"
+  },
+  {
+   "id": "tran-nhan-tong",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Phật hoàng Trần Nhân Tông",
+   "nam": "Nhà Trần (1258–1308)",
+   "mo_ta": "Vị vua hai lần lãnh đạo kháng chiến chống Nguyên–Mông thắng lợi, rồi nhường ngôi tu hành, sáng lập Thiền phái Trúc Lâm Yên Tử — dòng thiền thuần Việt.",
+   "hinh": "Trần Nhân Tông trong áo tu hành.",
+   "dia_diem": "Chùa Hoa Yên · Tháp Huệ Quang, Yên Tử, Quảng Ninh",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ nhà Trần; Tam Tổ thực lục",
+    "Cục Di sản Văn hoá (dsvh.gov.vn) — Quần thể Yên Tử (Di sản thế giới)"
+   ],
+   "lon": 106.7182,
+   "lat": 21.1518,
+   "nguoi": "tran-nhan-tong"
+  },
+  {
+   "id": "le-loi",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Lê Lợi — Lê Thái Tổ",
+   "nam": "Khởi nghĩa Lam Sơn 1418–1427",
+   "mo_ta": "Thủ lĩnh khởi nghĩa Lam Sơn, mười năm nếm mật nằm gai đánh đuổi quân Minh, lập nhà Hậu Lê (1428), khôi phục nền độc lập. Gắn truyền thuyết trả gươm hồ Hoàn Kiếm.",
+   "hinh": "Lê Lợi giơ cao thanh gươm.",
+   "dia_diem": "Khu di tích lịch sử Lam Kinh, xã Xuân Lam, Thọ Xuân, Thanh Hoá (DTQG đặc biệt)",
+   "nguon": [
+    "Đại Việt Sử Ký Toàn Thư — Kỷ nhà Lê; Lam Sơn thực lục (Nguyễn Trãi)",
+    "Ban Quản lý Di tích lịch sử Lam Kinh / Cục Di sản Văn hoá (dsvh.gov.vn) — Lam Kinh, DTQG đặc biệt"
+   ],
+   "lon": 105.40351,
+   "lat": 19.92756,
+   "nguoi": "le-loi"
+  },
+  {
+   "id": "quang-trung",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Hoàng đế Quang Trung – Nguyễn Huệ",
+   "nam": "Tây Sơn (1753–1792)",
+   "mo_ta": "Thiên tài quân sự Tây Sơn: phá tan 5 vạn quân Xiêm ở Rạch Gầm – Xoài Mút (1785), thần tốc đại phá 29 vạn quân Thanh trong 5 ngày Tết Kỷ Dậu (Ngọc Hồi – Đống Đa 1789). Cải cách hành chính, đề cao chữ Nôm.",
+   "hinh": "Quang Trung cưỡi ngựa, tay cầm kiếm.",
+   "dia_diem": "Bảo tàng Quang Trung & Đền thờ Tây Sơn Tam Kiệt, thị trấn Phú Phong, Tây Sơn, Bình Định (nay Gia Lai)",
+   "nguon": [
+    "Hoàng Lê nhất thống chí; Đại Nam chính biên liệt truyện",
+    "Bảo tàng Quang Trung / Sở VHTTDL (di tích quốc gia đặc biệt Tây Sơn, Bình Định – nay Gia Lai)"
+   ],
+   "lon": 108.92089,
+   "lat": 13.92392,
+   "nguoi": "quang-trung"
+  },
+  {
+   "id": "nguyen-anh",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Gia Long",
+   "nam": "1762–1820, trị vì 1802–1820",
+   "mo_ta": "Tên thật Nguyễn Phúc Ánh, thống nhất đất nước sau nhiều năm nội chiến với Tây Sơn, lập nên triều Nguyễn — vương triều quân chủ cuối cùng của Việt Nam, đặt quốc hiệu Việt Nam (1804). An táng tại Thiên Thọ Lăng do đích thân ông thám sát và chỉ đạo xây dựng.",
+   "hinh": "",
+   "dia_diem": "Lăng Gia Long (Thiên Thọ Lăng), xã Hương Thọ, thành phố Huế",
+   "nguon": [
+    "Trung tâm Bảo tồn Di tích Cố đô Huế — hueworldheritage.org.vn (Lăng Hoàng đế Gia Long — Thiên Thọ Lăng) — https://hueworldheritage.org.vn/tabid/48/language/vi-VN/Default.aspx/tid/LANG-HOANG-DE-GIA-LONG-Thien-Tho-Lang.html/pid/1530/cid/87"
+   ],
+   "lon": 107.5965,
+   "lat": 16.3632,
+   "nguoi": "gia-long"
+  },
+  {
+   "id": "truong-dinh",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Trương Định",
+   "nam": "1820–1864",
+   "mo_ta": "Trương Định không tuân lệnh bãi binh, xây căn cứ Gò Công, đánh nhiều đồn Pháp; được suy tôn Bình Tây Đại nguyên soái.",
+   "hinh": "",
+   "dia_diem": "Gò Công, Tiền Giang",
+   "nguon": [
+    "sknc.qdnd.vn — Bình Tây Đại nguyên soái Trương Định — http://sknc.qdnd.vn/chuyen-xua-nay/binh-tay-dai-nguyen-soai-truong-dinh-502948",
+    "dsvh.gov.vn — Di tích khởi nghĩa Trương Định"
+   ],
+   "lon": 106.6748826,
+   "lat": 10.3650266,
+   "nguoi": "dong-thap-truong-dinh"
+  },
+  {
+   "id": "ham-nghi",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Hàm Nghi",
+   "nam": "1871–1944, trị vì 1884–1885",
+   "mo_ta": "Tên thật Nguyễn Phúc Ưng Lịch, lên ngôi năm 13 tuổi. Sau khi cuộc tấn công quân Pháp tại kinh thành Huế thất bại (1885), xuất bôn và ban Chiếu Cần Vương kêu gọi cả nước kháng Pháp. Bị bắt năm 1888, bị đày sang Algérie và mất tại đó — không có lăng mộ tại Việt Nam.",
+   "hinh": "Vua Hàm Nghi với cuộn chiếu Cần Vương.",
+   "dia_diem": "Hoàng thành Huế (Đại Nội) — nơi đăng quang; mất và an táng tại Alger, Algérie",
+   "nguon": [
+    "Trung tâm Bảo tồn Di tích Cố đô Huế — hueworldheritage.org.vn (Vua Hàm Nghi) — https://hueworldheritage.org.vn/tabid/48/language/vi-VN/Default.aspx/tid/Vua-Ham-Nghi-%e5%92%b8%e5%ae%9c%e5%b8%9d-%ed%95%a8%ec%9d%98%ec%a0%9c.html/pid/3797/cid/149"
+   ],
+   "lon": 107.5896095,
+   "lat": 16.4532438,
+   "nguoi": "ham-nghi"
+  },
+  {
+   "id": "phan-boi-chau",
+   "ve": "nhan-vat",
+   "nhom": "nhan-vat",
+   "ten": "Phan Bội Châu",
+   "nam": "1867–1940",
+   "mo_ta": "Lãnh tụ phong trào Duy Tân và Đông Du đầu thế kỷ 20, sáng lập Duy Tân hội, cổ vũ tân học và độc lập dân tộc.",
+   "hinh": "",
+   "dia_diem": "Quê: Đan Nhiễm (Sa Nam), TT Nam Đàn, Nghệ An",
+   "nguon": [
+    "dsvh.gov.vn — Khu lưu niệm Phan Bội Châu tại Nam Đàn — https://dsvh.gov.vn/di-tich-lich-su-khu-luu-niem-phan-boi-chau-tai-nam-dan-1592",
+    "Bảo tàng Nghệ An"
+   ],
+   "lon": 105.5225448,
+   "lat": 18.6727977,
+   "nguoi": "phan-boi-chau"
+  },
+  {
+   "id": "chim-lac",
+   "ve": "mau",
+   "nhom": "bao-vat",
+   "ten": "Chim trên trống đồng Ngọc Lũ",
+   "nam": "Khoảng thế kỷ 3–2 TCN",
+   "mo_ta": "Trống đồng tiêu biểu của văn hoá Đông Sơn (khoảng thế kỷ 3–2 TCN), đường kính mặt 79,3cm, hoa văn mặt trời và chim Lạc; phát hiện năm 1893 tại Hà Nam.",
+   "hinh": "Chim mỏ dài, đuôi dài, dựng khối từ hoa văn khắc trên mặt trống.",
+   "dia_diem": "Bảo tàng Lịch sử Quốc gia, Hà Nội",
+   "nguon": [
+    "https://baotanglichsu.vn/vi/Articles/1001/28538/bao-vat-quoc-gia-viet-nam-trong-djong-ngoc-lu.html"
+   ],
+   "lon": 105.858,
+   "lat": 21.027
+  },
+  {
+   "id": "non-la",
+   "ve": "mau",
+   "nhom": "doi-song",
+   "ten": "Nón lá làng Chuông",
+   "nam": "Nghề hơn 300 năm",
+   "mo_ta": "Làng Chuông thuộc xã Phương Trung, huyện Thanh Oai, cách trung tâm Hà Nội khoảng 30 km về phía tây nam, là làng nón lá nổi tiếng bậc nhất đồng bằng Bắc Bộ với hơn 300 năm gắn bó cùng nghề. Danh tiếng của làng đi vào ca dao: \"Muốn ăn cơm trắng cá trê / Muốn đội nón tốt thì về làng Chuông\". Xưa làng làm nhiều loại nón cổ như nón quai thao (nón ba tầm) dành cho phụ nữ đi hội, nón lính, nón dấu; nay chủ yếu là nón lá trắng cùng nhiều mẫu cách tân phục vụ du lịch và xuất khẩu. Lá nón được nhập từ Quảng Bình, Quảng Trị, còn vòng và khung nón làm bằng tre nứa tại chỗ. Một chiếc nón hoàn chỉnh phải qua khoảng tám công đoạn: làm khung, xếp vòng, lợp giấy bóng, xếp lá trong, đệm mo, xếp lá ngoài, khâu và nức cạp. Toàn xã hiện có hàng nghìn hộ làm nghề. Chợ nón làng Chuông họp vào các ngày 4, 10, 14, 20, 24 và 30 âm lịch hằng tháng, là phiên chợ chuyên doanh nón hiếm hoi còn giữ được ở miền Bắc.",
+   "hinh": "Nón chóp với vành và quai.",
+   "dia_diem": "Hà Đông (nay Hà Nội)",
+   "nguon": [
+    "Báo Nhân Dân — Nửa thế kỷ gắn bó với nghề nón làng Chuông — https://nhandan.vn/nua-the-ky-gan-bo-voi-nghe-non-lang-chuong-post922023.html",
+    "UBND huyện Thanh Oai — Làng Chuông - Xã Phương Trung - Nơi giữ nghề nón trăm tuổi — https://thanhoai.hanoi.gov.vn/zh_TW/tin-tuc-su-kien/-/asset_publisher/HAm8zFbOqyS3/content/lang-chuong-xa-phuong-trung-noi-giu-nghe-non-tram-tuoi",
+    "VietnamPlus (TTXVN) — Làng nón Chuông - nơi lưu giữ nét đẹp truyền thống văn hóa Việt — https://www.vietnamplus.vn/lang-non-chuong-noi-luu-giu-net-dep-truyen-thong-van-hoa-viet-post974150.vnp"
+   ],
+   "lon": 105.745,
+   "lat": 20.8345
+  },
+  {
+   "id": "bat-pho",
+   "ve": "mau",
+   "nhom": "doi-song",
+   "ten": "Phở Hà Nội",
+   "nam": "Di sản văn hoá phi vật thể quốc gia 2024",
+   "mo_ta": "Tri thức dân gian về phở Hà Nội — món ăn từ bánh phở, nước dùng ninh xương và thịt bò hoặc gà, làm nên bản sắc ẩm thực thủ đô. Ngày 9/8/2024, Bộ Văn hoá, Thể thao và Du lịch đưa tri thức dân gian phở Hà Nội vào Danh mục di sản văn hoá phi vật thể quốc gia.",
+   "hinh": "Bát phở với bánh phở, nước dùng, hành và đôi đũa.",
+   "dia_diem": "thành phố Hà Nội",
+   "nguon": [
+    "Bộ Văn hoá, Thể thao và Du lịch — 17 di sản văn hóa phi vật thể được vào Danh mục Di sản văn hóa phi vật thể quốc gia — https://bvhttdl.gov.vn/17-di-san-van-hoa-phi-vat-the-duoc-vao-danh-muc-di-san-van-hoa-phi-vat-the-quoc-gia-20240813171136882.htm",
+    "Bộ Văn hoá, Thể thao và Du lịch — 17 di sản văn hóa phi vật thể được vào Danh mục di sản văn hóa phi vật thể quốc gia — https://bvhttdl.gov.vn/17-di-san-van-hoa-phi-vat-the-duoc-vao-danh-muc-di-san-van-hoa-phi-vat-the-quoc-gia-20240813171136882.htm"
+   ],
+   "lon": 105.8342,
+   "lat": 21.0278
+  },
+  {
+   "id": "con-trau",
+   "ve": "mau",
+   "nhom": "doi-song",
+   "ten": "Trâu chọi Đồ Sơn",
+   "nam": "Chính hội mùng 9 tháng Tám âm lịch",
+   "mo_ta": "Lễ hội có nguồn gốc từ tín ngưỡng thờ thần Điểm Tước Đại Vương của cư dân miền biển Đồ Sơn; các \"ông trâu\" của các phường tranh tài qua vòng loại rồi vào chính hội tại sân vận động trung tâm. Di sản văn hóa phi vật thể quốc gia.",
+   "hinh": "Con trâu với cặp sừng cong.",
+   "dia_diem": "Sân vận động trung tâm phường Đồ Sơn, thành phố Hải Phòng",
+   "nguon": [
+    "UBND thành phố Hải Phòng — Lễ hội Chọi trâu truyền thống Đồ Sơn 2025 phát huy giá trị Di sản văn hóa phi vật thể quốc gia — https://haiphong.gov.vn/du-lich-76022/le-hoi-choi-trau-truyen-thong-do-son-2025-phat-huy-gia-tri-di-san-van-hoa-phi-vat-the-quoc-gia-804101",
+    "Cục Di sản văn hoá — Danh mục di sản văn hoá phi vật thể quốc gia — https://dsvh.gov.vn/danh-muc-di-san-van-hoa-phi-vat-the-quoc-gia-1789"
+   ],
+   "lon": 106.7931,
+   "lat": 20.7284
+  },
+  {
+   "id": "hoa-sen",
+   "ve": "mau",
+   "nhom": "doi-song",
+   "ten": "Hoa sen Tháp Mười",
+   "nam": "Câu thơ sáng tác mùa hè 1946",
+   "mo_ta": "Hoa sen là hình ảnh của vùng Đồng Tháp Mười trong câu thơ của Bảo Định Giang, sáng tác mùa hè năm 1946: «Tháp Mười đẹp nhứt bông sen».",
+   "hinh": "Hoa sen ba lớp cánh, gương sen, lá và nụ.",
+   "dia_diem": "",
+   "nguon": [
+    "Báo Xây dựng — https://baoxaydung.vn/vi-dau-co-cau-tho-thap-muoi-dep-nhat-bong-sen-192166215.htm"
+   ]
+  }
+ ]
+}

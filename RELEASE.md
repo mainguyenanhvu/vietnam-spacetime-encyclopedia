@@ -8,9 +8,28 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
-## 2026-12-25 (đợt 2) — Ray điều hướng · danh bạ nhân vật · Học sử · Truyện tranh · 292 người và 60 truyện mới
+## 2026-12-25 (đợt 3) — Màn «Mô hình 3D»: 57 mô hình, xoay được khi trình duyệt không có WebGL
 
 ⏳ **Trên nhánh `feat/mo-rong-noi-dung-dot4`, chưa lên trang công khai.**
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Lối vào mô hình | nút trong hồ sơ tỉnh và hành trình | mục «Mô hình 3D» trên ray, thẻ ở trang mở đầu, ô tìm kiếm, cuối truyện, hồ sơ nhân vật |
+| Mô hình mới | 0 | 29: 13 công trình, 4 bảo vật, 7 vũ khí và phương tiện, 5 truyện dân gian |
+| Mô hình cũ | 31, voi, ngựa, trâu, vải, thanh long, trống đồng, hoa sen dựng thô | bảy hình này dựng lại; trống đồng có hình mặt trời 14 tia như trống Ngọc Lũ |
+| Trình duyệt không có WebGL | không xem được mô hình | vẽ bằng CPU (`src/ve-mem-3d.ts`), cùng góc nhìn và thao tác |
+
+- **Dữ liệu:** `scripts/mo-hinh-chot.mjs` nối mỗi mô hình với một mục trong kho; `build_mo_hinh.mjs` sinh `_index/mo-hinh.json` kèm lời giới thiệu và nguồn. Mỗi trang ghi rõ hình khối đã đơn giản hoá, và nhân vật là hình minh hoạ, không phải chân dung.
+- **Ba mô hình không có mục nguồn trong kho** (con voi, quả vải, quả thanh long) chỉ hiện ở hồ sơ tỉnh.
+- **Cổng mới:** `validate_mo_hinh.mjs` (đỏ khi chỉ mục lệch, khi thiếu bộ dựng, khi một bộ dựng không có trong danh mục), kịch bản smoke S12, 2 trạng thái của `verify:tuongphan`, 1 màn của `verify:khunghinh`.
+- **S12 bắt một lỗi trước khi giao:** hồ sơ Ngô Quyền mở bãi cọc Bạch Đằng thay cho mô hình nhân vật. Hồ sơ nay liệt kê mọi mô hình liên quan kèm tên.
+- **Kiểm chứng:** `npm run validate` 24/24 · `npm run build` rc=0 · `npm run smoke` rc=0, 14 đạt, 0 trượt, 1 kịch bản chỉ ghi số đo; S12 vẽ được 57/57 mô hình khi không có WebGL · `verify:chuquyen` rc=0 · `verify:khunghinh` 18/18 (màn mô hình 179 khung hình trong 3 giây, không GPU) · `verify:tuongphan` rc=0, 81 lượt đo ở 3 chế độ, 0 trượt · Chrome thật 1536×730, WebGL tắt: trống đồng Ngọc Lũ hiện và xoay theo chuột.
+
+---
+
+## 2026-12-25 (đợt 2) — Ray điều hướng · danh bạ nhân vật · Học sử · Truyện tranh · 292 người và 60 truyện mới
+
+✅ **Đã lên trang công khai 2026-12-25** (`main` = `b925dda`).
 
 **Chủ dự án chỉ ra 2026-12-25:** trang kém hấp dẫn so với hoclichsu.com và maparchive.vn; thiếu Mai An Tiêm, nhân vật thời Bắc thuộc, anh hùng lực lượng vũ trang, Mẹ Việt Nam Anh hùng; phần kiến thức nên học giao diện Duolingo.
 

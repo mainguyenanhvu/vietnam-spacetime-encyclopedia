@@ -7,7 +7,8 @@ import { arr, rec, str, strs } from "./types/parse";
 import { normalizeVi } from "./search";
 import { svgNet } from "./bieu-tuong";
 import { htmlCanh } from "./truyen-canh";
-import { dangKyManHinh, ghiDiaChi } from "./man-hinh";
+import { dangKyManHinh, ghiDiaChi, moManHinh } from "./man-hinh";
+import { napDanhMuc3D } from "./mo-hinh-kho";
 
 interface Truyen {
   id: string;
@@ -33,6 +34,8 @@ const doc = (raw: unknown): Truyen[] =>
   });
 
 let ds: Truyen[] | null = null;
+/** id truyện → id mô hình 3D. */
+let khoi = new Map<string, string>();
 let goc: HTMLElement | null = null;
 let dang: { t: Truyen; i: number; tuChay: boolean } | null = null;
 let hen = 0;
@@ -82,7 +85,7 @@ function veTrang(): void {
       <button type="button" class="tr-mui sau" data-di="sau" aria-label="Đoạn sau"${het ? " disabled" : ""}>›</button></div>
     <div class="tr-loi" aria-live="polite">${
       het
-        ? `<h3>Ý nghĩa</h3><p>${esc(t.yNghia)}</p>${t.diBan ? `<p><b>Dị bản:</b> ${esc(t.diBan)}</p>` : ""}<h3>Nguồn</h3><ul class="nv-nguon">${t.nguon.map((n) => {
+        ? `<h3>Ý nghĩa</h3><p>${esc(t.yNghia)}</p>${t.diBan ? `<p><b>Dị bản:</b> ${esc(t.diBan)}</p>` : ""}${khoi.has(t.id) ? `<p><button type="button" class="nv-nut nv-nut-chinh" data-khoi="${esc(khoi.get(t.id)!)}">${svgNet("khoi", 18)} Xem mô hình 3D</button></p>` : ""}<h3>Nguồn</h3><ul class="nv-nguon">${t.nguon.map((n) => {
             const u = n.match(/https?:\/\/\S+$/)?.[0];
             return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.replace(u, "").replace(/\s*—\s*$/, "") || u)}</a>` : esc(n)}</li>`;
           }).join("")}</ul><p class="nv-nam">Truyện được kể lại bằng lời ngắn; tranh là minh hoạ dựng tự động từ lời kể.</p>`
@@ -130,7 +133,8 @@ function noi(g: HTMLElement): void {
   g.addEventListener("click", (e) => {
     const b = (e.target as Element).closest<HTMLElement>("button");
     if (!b) return;
-    const { truyen, loai, di: huong, toi } = b.dataset;
+    const { truyen, loai, di: huong, toi, khoi: ma } = b.dataset;
+    if (ma) return moManHinh("mo-hinh", ma);
     const t = ds?.find((x) => x.id === truyen);
     if (t) return moTruyen(t);
     if (loai !== undefined) {
@@ -181,7 +185,9 @@ export function initTruyen(): void {
       if (moi) noi(g);
       if (!ds) {
         g.innerHTML = `<p class="mh-tai">Đang tải kho truyện…</p>`;
-        ds = await fetchJson("data/literature/truyen-co-tich.json", doc);
+        const [kho, d3] = await Promise.all([fetchJson("data/literature/truyen-co-tich.json", doc), napDanhMuc3D()]);
+        ds = kho;
+        khoi = new Map((d3?.muc ?? []).filter((m) => m.truyen).map((m) => [m.truyen, m.id]));
         if (!g.isConnected) return;
       }
       if (!ds?.length) {

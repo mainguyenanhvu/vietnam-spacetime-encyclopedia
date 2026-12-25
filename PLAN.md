@@ -229,6 +229,8 @@ version_impact: MINOR
 - **Nguồn yếu:** Lê Cung Hoàng, Lê Duy Phường, Vũ Quỳnh; mục Khúc Thừa Dụ chỉ dựa trên Znews. Nguồn vênh nhau: Đô đốc Tuyết, Lê Văn Khôi.
 - **Toạ độ của sa đồ `hung-linh-1885`** còn đặt ở Trịnh Vạn.
 - **Truyện của dân tộc Giáy** chưa có nguồn mở được.
+- **Mô hình 3D** (57 mô hình, `RELEASE.md` đợt 3): 22 mô hình nhân vật còn dáng đơn giản, chưa có nét mặt; tàu Amiral Latouche-Tréville, pháo Điện Biên Phủ, xe tăng 390 và lễ đài Ba Đình còn là bản dựng cũ; trang Cục Di sản văn hoá về tháp Phổ Minh không mở được ngày 2026-12-25 (504), số 14 tầng lấy từ đoạn trích của trang đó trong kết quả tìm kiếm.
+- **Mục `tieu-doan-ten-lua-57-ha-2-b52-1972`** có câu nội bộ «Đây là mục con tách riêng… (vòng 8)» trong `mo_ta` công khai.
 - **Facebook `deartue`** đòi đăng nhập nên chưa xem được; phim hoạt hình và phim lịch sử mới đọc qua bài viết, chưa xem phim.
 - **Học từ hoclichsu.com và maparchive.vn, chưa làm:** trang riêng cho từng tờ bản đồ xưa, dải chip năm của dòng thời gian, trang tình trạng dữ liệu.
 

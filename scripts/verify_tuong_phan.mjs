@@ -541,6 +541,22 @@ const TRANG_THAI = [
     },
   },
   {
+    ten: "màn mô hình 3D",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "mo-hinh"`);
+      await sleep(4000);
+      return cdp.evaluate(`document.querySelectorAll(".m3-the").length > 40`);
+    },
+  },
+  {
+    ten: "màn xem một mô hình",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "mo-hinh/dua-hau-mai-an-tiem"`);
+      await sleep(4000);
+      return cdp.evaluate(`!!document.querySelector(".m3-khung canvas") && !!document.querySelector(".m3-loi .nv-nguon")`);
+    },
+  },
+  {
     ten: "popup lớp phủ",
     lam: async (cdp) => {
       await cdp.evaluate(`(() => { const c = document.querySelector('#layer-control input[name=overlay]');

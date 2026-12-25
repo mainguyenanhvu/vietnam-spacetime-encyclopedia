@@ -1,0 +1,104 @@
+/* Màn «Mô hình 3D». */
+.m3-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.1rem;
+}
+.m3-the {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--bong-1);
+}
+.m3-the:hover {
+  box-shadow: var(--bong-2);
+}
+/* Nền sân khấu giữ màu sáng ở mọi chế độ: nhiều mô hình có mảng tối. */
+.m3-hinh,
+.m3-khung {
+  display: block;
+  background: radial-gradient(circle at 50% 38%, #fdf8ec, #e6d8ba);
+}
+.m3-hinh {
+  aspect-ratio: 4 / 3;
+}
+.m3-hinh canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.m3-chu {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.9rem 0.9rem;
+}
+.m3-chu b {
+  font: 700 1.05rem/1.3 var(--font-hien-thi);
+}
+.m3-chu small {
+  color: var(--chu-mem);
+}
+.m3-xem {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr);
+  gap: 1rem 1.6rem;
+  align-items: start;
+}
+.m3-tren {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.m3-tren span,
+.m3-nut {
+  display: flex;
+  gap: 0.5rem;
+}
+.m3-khung {
+  height: min(64vh, 40rem);
+  min-height: 18rem;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+}
+.m3-khung .mh-tai {
+  color: #4a3a22;
+}
+.m3-khung canvas:focus-visible {
+  outline: 3px solid #8a1f1a;
+  outline-offset: -3px;
+}
+.m3-nut {
+  margin-top: 0.7rem;
+  justify-content: center;
+}
+.m3-dan {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--chu-mem);
+}
+.m3-loi h2 {
+  margin: 0 0 0.3rem;
+  font: 700 clamp(1.5rem, 2.6vw, 2.1rem)/1.2 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.m3-loi h3 {
+  margin: 1.1rem 0 0.3rem;
+}
+@media (max-width: 860px) {
+  .m3-xem {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .m3-khung {
+    height: 46vh;
+  }
+}

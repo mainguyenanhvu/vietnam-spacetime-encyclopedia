@@ -1,9 +1,7 @@
 // Mô hình 3D low-poly cách điệu 8 ANH HÙNG DÂN TỘC Việt Nam.
 //
-// Cùng kiến trúc với models3d.ts nhưng ĐỘC LẬP (không import chéo): mỗi lần
-// mount tự tạo renderer / camera / scene / ánh sáng riêng, gắn canvas vào một
-// <div> container, auto-rotate nhẹ + kéo chuột để xoay, chỉ render khi canvas
-// trong viewport (IntersectionObserver), dispose() dọn sạch tài nguyên.
+// Khung xem (renderer, camera, ánh sáng, kéo để xoay, dọn tài nguyên) nằm ở
+// khung-3d.ts, dùng chung với models3d.ts.
 //
 // TOÀN BỘ hình khối là mã GỐC dựng từ primitive Three.js — KHÔNG asset ngoài.
 // Nhân vật cách điệu: thân trụ (áo bào/giáp), đầu cầu trơn (KHÔNG tả chân dung
@@ -11,6 +9,8 @@
 // khí + bối cảnh thời đại (voi, ngựa, trống đồng, cọc gỗ, chiếu, cờ lau...).
 
 import * as THREE from "three";
+import { ngua3D, voi3D } from "./con-vat-3d";
+import { moKhung3D, type Khung3D } from "./khung-3d";
 
 // ── Bảng màu ─────────────────────────────────────────────────────────────
 const SKIN = 0xe3b88f; // da mặt/bàn tay
@@ -21,10 +21,7 @@ const BLADE = 0xd0d7de; // lưỡi kiếm
 const WOOD = 0x8a5a2b; // cán gỗ, cọc, cán cờ
 const BRONZE = 0xb08d3e; // đồng (trống đồng Đông Sơn)
 const DARK_BRONZE = 0x7d5b1f; // hoa văn đồng tối
-const ELEPHANT = 0x8a8f98; // da voi
-const IVORY = 0xf4efe2; // ngà voi
-const HORSE = 0x6b4a2f; // lông ngựa nâu
-const MANE = 0x2c1e12; // bờm/đuôi ngựa
+const IVORY = 0xf4efe2; // ngà
 const SCROLL = 0xefe4c4; // giấy chiếu dời đô
 const REED = 0xcdbb77; // bông cỏ lau
 const REED_STALK = 0x9ca05a; // thân cỏ lau
@@ -194,7 +191,7 @@ function makeStar(r = 0.16, color = GOLD, depth = 0.04): THREE.Mesh {
   const spikes = 5;
   const innerR = r * 0.38;
   for (let i = 0; i < spikes * 2; i++) {
-    const ang = (i / (spikes * 2)) * Math.PI * 2 - Math.PI / 2;
+    const ang = (i / (spikes * 2)) * Math.PI * 2 + Math.PI / 2;
     const rad = i % 2 === 0 ? r : innerR;
     const x = Math.cos(ang) * rad;
     const y = Math.sin(ang) * rad;
@@ -283,122 +280,6 @@ function attachArm(
   arm.rotation.x = rotX;
   torso.g.add(arm);
   return arm;
-}
-
-// Voi low-poly (cho Hai Bà Trưng) — hướng +X, đủ lớn để đội bành.
-function makeElephant(): THREE.Group {
-  const g = new THREE.Group();
-  const body = ball(0.95, ELEPHANT, 1);
-  body.scale.set(1.5, 1.05, 1.0);
-  body.position.y = 1.5;
-  g.add(body);
-
-  const head = ball(0.68, ELEPHANT, 1);
-  head.position.set(1.35, 1.65, 0);
-  g.add(head);
-
-  // Vòi cuộn xuống (chuỗi trụ nhỏ dần).
-  let tx = 1.9;
-  let ty = 1.55;
-  for (let i = 0; i < 6; i++) {
-    const r = 0.24 - i * 0.03;
-    const seg = cyl(r, r + 0.03, 0.34, ELEPHANT, 6);
-    seg.position.set(tx, ty, 0);
-    seg.rotation.z = -0.35 - i * 0.24;
-    g.add(seg);
-    tx += 0.14;
-    ty -= 0.3;
-  }
-
-  for (const sz of [-1, 1]) {
-    const ear = box(0.14, 0.78, 0.6, ELEPHANT);
-    ear.position.set(1.05, 1.72, sz * 0.62);
-    ear.rotation.x = sz * 0.3;
-    g.add(ear);
-    const tusk = cyl(0.02, 0.07, 0.55, IVORY, 5);
-    tusk.position.set(1.85, 1.25, sz * 0.24);
-    tusk.rotation.z = Math.PI / 2 - 0.35;
-    g.add(tusk);
-  }
-
-  for (const [sx, sz] of [
-    [0.8, 0.48],
-    [0.8, -0.48],
-    [-0.8, 0.48],
-    [-0.8, -0.48],
-  ]) {
-    const leg = cyl(0.24, 0.28, 1.05, ELEPHANT, 6);
-    leg.position.set(sx, 0.53, sz);
-    g.add(leg);
-  }
-
-  // Đuôi.
-  const tail = cyl(0.04, 0.06, 0.7, ELEPHANT, 5);
-  tail.position.set(-1.35, 1.2, 0);
-  tail.rotation.z = 0.6;
-  g.add(tail);
-
-  // Bành (tấm lót trên lưng).
-  const pad = box(1.1, 0.14, 1.0, CLOTH_RED);
-  pad.position.set(-0.1, 2.35, 0);
-  g.add(pad);
-  return g;
-}
-
-// Ngựa chiến low-poly (cho Quang Trung) — hướng +X.
-function makeHorse(): THREE.Group {
-  const g = new THREE.Group();
-  const body = ball(0.62, HORSE, 1);
-  body.scale.set(1.7, 1.05, 0.85);
-  body.position.y = 1.45;
-  g.add(body);
-
-  // Cổ vươn chéo lên trước + đầu.
-  const neck = cyl(0.24, 0.3, 0.85, HORSE, 6);
-  neck.position.set(1.05, 1.85, 0);
-  neck.rotation.z = -0.7;
-  g.add(neck);
-  const head = box(0.6, 0.3, 0.28, HORSE);
-  head.position.set(1.5, 2.2, 0);
-  head.rotation.z = -0.35;
-  g.add(head);
-  const muzzle = box(0.32, 0.22, 0.22, HORSE);
-  muzzle.position.set(1.78, 2.05, 0);
-  g.add(muzzle);
-  for (const sz of [-1, 1]) {
-    const ear = cone(0.06, 0.18, HORSE, 5);
-    ear.position.set(1.35, 2.42, sz * 0.12);
-    g.add(ear);
-  }
-
-  // Bờm dọc cổ.
-  const maneGeo = box(0.06, 0.5, 0.5, MANE);
-  maneGeo.position.set(1.0, 2.05, 0);
-  maneGeo.rotation.z = -0.7;
-  g.add(maneGeo);
-
-  for (const [sx, sz] of [
-    [0.95, 0.34],
-    [0.95, -0.34],
-    [-0.85, 0.34],
-    [-0.85, -0.34],
-  ]) {
-    const leg = cyl(0.12, 0.14, 1.15, HORSE, 6);
-    leg.position.set(sx, 0.57, sz);
-    g.add(leg);
-  }
-
-  // Đuôi rủ.
-  const tail = cyl(0.06, 0.12, 0.9, MANE, 5);
-  tail.position.set(-1.15, 1.1, 0);
-  tail.rotation.z = 0.9;
-  g.add(tail);
-
-  // Yên ngựa.
-  const saddle = box(0.85, 0.16, 0.72, CLOTH_RED);
-  saddle.position.set(-0.05, 2.05, 0);
-  g.add(saddle);
-  return g;
 }
 
 // Người cưỡi cách điệu (ngồi, hai chân buông hai bên) — gắn lên voi/ngựa.
@@ -533,7 +414,7 @@ function hungVuong(): THREE.Group {
 // 2. Hai Bà Trưng — một nữ tướng cưỡi voi, tay cầm cờ và kiếm, giáp nhẹ.
 function haiBaTrung(): THREE.Group {
   const g = new THREE.Group();
-  const elephant = makeElephant();
+  const elephant = voi3D(true);
   g.add(elephant);
 
   const rider = seatedRider(TRUNG_ROBE, GOLD);
@@ -600,16 +481,16 @@ function ngoQuyen(): THREE.Group {
     [-0.7, -0.85],
   ];
   for (const [sx, sz] of stakePos) {
-    const stake = cyl(0.05, 0.11, 1.3, WOOD, 6);
-    stake.position.set(sx, 0.55, sz);
-    stake.rotation.z = 0.4;
-    stake.rotation.y = sz;
+    // Mũi bịt sắt nằm trong cùng nhóm với cọc nên nghiêng theo cọc.
+    const stake = new THREE.Group();
+    const shaft = cyl(0.09, 0.12, 1.3, WOOD, 7);
+    shaft.position.y = 0.65;
+    const tip = cone(0.1, 0.4, DARK_STEEL, 7);
+    tip.position.y = 1.5;
+    stake.add(shaft, tip);
+    stake.position.set(sx, 0, sz);
+    stake.rotation.set(sz * 0.12, 0, -0.32);
     g.add(stake);
-    const tip = cone(0.05, 0.3, WOOD, 5);
-    tip.position.set(sx + 0.28, 1.2, sz);
-    tip.rotation.z = -0.4 + Math.PI;
-    tip.rotation.y = sz;
-    g.add(tip);
   }
   return g;
 }
@@ -773,7 +654,7 @@ function leLoi(): THREE.Group {
 // 8. Quang Trung — hoàng đế áo bào cưỡi ngựa, tay cầm kiếm.
 function quangTrung(): THREE.Group {
   const g = new THREE.Group();
-  const horse = makeHorse();
+  const horse = ngua3D();
   g.add(horse);
 
   const rider = seatedRider(QUANG_ROBE, GOLD);
@@ -815,7 +696,7 @@ function quangTrung(): THREE.Group {
 // đền Bà Triệu, Thanh Hoá).
 function baTrieu(): THREE.Group {
   const g = new THREE.Group();
-  const elephant = makeElephant();
+  const elephant = voi3D(true);
   g.add(elephant);
 
   const rider = seatedRider(BA_TRIEU_ROBE, BA_TRIEU_ACCENT);
@@ -1358,9 +1239,10 @@ export interface Figure3DDef {
   id: string;
   ten: string;
   build(): THREE.Group;
+  yaw: number;
 }
 
-export const FIGURES3D: Figure3DDef[] = [
+const DS: Omit<Figure3DDef, "yaw">[] = [
   { id: "hung-vuong", ten: "Vua Hùng", build: hungVuong },
   { id: "hai-ba-trung", ten: "Hai Bà Trưng", build: haiBaTrung },
   { id: "ngo-quyen", ten: "Ngô Quyền", build: ngoQuyen },
@@ -1384,166 +1266,12 @@ export const FIGURES3D: Figure3DDef[] = [
   { id: "phao-dien-bien", ten: "Pháo 105mm Điện Biên Phủ", build: phaoDienBien },
   { id: "xe-tang-390", ten: "Xe tăng 390", build: xeTang390 },
 ];
+/** Nhân vật dựng quay mặt về +X; góc -0,95 đưa mặt về phía người xem. */
+export const FIGURES3D: Figure3DDef[] = DS.map((d) => ({ ...d, yaw: -0.95 }));
 
 // ── Trình xem ────────────────────────────────────────────────────────────
 
-export interface FigureHandle {
-  /** Dọn renderer, geometry/material, event và animation frame. Gọi khi đóng. */
-  dispose(): void;
-}
-
-/**
- * Nhúng mô hình 3D một anh hùng vào `container`, tự dựng renderer/camera/scene
- * độc lập. Auto-rotate nhẹ + kéo chuột (pointer) để xoay; chỉ animate khi canvas
- * hiển thị trong viewport (IntersectionObserver).
- *
- * @param container Phần tử bọc — canvas lấp đầy kích thước của nó.
- * @param figureId  id trong {@link FIGURES3D}. Không khớp → dùng figure đầu tiên.
- * @returns Handle có `dispose()` để dọn sạch khi gỡ.
- */
-export function mountFigure3D(container: HTMLElement, figureId: string): FigureHandle {
-  const def = FIGURES3D.find((f) => f.id === figureId) ?? FIGURES3D[0];
-
-  const width = Math.max(1, container.clientWidth || 320);
-  const height = Math.max(1, container.clientHeight || 320);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(width, height);
-  container.appendChild(renderer.domElement);
-  const canvas = renderer.domElement;
-  canvas.style.width = "100%";
-  canvas.style.height = "100%";
-  canvas.style.display = "block";
-  canvas.style.cursor = "grab";
-  canvas.style.touchAction = "none";
-
-  // Ánh sáng: ambient dịu + hai nguồn hướng để lộ mặt low-poly.
-  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-  const key = new THREE.DirectionalLight(0xffffff, 1.1);
-  key.position.set(3, 5, 4);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.5);
-  fill.position.set(-4, 2, -3);
-  scene.add(fill);
-
-  // Pivot quay quanh tâm model.
-  const pivot = new THREE.Group();
-  scene.add(pivot);
-  const model = def.build();
-  pivot.add(model);
-
-  // Căn giữa + đặt camera vừa khung theo bounding box.
-  const bbox = new THREE.Box3().setFromObject(model);
-  const center = bbox.getCenter(new THREE.Vector3());
-  const size = bbox.getSize(new THREE.Vector3());
-  model.position.sub(center);
-  const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  const fitDist = (maxDim * 0.5) / Math.tan((camera.fov * Math.PI) / 360);
-  const camDist = fitDist * 1.7;
-  camera.position.set(0, maxDim * 0.12, camDist);
-  camera.lookAt(0, 0, 0);
-
-  // ── Tương tác kéo chuột + auto-rotate ──
-  let yaw = 0.5;
-  let pitch = 0.12;
-  let dragging = false;
-  let lastX = 0;
-  let lastY = 0;
-
-  const onPointerDown = (e: PointerEvent): void => {
-    dragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    canvas.style.cursor = "grabbing";
-    canvas.setPointerCapture(e.pointerId);
-  };
-  const onPointerMove = (e: PointerEvent): void => {
-    if (!dragging) return;
-    yaw += (e.clientX - lastX) * 0.01;
-    pitch += (e.clientY - lastY) * 0.01;
-    pitch = Math.max(-1.2, Math.min(1.2, pitch));
-    lastX = e.clientX;
-    lastY = e.clientY;
-  };
-  const onPointerUp = (e: PointerEvent): void => {
-    dragging = false;
-    canvas.style.cursor = "grab";
-    if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-  };
-  canvas.addEventListener("pointerdown", onPointerDown);
-  canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("pointerup", onPointerUp);
-  canvas.addEventListener("pointercancel", onPointerUp);
-
-  // ── Chỉ animate khi canvas hiển thị trong viewport ──
-  let onScreen = true;
-  const io = new IntersectionObserver(
-    (entries) => {
-      onScreen = entries[0]?.isIntersecting ?? true;
-      if (onScreen) start();
-    },
-    { threshold: 0.01 },
-  );
-  io.observe(container);
-
-  // ── Theo dõi thay đổi kích thước container ──
-  const ro = new ResizeObserver(() => {
-    const w = Math.max(1, container.clientWidth);
-    const h = Math.max(1, container.clientHeight);
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  });
-  ro.observe(container);
-
-  // ── Vòng lặp render ──
-  let raf = 0;
-  const tick = (): void => {
-    if (!onScreen) {
-      raf = 0;
-      return; // dừng loop khi ẩn; IntersectionObserver sẽ khởi động lại
-    }
-    if (!dragging) yaw += 0.006; // auto-rotate nhẹ
-    pivot.rotation.y = yaw;
-    pivot.rotation.x = pitch;
-    renderer.render(scene, camera);
-    raf = requestAnimationFrame(tick);
-  };
-  const start = (): void => {
-    if (raf === 0) raf = requestAnimationFrame(tick);
-  };
-  start();
-
-  return {
-    dispose(): void {
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-      io.disconnect();
-      ro.disconnect();
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
-      scene.traverse((obj) => {
-        const m = obj as THREE.Mesh;
-        if (m.geometry) m.geometry.dispose();
-        const mtl = m.material;
-        if (Array.isArray(mtl)) mtl.forEach((x) => x.dispose());
-        else if (mtl) mtl.dispose();
-      });
-      renderer.dispose();
-      // dispose() giải phóng tài nguyên three.js nhưng KHÔNG trả WebGL context
-      // về cho trình duyệt. Đo thật: tạo 24 context rồi chỉ bỏ tham chiếu →
-      // Chrome tự thu hồi 9 cái ngoài ý muốn; có forceContextLoss() → 0 cái.
-      // Chrome giới hạn ~16 context, vượt là mất bản đồ.
-      // KHÔNG áp cách này cho landmarks3d.ts — renderer ở đó dùng chung canvas
-      // với MapLibre, huỷ context là giết luôn bản đồ.
-      renderer.forceContextLoss();
-      if (canvas.parentNode === container) container.removeChild(canvas);
-    },
-  };
+/** Nhúng mô hình một nhân vật vào `container`. `figureId` không khớp thì dùng mô hình đầu tiên. */
+export function mountFigure3D(container: HTMLElement, figureId: string): Khung3D {
+  return moKhung3D(container, FIGURES3D.find((f) => f.id === figureId) ?? FIGURES3D[0], { nhanWebglPhanMem: true });
 }

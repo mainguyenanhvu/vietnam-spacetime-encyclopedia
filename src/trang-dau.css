@@ -633,7 +633,7 @@
   }
 }
 
-/* Ba màn tranh vẽ ở đầu trang. */
+/* Bốn màn chính ở đầu trang. */
 .td-luoi-man {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -688,6 +688,12 @@
 }
 .td-man-nv .td-man-hinh > span {
   overflow: hidden;
+}
+.td-man-3d img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .td-man-hoc .td-man-hinh {
   display: grid;

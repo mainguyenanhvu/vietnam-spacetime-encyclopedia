@@ -61,6 +61,7 @@ import { initRay } from "./ray-dieu-huong";
 import { initNhanVat } from "./nhan-vat";
 import { initHoc } from "./hoc";
 import { initTruyen } from "./truyen";
+import { initMoHinh } from "./mo-hinh";
 import {
   taoBanDoGia,
   khoiDongBanDoThayThe,
@@ -2034,8 +2035,11 @@ initNhanVat({
 });
 initHoc();
 initTruyen();
+initMoHinh({
+  bayToi: (lon, lat) => map.flyTo({ center: [lon, lat], zoom: 12, essential: true }),
+});
 initRay();
-// SAU khi ba màn đã đăng ký: địa chỉ `#nhan-vat/…` mở màn ngay lượt vào.
+// SAU khi bốn màn đã đăng ký: địa chỉ `#nhan-vat/…` mở màn ngay lượt vào.
 initManHinh();
 // Phải chạy SAU mọi init* — nó gom những nút đã có mặt.
 gomNutTopbar();

@@ -190,13 +190,15 @@
 .nv-nut:hover {
   background: var(--mat-2);
 }
-.nv-nut-chinh {
-  background: var(--brand);
-  border-color: var(--brand);
+/* --brand của chế độ trẻ em chỉ cho chữ trắng 3,56:1. */
+.nv-nut-chinh,
+.nv-nut-chinh:hover {
+  background: var(--brand-dam);
+  border-color: var(--brand-dam);
   color: var(--chu-tren-dac);
 }
 .nv-nut-chinh:hover {
-  background: var(--brand-dam);
+  box-shadow: var(--bong-2);
 }
 
 /* Hồ sơ */
