@@ -196,7 +196,7 @@ Ca thật: mục «Đình, chùa **Hổ** Lao» (Đông Triều) khớp giả **
 ## PLAN_sa-do-hanh-trinh-xung-ho — 2026-12-25
 
 ```yaml
-status: in_progress   # mã và dữ liệu đã xong trên nhánh; xuất bản lên main chờ chủ dự án
+status: done        # xuất bản 2026-12-25, main = ef53a95; việc còn mở nằm ở khối «Còn mở sau đợt này»
 merge_base: d38ec65
 security_required: false
 test_tier: T2
@@ -222,7 +222,7 @@ version_impact: MINOR
 - [x] 6 · 13 chuỗi hiển thị mang văn quy trình hoặc khẩu ngữ đã viết lại (`battle.ts`, `main.ts`, `timeline.ts`, `quocgia.ts`, `trang-dau.ts`, `olympia.ts`, `huong-dan.ts`, `quiz.ts`).
 - [x] 7 · Cổng chốt: `npm run validate` 21/21 · `npm run build` rc=0 · `npm run smoke` 12 đạt, 0 hỏng, 1 bỏ qua · `verify:chuquyen` rc=0 · `verify:tuongphan` 53 trạng thái đạt, 1 trượt (vòng focus của nút mô hình 3D ở chế độ trẻ em, 2,96:1) đã sửa và đạt ở cả 3 chế độ · `verify:khunghinh` 14/14 · Chrome thật 1536×730 không có WebGL: ba màn hình mở đủ, số đo ở `RELEASE.md`.
 - [x] 8 · Soát độc lập (`plan-reviewer`, 2026-12-25), kết luận CONCERNS với 6 phát hiện: danh hiệu suy từ `loai` (sửa ở việc 2), cổng khung hình bỏ sót WebGL phần mềm (sửa ở việc 5), ba bản đồ nhỏ chưa có cổng cho nhãn hai quần đảo (thêm vào S10, đỏ khi phá), «Phát» chạy tiếp sau khi đóng panel (sửa), sông 1 điểm làm gãy sa đồ (chặn trong mã và trong `validate_battles.mjs`, đỏ khi phá), `validate_journey.mjs` đạt khi tệp rỗng (sửa). Một điểm đo lại không phải lỗi: hai ảnh tải bản gốc có bề ngang 442 và 225 px.
-- [ ] 9 · Xuất bản lên `main` sau khi chủ dự án đồng ý; mở trang công khai bằng Chrome thật sau khi triển khai.
+- [x] 9 · Xuất bản: chủ dự án chọn «Xuất bản ngay» 2026-12-25; `main` = `ef53a95`, lượt `deploy.yml` 51734958338 đạt; trang công khai đã mở bằng Chrome thật, số đo ở `RELEASE.md`.
 
 **Còn mở sau đợt này.**
 - **Chuyển động lặp dừng trên máy dựng hình bằng CPU.** Gợn sông, sóng biển, vạch hành quân của sa đồ, hiệu ứng lia ảnh và ô mô hình 3D của hành trình chỉ chạy khi máy đo được từ 45 khung hình mỗi giây trở lên. Số đo ở sa đồ Bạch Đằng 1288 (Chrome headless `--disable-gpu`): bản công khai trước đợt 132 khung hình trong 3 giây, bản mới có chuyển động lặp 27, không có 161 đến 182. Luồng chính rảnh; thời gian nằm ở khâu ghép lớp bằng CPU (khoảng 80 ô ghép mỗi khung hình, 31 lớp). Đã thử và chưa đạt ngưỡng: bỏ `will-change` của `.sd-cam` (27), tách địa hình sang SVG riêng (35), bỏ bộ lọc mờ của `.sd-dh-loang` cùng ẩn bảng lớp có `backdrop-filter` (59). Hướng chưa thử: đưa các nét chuyển động sang một SVG phủ riêng và gỡ hết lớp ghép bên trong SVG chính.

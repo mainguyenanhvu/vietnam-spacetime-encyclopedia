@@ -10,7 +10,7 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ## 2026-12-25 — Panel hết bị thanh trên che · sa đồ và hành trình dựng lại · cách gọi người được tôn vinh
 
-⏳ **Trên nhánh `feat/mo-rong-noi-dung-dot4`, chưa lên trang công khai.** Dòng này được thay bằng mã commit của `main` và số lượt `deploy.yml` sau khi xuất bản.
+✅ **Đã lên trang công khai 2026-12-25**: `main` = `ef53a95`; lượt `deploy.yml` 51734958338 đạt ở `build` và `deploy`. Mở trang công khai bằng Chrome thật của máy làm việc (1536×730, WebGL tắt) sau triển khai: thanh trên cao 123px và `--topbar-h` = 123px; «Việt Nam trong tôi» ở [298,134,1238,672]; hành trình tải 23/23 ảnh, bản đồ lộ trình có nhãn «Quần đảo Hoàng Sa» và «Quần đảo Trường Sa»; mục lục sa đồ có 290 chấm, 290 thẻ và hai nhãn quần đảo; sa đồ Bạch Đằng 1288 ở [0,123,1536,684], 284 khung hình trong 2 giây.
 
 **Chủ dự án chỉ ra 2026-12-25:** câu «Chiến công nào gắn với tên này?» thiếu tôn trọng anh hùng; «Hành trình lịch sử» và «Sa đồ chiến dịch» xấu, thiếu sinh động; phần đầu của «Việt Nam trong tôi» bị che.
 
