@@ -1,8 +1,8 @@
 {
   "tong": {
-    "so_file": 407,
-    "so_muc": 8133,
-    "so_byte": 15348577,
+    "so_file": 410,
+    "so_muc": 8485,
+    "so_byte": 16032797,
     "ngay_sinh": "2026-12-25"
   },
   "files": [
@@ -8523,7 +8523,7 @@
       "file": "figures/danh-nhan.json",
       "mien": "figures",
       "so_muc": 301,
-      "byte": 168340,
+      "byte": 172781,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -8542,7 +8542,7 @@
         "linh_vuc",
         "que"
       ],
-      "sha256": "1d49215f730f1729f6e011d03e3ca818ffc7c7c4e9bccb8e21f2c05b4c6a7e37",
+      "sha256": "9b33b5663832015df84cca797f7cf3a251795a8b93d1bb5a8985817b2f798e15",
       "mo_ta": "Danh nhân theo tỉnh (34 tỉnh hợp nhất 2025)."
     },
     {
@@ -8567,6 +8567,43 @@
       ],
       "sha256": "5441155122294d7ba89d77e47ad79c15b43d07491cbe3a6be40cb43aa5a6fefe",
       "mo_ta": "Nhân vật lịch sử — mô hình 3D."
+    },
+    {
+      "file": "figures/nhan-vat-bo-sung.json",
+      "mien": "figures",
+      "so_muc": 292,
+      "byte": 335104,
+      "kieu_boc_ngoai": "items[]",
+      "truong_nguon_cap_muc": "nguon",
+      "truong_nguon_cap_file": null,
+      "phu_nguon_cap_muc_pct": 100,
+      "truong_pho_bien": [
+        "id",
+        "ten",
+        "nam_hien_thi",
+        "thoi_ky",
+        "vai",
+        "mo_ta",
+        "cong_trang",
+        "dia_diem",
+        "nguon",
+        "trang_thai"
+      ],
+      "sha256": "88aaf9b814693b3226a241c61026a5ee089ee0a9ce12a1e0dce1f42d6290aa49",
+      "mo_ta": "Dữ liệu miền «figures» — tệp nhan-vat-bo-sung."
+    },
+    {
+      "file": "games/bai-hoc.json",
+      "mien": "games",
+      "so_muc": 0,
+      "byte": 208380,
+      "kieu_boc_ngoai": "items[]",
+      "truong_nguon_cap_muc": null,
+      "truong_nguon_cap_file": null,
+      "phu_nguon_cap_muc_pct": 0,
+      "truong_pho_bien": [],
+      "sha256": "a84e99bfa45737b42c1f2019630306eb5284607b30815e0148e16992582293a9",
+      "mo_ta": "Bài học của màn «Học sử»: 14 chương, mỗi chương 3 bài, mỗi bài 8 thẻ."
     },
     {
       "file": "games/olympia-questions.json",
@@ -9179,6 +9216,34 @@
       "mo_ta": "Toàn văn thơ văn trung đại Việt Nam (chữ Nôm/chữ Hán, trước 1858)."
     },
     {
+      "file": "literature/truyen-co-tich.json",
+      "mien": "literature",
+      "so_muc": 60,
+      "byte": 131037,
+      "kieu_boc_ngoai": "items[]",
+      "truong_nguon_cap_muc": "nguon",
+      "truong_nguon_cap_file": null,
+      "phu_nguon_cap_muc_pct": 100,
+      "truong_pho_bien": [
+        "id",
+        "ten",
+        "nam_hien_thi",
+        "thoi_ky",
+        "vai",
+        "loai",
+        "dan_toc",
+        "mo_ta",
+        "cong_trang",
+        "dia_diem",
+        "ke",
+        "y_nghia",
+        "nguon",
+        "trang_thai"
+      ],
+      "sha256": "ae23032c2a373af32903984650918780a183471925b85a03a7776cc2dd6102a9",
+      "mo_ta": "Dữ liệu miền «literature» — tệp truyen-co-tich."
+    },
+    {
       "file": "literature/van-xuoi-hien-thuc-vung-mien.json",
       "mien": "literature",
       "so_muc": 26,
@@ -9379,7 +9444,7 @@
       "file": "overlays/anh-hung-can-hien-dai.json",
       "mien": "overlays",
       "so_muc": 415,
-      "byte": 544724,
+      "byte": 545419,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9398,7 +9463,7 @@
         "nguon",
         "nam_sinh"
       ],
-      "sha256": "f5fd820ff94116554590c6fc1385f6f7d847cb906e81ab878cca7b93d778c5e3",
+      "sha256": "36074dd819101320c819bfa7a9b6d78f445d3630cfecb35a9ff43bca4dd69228",
       "mo_ta": "Anh hùng cận–hiện đại Việt Nam (thế kỷ 20–21): đại tướng QĐND, Anh hùng LLVTND, Anh hùng Lao động."
     },
     {
@@ -9454,7 +9519,7 @@
       "file": "overlays/bao-vat-quoc-gia.json",
       "mien": "overlays",
       "so_muc": 196,
-      "byte": 277050,
+      "byte": 277282,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "nguon_chinh",
@@ -9475,14 +9540,14 @@
         "trang_thai",
         "dot_cong_nhan"
       ],
-      "sha256": "46e80dcd3f98c5207ade54f674fb84309bd1180f54075de7a469a03e6bac16cf",
+      "sha256": "43665b3a288126ffb4146bb45b56e33eb256d6ad31686b224eb4dc606819ce8b",
       "mo_ta": "Vị trí pin = nơi hiện lưu giữ/trưng bày bảo vật (bảo tàng/di tích), không phải nơi phát hiện."
     },
     {
       "file": "overlays/chi-si-cach-mang.json",
       "mien": "overlays",
       "so_muc": 88,
-      "byte": 110610,
+      "byte": 110941,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9500,14 +9565,14 @@
         "trang_thai",
         "nguon"
       ],
-      "sha256": "e52657ed93f6af61b4f3843fa6f110156e4caba32a3979fd786a869bd6003456",
+      "sha256": "072f79eb9844ef856296128ec7abb3044e024f8d0ff897ee44fedf2fdff7b493",
       "mo_ta": "Chí sĩ yêu nước & nhà cách mạng tiền bối (cuối thế kỷ 19 – trước 1945): phong trào Duy Tân/Đông Du, Đông Kinh Nghĩa Thục, chí sĩ Nam Kỳ, Việt Nam Quốc dân Đảng, và các nhà cách mạng tiền bối của Đảng Cộng sản Đông Dương."
     },
     {
       "file": "overlays/chien-dich-tran-danh.json",
       "mien": "overlays",
       "so_muc": 290,
-      "byte": 459183,
+      "byte": 459837,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9528,7 +9593,7 @@
         "mo_ta",
         "chi_huy"
       ],
-      "sha256": "2e1dd0e67cc7b6f5f147f9b16dd9365e1a0bcbadf4c27d9b36fa6e4802e39ccd",
+      "sha256": "2fbb1b5aaa7ac8e750b863f5bc79960243da6ffd51de8f49fd4c5b24e4b39edf",
       "mo_ta": "Chiến dịch · trận đánh · khởi nghĩa tiêu biểu trong lịch sử giữ nước (938–1975), neo vào ĐỊA ĐIỂM diễn ra."
     },
     {
@@ -9586,7 +9651,7 @@
       "file": "overlays/danh-nhan-dan-toc-thieu-so.json",
       "mien": "overlays",
       "so_muc": 88,
-      "byte": 102357,
+      "byte": 102384,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9604,14 +9669,14 @@
         "trang_thai",
         "nguon"
       ],
-      "sha256": "5ef7e86d090c22e9131c00313835c53abdc7a22e068530a26d9364046c2a3bf1",
+      "sha256": "dab5c835b5a81b144b2d09a9103f6149e0044842395f54972610e05f9ec05561",
       "mo_ta": "Danh nhân & anh hùng các dân tộc thiểu số Việt Nam — Sóng 10."
     },
     {
       "file": "overlays/danh-nhan-quan-su-co-trung-dai.json",
       "mien": "overlays",
       "so_muc": 120,
-      "byte": 151818,
+      "byte": 153898,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9629,7 +9694,7 @@
         "mo_ta",
         "dia_diem"
       ],
-      "sha256": "12db4eab0daa5f1163fd73445fc9b21f5aaecdf24907bd95a1a88485b04f66c1",
+      "sha256": "a3af62b612ca55eb106bf45697972d75b923d85bcad1d573f826c31bd432c5ec",
       "mo_ta": "Danh nhân quân sự cổ–trung đại tiêu biểu (bổ sung) — tướng lĩnh/thổ tù có đền thờ/lăng/di tích, chưa có trong CSDL."
     },
     {
@@ -9842,7 +9907,7 @@
       "file": "overlays/huyen-su-khai-quoc.json",
       "mien": "overlays",
       "so_muc": 28,
-      "byte": 42388,
+      "byte": 42609,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9861,14 +9926,14 @@
         "nguon",
         "trang_thai"
       ],
-      "sha256": "fc8acf399f9accb178709f1b63fa4dca2c81a71c6d26f5fa708cccbf2bff97b4",
+      "sha256": "940c82fac877fc9b6fc9acd95b464407224e119e31b4a67ca419aada80222d89",
       "mo_ta": "Huyền sử khai quốc + Tứ bất tử + Hải đội Hoàng Sa."
     },
     {
       "file": "overlays/khoa-bang-danh-nhan.json",
       "mien": "overlays",
       "so_muc": 187,
-      "byte": 255248,
+      "byte": 255256,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9886,7 +9951,7 @@
         "mo_ta",
         "dia_diem"
       ],
-      "sha256": "534f7851730f5ba6df7afcee4ba9980ca3baee6f32d1853376ab19870fbb0935",
+      "sha256": "3c5238d738ff9af93e8892fd64c482122ce05f03ffbb7b2234713e87bf2cb25e",
       "mo_ta": "Khoa bảng – thầy giáo – quan thanh liêm (thế kỷ 11–19)."
     },
     {
@@ -9944,7 +10009,7 @@
       "file": "overlays/nghe-nhan-di-san.json",
       "mien": "overlays",
       "so_muc": 139,
-      "byte": 134800,
+      "byte": 134812,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9962,14 +10027,14 @@
         "trang_thai",
         "nguon"
       ],
-      "sha256": "eb933ac21a9cbc8388eabeb31a63d4aeac2868cbaff39f177f736608ba9d7733",
+      "sha256": "4f6419202b9d8f8a9c9de2c9ee4b76f35f0ecd3c7eeb6229e2e44da8003d2259",
       "mo_ta": "Ông tổ/danh nhân nghệ thuật truyền thống (chèo, tuồng, cải lương, ca trù, quan họ, xẩm, rối nước) và nghệ sĩ tiên phong có công khai sáng/gìn giữ di sản, chưa có trong CSDL."
     },
     {
       "file": "overlays/nghia-si-can-vuong.json",
       "mien": "overlays",
       "so_muc": 90,
-      "byte": 106220,
+      "byte": 106224,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9987,7 +10052,7 @@
         "trang_thai",
         "nguon"
       ],
-      "sha256": "d62e2a12c447d9bfd5f887fec154533a3e47ad96d2a87e7f126d3100d5c47c55",
+      "sha256": "5f33bcb89830d12563814a329702ee23fa1ec91fcf6a5c5a7f6bbb676cbcbc60",
       "mo_ta": "Thủ lĩnh/nghĩa sĩ Cần Vương & Văn Thân chống Pháp (1858–1913) cấp tỉnh/địa phương còn thiếu trong CSDL (không trùng Phan Đình Phùng, Hoàng Hoa Thám, Nguyễn Thiện Thuật, Đinh Công Tráng, Tống Duy Tân, Phạm Bành, Cao Thắng, Nguyễn Trung Trực, Trịnh Phong, Lê Ninh, Trần Văn Dư..."
     },
     {
@@ -10069,7 +10134,7 @@
       "file": "overlays/thanh-hoang-danh-than.json",
       "mien": "overlays",
       "so_muc": 65,
-      "byte": 80297,
+      "byte": 80301,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -10087,7 +10152,7 @@
         "trang_thai",
         "nguon"
       ],
-      "sha256": "f988f0941a7af692aa419aca2e52634c59d548f7f0118cdcd413a7d27f92bee7",
+      "sha256": "b2ab66e63f4a04e299c2bc78687754b49d53aa27e912e31053701de1f03b4e1e",
       "mo_ta": "Thành hoàng & danh thần có đền/đình thờ lớn (không trùng Tứ bất tử đã có ở lớp «Huyền sử khai quốc»)."
     },
     {
@@ -10145,7 +10210,7 @@
       "file": "overlays/to-nghe-danh-than.json",
       "mien": "overlays",
       "so_muc": 94,
-      "byte": 129357,
+      "byte": 129369,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -10163,7 +10228,7 @@
         "nguon",
         "nam_hien_thi"
       ],
-      "sha256": "7e3dcee17c5dda02c4d33abe7c32e682f453c355622584e4ef014262154d35c3",
+      "sha256": "e08d8d698de89da50140b8ae6fde74a45e0e3941acdfdec32765717a2cea9fc8",
       "mo_ta": "Ông tổ nghề (craft founders) và thành hoàng/danh thần bổ sung (chưa có trong CSDL)."
     },
     {
@@ -10248,7 +10313,7 @@
       "file": "overlays/vua-hoang-de.json",
       "mien": "overlays",
       "so_muc": 81,
-      "byte": 114208,
+      "byte": 114624,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -10270,7 +10335,7 @@
         "anh_giay_phep",
         "anh_muc"
       ],
-      "sha256": "e4127c7460d8aa371af277e563e248eeb1d192bb3b38459a3e1bad3bfe469ba8",
+      "sha256": "0f0a8d4c02b7d08f4fe4997d905fb4c03468ad8c48762ce8252c8a149dcb0c0d",
       "mo_ta": "Vua/hoàng đế các triều đại (ngoài số đã có trong CSDL) — Lý, Hồ, Nguyễn."
     },
     {
@@ -11055,7 +11120,7 @@
       "file": "provinces/tay-ninh.json",
       "mien": "provinces",
       "so_muc": 1,
-      "byte": 6268,
+      "byte": 6114,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "sources",
       "truong_nguon_cap_file": null,
@@ -11076,7 +11141,7 @@
         "sap_nhap_2025",
         "sources"
       ],
-      "sha256": "ef617de82187568f2976ab7ee4633782f22dd9913919c5fca3fd65f0d3adea98",
+      "sha256": "3faa5224c8cbb4195d48b5bd2aa49c32dfb07729250a2a4110a4dfb8ee2193a8",
       "mo_ta": "Dữ liệu miền «provinces» — tệp tay-ninh."
     },
     {
@@ -11300,7 +11365,7 @@
       "file": "timeline/moc-lich-su.json",
       "mien": "timeline",
       "so_muc": 201,
-      "byte": 173644,
+      "byte": 174360,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -11318,7 +11383,7 @@
         "lon",
         "lat"
       ],
-      "sha256": "808dfe9ca78a33a5a16e6032d46cbbaf57875cc7fe069b15f244775d3290dc84",
+      "sha256": "3c1239db354721892a99a8603b714503c89530ea310a6f4c91dfd18aad5aedb2",
       "mo_ta": "Mốc lịch sử đính lên thanh thời gian: kéo thanh trượt thì mốc của thời kỳ đó hiện ra dưới dạng note nhỏ phía trên thanh (src/moc-lich-su.ts)."
     },
     {

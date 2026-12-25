@@ -1,0 +1,5657 @@
+{
+ "ghi_chu": "Bài học của màn «Học sử»: 14 chương, mỗi chương 3 bài, mỗi bài 8 thẻ. Mọi thẻ dẫn về mục dữ liệu trong kho qua trường tu; kiểm bằng scripts/validate_bai_hoc.mjs.",
+ "ngay_cap_nhat": "2026-12-25",
+ "chuong": [
+  {
+   "id": "hung-vuong",
+   "ten": "Thời Hùng Vương và truyền thuyết",
+   "thoi_gian": "Thời Hùng Vương",
+   "mo_ta": "Nước Văn Lang, các truyền thuyết dựng nước và văn hoá Đông Sơn.",
+   "bai": [
+    {
+     "id": "coi-nguon-van-lang",
+     "ten": "Cội nguồn và nước Văn Lang",
+     "kien_thuc": "Theo truyền thuyết, Lạc Long Quân lấy Âu Cơ, sinh ra bọc trăm trứng nở thành trăm người con. Các Vua Hùng dựng nước Văn Lang, nhà nước đầu tiên của người Việt, đóng đô ở Phong Châu và truyền 18 đời. Ngày nay, lễ Giỗ Tổ Hùng Vương vào mồng 10 tháng 3 âm lịch nhắc mọi người nhớ về cội nguồn chung.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Theo truyền thuyết, ai dựng nên nước Văn Lang?",
+       "dap_an": "Các Vua Hùng",
+       "nhieu": [
+        "An Dương Vương",
+        "Triệu Đà",
+        "Lý Nam Đế"
+       ],
+       "giai_thich": "Văn Lang được coi là nhà nước đầu tiên của người Việt. Giỗ Tổ Hùng Vương hằng năm là quốc lễ.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hung-vuong",
+        "timeline/moc-lich-su.json#trieu-dai-hung-vuong-van-lang"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Theo truyền thuyết, Âu Cơ sinh ra điều gì đặc biệt?",
+       "dap_an": "Một bọc trăm trứng",
+       "nhieu": [
+        "Một đôi rồng vàng",
+        "Một con ngựa sắt",
+        "Một chiếc nỏ thần"
+       ],
+       "giai_thich": "Bọc trăm trứng nở thành trăm người con. Vì vậy người Việt thường nhắc đến câu «con Rồng cháu Tiên».",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#lac-long-quan",
+        "overlays/huyen-su-khai-quoc.json#au-co"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Các Vua Hùng đóng đô ở ___.",
+       "dap_an": "Phong Châu",
+       "nhieu": [
+        "Cổ Loa",
+        "Hoa Lư",
+        "Phiên Ngung"
+       ],
+       "giai_thich": "Khu di tích lịch sử Đền Hùng ngày nay nằm trên núi Nghĩa Lĩnh, thuộc Việt Trì.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hung-vuong"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép mỗi nhân vật với điều truyền thuyết kể về họ.",
+       "cap": [
+        [
+         "Kinh Dương Vương",
+         "Vua nước Xích Quỷ"
+        ],
+        [
+         "Lạc Long Quân",
+         "Dạy dân trồng lúa, trừ Ngư Tinh"
+        ],
+        [
+         "Âu Cơ",
+         "Dẫn 50 con lên núi"
+        ],
+        [
+         "Các Vua Hùng",
+         "Dựng nước Văn Lang"
+        ]
+       ],
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#kinh-duong-vuong",
+        "overlays/huyen-su-khai-quoc.json#lac-long-quan",
+        "overlays/huyen-su-khai-quoc.json#au-co",
+        "overlays/huyen-su-khai-quoc.json#hung-vuong"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Khu di tích Đền Hùng nằm ở đâu trên bản đồ?",
+       "lon": 105.3214,
+       "lat": 21.3682,
+       "ten_diem": "Đền Hùng, núi Nghĩa Lĩnh",
+       "giai_thich": "Đây là nơi thờ các Vua Hùng. Lễ Giỗ Tổ diễn ra vào mồng 10 tháng 3 âm lịch.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hung-vuong"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Theo huyền sử, Xích Quỷ là tên của một vị vua.",
+       "dung": false,
+       "giai_thich": "Xích Quỷ là quốc hiệu. Vua của nước ấy là Kinh Dương Vương, cha của Lạc Long Quân.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#kinh-duong-vuong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Di sản nào được UNESCO ghi danh và gắn với các Vua Hùng?",
+       "dap_an": "Tín ngưỡng thờ cúng Hùng Vương",
+       "nhieu": [
+        "Tín ngưỡng thờ Mẫu Tam phủ",
+        "Nhã nhạc cung đình Huế",
+        "Dân ca quan họ Bắc Ninh"
+       ],
+       "giai_thich": "UNESCO ghi danh tín ngưỡng này năm 2012 là di sản đại diện của nhân loại.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hung-vuong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao năm 2879 trước Công nguyên chỉ là niên đại theo truyền thuyết?",
+       "dap_an": "Năm ấy do đời sau suy ngược lại",
+       "nhieu": [
+        "Năm ấy được khắc trên trống đồng",
+        "Năm ấy do nhà Hán ghi chép",
+        "Năm ấy được ghi trên bia đá"
+       ],
+       "giai_thich": "Không có ghi chép nào cùng thời với sự kiện này. Con số 18 đời vua cũng mang tính biểu trưng.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-hung-vuong-van-lang"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "truyen-thuyet-thoi-hung-vuong",
+     "ten": "Truyền thuyết thời Hùng Vương",
+     "kien_thuc": "Nhiều truyền thuyết gắn với thời Hùng Vương. Thánh Gióng đánh giặc Ân, Sơn Tinh thắng Thuỷ Tinh, Lang Liêu làm bánh chưng, bánh giầy dâng vua cha, Mai An Tiêm trồng dưa hấu trên đảo hoang. Các truyện này không có niên đại xác định. Qua đó, người Việt gửi gắm lòng yêu nước, lòng hiếu thảo, tinh thần tự lực và ước mong chế ngự thiên tai.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Theo truyền thuyết, Thánh Gióng cưỡi gì khi đánh giặc Ân?",
+       "dap_an": "Ngựa sắt",
+       "nhieu": [
+        "Voi chiến",
+        "Rồng vàng",
+        "Trâu trắng"
+       ],
+       "giai_thich": "Đánh tan giặc, Thánh Gióng bay về trời tại núi Sóc. Hội Gióng được UNESCO ghi danh năm 2010.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#thanh-giong",
+        "timeline/moc-lich-su.json#tac-pham-thanh-giong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Theo truyền thuyết, vì sao Lang Liêu được truyền ngôi?",
+       "dap_an": "Có lòng hiếu thảo, lễ vật nhiều ý nghĩa",
+       "nhieu": [
+        "Có tài bắn cung, cưỡi ngựa giỏi nhất",
+        "Có công đánh giặc ở vùng biên ải",
+        "Có nhiều của cải hơn các anh em"
+       ],
+       "giai_thich": "Bánh chưng vuông tượng trưng cho đất, bánh giầy tròn tượng trưng cho trời.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-banh-chung-banh-giay",
+        "overlays/huyen-su-khai-quoc.json#lang-lieu"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Truyện Sơn Tinh – Thuỷ Tinh dùng để lý giải hiện tượng ___ hằng năm.",
+       "dap_an": "lũ lụt",
+       "nhieu": [
+        "hạn hán",
+        "động đất",
+        "nhật thực"
+       ],
+       "giai_thich": "Thua cuộc cầu hôn công chúa Mỵ Nương, Thuỷ Tinh dâng nước đánh Sơn Tinh hằng năm.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-son-tinh-thuy-tinh"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật truyền thuyết với việc làm.",
+       "cap": [
+        [
+         "Thánh Gióng",
+         "Đánh giặc Ân"
+        ],
+        [
+         "Lang Liêu",
+         "Làm bánh chưng, bánh giầy"
+        ],
+        [
+         "Mai An Tiêm",
+         "Trồng dưa hấu trên đảo"
+        ],
+        [
+         "Chử Đồng Tử",
+         "Khai phá đầm Dạ Trạch"
+        ]
+       ],
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#thanh-giong",
+        "overlays/huyen-su-khai-quoc.json#lang-lieu",
+        "overlays/huyen-su-khai-quoc.json#mai-an-tiem",
+        "overlays/huyen-su-khai-quoc.json#chu-dong-tu"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền Phù Đổng, nơi thờ Thánh Gióng, nằm ở đâu trên bản đồ?",
+       "lon": 105.96,
+       "lat": 21.055,
+       "ten_diem": "Đền Phù Đổng, Gia Lâm",
+       "giai_thich": "Truyền thuyết kể Thánh Gióng là cậu bé làng Phù Đổng, vươn vai thành tráng sĩ.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#thanh-giong"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Theo truyền thuyết, Mai An Tiêm khắc tên lên quả dưa rồi thả trôi biển.",
+       "dung": true,
+       "giai_thich": "Nhờ những quả dưa ấy, vợ chồng ông được biết đến và đón về. Truyện đề cao ý chí tự lực.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#mai-an-tiem"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vị nào là nữ thần duy nhất trong Tứ bất tử?",
+       "dap_an": "Thánh Mẫu Liễu Hạnh",
+       "nhieu": [
+        "Quốc Mẫu Âu Cơ",
+        "Công chúa Tiên Dung",
+        "Công chúa Mỵ Châu"
+       ],
+       "giai_thich": "Ba vị còn lại là Tản Viên Sơn Thánh, Phù Đổng Thiên Vương và Chử Đồng Tử.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#mau-lieu-hanh",
+        "overlays/huyen-su-khai-quoc.json#tan-vien-son-thanh",
+        "overlays/huyen-su-khai-quoc.json#thanh-giong",
+        "overlays/huyen-su-khai-quoc.json#chu-dong-tu"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chiến thắng của Sơn Tinh thể hiện ước mong nào của cư dân nông nghiệp?",
+       "dap_an": "Chế ngự thiên tai",
+       "nhieu": [
+        "Buôn bán đường biển",
+        "Chinh phục đảo xa",
+        "Xây kinh đô mới"
+       ],
+       "giai_thich": "Sơn Tinh chính là Tản Viên Sơn Thánh, thần núi Ba Vì, đứng đầu Tứ bất tử.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#tan-vien-son-thanh"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "van-hoa-dong-son",
+     "ten": "Văn hoá Đông Sơn",
+     "kien_thuc": "Văn hoá Đông Sơn phát triển ở lưu vực sông Hồng, sông Mã và sông Cả, khoảng thế kỷ VII đến thế kỷ I trước Công nguyên. Niên đại này do khảo cổ học xác định. Tiêu biểu nhất là kỹ thuật đúc trống đồng. Hình mặt trời, chim, thuyền và nhà sàn trên trống giúp người đời sau hình dung cuộc sống của cư dân thời ấy.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Hiện vật nào tiêu biểu nhất cho văn hoá Đông Sơn?",
+       "dap_an": "Trống đồng",
+       "nhieu": [
+        "Bia tiến sĩ",
+        "Tháp gạch",
+        "Súng thần công"
+       ],
+       "giai_thich": "Kỹ thuật đúc trống đồng cho thấy tay nghề luyện kim rất cao của cư dân vùng sông Hồng, sông Mã, sông Cả.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-van-hoa-dong-son"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Tên gọi «Đông Sơn» bắt nguồn từ đâu?",
+       "dap_an": "Tên một làng ở Thanh Hoá",
+       "nhieu": [
+        "Tên một vị vua thời cổ",
+        "Tên một ngọn núi ở Hà Nội",
+        "Tên một dòng sông ở Phú Thọ"
+       ],
+       "giai_thich": "Di chỉ ở làng Đông Sơn được phát hiện năm 1924 và được dùng để đặt tên cho nền văn hoá.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-van-hoa-dong-son"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Làng Đông Sơn, nơi phát hiện di chỉ, nằm ở đâu trên bản đồ?",
+       "lon": 105.7908,
+       "lat": 19.8388,
+       "ten_diem": "Làng Đông Sơn, Thanh Hoá",
+       "giai_thich": "Di chỉ này được phát hiện năm 1924.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-van-hoa-dong-son"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Trên trống đồng Hoàng Hạ có hình ___ với 16 tia.",
+       "dap_an": "mặt trời",
+       "nhieu": [
+        "hoa sen",
+        "bánh xe",
+        "mặt trăng"
+       ],
+       "giai_thich": "Trống còn có hình thuyền chiến và người hoá trang lông chim.",
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#trong-dong-hoang-ha"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Văn hoá Đông Sơn chỉ được biết đến qua truyền thuyết, chưa có niên đại khảo cổ.",
+       "dung": false,
+       "giai_thich": "Đây là mốc có niên đại khảo cổ thực. Điều này khác với các truyền thuyết thời Hùng Vương.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-van-hoa-dong-son"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép hiện vật Đông Sơn với đặc điểm.",
+       "cap": [
+        [
+         "Trống đồng Ngọc Lũ",
+         "Phát hiện năm 1893 tại Hà Nam"
+        ],
+        [
+         "Trống đồng Hoàng Hạ",
+         "Phát hiện tại Phú Xuyên"
+        ],
+        [
+         "Mộ thuyền Việt Khê",
+         "Quan tài hình thuyền độc mộc"
+        ],
+        [
+         "Trống đồng Sao Vàng",
+         "Có hình muông thú, nhà sàn"
+        ]
+       ],
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#trong-dong-ngoc-lu",
+        "overlays/bao-vat-quoc-gia.json#trong-dong-hoang-ha",
+        "overlays/bao-vat-quoc-gia.json#mo-thuyen-viet-khe",
+        "overlays/bao-vat-quoc-gia.json#trong-dong-sao-vang"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Mộ thuyền Việt Khê cho biết tục lệ nào của người Đông Sơn?",
+       "dap_an": "Chôn đồ đồng theo người mất",
+       "nhieu": [
+        "Thả thuyền tang ra biển",
+        "Đặt tượng đá trước mộ",
+        "Xây tháp gạch trên mộ"
+       ],
+       "giai_thich": "Trong quan tài dài 4,76 m có hơn 100 hiện vật bằng đồng được chôn theo.",
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#mo-thuyen-viet-khe"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chi tiết nào cho thấy trình độ đúc trống Sao Vàng rất cao?",
+       "dap_an": "Thành trống mỏng, hoa văn tả thực",
+       "nhieu": [
+        "Trống đúc bằng sắt, mặt để trơn",
+        "Trống ghép từ nhiều mảnh gỗ",
+        "Thân trống dày, không có hoa văn"
+       ],
+       "giai_thich": "Thành trống chỉ dày 1,5–2,0 mm. Trống được đúc bằng khuôn đất.",
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#trong-dong-sao-vang"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "au-lac-nam-viet",
+   "ten": "Âu Lạc, Nam Việt",
+   "thoi_gian": "257 – 111 TCN",
+   "mo_ta": "An Dương Vương lập Âu Lạc, xây Cổ Loa; Triệu Đà thôn tính; nhà Hán xâm lược.",
+   "bai": [
+    {
+     "id": "lap-nuoc-au-lac",
+     "ten": "Lập nước Âu Lạc",
+     "kien_thuc": "Năm 257 trước Công nguyên, Thục Phán hợp nhất Âu Việt và Lạc Việt thành nước Âu Lạc, xưng là An Dương Vương và đóng đô ở Cổ Loa. Ông cho xây thành Cổ Loa gồm 3 vòng thành đất khép kín, dài tổng cộng khoảng 15.820 m. Khuôn đúc vũ khí tìm thấy tại đây cho biết người Âu Lạc đã đúc đồng ngay ở kinh đô.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Thục Phán hợp nhất hai nhóm cư dân nào để lập nước Âu Lạc?",
+       "dap_an": "Âu Việt và Lạc Việt",
+       "nhieu": [
+        "Lạc Việt và Phù Nam",
+        "Âu Việt và Chăm Pa",
+        "Phù Nam và Chăm Pa"
+       ],
+       "giai_thich": "Tên nước Âu Lạc gợi lại tên của hai nhóm Âu Việt và Lạc Việt.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-an-duong-vuong-au-lac-257tcn"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Sau khi lập nước Âu Lạc, Thục Phán xưng là ___.",
+       "dap_an": "An Dương Vương",
+       "nhieu": [
+        "Kinh Dương Vương",
+        "Triệu Việt Vương",
+        "Lạc Long Quân"
+       ],
+       "giai_thich": "Đền Thượng trong khu di tích Cổ Loa là nơi thờ ông.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#an-duong-vuong"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Kinh đô Cổ Loa của nước Âu Lạc nằm ở đâu trên bản đồ?",
+       "lon": 105.8712,
+       "lat": 21.1002,
+       "ten_diem": "Thành Cổ Loa",
+       "giai_thich": "Cổ Loa thuộc Đông Anh, Hà Nội. Khu di tích được xếp hạng di tích quốc gia đặc biệt.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-thanh-co-loa-no-than",
+        "overlays/di-tich-qgdb.json#co-loa"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Thành Cổ Loa có hình dáng như thế nào?",
+       "dap_an": "Hình xoáy trôn ốc",
+       "nhieu": [
+        "Hình ngôi sao",
+        "Hình bán nguyệt",
+        "Hình chữ thập"
+       ],
+       "giai_thich": "Đây là toà thành đất quy mô lớn, xây vào thế kỷ 3 trước Công nguyên.",
+       "tu": [
+        "overlays/di-tich-qgdb.json#co-loa"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Theo truyền thuyết, vị thần nào giúp An Dương Vương có nỏ thần?",
+       "dap_an": "Thần Kim Quy",
+       "nhieu": [
+        "Thần Tản Viên",
+        "Thần Long Đỗ",
+        "Thần Phù Đổng"
+       ],
+       "giai_thich": "Kim Quy nghĩa là Rùa Vàng. Truyện nỏ thần gắn liền với việc xây thành Cổ Loa.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-thanh-co-loa-no-than",
+        "overlays/huyen-su-khai-quoc.json#an-duong-vuong"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Thành Cổ Loa gồm 3 vòng thành đất khép kín.",
+       "dung": true,
+       "giai_thich": "Tổng chiều dài các vòng thành khoảng 15.820 m, quy mô lớn nhất Đông Nam Á thời ấy.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-thanh-co-loa-no-than"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép tên nước với kinh đô.",
+       "cap": [
+        [
+         "Văn Lang",
+         "Phong Châu"
+        ],
+        [
+         "Âu Lạc",
+         "Cổ Loa"
+        ],
+        [
+         "Nam Việt",
+         "Phiên Ngung"
+        ],
+        [
+         "Đại Cồ Việt",
+         "Hoa Lư"
+        ]
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-hung-vuong-van-lang",
+        "timeline/moc-lich-su.json#trieu-dai-an-duong-vuong-au-lac-257tcn",
+        "timeline/moc-lich-su.json#trieu-dai-trieu-da-nam-viet-204tcn",
+        "journey/hanh-trinh.json#dinh-bo-linh-dep-loan"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Sưu tập khuôn đúc bằng đá ở Cổ Loa chứng tỏ điều gì?",
+       "dap_an": "Vũ khí đồng được đúc ngay tại kinh đô",
+       "nhieu": [
+        "Vũ khí đồng được mua từ nhà Hán",
+        "Cư dân Âu Lạc chỉ dùng công cụ đá",
+        "Các vòng thành được đúc bằng đồng"
+       ],
+       "giai_thich": "Các khuôn này dùng để đúc công cụ và vũ khí bằng đồng thời An Dương Vương.",
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#khuon-duc-co-loa"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "my-chau-trong-thuy",
+     "ten": "Mỵ Châu – Trọng Thuỷ",
+     "kien_thuc": "Theo truyền thuyết, Triệu Đà cầu hôn công chúa Mỵ Châu cho con trai là Trọng Thuỷ để dò bí mật nỏ thần. Mỵ Châu vô tình để lộ bí mật ấy. Triệu Đà cất quân đánh, thành Cổ Loa thất thủ và An Dương Vương mất nước. Câu chuyện nhắc người đời sau phải cảnh giác và giữ kín bí mật quân sự của đất nước.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Theo truyền thuyết, Trọng Thuỷ là con trai của ai?",
+       "dap_an": "Triệu Đà",
+       "nhieu": [
+        "Tô Định",
+        "Mã Viện",
+        "Lữ Gia"
+       ],
+       "giai_thich": "Trọng Thuỷ nên duyên cùng công chúa Mỵ Châu, con gái An Dương Vương.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#my-chau"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Triệu Đà xin kết hôn cho con trai nhằm mục đích gì?",
+       "dap_an": "Dò bí mật nỏ thần",
+       "nhieu": [
+        "Học cách đúc trống",
+        "Xin đất lập kinh đô",
+        "Mượn quân đánh Hán"
+       ],
+       "giai_thich": "Biết được bí mật, Triệu Đà cất quân đánh chiếm Âu Lạc.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-au-lac-mat-nuoc-179tcn"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Trên đường chạy nạn, Mỵ Châu rắc ___ làm dấu cho Trọng Thuỷ.",
+       "dap_an": "lông ngỗng",
+       "nhieu": [
+        "cánh hoa đào",
+        "hạt gạo nếp",
+        "vụn vải lụa"
+       ],
+       "giai_thich": "Nhờ dấu ấy, Trọng Thuỷ biết hướng chạy của hai cha con. Truyện được chép trong Lĩnh Nam Chích Quái.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#my-chau"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với vai trò trong truyện nỏ thần.",
+       "cap": [
+        [
+         "An Dương Vương",
+         "Vua nước Âu Lạc"
+        ],
+        [
+         "Mỵ Châu",
+         "Công chúa Âu Lạc"
+        ],
+        [
+         "Trọng Thuỷ",
+         "Con trai Triệu Đà"
+        ],
+        [
+         "Cao Lỗ",
+         "Tướng chế tạo nỏ"
+        ]
+       ],
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#an-duong-vuong",
+        "overlays/huyen-su-khai-quoc.json#my-chau",
+        "overlays/to-nghe-danh-than.json#thanh-hoang-cao-lo"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền thờ tướng Cao Lỗ ở Gia Bình nằm ở đâu trên bản đồ?",
+       "lon": 106.1667,
+       "lat": 21.0667,
+       "ten_diem": "Đền Cao Lỗ, Gia Bình",
+       "giai_thich": "Tương truyền ông chế tạo nỏ Liên Châu, giúp giữ thành Cổ Loa trước quân Triệu Đà.",
+       "tu": [
+        "overlays/to-nghe-danh-than.json#thanh-hoang-cao-lo"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Theo truyền thuyết, Mỵ Châu cố ý giao bí mật nỏ thần cho quân địch.",
+       "dung": false,
+       "giai_thich": "Nàng vô tình để lộ bí mật. Việc này gián tiếp khiến thành Cổ Loa thất thủ.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#my-chau"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Hiện vật nào trong Am Mỵ Châu được dân gian tin là hoá thân của công chúa?",
+       "dap_an": "Pho tượng đá cụt đầu",
+       "nhieu": [
+        "Đôi rồng đá thành bậc",
+        "Chiếc trống đồng cổ",
+        "Tấm bia đá khắc thơ"
+       ],
+       "giai_thich": "Am Mỵ Châu nằm trong khu di tích Cổ Loa, xã Cổ Loa, Đông Anh.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#my-chau"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Theo truyện, nguyên nhân nào khiến thành Cổ Loa thất thủ?",
+       "dap_an": "Bí mật quân sự bị lộ",
+       "nhieu": [
+        "Thành chưa xây xong",
+        "Lương thực đã cạn hết",
+        "Nước sông làm vỡ thành"
+       ],
+       "giai_thich": "Triệu Đà dùng mưu kế trước, sau đó mới cất quân đánh.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-au-lac-mat-nuoc-179tcn",
+        "overlays/huyen-su-khai-quoc.json#my-chau"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nam-viet-va-nha-han",
+     "ten": "Nam Việt và nhà Hán",
+     "kien_thuc": "Triệu Đà vốn là quan nhà Tần cai quản Nam Hải. Khi nhà Tần sụp đổ, ông lập nước Nam Việt, về sau thôn tính Âu Lạc. Năm 111 trước Công nguyên, nhà Hán đem quân diệt Nam Việt, dù Thừa tướng Lữ Gia lãnh đạo kháng cự. Vùng đất cũ bị chia thành quận Giao Chỉ, Cửu Chân, Nhật Nam và bị cai trị trực tiếp.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Trước khi lập nước Nam Việt, Triệu Đà giữ vai trò gì?",
+       "dap_an": "Quan nhà Tần",
+       "nhieu": [
+        "Tướng nhà Hán",
+        "Quan nhà Đường",
+        "Vua nước Âu Lạc"
+       ],
+       "giai_thich": "Ông cai quản vùng Nam Hải và lập nước riêng, đóng đô ở Phiên Ngung.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-trieu-da-nam-viet-204tcn"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Triệu Đà lập nước Nam Việt nhân cơ hội nào?",
+       "dap_an": "Nhà Tần sụp đổ",
+       "nhieu": [
+        "Nhà Hán suy yếu",
+        "Nhà Lương có loạn",
+        "Nước Văn Lang chia rẽ"
+       ],
+       "giai_thich": "Khi nhà Tần mất, ông cát cứ vùng đất đang cai quản.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-trieu-da-nam-viet-204tcn"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Thừa tướng ___ lãnh đạo quân Nam Việt chống quân Hán.",
+       "dap_an": "Lữ Gia",
+       "nhieu": [
+        "Cao Lỗ",
+        "Tô Định",
+        "Thi Sách"
+       ],
+       "giai_thich": "Lữ Gia làm Thừa tướng trải ba đời vua. Nhiều đình làng vùng đồng bằng Bắc Bộ thờ ông.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#lu-gia"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Nước Nam Việt do con cháu An Dương Vương lập nên.",
+       "dung": false,
+       "giai_thich": "Người lập nước Nam Việt là Triệu Đà. Chính Triệu Đà đã thôn tính nước Âu Lạc của An Dương Vương.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-trieu-da-nam-viet-204tcn",
+        "timeline/moc-lich-su.json#trieu-dai-au-lac-mat-nuoc-179tcn"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với sự việc.",
+       "cap": [
+        [
+         "Thục Phán",
+         "Lập nước Âu Lạc"
+        ],
+        [
+         "Triệu Đà",
+         "Lập nước Nam Việt"
+        ],
+        [
+         "Lữ Gia",
+         "Chống quân Hán xâm lược"
+        ],
+        [
+         "Lý Ông Trọng",
+         "Giúp đánh quân Tần"
+        ]
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-an-duong-vuong-au-lac-257tcn",
+        "timeline/moc-lich-su.json#trieu-dai-trieu-da-nam-viet-204tcn",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#lu-gia",
+        "overlays/thanh-hoang-danh-than.json#ly-ong-trong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Sau khi diệt Nam Việt, nhà Hán làm gì với vùng đất cũ?",
+       "dap_an": "Chia thành quận, cai trị trực tiếp",
+       "nhieu": [
+        "Trả lại cho con cháu Thục Phán",
+        "Giao cho Lữ Gia tự cai quản",
+        "Bỏ trống rồi rút quân về nước"
+       ],
+       "giai_thich": "Các quận được đặt là Giao Chỉ, Cửu Chân và Nhật Nam.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-han-diet-nam-viet-111tcn"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Thục Phán lập nước Âu Lạc",
+         "nam": -257
+        },
+        {
+         "ten": "Triệu Đà thôn tính Âu Lạc",
+         "nam": -179
+        },
+        {
+         "ten": "Nhà Hán diệt Nam Việt",
+         "nam": -111
+        },
+        {
+         "ten": "Hai Bà Trưng khởi nghĩa",
+         "nam": 40
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-an-duong-vuong-au-lac-257tcn",
+        "timeline/moc-lich-su.json#trieu-dai-au-lac-mat-nuoc-179tcn",
+        "timeline/moc-lich-su.json#su-kien-han-diet-nam-viet-111tcn",
+        "timeline/moc-lich-su.json#khoi-nghia-hai-ba-trung-40"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ách cai trị nhà Hán đặt ra năm 111 trước Công nguyên bị cuộc khởi nghĩa nào phá vỡ?",
+       "dap_an": "Khởi nghĩa Hai Bà Trưng",
+       "nhieu": [
+        "Khởi nghĩa Bà Triệu",
+        "Khởi nghĩa Lý Bí",
+        "Khởi nghĩa Phùng Hưng"
+       ],
+       "giai_thich": "Thời kỳ Bắc thuộc lần thứ nhất kéo dài đến khởi nghĩa Hai Bà Trưng năm 40.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-han-diet-nam-viet-111tcn"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bac-thuoc-1",
+   "ten": "Bắc thuộc I: Hai Bà Trưng, Bà Triệu",
+   "thoi_gian": "40 – 248",
+   "mo_ta": "Hai cuộc khởi nghĩa lớn chống ách đô hộ của nhà Đông Hán và nhà Đông Ngô.",
+   "bai": [
+    {
+     "id": "khoi-nghia-hai-ba-trung",
+     "ten": "Khởi nghĩa Hai Bà Trưng",
+     "kien_thuc": "Năm 40, Trưng Trắc cùng em là Trưng Nhị dựng cờ khởi nghĩa chống ách đô hộ của nhà Đông Hán. Nghĩa quân đánh đuổi Thái thú Tô Định, thu lại 65 thành. Trưng Trắc xưng vương, đóng đô ở Mê Linh. Đến năm 43, Mã Viện đem quân đàn áp, cuộc khởi nghĩa thất bại và hai Bà gieo mình xuống sông Hát.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Hai Bà Trưng khởi nghĩa chống ách đô hộ của triều đại nào?",
+       "dap_an": "Nhà Đông Hán",
+       "nhieu": [
+        "Nhà Đông Ngô",
+        "Nhà Lương",
+        "Nhà Đường"
+       ],
+       "giai_thich": "Khởi nghĩa lập nên chính quyền độc lập đầu tiên sau khi mất nước.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#hai-ba-trung"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Viên Thái thú nào bị nghĩa quân Hai Bà Trưng đánh đuổi?",
+       "dap_an": "Tô Định",
+       "nhieu": [
+        "Tiêu Tư",
+        "Trọng Thuỷ",
+        "Lữ Đại"
+       ],
+       "giai_thich": "Nghĩa quân thu lại 65 thành sau khi đánh đuổi ông ta.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-hai-ba-trung-40"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Sau thắng lợi, Trưng Trắc xưng vương và đóng đô ở ___.",
+       "dap_an": "Mê Linh",
+       "nhieu": [
+        "Cổ Loa",
+        "Long Biên",
+        "Hoa Lư"
+       ],
+       "giai_thich": "Đền thờ Hai Bà Trưng tại Mê Linh được xếp hạng di tích quốc gia đặc biệt.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#hai-ba-trung"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền Hát Môn, nơi gắn với lễ tế cờ khởi nghĩa, nằm ở đâu trên bản đồ?",
+       "lon": 105.6181623,
+       "lat": 21.125906,
+       "ten_diem": "Đền Hát Môn, Phúc Thọ",
+       "giai_thich": "Hai Bà Trưng tế cờ khởi nghĩa tại Hát Môn, tập hợp hào kiệt các nơi.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-hai-ba-trung-40"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Trưng Nhị là chị của Trưng Trắc.",
+       "dung": false,
+       "giai_thich": "Trưng Trắc là chị, Trưng Nhị là em. Hai chị em cùng lãnh đạo cuộc khởi nghĩa năm 40.",
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-hai-ba-trung-40"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép mỗi người với vai trò trong thời Hai Bà Trưng.",
+       "cap": [
+        [
+         "Trưng Trắc",
+         "Xưng vương sau khi thắng lợi"
+        ],
+        [
+         "Man Thiện",
+         "Mẹ của Hai Bà Trưng"
+        ],
+        [
+         "Tô Định",
+         "Thái thú bị đánh đuổi"
+        ],
+        [
+         "Mã Viện",
+         "Tướng Hán đem quân đàn áp"
+        ]
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-hai-ba-trung-40",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#man-thien"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chính quyền của Trưng Vương có ý nghĩa gì trong lịch sử?",
+       "dap_an": "Giành lại nền độc lập sau khi mất nước",
+       "nhieu": [
+        "Mở đầu việc đóng đô ở Thăng Long",
+        "Đặt ra quốc hiệu Vạn Xuân cho nước ta",
+        "Tổ chức khoa thi tiến sĩ đầu tiên"
+       ],
+       "giai_thich": "Đây là chính quyền độc lập đầu tiên sau khi mất nước, giữ được 3 năm trước khi Mã Viện đem quân sang.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#hai-ba-trung",
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-hai-ba-trung-40"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao khởi nghĩa Hai Bà Trưng thất bại?",
+       "dap_an": "Nhà Hán cử Mã Viện đem quân đàn áp",
+       "nhieu": [
+        "Các thủ lĩnh tranh giành ngôi vua",
+        "Nghĩa quân rút hết sang nước khác",
+        "Nhà Đông Ngô chia cắt Giao Châu"
+       ],
+       "giai_thich": "Hai Bà gieo mình xuống sông Hát năm 43. Tướng Đô Dương vẫn cầm quân kháng cự ở vùng Cửu Chân.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#hai-ba-trung",
+        "timeline/moc-lich-su.json#khoi-nghia-hai-ba-trung-40",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#do-duong"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nu-tuong-hai-ba-trung",
+     "ten": "Các tướng của Hai Bà Trưng",
+     "kien_thuc": "Khởi nghĩa Hai Bà Trưng có sự góp sức của nhiều nữ tướng ở khắp các vùng. Lê Chân khai khẩn vùng đất nay là Hải Phòng. Thiều Hoa, Hồ Đề, Bát Nàn, Thánh Thiên được phong chức tước vì công đánh giặc. Sau khi hai Bà mất, Nàng Tía và Đô Dương vẫn tiếp tục cầm quân chống Mã Viện. Nhân dân nhiều nơi lập đền thờ các vị.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Nữ tướng nào có công khai khẩn vùng đất nay là Hải Phòng?",
+       "dap_an": "Lê Chân",
+       "nhieu": [
+        "Hồ Đề",
+        "Thiều Hoa",
+        "Bát Nàn"
+       ],
+       "giai_thich": "Bà được thờ tại Đền Nghè. Tên bà được đặt cho một quận của Hải Phòng.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#le-chan"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền Nghè, nơi thờ nữ tướng Lê Chân, nằm ở đâu trên bản đồ?",
+       "lon": 106.676396,
+       "lat": 20.845011,
+       "ten_diem": "Đền Nghè, Hải Phòng",
+       "giai_thich": "Lê Chân theo Hai Bà Trưng khởi nghĩa năm 40.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#le-chan"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Bà Man Thiện, mẹ của Hai Bà Trưng, được nhân dân tôn làm ___.",
+       "dap_an": "Quốc Mẫu",
+       "nhieu": [
+        "Thái hậu",
+        "Trạng nguyên",
+        "Nguyên soái"
+       ],
+       "giai_thich": "Theo thần tích, bà nuôi dạy và khích lệ hai con dấy binh. Miếu Mèn là nơi thờ bà.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#man-thien"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Trước khi chiêu mộ nghĩa quân, Quách A Nương là người như thế nào?",
+       "dap_an": "Một ni cô",
+       "nhieu": [
+        "Một thầy thuốc",
+        "Một công chúa",
+        "Một lái buôn"
+       ],
+       "giai_thich": "Bà huấn luyện nghĩa quân ở vùng Bạch Hạc và trực tiếp chỉ huy đánh giặc.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#quach-a-nuong"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Sau khi Hai Bà Trưng mất, mọi hoạt động chống quân Mã Viện chấm dứt ngay.",
+       "dung": false,
+       "giai_thich": "Đô Dương vẫn giữ vùng Cửu Chân. Nàng Tía chặn quân Mã Viện ở Thần Phù nhiều tháng.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#do-duong",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nang-tia-truong-tu-nuong"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nữ tướng với chức vị hoặc công lao.",
+       "cap": [
+        [
+         "Hồ Đề",
+         "Phó nguyên soái"
+        ],
+        [
+         "Thiều Hoa",
+         "Tiên phong hữu tướng"
+        ],
+        [
+         "Thánh Thiên",
+         "Được phong Thái Bảo"
+        ],
+        [
+         "Đạm Nương",
+         "Chỉ huy đội kỵ binh Lĩnh Nam"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ho-de",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#thieu-hoa-cong-chua",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#thanh-thien-cong-chua",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#tam-nuong-quat-luu"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc Nàng Tía chặn giặc ở Thần Phù đem lại kết quả gì?",
+       "dap_an": "Các đạo quân rút về Thanh Hoá an toàn",
+       "nhieu": [
+        "Quân Hán phải rút hết về phương Bắc",
+        "Thành Mê Linh được giải phóng trở lại",
+        "Tô Định bị bắt sống ngay giữa trận"
+       ],
+       "giai_thich": "Bà chiêu mộ hơn 2.000 quân, về sau hy sinh trong một trận bão.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nang-tia-truong-tu-nuong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vai trò của Đô Dương trong cuộc khởi nghĩa là gì?",
+       "dap_an": "Giữ cứ điểm kháng cự cuối cùng",
+       "nhieu": [
+        "Dâng kế đánh thành Long Biên",
+        "Đi sứ xin nhà Hán bãi binh",
+        "Chỉ huy thuỷ quân ở sông Hát"
+       ],
+       "giai_thich": "Ông cầm quân ở vùng Cửu Chân, nay thuộc Thanh Hoá, sau khi Mê Linh thất thủ.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#do-duong"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "khoi-nghia-ba-trieu",
+     "ten": "Khởi nghĩa Bà Triệu",
+     "kien_thuc": "Năm 248, Triệu Thị Trinh cùng anh là Triệu Quốc Đạt tập hợp trai tráng vùng Cửu Chân, dấy binh chống nhà Đông Ngô. Bà cưỡi voi ra trận. Cuộc khởi nghĩa lan khắp Cửu Chân, Giao Chỉ và Nhật Nam. Khởi nghĩa thất bại, Bà Triệu tuẫn tiết trên núi Tùng. Câu nói về chí «cưỡi cơn gió mạnh, đạp luồng sóng dữ» của bà được truyền đến ngày nay.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Bà Triệu khởi nghĩa chống ách đô hộ của triều đại nào?",
+       "dap_an": "Nhà Đông Ngô",
+       "nhieu": [
+        "Nhà Đông Hán",
+        "Nhà Lương",
+        "Nhà Tuỳ"
+       ],
+       "giai_thich": "Khởi nghĩa nổ ra năm 248 ở vùng Cửu Chân, nay thuộc Thanh Hoá.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ba-trieu"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ai cùng Bà Triệu tập hợp trai tráng dấy binh?",
+       "dap_an": "Triệu Quốc Đạt",
+       "nhieu": [
+        "Triệu Quang Phục",
+        "Triệu Túc",
+        "Đô Dương"
+       ],
+       "giai_thich": "Triệu Quốc Đạt là anh trai của bà. Ông lâm bệnh và mất sớm trong cuộc khởi nghĩa.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#trieu-quoc-dat"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Hình ảnh Bà Triệu ra trận thường gắn với việc bà cưỡi ___.",
+       "dap_an": "voi",
+       "nhieu": [
+        "hổ",
+        "thuyền",
+        "trâu"
+       ],
+       "giai_thich": "Truyện dân gian xứ Thanh kể voi của nghĩa quân hoá đá, thành núi Voi.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ba-trieu",
+        "overlays/truyen-thuyet-dan-gian.json#su-tich-nui-voi-thanh-hoa-voi-hoa-da"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Khu di tích Bà Triệu ở Thanh Hoá nằm ở đâu trên bản đồ?",
+       "lon": 105.884504,
+       "lat": 19.9146386,
+       "ten_diem": "Khu di tích Bà Triệu, Hậu Lộc",
+       "giai_thich": "Nơi đây có núi Tùng, nơi Bà Triệu tuẫn tiết.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-ba-trieu-248"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Bà Triệu tuẫn tiết trên núi Tùng.",
+       "dung": true,
+       "giai_thich": "Mộ ba anh em họ Lý, các tướng của bà, cũng ở chân núi Tùng.",
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-ba-trieu-248",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ba-anh-em-ho-ly-ba-trieu"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép cuộc nổi dậy với đối thủ.",
+       "cap": [
+        [
+         "Khởi nghĩa Hai Bà Trưng",
+         "Nhà Đông Hán"
+        ],
+        [
+         "Khởi nghĩa Bà Triệu",
+         "Nhà Đông Ngô"
+        ],
+        [
+         "Khởi nghĩa Lý Bí",
+         "Nhà Lương"
+        ],
+        [
+         "Khởi nghĩa Mai Thúc Loan",
+         "Nhà Đường"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#hai-ba-trung",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ba-trieu",
+        "overlays/chien-dich-tran-danh.json#ly-bi-542",
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-mai-thuc-loan-713"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Câu nói «đâu chịu khom lưng làm tì thiếp người ta» thể hiện điều gì?",
+       "dap_an": "Ý chí không chịu làm nô lệ",
+       "nhieu": [
+        "Ước muốn đi buôn đường biển",
+        "Nỗi buồn khi phải xa quê",
+        "Lòng biết ơn với cha mẹ"
+       ],
+       "giai_thich": "Trong câu ấy, bà còn nói muốn «chém cá kình ở Biển Đông».",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ba-trieu"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Phạm vi của khởi nghĩa Bà Triệu rộng đến đâu?",
+       "dap_an": "Cửu Chân, Giao Chỉ và Nhật Nam",
+       "nhieu": [
+        "Chỉ trong một làng ở Cửu Chân",
+        "Hải Phòng và vùng Đông Bắc",
+        "Hoan Châu và nước Chăm Pa"
+       ],
+       "giai_thich": "Phạm vi ấy cho thấy nhân dân nhiều quận cùng hưởng ứng chống nhà Ngô.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-ba-trieu-248"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bac-thuoc-2",
+   "ten": "Bắc thuộc II: từ Lý Bí đến Dương Thanh",
+   "thoi_gian": "542 – 820",
+   "mo_ta": "Nước Vạn Xuân và các cuộc khởi nghĩa chống nhà Lương, nhà Tuỳ, nhà Đường.",
+   "bai": [
+    {
+     "id": "ly-bi-lap-van-xuan",
+     "ten": "Lý Bí lập nước Vạn Xuân",
+     "kien_thuc": "Năm 542, Lý Bí phất cờ khởi nghĩa chống nhà Lương. Chưa đầy 3 tháng, nghĩa quân đã chiếm châu thành Long Biên. Đầu năm 544, ông lên ngôi hoàng đế, xưng là Lý Nam Đế và đặt quốc hiệu Vạn Xuân. Nước Vạn Xuân có quốc hiệu và niên hiệu riêng, thể hiện ý chí độc lập của người Việt sau hơn 500 năm Bắc thuộc.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Lý Bí khởi nghĩa chống ách đô hộ của triều đại nào?",
+       "dap_an": "Nhà Lương",
+       "nhieu": [
+        "Nhà Hán",
+        "Nhà Ngô",
+        "Nhà Đường"
+       ],
+       "giai_thich": "Chưa đầy 3 tháng, nghĩa quân đã quét sạch chính quyền đô hộ.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ly-bi-542"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Năm 544, Lý Bí đặt quốc hiệu nước ta là ___.",
+       "dap_an": "Vạn Xuân",
+       "nhieu": [
+        "Âu Lạc",
+        "Đại Việt",
+        "Đại Ngu"
+       ],
+       "giai_thich": "Đây là quốc hiệu đầu tiên của người Việt sau hơn 500 năm Bắc thuộc.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-ly-nam-de-van-xuan-544"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Khi lên ngôi hoàng đế, Lý Bí xưng là gì?",
+       "dap_an": "Lý Nam Đế",
+       "nhieu": [
+        "Mai Hắc Đế",
+        "Triệu Việt Vương",
+        "Bố Cái Đại Vương"
+       ],
+       "giai_thich": "Ông đặt niên hiệu Thiên Đức, dựng chùa Khai Quốc và điện Vạn Thọ.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-nam-de"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Thành Long Biên, nơi nghĩa quân Lý Bí đánh chiếm, nằm ở đâu trên bản đồ?",
+       "lon": 106.0780904,
+       "lat": 21.0385395,
+       "ten_diem": "Thành Long Biên (vùng Thuận Thành)",
+       "giai_thich": "Đây là châu thành của chính quyền đô hộ nhà Lương, nay thuộc vùng Bắc Ninh.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ly-bi-542"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Lý Nam Đế đặt niên hiệu riêng là Thiên Đức.",
+       "dung": true,
+       "giai_thich": "Quốc hiệu và niên hiệu riêng khẳng định Vạn Xuân là một nước độc lập.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-nam-de"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với vai trò trong thời Vạn Xuân.",
+       "cap": [
+        [
+         "Triệu Túc",
+         "Hào trưởng Chu Diên theo Lý Bí"
+        ],
+        [
+         "Phạm Tu",
+         "Danh tướng quê làng Thanh Liệt"
+        ],
+        [
+         "Lý Phục Man",
+         "Đánh lui quân Lâm Ấp"
+        ],
+        [
+         "Tiêu Tư",
+         "Thứ sử nhà Lương bị đánh đuổi"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#trieu-tuc",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#pham-tu",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-phuc-man",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-nam-de"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Triệu Túc có quan hệ thế nào với Triệu Quang Phục?",
+       "dap_an": "Là cha",
+       "nhieu": [
+        "Là anh trai",
+        "Là con rể",
+        "Là học trò"
+       ],
+       "giai_thich": "Hai cha con cùng theo Lý Bí khởi nghĩa, góp công lớn dựng nước Vạn Xuân.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#trieu-tuc"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc đặt quốc hiệu và niên hiệu riêng có ý nghĩa gì?",
+       "dap_an": "Khẳng định nền độc lập của đất nước",
+       "nhieu": [
+        "Xin nhà Lương phong làm Thứ sử",
+        "Đánh dấu việc dời đô ra Thăng Long",
+        "Mở đầu việc buôn bán với phương Tây"
+       ],
+       "giai_thich": "Lý Nam Đế lên ngôi hoàng đế sau khi đánh đuổi quân Lương.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-nam-de",
+        "timeline/moc-lich-su.json#trieu-dai-ly-nam-de-van-xuan-544"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "trieu-quang-phuc-da-trach",
+     "ten": "Triệu Quang Phục ở Dạ Trạch",
+     "kien_thuc": "Quân Lương trở lại xâm lược. Sau trận hồ Điển Triệt, Lý Nam Đế giao binh quyền cho Triệu Quang Phục. Ông lui về đầm Dạ Trạch, dùng «kế trì cửu chiến»: ban ngày ẩn, ban đêm đánh. Sau gần 4 năm, ông phản công, đánh tan quân Lương và được suy tôn là Triệu Việt Vương. Năm 602, Lý Phật Tử hàng nhà Tuỳ, nước Vạn Xuân chấm dứt.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Sau trận hồ Điển Triệt, Lý Nam Đế giao binh quyền cho ai?",
+       "dap_an": "Triệu Quang Phục",
+       "nhieu": [
+        "Lý Phật Tử",
+        "Phạm Tu",
+        "Trần Bá Tiên"
+       ],
+       "giai_thich": "Lý Nam Đế phải chạy vào động Khuất Lạo và uỷ thác cho ông tiếp tục kháng chiến.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-ho-dien-triet-545"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Triệu Quang Phục lập căn cứ kháng chiến ở đầm ___.",
+       "dap_an": "Dạ Trạch",
+       "nhieu": [
+        "Vân Đồn",
+        "Thị Nại",
+        "Vạn Kiếp"
+       ],
+       "giai_thich": "Vì vậy, ông còn được gọi là «Dạ Trạch Vương».",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#trieu-quang-phuc-da-trach-546",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#trieu-viet-vuong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Cách đánh của Triệu Quang Phục ở Dạ Trạch là gì?",
+       "dap_an": "Ngày ẩn, đêm đánh, kéo dài thời gian",
+       "nhieu": [
+        "Dàn quân lớn đánh một trận quyết định",
+        "Đóng cọc gỗ dưới lòng sông chặn thuyền",
+        "Dùng voi chiến phá cổng thành ban ngày"
+       ],
+       "giai_thich": "Lối đánh này được gọi là «kế trì cửu chiến». Quân ta cầm cự gần 4 năm rồi phản công.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#trieu-quang-phuc-da-trach-546"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đầm Dạ Trạch nằm ở đâu trên bản đồ?",
+       "lon": 105.97,
+       "lat": 20.83,
+       "ten_diem": "Đầm Dạ Trạch, Khoái Châu",
+       "giai_thich": "Căn cứ thuộc vùng Khoái Châu, Hưng Yên ngày nay.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#trieu-quang-phuc-da-trach-546"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Tướng Trần Bá Tiên thắng trận hồ Điển Triệt nhờ đánh úp ban đêm khi nước sông lên.",
+       "dung": true,
+       "giai_thich": "Trận này diễn ra năm 545. Quân Vạn Xuân tan vỡ và phải chuyển sang kháng chiến lâu dài.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-ho-dien-triet-545"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện của nước Vạn Xuân theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Lý Bí phất cờ khởi nghĩa",
+         "nam": 542
+        },
+        {
+         "ten": "Lý Nam Đế đặt quốc hiệu Vạn Xuân",
+         "nam": 544
+        },
+        {
+         "ten": "Thất trận ở hồ Điển Triệt",
+         "nam": 545
+        },
+        {
+         "ten": "Lý Phật Tử đầu hàng quân Tuỳ",
+         "nam": 602
+        }
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ly-bi-542",
+        "timeline/moc-lich-su.json#trieu-dai-ly-nam-de-van-xuan-544",
+        "overlays/chien-dich-tran-danh.json#tran-ho-dien-triet-545",
+        "timeline/moc-lich-su.json#van-xuan-ket-thuc-602"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với sự việc.",
+       "cap": [
+        [
+         "Triệu Quang Phục",
+         "Đánh tan quân Lương từ đầm Dạ Trạch"
+        ],
+        [
+         "Trần Bá Tiên",
+         "Tướng Lương đánh úp hồ Điển Triệt"
+        ],
+        [
+         "Lý Phật Tử",
+         "Đánh úp Triệu Việt Vương, chiếm quyền"
+        ],
+        [
+         "Lý Nam Đế",
+         "Chạy vào động Khuất Lạo"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#trieu-quang-phuc-da-trach-546",
+        "overlays/chien-dich-tran-danh.json#tran-ho-dien-triet-545",
+        "overlays/chien-dich-tran-danh.json#ly-phat-tu-tranh-quyen-van-xuan-571"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Lý Phật Tử làm gì trước khi đánh úp Triệu Việt Vương?",
+       "dap_an": "Giảng hoà và kết thông gia",
+       "nhieu": [
+        "Xin quân cứu viện nhà Tuỳ",
+        "Rời bỏ ngôi vua để đi tu",
+        "Dời kinh đô ra Mê Linh"
+       ],
+       "giai_thich": "Triệu Việt Vương thua, chạy đến cửa biển rồi tự vẫn. Lý Phật Tử lên cầm quyền ở Vạn Xuân.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ly-phat-tu-tranh-quyen-van-xuan-571"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "khoi-nghia-chong-nha-duong",
+     "ten": "Khởi nghĩa chống nhà Đường",
+     "kien_thuc": "Nhà Đường đặt An Nam đô hộ phủ, lấy Tống Bình làm trị sở và thu sưu thuế nặng. Nhân dân nhiều lần nổi dậy. Lý Tự Tiên và Đinh Kiến khởi nghĩa năm 687. Mai Thúc Loan dấy binh ở Hoan Châu, xưng là Mai Hắc Đế. Phùng Hưng từ Đường Lâm tiến về hạ thành Tống Bình. Dương Thanh nổi dậy năm 819, chiếm được phủ thành đến năm sau.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Nguyên nhân cuộc nổi dậy của Lý Tự Tiên năm 687 là gì?",
+       "dap_an": "Sưu thuế hà khắc",
+       "nhieu": [
+        "Tranh chấp ngôi vua",
+        "Quân Lâm Ấp cướp phá",
+        "Nhà Đường dời thủ phủ"
+       ],
+       "giai_thich": "Sau khi ông bị giết, Đinh Kiến tiếp tục vây chiếm phủ thành Tống Bình.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ly-tu-tien-dinh-kien-687"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Mai Thúc Loan dấy binh khởi nghĩa ở vùng nào?",
+       "dap_an": "Hoan Châu",
+       "nhieu": [
+        "Đường Lâm",
+        "Chu Diên",
+        "Mê Linh"
+       ],
+       "giai_thich": "Hoan Châu nay thuộc vùng Nghệ An. Lăng và đền thờ Vua Mai ở Nam Đàn.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#mai-hac-de"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Mai Thúc Loan xưng đế, sử gọi là ___.",
+       "dap_an": "Mai Hắc Đế",
+       "nhieu": [
+        "Lý Nam Đế",
+        "Dạ Trạch Vương",
+        "Mai Thiếu Đế"
+       ],
+       "giai_thich": "Tên gọi ấy có nghĩa là «Vua Đen». Con trai ông là Mai Thiếu Đế tiếp tục kháng chiến.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#mai-hac-de",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#mai-thieu-de"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đường Lâm, quê hương của Phùng Hưng, nằm ở đâu trên bản đồ?",
+       "lon": 105.508,
+       "lat": 21.128,
+       "ten_diem": "Đường Lâm, Sơn Tây",
+       "giai_thich": "Phùng Hưng dấy binh từ quê nhà rồi được nhân dân khắp vùng hưởng ứng.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#phung-hung-766"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Danh hiệu «Bố Cái Đại Vương» của Phùng Hưng có nghĩa là cha mẹ của dân.",
+       "dung": true,
+       "giai_thich": "Nhân dân suy tôn ông bằng danh hiệu này sau khi ông mất.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#bo-cai-dai-vuong"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Lý Tự Tiên khởi binh",
+         "nam": 687
+        },
+        {
+         "ten": "Mai Thúc Loan dấy binh",
+         "nam": 713
+        },
+        {
+         "ten": "Phùng Hưng hạ thành Tống Bình",
+         "nam": 791
+        },
+        {
+         "ten": "Dương Thanh nổi dậy",
+         "nam": 819
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-ly-tu-tien-dinh-kien-687",
+        "timeline/moc-lich-su.json#khoi-nghia-mai-thuc-loan-713",
+        "timeline/moc-lich-su.json#khoi-nghia-phung-hung-766",
+        "timeline/moc-lich-su.json#khoi-nghia-duong-thanh-819"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép thủ lĩnh với đặc điểm cuộc khởi nghĩa.",
+       "cap": [
+        [
+         "Đinh Kiến",
+         "Tiếp tục cuộc nổi dậy của Lý Tự Tiên"
+        ],
+        [
+         "Mai Thúc Loan",
+         "Liên kết Chăm-pa và Chân Lạp"
+        ],
+        [
+         "Phùng Hưng",
+         "Hạ thành, tự tổ chức chính quyền"
+        ],
+        [
+         "Dương Thanh",
+         "Giết đô hộ sứ Lý Tượng Cổ"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ly-tu-tien-dinh-kien-687",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#mai-hac-de",
+        "overlays/chien-dich-tran-danh.json#phung-hung-766",
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-duong-thanh-819"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Các cuộc khởi nghĩa của Phùng Hưng và Dương Thanh có điểm chung nào?",
+       "dap_an": "Đều chiếm được phủ thành Tống Bình",
+       "nhieu": [
+        "Đều do người nhà Lý khởi xướng",
+        "Đều đặt được quốc hiệu Vạn Xuân",
+        "Đều buộc nhà Đường công nhận độc lập"
+       ],
+       "giai_thich": "Tống Bình là trị sở của nhà Đường, nay thuộc Hà Nội.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#phung-hung-766",
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-duong-thanh-819"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gianh-quyen-tu-chu",
+   "ten": "Giành quyền tự chủ",
+   "thoi_gian": "905 – 965",
+   "mo_ta": "Họ Khúc, Dương Đình Nghệ và chiến thắng Bạch Đằng của Ngô Quyền.",
+   "bai": [
+    {
+     "id": "ho-khuc-tu-chu",
+     "ten": "Họ Khúc dựng nền tự chủ",
+     "kien_thuc": "Năm 905, nhà Đường suy yếu. Khúc Thừa Dụ chiếm phủ thành Tống Bình, tự xưng Tiết độ sứ, mở đầu thời kỳ tự chủ. Con ông là Khúc Hạo cải cách hành chính, đặt lại lộ, phủ, châu, giáp, xã và thực hiện bình quân thuế ruộng. Năm 930, quân Nam Hán đánh Đại La, bắt Khúc Thừa Mỹ. Nền tự chủ của họ Khúc chấm dứt.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai mở đầu thời kỳ tự chủ vào năm 905?",
+       "dap_an": "Khúc Thừa Dụ",
+       "nhieu": [
+        "Khúc Thừa Mỹ",
+        "Dương Đình Nghệ",
+        "Kiều Công Tiễn"
+       ],
+       "giai_thich": "Ông chiếm phủ thành Tống Bình rồi xưng Tiết độ sứ.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#khuc-thua-du"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Khúc Thừa Dụ nắm thời cơ nào để giành quyền?",
+       "dap_an": "Nhà Đường suy yếu",
+       "nhieu": [
+        "Nhà Tống có nội loạn",
+        "Nhà Lương rút quân",
+        "Nhà Hán vừa sụp đổ"
+       ],
+       "giai_thich": "Ông xưng Tiết độ sứ, trên danh nghĩa vẫn thuộc nhà Đường.",
+       "tu": [
+        "timeline/moc-lich-su.json#khuc-thua-du-tu-chu-905"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Khúc Thừa Dụ tự xưng chức ___ để cai quản đất nước.",
+       "dap_an": "Tiết độ sứ",
+       "nhieu": [
+        "Thái thú",
+        "Thừa tướng",
+        "Thứ sử"
+       ],
+       "giai_thich": "Đây là chức quan của nhà Đường. Dùng chức ấy, họ Khúc tự cầm quyền trên thực tế.",
+       "tu": [
+        "timeline/moc-lich-su.json#khuc-thua-du-tu-chu-905"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền thờ Khúc Thừa Dụ ở Cúc Bồ nằm ở đâu trên bản đồ?",
+       "lon": 106.32998,
+       "lat": 20.71144,
+       "ten_diem": "Đền thờ họ Khúc, Cúc Bồ",
+       "giai_thich": "Đền thờ ba đời họ Khúc, được xếp hạng di tích lịch sử cấp quốc gia năm 2015.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#khuc-thua-du",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#khuc-thua-my"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Khúc Hạo là cha của Khúc Thừa Dụ.",
+       "dung": false,
+       "giai_thich": "Khúc Hạo là con của Khúc Thừa Dụ, nối nghiệp cha từ năm 907.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#khuc-hao"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật họ Khúc và đối thủ với sự việc.",
+       "cap": [
+        [
+         "Khúc Thừa Dụ",
+         "Chiếm phủ thành Tống Bình"
+        ],
+        [
+         "Khúc Hạo",
+         "Cải cách hành chính"
+        ],
+        [
+         "Khúc Thừa Mỹ",
+         "Bị bắt đưa về Quảng Châu"
+        ],
+        [
+         "Quân Nam Hán",
+         "Đánh chiếm Đại La"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#khuc-thua-du",
+        "timeline/moc-lich-su.json#su-kien-khuc-hao-cai-cach-907",
+        "timeline/moc-lich-su.json#su-kien-khuc-thua-my-mat-tu-chu-930"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Khúc Hạo thực hiện chính sách nào về ruộng đất?",
+       "dap_an": "Bình quân thuế ruộng",
+       "nhieu": [
+        "Chia đất cho quân lính",
+        "Thu thuế bằng vũ khí",
+        "Bỏ hẳn việc cày cấy"
+       ],
+       "giai_thich": "Ông còn bỏ các chức dịch phiền hà để nhân dân bớt gánh nặng.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-khuc-hao-cai-cach-907"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Cải cách của Khúc Hạo có ý nghĩa gì?",
+       "dap_an": "Củng cố nền tự chủ trên thực tế",
+       "nhieu": [
+        "Mở đường cho quân Nam Hán vào",
+        "Đưa kinh đô về lại Mê Linh",
+        "Xoá bỏ mọi đơn vị hành chính"
+       ],
+       "giai_thich": "Bộ máy gồm lộ, phủ, châu, giáp, xã giúp chính quyền quản lý đến tận làng xã.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-khuc-hao-cai-cach-907",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#khuc-hao"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duong-dinh-nghe-khoi-phuc",
+     "ten": "Dương Đình Nghệ thắng Nam Hán",
+     "kien_thuc": "Dương Đình Nghệ là hào trưởng Ái Châu, nay thuộc Thanh Hoá. Năm 931, ông kéo quân ra Bắc, công phá thành Đại La, đánh bại quân Nam Hán và xưng Tiết độ sứ. Năm 937, Kiều Công Tiễn giết ông để đoạt quyền. Con rể ông là Ngô Quyền đem quân trị tội. Kiều Công Tiễn cầu viện Nam Hán, tạo cớ cho giặc trở lại xâm lược.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Dương Đình Nghệ là hào trưởng của vùng nào?",
+       "dap_an": "Ái Châu",
+       "nhieu": [
+        "Chu Diên",
+        "Đường Lâm",
+        "Đằng Châu"
+       ],
+       "giai_thich": "Ái Châu nay thuộc Thanh Hoá. Đền thờ ông ở làng Giàng.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#duong-dinh-nghe"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Năm 931, Dương Đình Nghệ đánh bại quân xâm lược nào?",
+       "dap_an": "Quân Nam Hán",
+       "nhieu": [
+        "Quân Đông Ngô",
+        "Quân Lâm Ấp",
+        "Quân Nguyên"
+       ],
+       "giai_thich": "Trước đó, quân Nam Hán đã bắt Khúc Thừa Mỹ và chiếm thành Đại La.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#duong-dinh-nghe-khoi-phuc-tu-chu-931",
+        "timeline/moc-lich-su.json#su-kien-khuc-thua-my-mat-tu-chu-930"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Kéo quân ra Bắc, Dương Đình Nghệ công phá thành ___.",
+       "dap_an": "Đại La",
+       "nhieu": [
+        "Hoa Lư",
+        "Vạn An",
+        "Ung Châu"
+       ],
+       "giai_thich": "Thắng trận, ông xưng Tiết độ sứ và khôi phục nền tự chủ.",
+       "tu": [
+        "timeline/moc-lich-su.json#duong-dinh-nghe-khoi-phuc-tu-chu-931",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#duong-dinh-nghe"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền thờ Dương Đình Nghệ ở làng Giàng nằm ở đâu trên bản đồ?",
+       "lon": 105.7861,
+       "lat": 19.8389,
+       "ten_diem": "Đền Dương Đình Nghệ, Thanh Hoá",
+       "giai_thich": "Đền được xếp hạng di tích cấp quốc gia năm 1996.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#duong-dinh-nghe"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Ngô Quyền là con rể của Dương Đình Nghệ.",
+       "dung": true,
+       "giai_thich": "Khi cha vợ bị giết, Ngô Quyền dấy binh trị tội Kiều Công Tiễn.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#duong-dinh-nghe",
+        "timeline/moc-lich-su.json#su-kien-kieu-cong-tien-giet-duong-dinh-nghe-937"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Khúc Thừa Dụ xưng Tiết độ sứ",
+         "nam": 905
+        },
+        {
+         "ten": "Nam Hán bắt Khúc Thừa Mỹ",
+         "nam": 930
+        },
+        {
+         "ten": "Dương Đình Nghệ lấy lại Đại La",
+         "nam": 931
+        },
+        {
+         "ten": "Kiều Công Tiễn giết Dương Đình Nghệ",
+         "nam": 937
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#khuc-thua-du-tu-chu-905",
+        "timeline/moc-lich-su.json#su-kien-khuc-thua-my-mat-tu-chu-930",
+        "timeline/moc-lich-su.json#duong-dinh-nghe-khoi-phuc-tu-chu-931",
+        "timeline/moc-lich-su.json#su-kien-kieu-cong-tien-giet-duong-dinh-nghe-937"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với hành động.",
+       "cap": [
+        [
+         "Dương Đình Nghệ",
+         "Đánh đuổi quân Nam Hán năm 931"
+        ],
+        [
+         "Kiều Công Tiễn",
+         "Cầu viện Nam Hán"
+        ],
+        [
+         "Ngô Quyền",
+         "Đem quân trị tội kẻ phản bội"
+        ],
+        [
+         "Khúc Thừa Mỹ",
+         "Thất bại trước quân Nam Hán năm 930"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#duong-dinh-nghe",
+        "timeline/moc-lich-su.json#su-kien-kieu-cong-tien-giet-duong-dinh-nghe-937",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#khuc-thua-my"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Hành động nào của Kiều Công Tiễn dẫn tới trận Bạch Đằng năm 938?",
+       "dap_an": "Cầu viện quân Nam Hán",
+       "nhieu": [
+        "Dâng ba châu cho quân Tống",
+        "Xưng đế ở thành Cổ Loa",
+        "Đánh sang kinh đô Nam Hán"
+       ],
+       "giai_thich": "Quân Nam Hán lấy cớ ấy kéo thuyền sang xâm lược nước ta.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-kieu-cong-tien-giet-duong-dinh-nghe-937"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ngo-quyen-bach-dang-938",
+     "ten": "Ngô Quyền và trận Bạch Đằng",
+     "kien_thuc": "Năm 938, Ngô Quyền cho đóng cọc nhọn dưới lòng sông Bạch Đằng và lợi dụng thuỷ triều để đánh giặc. Khi triều rút, đoàn thuyền Nam Hán mắc cạn và bị tiêu diệt, chủ tướng Lưu Hoằng Tháo tử trận. Chiến thắng chấm dứt hơn nghìn năm Bắc thuộc. Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Quân xâm lược nào bị đánh bại trên sông Bạch Đằng năm 938?",
+       "dap_an": "Quân Nam Hán",
+       "nhieu": [
+        "Quân nhà Tống",
+        "Quân nhà Tuỳ",
+        "Quân nhà Lương"
+       ],
+       "giai_thich": "Chủ tướng Lưu Hoằng Tháo của Nam Hán tử trận.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-938"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ngô Quyền dùng thứ gì để chặn đoàn thuyền giặc?",
+       "dap_an": "Cọc nhọn dưới lòng sông",
+       "nhieu": [
+        "Xích sắt nối hai bờ",
+        "Bè lửa thả theo dòng",
+        "Đê đất đắp ngang sông"
+       ],
+       "giai_thich": "Cọc được bịt sắt, giấu dưới mặt nước khi triều lên.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-938",
+        "journey/hanh-trinh.json#bach-dang-938"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Ngô Quyền lợi dụng ___ để thuyền giặc mắc vào bãi cọc.",
+       "dap_an": "thuỷ triều",
+       "nhieu": [
+        "sương mù",
+        "gió mùa",
+        "mưa lũ"
+       ],
+       "giai_thich": "Triều rút làm bãi cọc nhô lên và thuyền giặc mắc cạn.",
+       "tu": [
+        "timeline/moc-lich-su.json#tran-bach-dang-938",
+        "journey/hanh-trinh.json#bach-dang-938"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Trận Bạch Đằng năm 938 diễn ra ở đâu trên bản đồ?",
+       "lon": 106.7897,
+       "lat": 20.9215,
+       "ten_diem": "Cửa sông Bạch Đằng",
+       "giai_thich": "Cửa sông nằm giữa Hải Phòng và Quảng Ninh ngày nay.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-938"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Sau khi xưng vương, Ngô Quyền đóng đô ở Hoa Lư.",
+       "dung": false,
+       "giai_thich": "Ngô Quyền đóng đô ở Cổ Loa, kinh đô cũ của nước Âu Lạc.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-ngo-bat-dau-939",
+        "timeline/moc-lich-su.json#trieu-dai-an-duong-vuong-au-lac-257tcn"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật thời Ngô với vai trò.",
+       "cap": [
+        [
+         "Kiều Công Hãn",
+         "Tương truyền hiến kế trận địa cọc"
+        ],
+        [
+         "Lưu Hoằng Tháo",
+         "Chủ tướng Nam Hán tử trận"
+        ],
+        [
+         "Dương Tam Kha",
+         "Cướp ngôi, xưng Bình Vương"
+        ],
+        [
+         "Ngô Xương Văn",
+         "Khôi phục nhà Ngô"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#kieu-cong-han",
+        "overlays/chien-dich-tran-danh.json#bach-dang-938",
+        "timeline/moc-lich-su.json#su-kien-duong-tam-kha-soan-ngoi-944",
+        "timeline/moc-lich-su.json#su-kien-ngo-xuong-van-khoi-phuc-950"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chiến thắng Bạch Đằng năm 938 có ý nghĩa gì?",
+       "dap_an": "Chấm dứt hơn nghìn năm Bắc thuộc",
+       "nhieu": [
+        "Mở đầu thời kỳ Bắc thuộc lần ba",
+        "Thống nhất 12 vùng sứ quân cát cứ",
+        "Dời kinh đô ra thành Thăng Long"
+       ],
+       "giai_thich": "Phan Bội Châu tôn Ngô Quyền là «vua của các vua».",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ngo-quyen"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao sau năm 965 đất nước rơi vào cảnh cát cứ?",
+       "dap_an": "Không còn người kế vị đủ uy tín",
+       "nhieu": [
+        "Quân Nam Hán chiếm lại Đại La",
+        "Triều đình dời đô quá nhiều lần",
+        "Nhân dân các vùng bỏ đi nơi khác"
+       ],
+       "giai_thich": "Ngô Xương Văn tử trận khi dẹp loạn. Các thế lực địa phương nổi lên thành 12 sứ quân.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-ngo-ket-thuc-965",
+        "timeline/moc-lich-su.json#su-kien-ngo-xuong-van-khoi-phuc-950"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dinh-tien-le",
+   "ten": "Nhà Đinh và nhà Tiền Lê",
+   "thoi_gian": "965 – 1009",
+   "mo_ta": "Đinh Bộ Lĩnh thống nhất đất nước; Lê Hoàn đánh thắng quân Tống.",
+   "bai": [
+    {
+     "id": "dep-loan-12-su-quan",
+     "ten": "Dẹp loạn 12 sứ quân",
+     "kien_thuc": "Sau khi nhà Ngô suy vong, đất nước bị chia cắt bởi 12 sứ quân. Từ căn cứ Hoa Lư, Đinh Bộ Lĩnh vừa đánh vừa liên kết, lần lượt dẹp yên các sứ quân. Năm 968, ông lên ngôi hoàng đế, tức Đinh Tiên Hoàng, đặt quốc hiệu Đại Cồ Việt và đóng đô ở Hoa Lư. Đất nước thống nhất trở lại.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai dẹp yên 12 sứ quân, thống nhất đất nước?",
+       "dap_an": "Đinh Bộ Lĩnh",
+       "nhieu": [
+        "Ngô Xương Văn",
+        "Dương Tam Kha",
+        "Lý Công Uẩn"
+       ],
+       "giai_thich": "Dân gian còn kể chuyện ông tập trận cờ lau từ thuở nhỏ ở Hoa Lư.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dinh-bo-linh-966",
+        "journey/hanh-trinh.json#dinh-bo-linh-dep-loan"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Lên ngôi hoàng đế, Đinh Tiên Hoàng đặt quốc hiệu là ___.",
+       "dap_an": "Đại Cồ Việt",
+       "nhieu": [
+        "Vạn Xuân",
+        "Đại Ngu",
+        "Âu Lạc"
+       ],
+       "giai_thich": "Ông là hoàng đế đầu tiên của nhà nước phong kiến độc lập tự chủ.",
+       "tu": [
+        "overlays/vua-hoang-de.json#dinh-tien-hoang"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Căn cứ Hoa Lư của Đinh Bộ Lĩnh nằm ở đâu trên bản đồ?",
+       "lon": 105.9114,
+       "lat": 20.2949,
+       "ten_diem": "Hoa Lư, Ninh Bình",
+       "giai_thich": "Hoa Lư vừa là căn cứ dẹp loạn, vừa là kinh đô của nước Đại Cồ Việt.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dinh-bo-linh-966"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Đinh Bộ Lĩnh dùng kế sách nào với các sứ quân?",
+       "dap_an": "Vừa đánh vừa liên kết",
+       "nhieu": [
+        "Chờ các bên tự tan rã",
+        "Nhờ quân Tống sang giúp",
+        "Chia đất cho mọi sứ quân"
+       ],
+       "giai_thich": "Có sứ quân bị đánh bại, có sứ quân tự nguyện quy thuận.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dinh-bo-linh-966",
+        "overlays/thanh-hoang-danh-than.json#pham-bach-ho"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Sứ quân Phạm Bạch Hổ đem quân về quy thuận Đinh Bộ Lĩnh.",
+       "dung": true,
+       "giai_thich": "Ông cai quản vùng Đằng Châu, sau được phong Thân vệ Đại tướng quân.",
+       "tu": [
+        "overlays/thanh-hoang-danh-than.json#pham-bach-ho"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với vai trò.",
+       "cap": [
+        [
+         "Nguyễn Bặc",
+         "Định Quốc công của nhà Đinh"
+        ],
+        [
+         "Kiều Thuận",
+         "Sứ quân vùng Phong Châu"
+        ],
+        [
+         "Ngô Xương Xí",
+         "Cháu nội Ngô Quyền, trấn giữ Bình Kiều"
+        ],
+        [
+         "Đỗ Cảnh Thạc",
+         "Sứ quân vùng Đỗ Động Giang"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nguyen-bac",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#kieu-cong-thuan",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ngo-xuong-xi-su-quan-binh-kieu",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#do-canh-thac"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "«Tứ trụ triều đình» nhà Đinh gồm Đinh Điền, Nguyễn Bặc, Trịnh Tú và ai?",
+       "dap_an": "Lưu Cơ",
+       "nhieu": [
+        "Lê Hoàn",
+        "Đỗ Thích",
+        "Phạm Tu"
+       ],
+       "giai_thich": "Bốn vị cùng phò tá Đinh Bộ Lĩnh dẹp loạn, thống nhất đất nước.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#dinh-dien"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc dẹp loạn 12 sứ quân có ý nghĩa gì?",
+       "dap_an": "Chấm dứt cát cứ, thống nhất đất nước",
+       "nhieu": [
+        "Chấm dứt ách đô hộ của nhà Đường",
+        "Đánh bại quân Tống trên sông Bạch Đằng",
+        "Mở rộng lãnh thổ đến vùng Hoan Châu"
+       ],
+       "giai_thich": "Sau đó, nhà nước độc lập được củng cố với kinh đô, quốc hiệu và hoàng đế riêng.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-dinh-bat-dau-968",
+        "overlays/chien-dich-tran-danh.json#dinh-bo-linh-966"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nha-dinh-va-bien-co-979",
+     "ten": "Nhà Đinh và biến cố 979",
+     "kien_thuc": "Năm 970, Đinh Tiên Hoàng đặt niên hiệu Thái Bình, không dùng niên hiệu của hoàng đế Trung Hoa. Năm 979, Đỗ Thích sát hại nhà vua và con trưởng Đinh Liễn. Vua mới Đinh Toàn mới 6 tuổi, trong khi nhà Tống chuẩn bị xâm lược. Triều thần cùng Thái hậu Dương Vân Nga suy tôn Thập đạo tướng quân Lê Hoàn lên ngôi, lập nhà Tiền Lê.",
+     "the": [
+      {
+       "kieu": "dien",
+       "cau": "Năm 970, Đinh Tiên Hoàng tự đặt niên hiệu là ___.",
+       "dap_an": "Thái Bình",
+       "nhieu": [
+        "Thiên Đức",
+        "Thuận Thiên",
+        "Quang Trung"
+       ],
+       "giai_thich": "Trước đó hai năm, ông đã lên ngôi và đặt quốc hiệu Đại Cồ Việt.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-dat-nien-hieu-thai-binh-970"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vua Đinh Toàn lên ngôi khi còn rất nhỏ. Khi đó ai nắm quyền nhiếp chính?",
+       "dap_an": "Lê Hoàn",
+       "nhieu": [
+        "Đỗ Thích",
+        "Đinh Liễn",
+        "Nguyễn Bặc"
+       ],
+       "giai_thich": "Đinh Toàn khi ấy mới 6 tuổi, còn quân Tống sắp sang xâm lược.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-do-thich-sat-hai-dinh-tien-hoang-979"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Lê Hoàn giữ chức gì trước khi lên ngôi?",
+       "dap_an": "Thập đạo tướng quân",
+       "nhieu": [
+        "Định Quốc công",
+        "Nam Việt Vương",
+        "Điện tiền chỉ huy sứ"
+       ],
+       "giai_thich": "Ông vốn là tướng thân tín của Đinh Tiên Hoàng.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-dinh-ket-thuc-980",
+        "overlays/vua-hoang-de.json#le-dai-hanh"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Khu di tích Cố đô Hoa Lư, nơi thờ vua Đinh, nằm ở đâu trên bản đồ?",
+       "lon": 105.90726,
+       "lat": 20.2905793,
+       "ten_diem": "Cố đô Hoa Lư",
+       "giai_thich": "Tại đây có đền thờ vua Đinh Tiên Hoàng và đền thờ vua Lê Đại Hành.",
+       "tu": [
+        "overlays/vua-hoang-de.json#dinh-tien-hoang",
+        "overlays/vua-hoang-de.json#le-dai-hanh"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Đinh Liễn là con út của Đinh Tiên Hoàng.",
+       "dung": false,
+       "giai_thich": "Đinh Liễn là con trưởng, được phong Nam Việt Vương. Ông bị sát hại cùng vua cha năm 979.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#dinh-lien-nam-viet-vuong",
+        "timeline/moc-lich-su.json#su-kien-do-thich-sat-hai-dinh-tien-hoang-979"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với sự việc.",
+       "cap": [
+        [
+         "Đinh Liễn",
+         "Cho khắc cột kinh Phật ở Hoa Lư"
+        ],
+        [
+         "Đỗ Thích",
+         "Sát hại vua Đinh"
+        ],
+        [
+         "Dương Vân Nga",
+         "Trao long bào cho Lê Hoàn"
+        ],
+        [
+         "Phạm Cự Lượng",
+         "Đại tướng giúp Lê Hoàn lên ngôi"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#dinh-lien-nam-viet-vuong",
+        "timeline/moc-lich-su.json#su-kien-do-thich-sat-hai-dinh-tien-hoang-979",
+        "overlays/vua-hoang-de.json#duong-van-nga",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#pham-cu-luong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao triều thần suy tôn Lê Hoàn lên ngôi?",
+       "dap_an": "Cần người chỉ huy chống quân Tống",
+       "nhieu": [
+        "Muốn dời kinh đô ra Thăng Long",
+        "Muốn chia đất cho các sứ quân",
+        "Cần người đi sứ sang Chiêm Thành"
+       ],
+       "giai_thich": "Vua nhỏ tuổi không thể cầm quân, còn Lê Hoàn là tướng tài.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-dinh-ket-thuc-980",
+        "overlays/vua-hoang-de.json#duong-van-nga"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc đặt niên hiệu riêng của Đinh Tiên Hoàng thể hiện điều gì?",
+       "dap_an": "Khẳng định nền độc lập, tự chủ",
+       "nhieu": [
+        "Tưởng nhớ các vua nhà Ngô",
+        "Thần phục hoàng đế Trung Hoa",
+        "Mừng việc sinh con trai trưởng"
+       ],
+       "giai_thich": "Trước đó, triều đình còn dùng niên hiệu của hoàng đế Trung Hoa.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-dat-nien-hieu-thai-binh-970"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "le-hoan-chong-tong-981",
+     "ten": "Lê Hoàn chống quân Tống",
+     "kien_thuc": "Đầu năm 981, quân Tống theo hai đường thuỷ và bộ tiến đánh Đại Cồ Việt. Vua Lê Đại Hành dùng lại kế đóng cọc của Ngô Quyền, thắng trận quyết chiến trên sông Bạch Đằng, chủ tướng Hầu Nhân Bảo tử trận. Nhà Tống phải rút quân. Năm 982, nhà vua đem quân đánh Chiêm Thành vì sứ thần Đại Cồ Việt bị bắt giữ.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Lê Hoàn lên ngôi, lập nên triều đại nào?",
+       "dap_an": "Nhà Tiền Lê",
+       "nhieu": [
+        "Nhà Hậu Lê",
+        "Nhà Tiền Lý",
+        "Nhà Hậu Trần"
+       ],
+       "giai_thich": "Sử gọi ông là vua Lê Đại Hành.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-tien-le-bat-dau-980"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Trên sông Bạch Đằng năm 981, Lê Hoàn học kế đánh của ai?",
+       "dap_an": "Ngô Quyền",
+       "nhieu": [
+        "Phùng Hưng",
+        "Trưng Trắc",
+        "Khúc Hạo"
+       ],
+       "giai_thich": "Đó là kế đóng cọc dưới lòng sông để chặn thuyền giặc.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-981"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Chủ tướng quân Tống tử trận năm 981 là ___.",
+       "dap_an": "Hầu Nhân Bảo",
+       "nhieu": [
+        "Lưu Hoằng Tháo",
+        "Trần Bá Tiên",
+        "Lý Tượng Cổ"
+       ],
+       "giai_thich": "Mất chủ tướng, đạo quân Tống tan vỡ.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-981"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Trận quyết chiến năm 981 diễn ra ở đâu trên bản đồ?",
+       "lon": 106.785,
+       "lat": 20.935,
+       "ten_diem": "Sông Bạch Đằng",
+       "giai_thich": "Đây cũng là dòng sông nơi Ngô Quyền đánh thắng quân Nam Hán năm 938.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-981",
+        "overlays/chien-dich-tran-danh.json#bach-dang-938"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Sau thất bại năm 981, nhà Tống phải rút quân và thừa nhận Lê Hoàn cai trị Đại Cồ Việt.",
+       "dung": true,
+       "giai_thich": "Thắng lợi này giữ vững nền độc lập còn non trẻ.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-981"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Đinh Bộ Lĩnh lên ngôi hoàng đế",
+         "nam": 968
+        },
+        {
+         "ten": "Lê Hoàn lập nhà Tiền Lê",
+         "nam": 980
+        },
+        {
+         "ten": "Đại phá quân Tống trên sông Bạch Đằng",
+         "nam": 981
+        },
+        {
+         "ten": "Lý Công Uẩn lên ngôi",
+         "nam": 1009
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#nha-dinh-bat-dau-968",
+        "timeline/moc-lich-su.json#nha-tien-le-bat-dau-980",
+        "overlays/chien-dich-tran-danh.json#bach-dang-981",
+        "timeline/moc-lich-su.json#nha-ly-bat-dau-1009"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép trận đánh hoặc cuộc chiến với kết quả.",
+       "cap": [
+        [
+         "Bạch Đằng năm 938",
+         "Diệt đạo binh thuyền Nam Hán"
+        ],
+        [
+         "Bạch Đằng năm 981",
+         "Đánh tan quân Tống"
+        ],
+        [
+         "Đánh Chiêm Thành năm 982",
+         "Hạ kinh đô Indrapura"
+        ],
+        [
+         "Dẹp loạn 12 sứ quân",
+         "Thống nhất đất nước"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-938",
+        "overlays/chien-dich-tran-danh.json#bach-dang-981",
+        "timeline/moc-lich-su.json#khang-chien-chong-chiem-thanh-982",
+        "overlays/chien-dich-tran-danh.json#dinh-bo-linh-966"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao năm 982 Lê Hoàn đem quân đánh Chiêm Thành?",
+       "dap_an": "Vua Chiêm bắt giữ sứ thần nước ta",
+       "nhieu": [
+        "Vua Chiêm chiếm kinh đô Hoa Lư",
+        "Vua Chiêm giúp Đỗ Thích làm loạn",
+        "Vua Chiêm đòi cưới công chúa Đinh"
+       ],
+       "giai_thich": "Hai sứ thần bị bắt giữ là Ngô Tử Canh và Từ Mục.",
+       "tu": [
+        "timeline/moc-lich-su.json#khang-chien-chong-chiem-thanh-982"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nha-ly",
+   "ten": "Nhà Lý",
+   "thoi_gian": "1009 – 1225",
+   "mo_ta": "Dời đô về Thăng Long, lập Quốc Tử Giám và đánh thắng quân Tống.",
+   "bai": [
+    {
+     "id": "doi-do-thang-long",
+     "ten": "Dời đô về Thăng Long",
+     "kien_thuc": "Năm 1009, Điện tiền chỉ huy sứ Lý Công Uẩn được triều thần suy tôn lên ngôi, tức vua Lý Thái Tổ. Năm 1010, nhà vua ban Chiếu dời đô, chuyển kinh đô từ Hoa Lư chật hẹp về thành Đại La và đổi tên thành Thăng Long. Từ đó, Hà Nội giữ vai trò trung tâm chính trị của đất nước trong hơn nghìn năm.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai là người sáng lập nhà Lý?",
+       "dap_an": "Lý Công Uẩn",
+       "nhieu": [
+        "Lý Phật Mã",
+        "Lý Thường Kiệt",
+        "Lý Nhật Tôn"
+       ],
+       "giai_thich": "Trước khi lên ngôi, ông giữ chức Điện tiền chỉ huy sứ của nhà Tiền Lê.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-ly-bat-dau-1009"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Kinh đô được dời từ đâu về Đại La?",
+       "dap_an": "Hoa Lư",
+       "nhieu": [
+        "Cổ Loa",
+        "Phong Châu",
+        "Mê Linh"
+       ],
+       "giai_thich": "Hoa Lư là kinh đô của nhà Đinh và nhà Tiền Lê.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-chieu-doi-do-1010"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Vua Lý Thái Tổ đổi tên thành Đại La thành ___.",
+       "dap_an": "Thăng Long",
+       "nhieu": [
+        "Đông Quan",
+        "Phú Xuân",
+        "Tây Đô"
+       ],
+       "giai_thich": "Thăng Long có nghĩa là «rồng bay lên».",
+       "tu": [
+        "journey/hanh-trinh.json#doi-do-thang-long",
+        "timeline/moc-lich-su.json#su-kien-chieu-doi-do-1010"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền Đô, nơi thờ các vua nhà Lý, nằm ở đâu trên bản đồ?",
+       "lon": 105.9588,
+       "lat": 21.1081,
+       "ten_diem": "Đền Đô, Đình Bảng",
+       "giai_thich": "Đền còn có tên là Đền Lý Bát Đế, thờ 8 vị vua triều Lý.",
+       "tu": [
+        "overlays/danh-nhan-cac-trieu.json#ly-thai-to",
+        "overlays/vua-hoang-de.json#ly-thai-tong"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Nơi vua Lý Thái Tổ lên ngôi năm 1009 là thành Đại La.",
+       "dung": false,
+       "giai_thich": "Năm 1009, kinh đô còn ở Hoa Lư. Năm sau, nhà vua mới dời đô về Đại La.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-ly-bat-dau-1009",
+        "timeline/moc-lich-su.json#su-kien-chieu-doi-do-1010"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Theo Chiếu dời đô, vì sao thành Đại La hợp làm kinh đô?",
+       "dap_an": "Ở giữa khu vực trời đất, thế đất đẹp",
+       "nhieu": [
+        "Ở nơi núi cao hiểm trở, khó đến gần",
+        "Ở sát biển nên tiện việc đánh cá",
+        "Ở quê nhà của tất cả các vua Lý"
+       ],
+       "giai_thich": "Chiếu dời đô ca ngợi đất ấy «được thế rồng cuộn hổ ngồi».",
+       "tu": [
+        "journey/hanh-trinh.json#doi-do-thang-long"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép vị vua nhà Lý với việc làm.",
+       "cap": [
+        [
+         "Lý Thái Tổ",
+         "Ban Chiếu dời đô"
+        ],
+        [
+         "Lý Thái Tông",
+         "Ban hành bộ Hình thư"
+        ],
+        [
+         "Lý Thánh Tông",
+         "Đổi quốc hiệu thành Đại Việt"
+        ],
+        [
+         "Lý Nhân Tông",
+         "Lập Quốc Tử Giám"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-cac-trieu.json#ly-thai-to",
+        "overlays/vua-hoang-de.json#ly-thai-tong",
+        "overlays/vua-hoang-de.json#ly-thanh-tong",
+        "overlays/vua-hoang-de.json#ly-nhan-tong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc dời đô về Thăng Long có ý nghĩa lâu dài nào?",
+       "dap_an": "Mở đầu vai trò trung tâm của Hà Nội",
+       "nhieu": [
+        "Chấm dứt thời kỳ loạn 12 sứ quân",
+        "Giúp đánh bại quân Nam Hán",
+        "Mở đầu việc buôn bán ở Hội An"
+       ],
+       "giai_thich": "Khu trung tâm Hoàng thành Thăng Long được công nhận là Di sản văn hoá thế giới năm 2010.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-chieu-doi-do-1010",
+        "overlays/unesco.json#hoang-thanh-thang-long"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quoc-tu-giam-vua-ly",
+     "ten": "Quốc Tử Giám và triều Lý",
+     "kien_thuc": "Nhà Lý chăm lo luật pháp và học hành. Vua Lý Thái Tông ban hành Hình thư, bộ luật thành văn đầu tiên của nước ta. Năm 1075, triều đình mở khoa thi Minh Kinh bác học, Lê Văn Thịnh đỗ đầu. Năm 1076, Quốc Tử Giám được lập bên cạnh Văn Miếu. Nguyên phi Ỷ Lan hai lần thay vua coi việc nước, chăm lo nông nghiệp.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Trường đại học đầu tiên của Việt Nam là trường nào?",
+       "dap_an": "Quốc Tử Giám",
+       "nhieu": [
+        "Trường Quốc học Huế",
+        "Đông Kinh Nghĩa Thục",
+        "Trường Phú Lâm"
+       ],
+       "giai_thich": "Quốc Tử Giám được thành lập năm 1076, bên cạnh Văn Miếu.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-lap-quoc-tu-giam-1076"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ai đỗ đầu khoa thi Minh Kinh bác học năm 1075?",
+       "dap_an": "Lê Văn Thịnh",
+       "nhieu": [
+        "Chu Văn An",
+        "Mạc Đĩnh Chi",
+        "Lê Văn Hưu"
+       ],
+       "giai_thich": "Ông được xem là người khai khoa Nho học Việt Nam, về sau làm đến Thái sư.",
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#le-van-thinh"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Bộ luật thành văn đầu tiên của Đại Việt, ban hành năm 1042, là ___.",
+       "dap_an": "Hình thư",
+       "nhieu": [
+        "Luật Hồng Đức",
+        "Luật Gia Long",
+        "Binh thư"
+       ],
+       "giai_thich": "Bộ luật được ban hành dưới triều vua Lý Thái Tông.",
+       "tu": [
+        "overlays/vua-hoang-de.json#ly-thai-tong"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Văn Miếu – Quốc Tử Giám nằm ở đâu trên bản đồ?",
+       "lon": 105.8359533,
+       "lat": 21.0287903,
+       "ten_diem": "Văn Miếu – Quốc Tử Giám",
+       "giai_thich": "Nơi đây lưu giữ 82 bia Tiến sĩ, là biểu tượng của truyền thống hiếu học.",
+       "tu": [
+        "overlays/di-tich-qgdb.json#van-mieu-quoc-tu-giam-qgdb"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Nguyên phi Ỷ Lan vốn là một cô gái hái dâu.",
+       "dung": true,
+       "giai_thich": "Bà quê làng Thổ Lỗi, được dân gian gọi là bà Tấm.",
+       "tu": [
+        "overlays/vua-hoang-de.json#y-lan-hoang-thai-hau"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nguyên phi Ỷ Lan có đóng góp gì cho triều Lý?",
+       "dap_an": "Hai lần nhiếp chính, chăm lo nông nghiệp",
+       "nhieu": [
+        "Soạn bộ quốc sử đầu tiên của nước ta",
+        "Chỉ huy thuỷ quân trên sông Bạch Đằng",
+        "Đi sứ sang nhà Nguyên để giảng hoà"
+       ],
+       "giai_thich": "Bà coi việc nước khi vua Lý Thánh Tông thân chinh và khi vua Lý Nhân Tông còn nhỏ.",
+       "tu": [
+        "overlays/vua-hoang-de.json#y-lan-hoang-thai-hau"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật triều Lý với đặc điểm.",
+       "cap": [
+        [
+         "Lê Văn Thịnh",
+         "Đỗ đầu khoa thi đầu tiên"
+        ],
+        [
+         "Lý Nhân Tông",
+         "Trị vì 55 năm, lâu nhất lịch sử"
+        ],
+        [
+         "Lý Chiêu Hoàng",
+         "Nữ hoàng đế duy nhất"
+        ],
+        [
+         "Lý Huệ Tông",
+         "Nhường ngôi cho con gái"
+        ]
+       ],
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#le-van-thinh",
+        "overlays/vua-hoang-de.json#ly-nhan-tong",
+        "overlays/vua-hoang-de.json#ly-chieu-hoang",
+        "overlays/vua-hoang-de.json#ly-hue-tong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nhà Lý chấm dứt năm 1225 bằng sự kiện nào?",
+       "dap_an": "Lý Chiêu Hoàng nhường ngôi cho chồng",
+       "nhieu": [
+        "Quân Tống chiếm được Thăng Long",
+        "Lý Huệ Tông tử trận ngoài biên ải",
+        "Lý Cao Tông dời đô về Hoa Lư"
+       ],
+       "giai_thich": "Chồng bà là Trần Cảnh, vị vua đầu tiên của nhà Trần.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-ly-ket-thuc-1225"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ly-thuong-kiet-chong-tong",
+     "ten": "Lý Thường Kiệt chống quân Tống",
+     "kien_thuc": "Cuối năm 1075, nhà Tống chuẩn bị xâm lược. Lý Thường Kiệt chủ động đem quân phá các căn cứ hậu cần ở châu Ung, châu Khâm, châu Liêm rồi rút về. Năm 1077, ông lập phòng tuyến sông Như Nguyệt chặn đại quân Tống. Bài thơ «Nam quốc sơn hà» vang lên khích lệ ba quân. Thắng trận, ông giảng hoà, giữ vững độc lập.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai chỉ huy cuộc kháng chiến chống Tống những năm 1075–1077?",
+       "dap_an": "Lý Thường Kiệt",
+       "nhieu": [
+        "Trần Thủ Độ",
+        "Lê Hoàn",
+        "Tô Hiến Thành"
+       ],
+       "giai_thich": "Ông là danh tướng, Thái uý của triều Lý.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-thuong-kiet",
+        "overlays/vua-hoang-de.json#ly-nhan-tong"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Năm 1077, quân ta lập phòng tuyến trên sông ___.",
+       "dap_an": "Như Nguyệt",
+       "nhieu": [
+        "Bạch Đằng",
+        "Tô Lịch",
+        "Vàm Cỏ"
+       ],
+       "giai_thich": "Đó là sông Cầu ngày nay, đoạn chảy qua Yên Phong, Bắc Ninh.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nhu-nguyet-1077"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Phòng tuyến sông Như Nguyệt nằm ở đâu trên bản đồ?",
+       "lon": 105.9812,
+       "lat": 21.1744,
+       "ten_diem": "Phòng tuyến Như Nguyệt",
+       "giai_thich": "Phòng tuyến này chặn đứng đại quân Tống năm 1077.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nhu-nguyet-1077"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "«Tiên phát chế nhân» nghĩa là đánh giặc theo cách nào?",
+       "dap_an": "Chủ động đánh trước để chặn giặc",
+       "nhieu": [
+        "Rút lui để giặc vào sâu rồi đánh",
+        "Giữ thành và chờ giặc hết lương",
+        "Cử sứ giả sang xin giảng hoà trước"
+       ],
+       "giai_thich": "Theo kế này, quân ta phá các căn cứ hậu cần Ung – Khâm – Liêm của nhà Tống.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ung-chau-1075",
+        "timeline/moc-lich-su.json#khang-chien-chong-tong-lan-2-1075"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Sau khi phá các căn cứ ở châu Ung, Khâm, Liêm, quân ta ở lại chiếm giữ đất Tống.",
+       "dung": false,
+       "giai_thich": "Quân ta rút về nước đầu năm 1076 để chuẩn bị phòng tuyến sông Như Nguyệt.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ung-chau-1075"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện thời Lý theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Dời đô về Thăng Long",
+         "nam": 1010
+        },
+        {
+         "ten": "Lý Thường Kiệt đánh Chiêm Thành",
+         "nam": 1069
+        },
+        {
+         "ten": "Lập Quốc Tử Giám",
+         "nam": 1076
+        },
+        {
+         "ten": "Chiến thắng trên sông Như Nguyệt",
+         "nam": 1077
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-chieu-doi-do-1010",
+        "timeline/moc-lich-su.json#tran-ly-thuong-kiet-nam-chinh-1069",
+        "timeline/moc-lich-su.json#su-kien-lap-quoc-tu-giam-1076",
+        "timeline/moc-lich-su.json#tran-nhu-nguyet-1077"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với vai trò trong cuộc kháng chiến chống Tống.",
+       "cap": [
+        [
+         "Lý Thường Kiệt",
+         "Lập phòng tuyến Như Nguyệt"
+        ],
+        [
+         "Tông Đản",
+         "Cùng đánh sang châu Ung"
+        ],
+        [
+         "Thân Cảnh Phúc",
+         "Đánh du kích vùng Lạng Sơn"
+        ],
+        [
+         "Lý Nhân Tông",
+         "Vua Đại Việt lúc bấy giờ"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nhu-nguyet-1077",
+        "overlays/chien-dich-tran-danh.json#ung-chau-1075",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#than-canh-phuc",
+        "overlays/vua-hoang-de.json#ly-nhan-tong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Cách kết thúc cuộc chiến năm 1077 của Lý Thường Kiệt là gì?",
+       "dap_an": "Đánh bại quân Tống rồi giảng hoà",
+       "nhieu": [
+        "Đuổi quân Tống đến tận kinh đô",
+        "Nhường ba châu để đổi lấy hoà bình",
+        "Cầu viện Chiêm Thành cùng đánh giặc"
+       ],
+       "giai_thich": "Nhờ vậy, nền độc lập được giữ vững. Bài «Nam quốc sơn hà» được xem là bản tuyên ngôn độc lập đầu tiên.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nhu-nguyet-1077",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-thuong-kiet"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nha-tran",
+   "ten": "Nhà Trần",
+   "thoi_gian": "1225 – 1400",
+   "mo_ta": "Ba lần kháng chiến chống quân Nguyên – Mông và thành tựu văn hoá thời Trần.",
+   "bai": [
+    {
+     "id": "nha-tran-khang-chien-1258",
+     "ten": "Kháng chiến chống Mông Cổ 1258",
+     "kien_thuc": "Năm 1225, Trần Cảnh lên ngôi, tức vua Trần Thái Tông, mở đầu nhà Trần. Năm 1258, quân Mông Cổ xâm lược Đại Việt lần thứ nhất. Nhà vua đích thân đốc chiến ở Bình Lệ Nguyên, sau đó rút lui để bảo toàn lực lượng. Chỉ 12 ngày sau, vua cùng Trần Thủ Độ phản công ở Đông Bộ Đầu, quét sạch quân giặc khỏi Thăng Long.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Vị vua đầu tiên của nhà Trần là ai?",
+       "dap_an": "Trần Thái Tông",
+       "nhieu": [
+        "Trần Nhân Tông",
+        "Trần Thánh Tông",
+        "Trần Anh Tông"
+       ],
+       "giai_thich": "Tên thật của ông là Trần Cảnh, chồng của Lý Chiêu Hoàng.",
+       "tu": [
+        "overlays/vua-hoang-de.json#tran-thai-tong",
+        "timeline/moc-lich-su.json#nha-tran-bat-dau-1225"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Trong trận Bình Lệ Nguyên, vua Trần Thái Tông làm gì?",
+       "dap_an": "Đích thân đốc chiến",
+       "nhieu": [
+        "Ở lại giữ kinh thành",
+        "Đi sứ xin giảng hoà",
+        "Giao ngôi cho con trai"
+       ],
+       "giai_thich": "Quân ta dàn voi, kỵ binh và bộ binh dọc bờ sông để đón giặc.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#binh-le-nguyen-1258"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Năm 1258, quân ta phản công thắng lợi ở bến ___.",
+       "dap_an": "Đông Bộ Đầu",
+       "nhieu": [
+        "Bình Than",
+        "Chương Dương",
+        "Vân Đồn"
+       ],
+       "giai_thich": "Trận này quét sạch quân Mông Cổ khỏi Thăng Long.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dong-bo-dau-1258"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Bến Đông Bộ Đầu nằm ở đâu trên bản đồ?",
+       "lon": 105.8487,
+       "lat": 21.0456,
+       "ten_diem": "Bến Đông Bộ Đầu, Thăng Long",
+       "giai_thich": "Bến nằm ven sông Hồng, nay thuộc Hà Nội.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dong-bo-dau-1258"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Ở Bình Lệ Nguyên, quân Trần rút lui vì đã mất hết lực lượng.",
+       "dung": false,
+       "giai_thich": "Quân Trần chủ động rút về Phù Lỗ để bảo toàn lực lượng, chờ thời cơ phản công.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#binh-le-nguyen-1258"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với vai trò.",
+       "cap": [
+        [
+         "Trần Cảnh",
+         "Mở đầu triều Trần"
+        ],
+        [
+         "Trần Thủ Độ",
+         "Cùng vua phản công ở Đông Bộ Đầu"
+        ],
+        [
+         "Ngột Lương Hợp Thai",
+         "Tướng chỉ huy quân Mông Cổ"
+        ],
+        [
+         "Lý Chiêu Hoàng",
+         "Nhường ngôi cho chồng"
+        ]
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#nha-tran-bat-dau-1225",
+        "overlays/chien-dich-tran-danh.json#dong-bo-dau-1258",
+        "overlays/chien-dich-tran-danh.json#binh-le-nguyen-1258"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Câu «Đầu thần chưa rơi xuống đất, xin bệ hạ đừng lo» thể hiện điều gì?",
+       "dap_an": "Quyết tâm đánh giặc đến cùng",
+       "nhieu": [
+        "Mong muốn rời khỏi triều đình",
+        "Lời xin lỗi vì đã thua trận",
+        "Đề nghị nhà vua nhường ngôi"
+       ],
+       "giai_thich": "Câu nói gắn với cuộc kháng chiến năm 1258, khi Trần Thủ Độ cùng vua chỉ huy phản công.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dong-bo-dau-1258"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao rút khỏi Bình Lệ Nguyên là quyết định đúng?",
+       "dap_an": "Giữ được lực lượng để phản công",
+       "nhieu": [
+        "Khiến quân Mông Cổ tự rút về nước",
+        "Tránh phải dời đô vào Thanh Hoá",
+        "Có thêm thời gian xây thành Cổ Loa"
+       ],
+       "giai_thich": "Trận Đông Bộ Đầu diễn ra 12 ngày sau và kết thúc thắng lợi.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#binh-le-nguyen-1258"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "khang-chien-1285",
+     "ten": "Kháng chiến chống Nguyên năm 1285",
+     "kien_thuc": "Trước nguy cơ giặc trở lại, vua Trần Nhân Tông họp vương hầu ở Bình Than, rồi hỏi ý kiến các bô lão tại điện Diên Hồng. Các bô lão đồng thanh hô «Đánh!». Trần Hưng Đạo viết Hịch tướng sĩ và thống lĩnh quân đội. Năm 1285, quân ta thắng lớn ở Hàm Tử, Chương Dương, Tây Kết, Vạn Kiếp. Tướng Nguyên là Thoát Hoan phải chạy trốn.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Tại điện Diên Hồng, các bô lão trả lời nhà vua thế nào?",
+       "dap_an": "Đồng thanh hô «Đánh!»",
+       "nhieu": [
+        "Xin nhà vua cầu hoà",
+        "Khuyên vua dời đô",
+        "Đề nghị nộp cống vật"
+       ],
+       "giai_thich": "Hội nghị Diên Hồng năm 1284 là biểu tượng cho ý chí của toàn dân.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-hoi-nghi-dien-hong-1284"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ai viết «Hịch tướng sĩ» để khích lệ quân đội?",
+       "dap_an": "Trần Hưng Đạo",
+       "nhieu": [
+        "Trương Hán Siêu",
+        "Phạm Ngũ Lão",
+        "Trần Khánh Dư"
+       ],
+       "giai_thich": "Ông tên là Trần Quốc Tuấn, được nhân dân tôn là Đức Thánh Trần.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#tran-hung-dao",
+        "timeline/moc-lich-su.json#tac-pham-hich-tuong-si-1284"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Trần Quốc Toản nổi tiếng với giai thoại bóp nát quả ___.",
+       "dap_an": "cam",
+       "nhieu": [
+        "lê",
+        "dưa",
+        "bưởi"
+       ],
+       "giai_thich": "Không được dự bàn việc quân, ông chiêu mộ hơn nghìn quân, thêu cờ «Phá cường địch, báo hoàng ân».",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#tran-quoc-toan"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Vạn Kiếp, nơi quân Trần vây đánh Thoát Hoan, nằm ở đâu trên bản đồ?",
+       "lon": 106.3427,
+       "lat": 21.1364,
+       "ten_diem": "Vạn Kiếp, Chí Linh",
+       "giai_thich": "Hàng trăm chiến thuyền giặc bị đánh chìm tại đây vào tháng 5 năm 1285.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#van-kiep-1285"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Tướng Nguyên là Toa Đô tử trận ở Tây Kết.",
+       "dung": true,
+       "giai_thich": "Chiến thắng Tây Kết góp phần giải phóng Thăng Long năm 1285.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tay-ket-1285"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với chiến công hoặc tài năng.",
+       "cap": [
+        [
+         "Trần Quang Khải",
+         "Chỉ huy trận Chương Dương"
+        ],
+        [
+         "Trần Nhật Duật",
+         "Giỏi ngoại giao, nhiều thứ tiếng"
+        ],
+        [
+         "Trần Bình Trọng",
+         "Đánh chặn giặc để hai vua rút lui"
+        ],
+        [
+         "Hà Đặc – Hà Chương",
+         "Dùng hình nộm tre uy hiếp giặc"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#tran-quang-khai",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#tran-nhat-duat",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#tran-binh-trong",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#ha-dac-ha-chuong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Hội nghị Bình Than năm 1282 quyết định việc quan trọng nào?",
+       "dap_an": "Giao Trần Quốc Tuấn thống lĩnh quân đội",
+       "nhieu": [
+        "Chuyển kinh đô về Thiên Trường",
+        "Cử Đỗ Khắc Chung đi sứ nhà Nguyên",
+        "Mở khoa thi chọn Trạng nguyên"
+       ],
+       "giai_thich": "Ông được phong Quốc công tiết chế. Hội nghị cũng xác định chiến lược chống quân Nguyên.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#hoi-nghi-binh-than-1282"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Hội nghị Diên Hồng cho thấy cơ sở nào của thắng lợi?",
+       "dap_an": "Vua và dân cùng một ý chí",
+       "nhieu": [
+        "Quân ta có nhiều kỵ binh hơn",
+        "Quân Nguyên không quen đi biển",
+        "Các nước láng giềng gửi viện binh"
+       ],
+       "giai_thich": "Các bô lão từ khắp nơi được mời về để bàn việc nên hoà hay nên đánh.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-hoi-nghi-dien-hong-1284",
+        "timeline/moc-lich-su.json#khang-chien-chong-nguyen-mong-lan-2-1285"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bach-dang-1288-van-hoa-tran",
+     "ten": "Bạch Đằng 1288, văn hoá Trần",
+     "kien_thuc": "Năm 1288, Trần Khánh Dư diệt đoàn thuyền lương ở Vân Đồn, cắt nguồn tiếp tế của quân Nguyên. Trần Hưng Đạo dựng trận cọc ngầm trên sông Bạch Đằng, tiêu diệt thuỷ binh Ô Mã Nhi. Sau kháng chiến, vua Trần Nhân Tông nhường ngôi, lập Thiền phái Trúc Lâm. Thời Trần còn có thầy giáo Chu Văn An, sử gia Lê Văn Hưu, Trạng nguyên Mạc Đĩnh Chi.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai chỉ huy trận Bạch Đằng năm 1288?",
+       "dap_an": "Trần Hưng Đạo",
+       "nhieu": [
+        "Trần Khánh Dư",
+        "Trần Quang Khải",
+        "Trần Thủ Độ"
+       ],
+       "giai_thich": "Ông dùng lại trận địa cọc ngầm mà Ngô Quyền và Lê Hoàn từng dùng trên dòng sông này.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-1288",
+        "overlays/di-tich-qgdb.json#bach-dang"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Trận Vân Đồn gây khó khăn gì cho quân Nguyên?",
+       "dap_an": "Mất nguồn lương thực tiếp tế",
+       "nhieu": [
+        "Mất đường rút qua Lạng Sơn",
+        "Mất kinh đô vừa chiếm được",
+        "Mất toàn bộ đội kỵ binh"
+       ],
+       "giai_thich": "Trần Khánh Dư phục kích đoàn thuyền lương 70 chiếc do Trương Văn Hổ hộ tống.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#van-don-1288"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Vua Trần Nhân Tông sáng lập Thiền phái ___ ở Yên Tử.",
+       "dap_an": "Trúc Lâm",
+       "nhieu": [
+        "Thảo Đường",
+        "Liễu Quán",
+        "Tào Động"
+       ],
+       "giai_thich": "Ông được tôn là Phật hoàng. Thiền phái mang bản sắc riêng của người Việt.",
+       "tu": [
+        "overlays/danh-nhan-cac-trieu.json#tran-nhan-tong",
+        "journey/hanh-trinh.json#tran-nhan-tong-yen-tu"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Vân Đồn, nơi đoàn thuyền lương giặc bị diệt, nằm ở đâu trên bản đồ?",
+       "lon": 107.715,
+       "lat": 20.93,
+       "ten_diem": "Vùng biển Vân Đồn",
+       "giai_thich": "Trận đánh diễn ra tháng 1 năm 1288, nay thuộc tỉnh Quảng Ninh.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#van-don-1288"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Lê Văn Hưu biên soạn «Đại Việt sử ký», bộ quốc sử đầu tiên của nước ta.",
+       "dung": true,
+       "giai_thich": "Bộ sử hoàn thành năm 1272. Sách gốc nay đã thất truyền.",
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#le-van-huu",
+        "timeline/moc-lich-su.json#tac-pham-dai-viet-su-ky-1272"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các trận thắng theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Trận Bạch Đằng của Ngô Quyền",
+         "nam": 938
+        },
+        {
+         "ten": "Trận Đông Bộ Đầu",
+         "nam": 1258
+        },
+        {
+         "ten": "Trận Hàm Tử – Chương Dương",
+         "nam": 1285
+        },
+        {
+         "ten": "Trận Bạch Đằng của Trần Hưng Đạo",
+         "nam": 1288
+        }
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bach-dang-938",
+        "overlays/chien-dich-tran-danh.json#dong-bo-dau-1258",
+        "overlays/chien-dich-tran-danh.json#ham-tu-chuong-duong-1285",
+        "overlays/chien-dich-tran-danh.json#bach-dang-1288"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép danh nhân thời Trần với danh hiệu hoặc thành tựu.",
+       "cap": [
+        [
+         "Chu Văn An",
+         "Vạn thế sư biểu"
+        ],
+        [
+         "Mạc Đĩnh Chi",
+         "Lưỡng quốc Trạng nguyên"
+        ],
+        [
+         "Nguyễn Hiền",
+         "Trạng nguyên trẻ nhất"
+        ],
+        [
+         "Tuệ Tĩnh",
+         "Ông tổ thuốc Nam"
+        ]
+       ],
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#chu-van-an",
+        "overlays/khoa-bang-danh-nhan.json#mac-dinh-chi",
+        "overlays/khoa-bang-danh-nhan.json#nguyen-hien",
+        "overlays/danh-nhan-cac-trieu.json#tue-tinh"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chu Văn An dâng «Thất trảm sớ» nhằm mục đích gì?",
+       "dap_an": "Xin chém 7 nịnh thần",
+       "nhieu": [
+        "Xin mở thêm 7 trường học",
+        "Xin giảm thuế cho 7 lộ",
+        "Xin từ chức sau 7 năm"
+       ],
+       "giai_thich": "Ông từ quan, về dạy học ở núi Phượng Hoàng và được thờ trong Văn Miếu.",
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#chu-van-an"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lam-son-le-so",
+   "ten": "Lam Sơn và nhà Lê sơ",
+   "thoi_gian": "1400 – 1527",
+   "mo_ta": "Mười năm kháng chiến chống quân Minh và thời thịnh trị của vua Lê Thánh Tông.",
+   "bai": [
+    {
+     "id": "dung-co-lam-son",
+     "ten": "Dựng cờ khởi nghĩa Lam Sơn",
+     "kien_thuc": "Năm 1407, quân Minh bắt cha con Hồ Quý Ly, đặt ách đô hộ lên nước ta. Đầu năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn, Thanh Hoá. Những năm đầu rất gian khổ. Có lần bị vây ở Chí Linh, Lê Lai đóng giả Lê Lợi để phá vòng vây, hy sinh cứu chủ tướng. Sự nghiệp Lam Sơn kéo dài 10 năm mới thắng lợi.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai dựng cờ khởi nghĩa ở Lam Sơn năm 1418?",
+       "dap_an": "Lê Lợi",
+       "nhieu": [
+        "Lê Lai",
+        "Hồ Quý Ly",
+        "Đặng Tất"
+       ],
+       "giai_thich": "Về sau ông lên ngôi, tức vua Lê Thái Tổ.",
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-lam-son-1418",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#le-loi"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Khởi nghĩa Lam Sơn chống ách đô hộ của triều đại nào?",
+       "dap_an": "Nhà Minh",
+       "nhieu": [
+        "Nhà Thanh",
+        "Nhà Nguyên",
+        "Nhà Tống"
+       ],
+       "giai_thich": "Nhà Minh đô hộ nước ta sau khi nhà Hồ sụp đổ năm 1407.",
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-lam-son-1418",
+        "timeline/moc-lich-su.json#nha-ho-ket-thuc-1407"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Người đóng giả Lê Lợi để phá vòng vây quân Minh là ___.",
+       "dap_an": "Lê Lai",
+       "nhieu": [
+        "Lê Sát",
+        "Đinh Lễ",
+        "Nguyễn Xí"
+       ],
+       "giai_thich": "Dân gian truyền câu «21 Lê Lai, 22 Lê Lợi», nhắc ngày giỗ ông trước ngày giỗ vua một ngày.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#le-lai"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Lam Kinh, đất khởi nghĩa của Lê Lợi, nằm ở đâu trên bản đồ?",
+       "lon": 105.4035142,
+       "lat": 19.9275606,
+       "ten_diem": "Lam Kinh, Thọ Xuân",
+       "giai_thich": "Lam Kinh cũng là nơi an táng Lê Lợi và các vua Lê.",
+       "tu": [
+        "overlays/di-tich-qgdb.json#lam-kinh"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Hồ Quý Ly là người đổi quốc hiệu nước ta thành Đại Ngu.",
+       "dung": true,
+       "giai_thich": "Ông lập nhà Hồ năm 1400, dời đô vào thành Tây Đô ở Thanh Hoá.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-ho-bat-dau-1400"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Hồ Quý Ly lập nhà Hồ",
+         "nam": 1400
+        },
+        {
+         "ten": "Quân Minh bắt cha con Hồ Quý Ly",
+         "nam": 1407
+        },
+        {
+         "ten": "Lê Lợi dựng cờ khởi nghĩa",
+         "nam": 1418
+        },
+        {
+         "ten": "Lê Lợi lên ngôi hoàng đế",
+         "nam": 1428
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#nha-ho-bat-dau-1400",
+        "timeline/moc-lich-su.json#nha-ho-ket-thuc-1407",
+        "timeline/moc-lich-su.json#khoi-nghia-lam-son-1418",
+        "timeline/moc-lich-su.json#nha-le-so-bat-dau-1428"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với vai trò.",
+       "cap": [
+        [
+         "Lê Lợi",
+         "Thủ lĩnh nghĩa quân Lam Sơn"
+        ],
+        [
+         "Lê Lai",
+         "Hy sinh để cứu chủ tướng"
+        ],
+        [
+         "Nguyễn Xí",
+         "Chỉ huy đội quân thiết đột"
+        ],
+        [
+         "Đặng Tất",
+         "Thắng quân Minh ở bến Bô Cô"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#le-loi",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#le-lai",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nguyen-xi",
+        "timeline/moc-lich-su.json#tran-bo-co-1408"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao thành Đa Bang thất thủ là tổn thất lớn của nhà Hồ?",
+       "dap_an": "Đó là cứ điểm then chốt",
+       "nhieu": [
+        "Đó là quê hương của vua Hồ",
+        "Đó là kho tiền giấy duy nhất",
+        "Đó là nơi đặt Quốc Tử Giám"
+       ],
+       "giai_thich": "Thành vỡ đầu năm 1407, quân Minh thừa thắng chiếm Đông Đô.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#thanh-da-bang-1406-1407"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tu-nghe-an-den-chi-lang",
+     "ten": "Từ Nghệ An đến Chi Lăng",
+     "kien_thuc": "Năm 1424, theo kế của Nguyễn Chích, nghĩa quân Lam Sơn tiến vào Nghệ An, tạo bước ngoặt cho cuộc khởi nghĩa. Năm 1426, quân ta mai phục, đánh bại Vương Thông ở Tốt Động – Chúc Động rồi vây thành Đông Quan. Năm 1427, viện binh Minh bị diệt ở Chi Lăng, tướng Liễu Thăng tử trận. Hội thề Đông Quan mở đường cho quân Minh rút về nước.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai đề xuất kế tiến quân vào Nghệ An?",
+       "dap_an": "Nguyễn Chích",
+       "nhieu": [
+        "Nguyễn Xí",
+        "Lưu Nhân Chú",
+        "Trần Nguyên Hãn"
+       ],
+       "giai_thich": "Sử sách đánh giá đây là kế sách then chốt dẫn tới thắng lợi năm 1427.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nguyen-chich"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Tướng giặc bị chém trong trận Chi Lăng năm 1427 là ___.",
+       "dap_an": "Liễu Thăng",
+       "nhieu": [
+        "Vương Thông",
+        "Mộc Thạnh",
+        "Trương Phụ"
+       ],
+       "giai_thich": "Liễu Thăng chỉ huy viện binh, bị chém ở núi Mã Yên.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#chi-lang-1427"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Ải Chi Lăng nằm ở đâu trên bản đồ?",
+       "lon": 106.5026,
+       "lat": 21.5736,
+       "ten_diem": "Ải Chi Lăng, Lạng Sơn",
+       "giai_thich": "Ải là vị trí hiểm yếu, nơi nghĩa quân Lam Sơn phục kích viện binh Minh.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#chi-lang-1427",
+        "overlays/di-tich-qgdb.json#chi-lang"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nghĩa quân dùng cách đánh nào ở Tốt Động – Chúc Động?",
+       "dap_an": "Mai phục",
+       "nhieu": [
+        "Đóng cọc ngầm",
+        "Đào địa đạo",
+        "Vây hãm lâu ngày"
+       ],
+       "giai_thich": "Bình Ngô đại cáo viết về trận này: «Ninh Kiều máu chảy thành sông, Tốt Động thây phơi đầy nội».",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tot-dong-chuc-dong-1426"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Khi quân Minh rút về nước, Lê Lợi cho đuổi theo tiêu diệt đến cùng.",
+       "dung": false,
+       "giai_thich": "Lê Lợi bảo đảm an toàn và cấp lương cho quân Minh rút về, kết thúc chiến tranh bằng hoà giải.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-hoi-the-dong-quan-1427"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các chiến thắng của nghĩa quân Lam Sơn theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Dựng cờ ở Lam Sơn",
+         "nam": 1418
+        },
+        {
+         "ten": "Trận Khả Lưu – Bồ Ải",
+         "nam": 1424
+        },
+        {
+         "ten": "Trận Tốt Động – Chúc Động",
+         "nam": 1426
+        },
+        {
+         "ten": "Trận Chi Lăng – Xương Giang",
+         "nam": 1427
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-lam-son-1418",
+        "overlays/chien-dich-tran-danh.json#kha-luu-bo-ai-1424",
+        "overlays/chien-dich-tran-danh.json#tot-dong-chuc-dong-1426",
+        "overlays/chien-dich-tran-danh.json#chi-lang-1427"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép địa danh với sự kiện.",
+       "cap": [
+        [
+         "Khả Lưu – Bồ Ải",
+         "Mở đường giải phóng Nghệ An"
+        ],
+        [
+         "Tốt Động – Chúc Động",
+         "Phá quân của Vương Thông"
+        ],
+        [
+         "Chi Lăng",
+         "Chém Liễu Thăng"
+        ],
+        [
+         "Đông Quan",
+         "Hội thề chấm dứt chiến tranh"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#kha-luu-bo-ai-1424",
+        "overlays/chien-dich-tran-danh.json#tot-dong-chuc-dong-1426",
+        "overlays/chien-dich-tran-danh.json#chi-lang-1427",
+        "timeline/moc-lich-su.json#su-kien-hoi-the-dong-quan-1427"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao Vương Thông trong thành Đông Quan phải xin hoà?",
+       "dap_an": "Viện binh đã bị tiêu diệt",
+       "nhieu": [
+        "Nhà Minh vừa đổi vua mới",
+        "Quân Chiêm Thành kéo đến",
+        "Lê Lợi đốt cháy cả thành"
+       ],
+       "giai_thich": "Thành bị vây hơn một năm. Viện binh Minh thất bại ở Chi Lăng – Xương Giang.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#vay-thanh-dong-quan-1427"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "le-thanh-tong-le-so",
+     "ten": "Vua Lê Thánh Tông",
+     "kien_thuc": "Năm 1428, Lê Lợi lên ngôi, Nguyễn Trãi soạn Bình Ngô đại cáo. Nhà Lê sơ thịnh trị nhất dưới triều vua Lê Thánh Tông. Nhà vua chia cả nước thành 12 đạo thừa tuyên, ban hành Luật Hồng Đức, sai Ngô Sĩ Liên soạn Đại Việt sử ký toàn thư và dựng bia Tiến sĩ ở Văn Miếu. Ông còn minh oan cho Nguyễn Trãi trong vụ án Lệ Chi Viên.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai soạn «Bình Ngô đại cáo»?",
+       "dap_an": "Nguyễn Trãi",
+       "nhieu": [
+        "Ngô Sĩ Liên",
+        "Thân Nhân Trung",
+        "Lương Thế Vinh"
+       ],
+       "giai_thich": "Bài cáo ra đời ngày Lê Lợi lên ngôi, được xem là bản tuyên ngôn độc lập thứ hai.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-binh-ngo-dai-cao-1428"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Bộ luật nổi tiếng thời vua Lê Thánh Tông thường gọi là Luật ___.",
+       "dap_an": "Hồng Đức",
+       "nhieu": [
+        "Gia Long",
+        "Thuận Thiên",
+        "Quang Thuận"
+       ],
+       "giai_thich": "Tên chính thức là Quốc triều hình luật, ban hành năm 1483.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-luat-hong-duc-1483"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ai được vua Lê Thánh Tông giao soạn «Đại Việt sử ký toàn thư»?",
+       "dap_an": "Ngô Sĩ Liên",
+       "nhieu": [
+        "Lê Văn Hưu",
+        "Lê Quý Đôn",
+        "Phan Phu Tiên"
+       ],
+       "giai_thich": "Bộ sử gồm 15 quyển, chép từ họ Hồng Bàng tới đầu nhà Lê.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-dai-viet-su-ky-toan-thu-1479"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền thờ Nguyễn Trãi ở Côn Sơn nằm ở đâu trên bản đồ?",
+       "lon": 106.334,
+       "lat": 21.1455,
+       "ten_diem": "Đền thờ Nguyễn Trãi, Côn Sơn",
+       "giai_thich": "Ông được UNESCO tôn vinh năm 1980.",
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#nguyen-trai"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Bia Tiến sĩ đầu tiên ở Văn Miếu được dựng dưới triều vua Lê Thánh Tông.",
+       "dung": true,
+       "giai_thich": "Bia dựng năm 1484, ghi lại khoa thi năm 1442.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-dung-bia-tien-si-van-mieu-1484"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật thời Lê sơ với đóng góp.",
+       "cap": [
+        [
+         "Lương Thế Vinh",
+         "Soạn «Đại thành toán pháp»"
+        ],
+        [
+         "Thân Nhân Trung",
+         "Soạn văn bia Tiến sĩ"
+        ],
+        [
+         "Nguyễn Trãi",
+         "Tác giả «Quốc âm thi tập»"
+        ],
+        [
+         "Lê Thánh Tông",
+         "Lập hội Tao Đàn"
+        ]
+       ],
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#luong-the-vinh",
+        "overlays/khoa-bang-danh-nhan.json#than-nhan-trung",
+        "overlays/khoa-bang-danh-nhan.json#nguyen-trai",
+        "overlays/danh-nhan-cac-trieu.json#le-thanh-tong"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Câu «Hiền tài là nguyên khí quốc gia» đề cao điều gì?",
+       "dap_an": "Vai trò của người tài với đất nước",
+       "nhieu": [
+        "Vai trò của quân đội nơi biên giới",
+        "Vai trò của ruộng đất với nông dân",
+        "Vai trò của buôn bán với kinh thành"
+       ],
+       "giai_thich": "Câu này mở đầu bài văn bia do Thân Nhân Trung soạn năm 1484.",
+       "tu": [
+        "overlays/khoa-bang-danh-nhan.json#than-nhan-trung"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc chia nước thành 12 đạo thừa tuyên nhằm mục đích gì?",
+       "dap_an": "Xây dựng nền hành chính thống nhất",
+       "nhieu": [
+        "Chia đất cho 12 người con vua",
+        "Phân ranh giới với nhà Minh",
+        "Tách riêng vùng trồng lúa nước"
+       ],
+       "giai_thich": "Cải cách năm 1466 thay cho hệ thống 5 đạo cũ, tăng quyền quản lý của triều đình.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-le-thanh-tong-chia-12-dao-thua-tuyen-1466"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mac-trinh-nguyen-tay-son",
+   "ten": "Mạc – Trịnh – Nguyễn – Tây Sơn",
+   "thoi_gian": "1527 – 1802",
+   "mo_ta": "Đất nước bị chia cắt, công cuộc mở cõi phương Nam và phong trào Tây Sơn.",
+   "bai": [
+    {
+     "id": "nam-bac-trieu",
+     "ten": "Nam triều và Bắc triều",
+     "kien_thuc": "Năm 1527, Mạc Đăng Dung ép vua Lê nhường ngôi, lập nhà Mạc. Năm 1533, Nguyễn Kim đưa Lê Trang Tông lên ngôi, khôi phục nhà Lê. Từ đó đất nước có hai triều đình: Nam triều của nhà Lê và Bắc triều của nhà Mạc. Năm 1592, Trịnh Tùng chỉ huy quân Lê – Trịnh chiếm Thăng Long. Nhà Mạc lui về Cao Bằng đến năm 1677.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai lập ra nhà Mạc vào năm 1527?",
+       "dap_an": "Mạc Đăng Dung",
+       "nhieu": [
+        "Mạc Mậu Hợp",
+        "Mạc Kính Vũ",
+        "Mạc Phúc Hải"
+       ],
+       "giai_thich": "Ông quê ở Cổ Trai, nay thuộc Hải Phòng, vốn là một võ tướng nhà Lê.",
+       "tu": [
+        "overlays/vua-hoang-de.json#mac-dang-dung"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nguyễn Kim nêu tôn chỉ nào khi tập hợp lực lượng?",
+       "dap_an": "Phù Lê diệt Mạc",
+       "nhieu": [
+        "Phù Lê diệt Trịnh",
+        "Phù Trần diệt Hồ",
+        "Phù Lê diệt Nguyễn"
+       ],
+       "giai_thich": "Ông đưa Lê Duy Ninh lên ngôi, tức vua Lê Trang Tông.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nguyen-kim-pho-le-diet-mac-1533"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Trong cục diện Nam – Bắc triều, Bắc triều là nhà ___.",
+       "dap_an": "Mạc",
+       "nhieu": [
+        "Lê",
+        "Hồ",
+        "Trần"
+       ],
+       "giai_thich": "Nam triều là nhà Lê, dựa vào vùng Thanh Hoá.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nguyen-kim-pho-le-diet-mac-1533",
+        "overlays/chien-dich-tran-danh.json#le-trinh-bac-phat-1559"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Khu tưởng niệm nhà Mạc ở Cổ Trai nằm ở đâu trên bản đồ?",
+       "lon": 106.6687155,
+       "lat": 20.7508299,
+       "ten_diem": "Cổ Trai, Kiến Thuỵ",
+       "giai_thich": "Nhà Mạc xây kinh đô Dương Kinh ở vùng này, hướng ra biển.",
+       "tu": [
+        "overlays/vua-hoang-de.json#mac-phuc-hai",
+        "overlays/vua-hoang-de.json#mac-dang-doanh"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Sau khi mất Thăng Long năm 1592, họ Mạc còn cát cứ ở Cao Bằng.",
+       "dung": true,
+       "giai_thich": "Thế lực này chấm dứt hẳn vào năm 1677.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-mac-mat-thang-long-1592",
+        "timeline/moc-lich-su.json#nha-mac-diet-cao-bang-1677"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Mạc Đăng Dung lập nhà Mạc",
+         "nam": 1527
+        },
+        {
+         "ten": "Nguyễn Kim lập vua Lê Trang Tông",
+         "nam": 1533
+        },
+        {
+         "ten": "Nguyễn Hoàng vào Thuận Hoá",
+         "nam": 1558
+        },
+        {
+         "ten": "Nhà Mạc mất Thăng Long",
+         "nam": 1592
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#nha-mac-bat-dau-1527",
+        "timeline/moc-lich-su.json#nha-le-trung-hung-bat-dau-1533",
+        "timeline/moc-lich-su.json#chua-nguyen-bat-dau-1558",
+        "timeline/moc-lich-su.json#nha-mac-mat-thang-long-1592"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với vai trò.",
+       "cap": [
+        [
+         "Nguyễn Kim",
+         "Khôi phục nhà Lê"
+        ],
+        [
+         "Trịnh Kiểm",
+         "Mở đầu cơ nghiệp họ Trịnh"
+        ],
+        [
+         "Trịnh Tùng",
+         "Chỉ huy quân chiếm Thăng Long"
+        ],
+        [
+         "Nguyễn Bỉnh Khiêm",
+         "Trạng nguyên thời Mạc"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nguyen-kim-pho-le-diet-mac-1533",
+        "overlays/vua-hoang-de.json#trinh-kiem",
+        "overlays/chien-dich-tran-danh.json#ha-thanh-thang-long-diet-mac-1592",
+        "overlays/khoa-bang-danh-nhan.json#nguyen-binh-khiem"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Hoàn cảnh nào giúp Mạc Đăng Dung giành được ngôi vua?",
+       "dap_an": "Nhà Lê suy yếu, triều thần chia rẽ",
+       "nhieu": [
+        "Quân Minh vừa chiếm Thăng Long",
+        "Vua Lê không có người nối dõi",
+        "Quân Tây Sơn vừa tiến ra Bắc"
+       ],
+       "giai_thich": "Ông nắm thực quyền nhiều năm trước khi ép vua Lê Cung Hoàng nhường ngôi.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#mac-dang-dung-soan-ngoi-1527"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "trinh-nguyen-mo-coi",
+     "ten": "Trịnh – Nguyễn, mở cõi phương Nam",
+     "kien_thuc": "Năm 1558, Nguyễn Hoàng vào trấn thủ Thuận Hoá, mở đầu cơ nghiệp các chúa Nguyễn. Từ năm 1627 đến năm 1672, hai họ Trịnh – Nguyễn đánh nhau 7 lần rồi lấy sông Gianh làm giới tuyến, chia đất nước thành Đàng Ngoài và Đàng Trong. Ở phương Nam, các chúa Nguyễn khuyến khích khai khẩn. Năm 1698, Nguyễn Hữu Cảnh lập phủ Gia Định.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai là vị chúa Nguyễn đầu tiên?",
+       "dap_an": "Nguyễn Hoàng",
+       "nhieu": [
+        "Nguyễn Kim",
+        "Nguyễn Phúc Chu",
+        "Nguyễn Phúc Tần"
+       ],
+       "giai_thich": "Ông thường được gọi là Chúa Tiên, vào trấn thủ Thuận Hoá năm 1558.",
+       "tu": [
+        "overlays/vua-hoang-de.json#nguyen-hoang"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Ranh giới giữa Đàng Trong và Đàng Ngoài là sông ___.",
+       "dap_an": "Gianh",
+       "nhieu": [
+        "Hương",
+        "Lam",
+        "Hồng"
+       ],
+       "giai_thich": "Cuộc giao tranh lớn lần thứ bảy năm 1672 kết thúc bằng việc giảng hoà.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-ninh-nhat-le-1672",
+        "overlays/chien-dich-tran-danh.json#tran-nhat-le-1627"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ai giúp chúa Nguyễn xây hệ thống Luỹ Thầy?",
+       "dap_an": "Đào Duy Từ",
+       "nhieu": [
+        "Lê Quý Đôn",
+        "Mạc Cửu",
+        "Hoàng Ngũ Phúc"
+       ],
+       "giai_thich": "Ông còn được coi là ông tổ của nghệ thuật tuồng.",
+       "tu": [
+        "overlays/danh-nhan-cac-trieu.json#dao-duy-tu"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đền thờ Nguyễn Hữu Cảnh ở Đồng Nai nằm ở đâu trên bản đồ?",
+       "lon": 106.8272754,
+       "lat": 10.9333183,
+       "ten_diem": "Đền thờ Nguyễn Hữu Cảnh",
+       "giai_thich": "Ông đóng bản doanh tại Cù Lao Phố, chiêu mộ dân và khai khẩn ruộng đất.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nguyen-huu-canh"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Mạc Cửu dâng đất Hà Tiên cho chúa Trịnh.",
+       "dung": false,
+       "giai_thich": "Năm 1708, Mạc Cửu xin dâng đất Hà Tiên cho chúa Nguyễn Phúc Chu và được phong Tổng binh.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#mac-cuu"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với công việc.",
+       "cap": [
+        [
+         "Nguyễn Hữu Cảnh",
+         "Lập phủ Gia Định"
+        ],
+        [
+         "Mạc Cửu",
+         "Khai mở đất Hà Tiên"
+        ],
+        [
+         "Lương Văn Chánh",
+         "Khẩn hoang vùng Phú Yên"
+        ],
+        [
+         "Nguyễn Phúc Lan",
+         "Thắng hạm đội Hà Lan"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nguyen-huu-canh",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#mac-cuu",
+        "overlays/chien-dich-tran-danh.json#chua-nguyen-lap-phu-phu-yen-1611",
+        "overlays/chien-dich-tran-danh.json#cua-eo-thuan-an-1643"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Hệ thống Luỹ Thầy có tác dụng gì với Đàng Trong?",
+       "dap_an": "Chặn các cuộc tấn công của quân Trịnh",
+       "nhieu": [
+        "Ngăn nước lũ tràn vào Phú Xuân",
+        "Làm đường vận chuyển gạo ra Bắc",
+        "Bảo vệ thương cảng Hà Tiên"
+       ],
+       "giai_thich": "Hệ thống luỹ gồm Trường Dục, Đầu Mâu và Nhật Lệ.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-nhat-le-luy-thay-1633"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc lập phủ Gia Định năm 1698 có ý nghĩa gì?",
+       "dap_an": "Xác lập chủ quyền ở vùng đất Nam Bộ",
+       "nhieu": [
+        "Kết thúc chiến tranh Trịnh – Nguyễn",
+        "Mở đầu cuộc khởi nghĩa Tây Sơn",
+        "Đưa kinh đô vào vùng Gia Định"
+       ],
+       "giai_thich": "Bộ máy hành chính được đặt ra: lập huyện, lập sổ đinh, định thuế khoá.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-nguyen-huu-canh-lap-gia-dinh-1698",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#nguyen-huu-canh"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phong-trao-tay-son",
+     "ten": "Phong trào Tây Sơn",
+     "kien_thuc": "Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Lữ, Nguyễn Huệ dựng cờ khởi nghĩa ở Tây Sơn. Năm 1785, Nguyễn Huệ phá quân Xiêm ở Rạch Gầm – Xoài Mút. Năm 1786, ông ra Bắc, chấm dứt quyền lực của họ Trịnh. Cuối năm 1788, ông lên ngôi, hiệu Quang Trung, rồi hành quân thần tốc, đại phá quân Thanh dịp Tết Kỷ Dậu 1789.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ba anh em lãnh đạo khởi nghĩa Tây Sơn mang họ gì?",
+       "dap_an": "Họ Nguyễn",
+       "nhieu": [
+        "Họ Trịnh",
+        "Họ Trần",
+        "Họ Phan"
+       ],
+       "giai_thich": "Đó là Nguyễn Nhạc, Nguyễn Lữ và Nguyễn Huệ.",
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-tay-son-1771"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Trận Rạch Gầm – Xoài Mút đánh bại quân xâm lược nào?",
+       "dap_an": "Quân Xiêm",
+       "nhieu": [
+        "Quân Thanh",
+        "Quân Minh",
+        "Quân Pháp"
+       ],
+       "giai_thich": "Gần 5 vạn quân Xiêm kéo vào Nam Bộ theo lời cầu viện của Nguyễn Ánh.",
+       "tu": [
+        "timeline/moc-lich-su.json#khang-chien-chong-xiem-1784"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Lên ngôi hoàng đế năm 1788, Nguyễn Huệ lấy niên hiệu là ___.",
+       "dap_an": "Quang Trung",
+       "nhieu": [
+        "Thái Đức",
+        "Gia Long",
+        "Quang Thuận"
+       ],
+       "giai_thich": "Lễ lên ngôi diễn ra tại Phú Xuân, ngay trước khi nhà vua ra Bắc đánh quân Thanh.",
+       "tu": [
+        "timeline/moc-lich-su.json#quang-trung-len-ngoi-1788"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Rạch Gầm – Xoài Mút nằm ở đâu trên bản đồ?",
+       "lon": 106.267,
+       "lat": 10.347,
+       "ten_diem": "Rạch Gầm – Xoài Mút, sông Tiền",
+       "giai_thich": "Trận thuỷ chiến mai phục diễn ra trong một đêm trên khúc sông này.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#rach-gam-xoai-mut-1785"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Quang Trung đánh bại quân Thanh trong dịp Tết Kỷ Dậu.",
+       "dung": true,
+       "giai_thich": "Tướng Tôn Sĩ Nghị bỏ chạy sau trận Ngọc Hồi – Đống Đa.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ngoc-hoi-dong-da-1789"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện của phong trào Tây Sơn theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Dựng cờ khởi nghĩa",
+         "nam": 1771
+        },
+        {
+         "ten": "Thắng trận Rạch Gầm – Xoài Mút",
+         "nam": 1785
+        },
+        {
+         "ten": "Chấm dứt quyền lực chúa Trịnh",
+         "nam": 1786
+        },
+        {
+         "ten": "Thắng trận Ngọc Hồi – Đống Đa",
+         "nam": 1789
+        }
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-tay-son-1771",
+        "overlays/chien-dich-tran-danh.json#rach-gam-xoai-mut-1785",
+        "timeline/moc-lich-su.json#chua-trinh-ket-thuc-1786",
+        "overlays/chien-dich-tran-danh.json#ngoc-hoi-dong-da-1789"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật thời Tây Sơn với vai trò.",
+       "cap": [
+        [
+         "Bùi Thị Xuân",
+         "Nữ tướng chỉ huy tượng binh"
+        ],
+        [
+         "Ngô Thì Nhậm",
+         "Soạn văn thư ngoại giao"
+        ],
+        [
+         "Đặng Tiến Đông",
+         "Đô đốc trong trận Đống Đa"
+        ],
+        [
+         "Lê Ngọc Hân",
+         "Bắc Cung Hoàng hậu"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#bui-thi-xuan",
+        "overlays/khoa-bang-danh-nhan.json#ngo-thi-nham",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#dang-tien-dong",
+        "overlays/vua-hoang-de.json#le-ngoc-han"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Yếu tố nào tạo bất ngờ cho quân Thanh năm 1789?",
+       "dap_an": "Hành quân thần tốc, đánh dịp Tết",
+       "nhieu": [
+        "Đào hào quanh thành nhiều tháng",
+        "Đóng cọc ngầm trên sông Hồng",
+        "Liên minh với quân Xiêm và Lào"
+       ],
+       "giai_thich": "Quân Tây Sơn đại phá quân Thanh chỉ trong 5 ngày Tết.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ngoc-hoi-dong-da-1789",
+        "timeline/moc-lich-su.json#khang-chien-chong-thanh-1788"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nha-nguyen-chong-phap",
+   "ten": "Nhà Nguyễn và buổi đầu chống Pháp",
+   "thoi_gian": "1802 – 1884",
+   "mo_ta": "Triều Nguyễn, đội Hoàng Sa và những năm đầu kháng chiến chống Pháp.",
+   "bai": [
+    {
+     "id": "nha-nguyen-van-hoa",
+     "ten": "Triều Nguyễn và văn hoá",
+     "kien_thuc": "Năm 1802, Nguyễn Ánh lên ngôi, lấy niên hiệu Gia Long, đóng đô ở Phú Xuân. Đất nước thống nhất từ Lạng Sơn tới Cà Mau. Nhà Nguyễn là triều đại quân chủ cuối cùng của Việt Nam. Thời kỳ này có nhiều thành tựu văn hoá: Truyện Kiều của Nguyễn Du, thơ Bà Huyện Thanh Quan, các bộ sách lớn của Phan Huy Chú và Trịnh Hoài Đức.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai sáng lập triều Nguyễn năm 1802?",
+       "dap_an": "Nguyễn Ánh",
+       "nhieu": [
+        "Nguyễn Huệ",
+        "Nguyễn Hoàng",
+        "Nguyễn Kim"
+       ],
+       "giai_thich": "Ông lấy niên hiệu Gia Long, là vị vua đầu tiên của triều Nguyễn.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-nguyen-bat-dau-1802"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Triều Nguyễn đóng đô ở đâu?",
+       "dap_an": "Phú Xuân",
+       "nhieu": [
+        "Thăng Long",
+        "Quy Nhơn",
+        "Gia Định"
+       ],
+       "giai_thich": "Phú Xuân nay là thành phố Huế. Quần thể di tích Cố đô Huế là di sản thế giới.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-nguyen-bat-dau-1802",
+        "journey/hanh-trinh.json#nguyen-anh-lap-trieu-nguyen",
+        "overlays/unesco.json#quan-the-di-tich-co-do-hue"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Tác giả «Truyện Kiều» là đại thi hào ___.",
+       "dap_an": "Nguyễn Du",
+       "nhieu": [
+        "Nguyễn Trãi",
+        "Nguyễn Dữ",
+        "Cao Bá Quát"
+       ],
+       "giai_thich": "Tên khác của tác phẩm là «Đoạn trường tân thanh», viết bằng chữ Nôm.",
+       "tu": [
+        "overlays/danh-nhan-cac-trieu.json#nguyen-du",
+        "timeline/moc-lich-su.json#tac-pham-truyen-kieu"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Khu di tích Nguyễn Du ở Tiên Điền nằm ở đâu trên bản đồ?",
+       "lon": 105.792,
+       "lat": 18.668,
+       "ten_diem": "Tiên Điền, Nghi Xuân",
+       "giai_thich": "Nguyễn Du được UNESCO vinh danh năm 1965.",
+       "tu": [
+        "overlays/danh-nhan-cac-trieu.json#nguyen-du"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Bà Huyện Thanh Quan là tác giả bài thơ «Qua đèo Ngang».",
+       "dung": true,
+       "giai_thich": "Bà từng dạy học cho các công chúa và cung nhân tại Huế.",
+       "tu": [
+        "overlays/danh-nhan-cac-trieu.json#ba-huyen-thanh-quan"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép tác giả với tác phẩm.",
+       "cap": [
+        [
+         "Nguyễn Du",
+         "Truyện Kiều"
+        ],
+        [
+         "Phan Huy Chú",
+         "Lịch triều hiến chương loại chí"
+        ],
+        [
+         "Trịnh Hoài Đức",
+         "Gia Định thành thông chí"
+        ],
+        [
+         "Nguyễn Đình Chiểu",
+         "Lục Vân Tiên"
+        ]
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-truyen-kieu",
+        "timeline/moc-lich-su.json#tac-pham-lich-trieu-hien-chuong-loai-chi-1819",
+        "timeline/moc-lich-su.json#tac-pham-gia-dinh-thanh-thong-chi-1820",
+        "timeline/moc-lich-su.json#tac-pham-luc-van-tien"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Bộ Cửu đỉnh đặt trước Thế Miếu ở Huế có gì đặc sắc?",
+       "dap_an": "Chạm khắc cảnh vật và sản vật đất nước",
+       "nhieu": [
+        "Khắc toàn văn Truyện Kiều bằng chữ Nôm",
+        "Ghi tên các tiến sĩ mọi khoa thi",
+        "Vẽ cảnh quân Tây Sơn tiến ra Bắc"
+       ],
+       "giai_thich": "Chín đỉnh đồng được đúc dưới triều Minh Mạng, có 153 hình ảnh chạm khắc.",
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#bo-cuu-dinh"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "«Đại Nam thực lục» là công trình thuộc loại nào?",
+       "dap_an": "Bộ chính sử của triều Nguyễn",
+       "nhieu": [
+        "Tập thơ Nôm của các vua",
+        "Bộ luật của triều Nguyễn",
+        "Cuốn sách thuốc cổ truyền"
+       ],
+       "giai_thich": "Quốc sử quán triều Nguyễn biên soạn bộ sách này liên tục trong 88 năm.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-dai-nam-thuc-luc-1821"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "doi-hoang-sa",
+     "ten": "Đội Hoàng Sa",
+     "kien_thuc": "Từ thời các chúa Nguyễn, đội Hoàng Sa hằng năm vượt biển ra quần đảo Hoàng Sa, kiêm quản cả vùng Trường Sa, để đo đạc, cắm mốc và thu lượm hải vật. Triều Nguyễn tiếp tục công việc này. Năm 1815, Phạm Quang Ảnh dẫn đội ra Hoàng Sa. Năm 1836, vua Minh Mạng cử Phạm Hữu Nhật ra cắm cột mốc, dựng bia chủ quyền.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Đội Hoàng Sa làm nhiệm vụ chính ở đâu?",
+       "dap_an": "Quần đảo Hoàng Sa",
+       "nhieu": [
+        "Quần đảo Cát Bà",
+        "Vùng biển Vân Đồn",
+        "Đảo Phú Quốc"
+       ],
+       "giai_thich": "Đội còn kiêm quản vùng Bắc Hải – Trường Sa.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hai-doi-hoang-sa"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Đội Hoàng Sa làm những việc gì ngoài biển?",
+       "dap_an": "Đo đạc, cắm mốc, thu lượm hải vật",
+       "nhieu": [
+        "Đóng thuyền, xây cảng, thu thuế chợ",
+        "Dạy chữ, chữa bệnh, trồng lúa nước",
+        "Đón sứ thần, tổ chức các hội thi"
+       ],
+       "giai_thich": "Đội hoạt động hằng năm. Việc này cho thấy Nhà nước Việt Nam thực thi chủ quyền liên tục.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hai-doi-hoang-sa"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Phạm Hữu Nhật, người chỉ huy đội thuyền ra Hoàng Sa, quê ở đảo ___.",
+       "dap_an": "Lý Sơn",
+       "nhieu": [
+        "Côn Đảo",
+        "Cồn Cỏ",
+        "Phú Quý"
+       ],
+       "giai_thich": "Cai đội Phạm Quang Ảnh cũng là người khai lập một dòng họ Phạm trên đảo này.",
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#pham-huu-nhat",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#pham-quang-anh",
+        "overlays/huyen-su-khai-quoc.json#hai-doi-hoang-sa"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Âm Linh Tự, nơi thờ lính Hoàng Sa ở Lý Sơn, nằm ở đâu trên bản đồ?",
+       "lon": 109.1177,
+       "lat": 15.3711,
+       "ten_diem": "Âm Linh Tự, đảo Lý Sơn",
+       "giai_thich": "Quanh đảo còn nhiều mộ gió, là mộ không có hài cốt của người lính mất ngoài biển.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hai-doi-hoang-sa",
+        "overlays/di-tich-quoc-gia.json#am-linh-tu-mo-linh-hoang-sa-ly-son"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "«Phủ biên tạp lục» của Lê Quý Đôn có ghi chép về Hoàng Sa.",
+       "dung": true,
+       "giai_thich": "Sách viết năm 1776, là tư liệu sớm về Hoàng Sa – Trường Sa.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-phu-bien-tap-luc-1776"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với việc làm liên quan đến Hoàng Sa.",
+       "cap": [
+        [
+         "Phạm Quang Ảnh",
+         "Dẫn đội ra đo đạc năm 1815"
+        ],
+        [
+         "Phạm Hữu Nhật",
+         "Cắm mốc, dựng bia năm 1836"
+        ],
+        [
+         "Vua Minh Mạng",
+         "Cho vẽ bản đồ, cử thuỷ quân"
+        ],
+        [
+         "Lê Quý Đôn",
+         "Ghi chép trong Phủ biên tạp lục"
+        ]
+       ],
+       "tu": [
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#pham-quang-anh",
+        "overlays/danh-nhan-quan-su-co-trung-dai.json#pham-huu-nhat",
+        "timeline/moc-lich-su.json#su-kien-minh-mang-khang-dinh-hoang-sa-1836",
+        "overlays/khoa-bang-danh-nhan.json#le-quy-don"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Lễ nghi nào ở Lý Sơn tưởng nhớ những người lính Hoàng Sa?",
+       "dap_an": "Lễ Khao lề thế lính",
+       "nhieu": [
+        "Lễ rước Chúa Gái",
+        "Lễ hội đền Hồ Đề",
+        "Hội thổi cơm thi"
+       ],
+       "giai_thich": "Đây là di sản văn hoá phi vật thể quốc gia.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hai-doi-hoang-sa"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Việc cắm mốc, dựng bia ở Hoàng Sa năm 1836 có ý nghĩa gì?",
+       "dap_an": "Khẳng định chủ quyền của Việt Nam",
+       "nhieu": [
+        "Mở tuyến buôn bán với Hà Lan",
+        "Chuẩn bị dời đô ra ngoài đảo",
+        "Ghi công quân Tây Sơn trên biển"
+       ],
+       "giai_thich": "Vua Minh Mạng còn cho vẽ bản đồ và cử thuỷ quân đo đạc.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-minh-mang-khang-dinh-hoang-sa-1836"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "buoi-dau-chong-phap",
+     "ten": "Buổi đầu chống Pháp",
+     "kien_thuc": "Ngày 1/9/1858, liên quân Pháp – Tây Ban Nha nổ súng vào Đà Nẵng. Nguyễn Tri Phương chỉ huy quân ta cầm chân giặc gần 5 tháng. Giặc chuyển hướng đánh Gia Định. Ở Nam Kỳ, Trương Định và Nguyễn Trung Trực lãnh đạo nhân dân kháng chiến. Ở Hà Nội, Hoàng Diệu giữ thành đến cùng năm 1882. Đến năm 1884, triều đình ký hoà ước Patenôtre.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Liên quân Pháp – Tây Ban Nha nổ súng mở đầu xâm lược ở đâu?",
+       "dap_an": "Đà Nẵng",
+       "nhieu": [
+        "Gia Định",
+        "Hà Nội",
+        "Thuận An"
+       ],
+       "giai_thich": "Cuộc tấn công diễn ra ngày 1/9/1858.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-da-nang-1858",
+        "timeline/moc-lich-su.json#khang-chien-chong-phap-1858-1884"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ai chỉ huy quân ta cầm chân giặc ở Đà Nẵng?",
+       "dap_an": "Nguyễn Tri Phương",
+       "nhieu": [
+        "Nguyễn Trung Trực",
+        "Phan Thanh Giản",
+        "Lưu Vĩnh Phúc"
+       ],
+       "giai_thich": "Bị chặn gần 5 tháng, quân Pháp phải chuyển hướng đánh Gia Định.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-da-nang-1858"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Nhân dân suy tôn Trương Định là «___ Đại nguyên soái».",
+       "dap_an": "Bình Tây",
+       "nhieu": [
+        "Bình Ngô",
+        "Bình Nam",
+        "Trấn Viễn"
+       ],
+       "giai_thich": "Ông không tuân lệnh bãi binh của triều đình, lập căn cứ Gò Công để tiếp tục đánh Pháp.",
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-truong-dinh-1862"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Vàm Nhật Tảo, nơi Nguyễn Trung Trực đốt tàu Pháp, nằm ở đâu trên bản đồ?",
+       "lon": 106.5091381,
+       "lat": 10.513052,
+       "ten_diem": "Vàm Nhật Tảo, Long An",
+       "giai_thich": "Nghĩa quân đốt cháy tàu Espérance ngày 10/12/1861.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-nhat-tao-1861"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Tổng đốc Hoàng Diệu mở cổng thành Hà Nội, đầu hàng quân Pháp năm 1882.",
+       "dung": false,
+       "giai_thich": "Hoàng Diệu chống cự đến cùng rồi tự vẫn tại Võ Miếu để giữ khí tiết.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-thanh-ha-noi-1882"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Liên quân tấn công Đà Nẵng",
+         "nam": 1858
+        },
+        {
+         "ten": "Nguyễn Trung Trực đốt tàu Espérance",
+         "nam": 1861
+        },
+        {
+         "ten": "Garnier tử trận ở Cầu Giấy",
+         "nam": 1873
+        },
+        {
+         "ten": "Hoàng Diệu tuẫn tiết",
+         "nam": 1882
+        }
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tran-da-nang-1858",
+        "overlays/chien-dich-tran-danh.json#tran-nhat-tao-1861",
+        "overlays/chien-dich-tran-danh.json#tran-cau-giay-1873",
+        "overlays/chien-dich-tran-danh.json#tran-thanh-ha-noi-1882"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với việc làm.",
+       "cap": [
+        [
+         "Trương Định",
+         "Lập căn cứ Gò Công"
+        ],
+        [
+         "Nguyễn Hữu Huân",
+         "Ba lần khởi nghĩa chống Pháp"
+        ],
+        [
+         "Nguyễn Đình Chiểu",
+         "Viết văn tế nghĩa sĩ Cần Giuộc"
+        ],
+        [
+         "Lưu Vĩnh Phúc",
+         "Chỉ huy quân Cờ Đen ở Cầu Giấy"
+        ]
+       ],
+       "tu": [
+        "timeline/moc-lich-su.json#khoi-nghia-truong-dinh-1862",
+        "overlays/nghia-si-can-vuong.json#nguyen-huu-huan-thu-khoa",
+        "timeline/moc-lich-su.json#tac-pham-van-te-nghia-si-can-giuoc-1861",
+        "overlays/chien-dich-tran-danh.json#tran-cau-giay-1873"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Câu nói về việc «nhổ hết cỏ nước Nam» của Nguyễn Trung Trực thể hiện điều gì?",
+       "dap_an": "Dân ta sẽ đánh giặc không ngừng",
+       "nhieu": [
+        "Dân ta mong được khai hoang",
+        "Dân ta muốn rời khỏi quê hương",
+        "Dân ta cần thêm đất trồng cỏ"
+       ],
+       "giai_thich": "Ông nói: «Bao giờ người Tây nhổ hết cỏ nước Nam thì mới hết người Nam đánh Tây».",
+       "tu": [
+        "journey/hanh-trinh.json#truong-dinh-nguyen-trung-truc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeu-nuoc-1885-1930",
+   "ten": "Phong trào yêu nước 1885–1930",
+   "thoi_gian": "1885 – 1930",
+   "mo_ta": "Phong trào Cần Vương, Đông Du, Duy Tân và các cuộc khởi nghĩa đến năm 1930.",
+   "bai": [
+    {
+     "id": "phong-trao-can-vuong",
+     "ten": "Phong trào Cần Vương",
+     "kien_thuc": "Năm 1885, Tôn Thất Thuyết đánh úp quân Pháp ở Huế nhưng không thành. Ông đưa vua Hàm Nghi ra Tân Sở, ban Chiếu Cần Vương kêu gọi nhân dân giúp vua cứu nước. Nhiều cuộc khởi nghĩa nổ ra: Ba Đình, Bãi Sậy, Hương Khê. Hương Khê do Phan Đình Phùng lãnh đạo là cuộc khởi nghĩa quy mô và bền bỉ nhất của phong trào.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Vị vua nào ban Chiếu Cần Vương năm 1885?",
+       "dap_an": "Hàm Nghi",
+       "nhieu": [
+        "Tự Đức",
+        "Thành Thái",
+        "Duy Tân"
+       ],
+       "giai_thich": "Nhà vua lên ngôi năm 13 tuổi. Về sau ông bị bắt và bị đày sang Algérie.",
+       "tu": [
+        "overlays/vua-hoang-de.json#ham-nghi"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chiếu Cần Vương kêu gọi điều gì?",
+       "dap_an": "Giúp vua cứu nước, chống Pháp",
+       "nhieu": [
+        "Dời kinh đô về lại Thăng Long",
+        "Bỏ thi cử để học tiếng Pháp",
+        "Sang Nhật Bản học quân sự"
+       ],
+       "giai_thich": "Văn thân, sĩ phu nhiều tỉnh đã đứng lên hưởng ứng.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tan-so-can-vuong-1885",
+        "journey/hanh-trinh.json#can-vuong"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Người chế tạo được súng trường theo mẫu Pháp cho nghĩa quân Hương Khê là ___.",
+       "dap_an": "Cao Thắng",
+       "nhieu": [
+        "Phạm Bành",
+        "Mai Xuân Thưởng",
+        "Tống Duy Tân"
+       ],
+       "giai_thich": "Ông được xem là người đặt nền móng cho ngành quân giới Việt Nam.",
+       "tu": [
+        "overlays/nghia-si-can-vuong.json#cao-thang"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Thành Tân Sở, nơi ra Chiếu Cần Vương, nằm ở đâu trên bản đồ?",
+       "lon": 106.9442751,
+       "lat": 16.7847145,
+       "ten_diem": "Thành Tân Sở, Quảng Trị",
+       "giai_thich": "Vua Hàm Nghi và Tôn Thất Thuyết ra đây sau khi kinh thành Huế thất thủ.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tan-so-can-vuong-1885"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Hoàng Hoa Thám còn được gọi là Đề Thám.",
+       "dung": true,
+       "giai_thich": "Ông lãnh đạo khởi nghĩa Yên Thế, kéo dài gần 30 năm.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#yen-the-1884"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép cuộc khởi nghĩa với người lãnh đạo.",
+       "cap": [
+        [
+         "Hương Khê",
+         "Phan Đình Phùng"
+        ],
+        [
+         "Ba Đình",
+         "Đinh Công Tráng"
+        ],
+        [
+         "Bãi Sậy",
+         "Nguyễn Thiện Thuật"
+        ],
+        [
+         "Yên Thế",
+         "Hoàng Hoa Thám"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#huong-khe-1885",
+        "overlays/chien-dich-tran-danh.json#ba-dinh-1886",
+        "overlays/chien-dich-tran-danh.json#bai-say-1883",
+        "overlays/chien-dich-tran-danh.json#yen-the-1884"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nghĩa quân Bãi Sậy dựa vào địa hình nào để đánh du kích?",
+       "dap_an": "Đầm lầy lau sậy",
+       "nhieu": [
+        "Hang núi đá vôi",
+        "Đồi thông ven biển",
+        "Thành đá kiên cố"
+       ],
+       "giai_thich": "Lối đánh ấy cầm chân quân Pháp gần mười năm ở vùng Khoái Châu – Ân Thi.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#bai-say-1883"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Điểm đặc biệt của căn cứ Ba Đình là gì?",
+       "dap_an": "Xây kiên cố giữa ba làng",
+       "nhieu": [
+        "Nằm trên đỉnh núi cao",
+        "Đặt trên ba con thuyền lớn",
+        "Ẩn dưới lòng đất Củ Chi"
+       ],
+       "giai_thich": "Căn cứ ở Nga Sơn, Thanh Hoá, do Đinh Công Tráng và Phạm Bành xây dựng.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ba-dinh-1886",
+        "overlays/nghia-si-can-vuong.json#dinh-cong-trang"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dong-du-duy-tan",
+     "ten": "Đông Du và Duy Tân",
+     "kien_thuc": "Đầu thế kỷ XX, các chí sĩ tìm con đường cứu nước mới. Phan Bội Châu khởi xướng phong trào Đông Du, đưa thanh niên sang Nhật Bản học tập. Phan Châu Trinh chủ trương «khai dân trí, chấn dân khí, hậu dân sinh» bằng cải cách. Năm 1907, trường Đông Kinh Nghĩa Thục mở ở Hà Nội. Năm 1908, nông dân Trung Kỳ nổi dậy chống sưu thuế.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai khởi xướng phong trào Đông Du?",
+       "dap_an": "Phan Bội Châu",
+       "nhieu": [
+        "Phan Châu Trinh",
+        "Phan Đình Phùng",
+        "Phan Thanh Giản"
+       ],
+       "giai_thich": "Ông còn sáng lập Duy Tân hội.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-dong-du-1904",
+        "overlays/danh-nhan-van-hoa-can-hien-dai.json#phan-boi-chau"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Phong trào Đông Du đưa thanh niên sang nước ___ học tập.",
+       "dap_an": "Nhật Bản",
+       "nhieu": [
+        "Pháp",
+        "Trung Quốc",
+        "Hà Lan"
+       ],
+       "giai_thich": "Mục đích là chuẩn bị lực lượng chống Pháp.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-dong-du-1904"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Phan Châu Trinh chủ trương cứu nước bằng cách nào?",
+       "dap_an": "Cải cách, nâng cao dân trí",
+       "nhieu": [
+        "Nhờ quân Xiêm đánh Pháp",
+        "Lập căn cứ trong rừng sâu",
+        "Khôi phục ngôi vua nhà Lê"
+       ],
+       "giai_thich": "Khẩu hiệu của ông là «khai dân trí, chấn dân khí, hậu dân sinh».",
+       "tu": [
+        "overlays/danh-nhan-van-hoa-can-hien-dai.json#phan-chau-trinh"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Trường Đông Kinh Nghĩa Thục nằm ở đâu trên bản đồ?",
+       "lon": 105.8497,
+       "lat": 21.0333,
+       "ten_diem": "Đông Kinh Nghĩa Thục, Hà Nội",
+       "giai_thich": "Trường dạy chữ Quốc ngữ và tân học, bị Pháp đóng cửa khi hoạt động chưa đầy một năm.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-dong-kinh-nghia-thuc-1907"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Trường Đông Kinh Nghĩa Thục thu học phí rất cao.",
+       "dung": false,
+       "giai_thich": "Trường miễn học phí cho học sinh nghèo. Thục trưởng là Lương Văn Can.",
+       "tu": [
+        "overlays/chi-si-cach-mang.json#luong-van-can"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với đóng góp.",
+       "cap": [
+        [
+         "Lương Văn Can",
+         "Thục trưởng Đông Kinh Nghĩa Thục"
+        ],
+        [
+         "Lê Cơ",
+         "Lập trường Phú Lâm có lớp nữ sinh"
+        ],
+        [
+         "Nguyễn Thần Hiến",
+         "Lập Khuyến Du học hội ở Cần Thơ"
+        ],
+        [
+         "Tăng Bạt Hổ",
+         "Cùng Phan Bội Châu tổ chức Đông Du"
+        ]
+       ],
+       "tu": [
+        "overlays/chi-si-cach-mang.json#luong-van-can",
+        "overlays/chi-si-cach-mang.json#le-co",
+        "overlays/chi-si-cach-mang.json#nguyen-than-hien",
+        "overlays/chi-si-cach-mang.json#tang-bat-ho"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nguyên nhân phong trào chống thuế ở Trung Kỳ năm 1908 là gì?",
+       "dap_an": "Sưu cao, thuế nặng",
+       "nhieu": [
+        "Vua Duy Tân bị đày",
+        "Trường học bị đóng cửa",
+        "Thiếu muối và vải vóc"
+       ],
+       "giai_thich": "Phong trào bùng phát từ Quảng Nam, rồi lan ra khắp Trung Kỳ.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#chong-thue-trung-ky-1908"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Điểm khác nhau giữa Phan Bội Châu và Phan Châu Trinh là gì?",
+       "dap_an": "Người chọn bạo động, người chọn cải cách",
+       "nhieu": [
+        "Người theo Pháp, người theo Nhật",
+        "Người chỉ dạy học, người chỉ đi buôn",
+        "Người ở Bắc Kỳ, người ở Nam Kỳ"
+       ],
+       "giai_thich": "Cả hai đều mong giành lại độc lập, làm cho đất nước tiến bộ.",
+       "tu": [
+        "journey/hanh-trinh.json#phan-boi-chau-phan-chau-trinh"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "khoi-nghia-1916-1930",
+     "ten": "Các cuộc khởi nghĩa 1916–1930",
+     "kien_thuc": "Năm 1916, vua Duy Tân cùng Thái Phiên, Trần Cao Vân bí mật chuẩn bị khởi nghĩa, nhưng việc bại lộ. Năm 1917, Đội Cấn và Lương Ngọc Quyến lãnh đạo binh lính nổi dậy, chiếm tỉnh lỵ Thái Nguyên. Nguyễn Ái Quốc ra đi từ năm 1911, tìm con đường cách mạng mới. Năm 1930, Nguyễn Thái Học lãnh đạo khởi nghĩa Yên Bái, hy sinh khi mới 28 tuổi.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Vị vua nào tham gia mưu khởi nghĩa năm 1916?",
+       "dap_an": "Duy Tân",
+       "nhieu": [
+        "Hàm Nghi",
+        "Tự Đức",
+        "Thiệu Trị"
+       ],
+       "giai_thich": "Việc bại lộ, nhà vua bị đày sang đảo Réunion.",
+       "tu": [
+        "overlays/vua-hoang-de.json#duy-tan",
+        "overlays/chien-dich-tran-danh.json#duy-tan-1916"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ai cùng Lương Ngọc Quyến lãnh đạo khởi nghĩa Thái Nguyên?",
+       "dap_an": "Trịnh Văn Cấn",
+       "nhieu": [
+        "Trần Cao Vân",
+        "Nguyễn Thái Học",
+        "Nguyễn An Ninh"
+       ],
+       "giai_thich": "Ông thường được gọi là Đội Cấn. Nghĩa quân tuyên bố «Thái Nguyên độc lập».",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#thai-nguyen-1917"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Khởi nghĩa Yên Bái do Việt Nam ___ tổ chức.",
+       "dap_an": "Quốc dân đảng",
+       "nhieu": [
+        "Quang phục hội",
+        "Duy Tân hội",
+        "Cứu quốc quân"
+       ],
+       "giai_thich": "Nguyễn Thái Học là người sáng lập và lãnh đạo đảng này.",
+       "tu": [
+        "overlays/danh-nhan-van-hoa-can-hien-dai.json#nguyen-thai-hoc",
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-yen-bai-1930"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Nơi nổ ra khởi nghĩa Yên Bái nằm ở đâu trên bản đồ?",
+       "lon": 104.8935896,
+       "lat": 21.721899,
+       "ten_diem": "Thị xã Yên Bái",
+       "giai_thich": "Nghĩa quân đánh đồn binh Pháp đêm 9 rạng 10/2/1930.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-yen-bai-1930"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Kế hoạch khởi nghĩa năm 1916 thành công và lật đổ được chính quyền Pháp.",
+       "dung": false,
+       "giai_thich": "Kế hoạch bị bại lộ. Thái Phiên và Trần Cao Vân bị xử chém, vua Duy Tân bị đày.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#duy-tan-1916"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Nguyễn Tất Thành ra đi tìm đường cứu nước",
+         "nam": 1911
+        },
+        {
+         "ten": "Vua Duy Tân mưu khởi nghĩa",
+         "nam": 1916
+        },
+        {
+         "ten": "Khởi nghĩa Thái Nguyên",
+         "nam": 1917
+        },
+        {
+         "ten": "Khởi nghĩa Yên Bái",
+         "nam": 1930
+        }
+       ],
+       "tu": [
+        "journey/hanh-trinh.json#nguyen-ai-quoc-ra-di-tim-duong",
+        "overlays/chien-dich-tran-danh.json#duy-tan-1916",
+        "overlays/chien-dich-tran-danh.json#thai-nguyen-1917",
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-yen-bai-1930"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với hoạt động.",
+       "cap": [
+        [
+         "Thái Phiên",
+         "Soạn hịch khởi nghĩa năm 1916"
+        ],
+        [
+         "Phó Đức Chính",
+         "Cùng Nguyễn Thái Học lập đảng"
+        ],
+        [
+         "Nguyễn An Ninh",
+         "Sáng lập báo Tiếng Chuông Rè"
+        ],
+        [
+         "Nguyễn Ái Quốc",
+         "Viết sách Đường Kách mệnh"
+        ]
+       ],
+       "tu": [
+        "overlays/chi-si-cach-mang.json#thai-phien",
+        "overlays/chi-si-cach-mang.json#chisi-pho-duc-chinh",
+        "overlays/chi-si-cach-mang.json#nguyen-an-ninh",
+        "timeline/moc-lich-su.json#tac-pham-duong-kach-menh-1927"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nội dung chính của «Bản án chế độ thực dân Pháp» là gì?",
+       "dap_an": "Tố cáo sự bóc lột thuộc địa",
+       "nhieu": [
+        "Ca ngợi các công trình ở Paris",
+        "Hướng dẫn cách đóng tàu biển",
+        "Kể chuyện các vua triều Nguyễn"
+       ],
+       "giai_thich": "Nguyễn Ái Quốc viết sách bằng tiếng Pháp, xuất bản tại Paris năm 1925.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-ban-an-che-do-thuc-dan-phap-1925"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cach-mang-khang-chien-1930-1954",
+   "ten": "Cách mạng và kháng chiến 1930–1954",
+   "thoi_gian": "1930 – 1954",
+   "mo_ta": "Từ Xô Viết Nghệ Tĩnh, Cách mạng Tháng Tám đến chiến thắng Điện Biên Phủ.",
+   "bai": [
+    {
+     "id": "nhung-nam-1930-1941",
+     "ten": "Những cuộc nổi dậy 1930–1941",
+     "kien_thuc": "Năm 1930, công nhân và nông dân Nghệ An, Hà Tĩnh nổi dậy, lập chính quyền Xô viết ở nhiều làng xã. Năm 1940, nhân dân Bắc Sơn nổi dậy và lập đội du kích. Cùng năm, Nam Kỳ khởi nghĩa làm xuất hiện lá cờ đỏ sao vàng. Năm 1941, Đội Cung chỉ huy binh lính nổi dậy ở Đô Lương. Nhiều chiến sĩ cách mạng hy sinh khi còn rất trẻ.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Phong trào Xô viết 1930–1931 diễn ra ở vùng nào?",
+       "dap_an": "Nghệ An và Hà Tĩnh",
+       "nhieu": [
+        "Bến Tre và Trà Vinh",
+        "Lạng Sơn và Cao Bằng",
+        "Quảng Nam và Đà Nẵng"
+       ],
+       "giai_thich": "Đỉnh cao là cuộc biểu tình ở Hưng Nguyên ngày 12/9/1930.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#xo-viet-nghe-tinh-1930"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Lá cờ đỏ sao vàng xuất hiện lần đầu trong cuộc khởi nghĩa ___.",
+       "dap_an": "Nam Kỳ",
+       "nhieu": [
+        "Bắc Sơn",
+        "Yên Bái",
+        "Thái Nguyên"
+       ],
+       "giai_thich": "Cuộc khởi nghĩa mạnh nhất ở vùng Hóc Môn – Bà Điểm.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nam-ky-khoi-nghia-1940"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Kim Đồng giữ vai trò gì trong Đội Nhi đồng Cứu quốc?",
+       "dap_an": "Đội trưởng đầu tiên",
+       "nhieu": [
+        "Thầy giáo dạy chữ",
+        "Người may lá cờ",
+        "Nhạc sĩ viết đội ca"
+       ],
+       "giai_thich": "Tên thật của anh là Nông Văn Dèn, hy sinh khi làm liên lạc bảo vệ cán bộ.",
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#kim-dong"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Nơi nổ ra khởi nghĩa Bắc Sơn nằm ở đâu trên bản đồ?",
+       "lon": 106.2513753,
+       "lat": 21.814408,
+       "ten_diem": "Bắc Sơn, Lạng Sơn",
+       "giai_thich": "Nhân dân các dân tộc Tày, Nùng, Dao, Kinh cùng nổi dậy đánh đồn Mỏ Nhài.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-bac-son-1940"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Cuộc binh biến Đô Lương do Đội Cấn chỉ huy.",
+       "dung": false,
+       "giai_thich": "Người chỉ huy là Đội Cung, tên thật là Nguyễn Văn Cung.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#binh-bien-do-luong-1941"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với việc làm.",
+       "cap": [
+        [
+         "Lý Tự Trọng",
+         "Nêu con đường của thanh niên"
+        ],
+        [
+         "Nguyễn Phong Sắc",
+         "Lãnh đạo cao trào Xô viết"
+        ],
+        [
+         "Lương Văn Tri",
+         "Chỉ huy Đội du kích Bắc Sơn"
+        ],
+        [
+         "Nguyễn Thị Minh Khai",
+         "Bí thư Thành uỷ Sài Gòn – Chợ Lớn"
+        ]
+       ],
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#ly-tu-trong",
+        "overlays/chi-si-cach-mang.json#nguyen-phong-sac",
+        "overlays/chi-si-cach-mang.json#luong-van-tri",
+        "overlays/anh-hung-can-hien-dai.json#nguyen-thi-minh-khai"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao cuộc binh biến Đô Lương nhanh chóng thất bại?",
+       "dap_an": "Thiếu sự tham gia rộng rãi của quần chúng",
+       "nhieu": [
+        "Người chỉ huy bỏ trốn ra nước ngoài",
+        "Nghĩa quân bị bão biển đánh chìm thuyền",
+        "Quân lính không chiếm được đồn nào cả"
+       ],
+       "giai_thich": "Nghĩa quân đã chiếm đồn Chợ Rạng và Đô Lương rồi kéo về hướng Vinh.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#binh-bien-do-luong-1941"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Đội du kích Bắc Sơn có ý nghĩa gì về sau?",
+       "dap_an": "Tiền thân lực lượng vũ trang cách mạng",
+       "nhieu": [
+        "Đội quân đầu tiên của nhà Nguyễn",
+        "Đoàn vận tải trên đường Trường Sơn",
+        "Hải đội canh giữ quần đảo Hoàng Sa"
+       ],
+       "giai_thich": "Đội hình thành từ cuộc nổi dậy của nhân dân Bắc Sơn năm 1940.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-bac-son-1940"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cach-mang-thang-tam",
+     "ten": "Cách mạng Tháng Tám 1945",
+     "kien_thuc": "Ngày 22/12/1944, Đội Việt Nam Tuyên truyền Giải phóng quân thành lập, do Võ Nguyên Giáp chỉ huy. Tháng 8 năm 1945, nhân dân cả nước nổi dậy giành chính quyền. Hà Nội giành thắng lợi ngày 19/8, Huế ngày 23/8. Vua Bảo Đại thoái vị. Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hoà.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai đọc Tuyên ngôn Độc lập ngày 2/9/1945?",
+       "dap_an": "Chủ tịch Hồ Chí Minh",
+       "nhieu": [
+        "Đại tướng Võ Nguyên Giáp",
+        "Ông Ngô Tử Hạ",
+        "Ông Trần Văn Giàu"
+       ],
+       "giai_thich": "Lễ đài được dựng tạm tại vườn hoa Ba Đình, Hà Nội.",
+       "tu": [
+        "journey/hanh-trinh.json#cach-mang-thang-tam-1945"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Tuyên ngôn Độc lập khai sinh nước nào?",
+       "dap_an": "Việt Nam Dân chủ Cộng hoà",
+       "nhieu": [
+        "Cộng hoà Xã hội chủ nghĩa Việt Nam",
+        "Đại Việt",
+        "Đại Nam"
+       ],
+       "giai_thich": "Đây là nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á.",
+       "tu": [
+        "timeline/moc-lich-su.json#trieu-dai-khai-sinh-vndcch-1945"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Vị vua cuối cùng của nhà Nguyễn, thoái vị năm 1945, là ___.",
+       "dap_an": "Bảo Đại",
+       "nhieu": [
+        "Duy Tân",
+        "Hàm Nghi",
+        "Thành Thái"
+       ],
+       "giai_thich": "Việc thoái vị chấm dứt chế độ quân chủ hơn 1.000 năm ở Việt Nam.",
+       "tu": [
+        "timeline/moc-lich-su.json#nha-nguyen-ket-thuc-1945"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Quảng trường Ba Đình nằm ở đâu trên bản đồ?",
+       "lon": 105.8342,
+       "lat": 21.0278,
+       "ten_diem": "Quảng trường Ba Đình, Hà Nội",
+       "giai_thich": "Tại đây Tuyên ngôn Độc lập được đọc trước nhân dân.",
+       "tu": [
+        "timeline/moc-lich-su.json#tac-pham-tuyen-ngon-doc-lap-1945"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Hai trận đầu của Đội Việt Nam Tuyên truyền Giải phóng quân là Phai Khắt và Nà Ngần.",
+       "dung": true,
+       "giai_thich": "Hai trận diễn ra chỉ ít ngày sau khi đội thành lập ở Cao Bằng.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#phai-khat-na-ngan-1944"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "Khởi nghĩa Bắc Sơn",
+         "nam": 1940
+        },
+        {
+         "ten": "Binh biến Đô Lương",
+         "nam": 1941
+        },
+        {
+         "ten": "Trận Phai Khắt – Nà Ngần",
+         "nam": 1944
+        },
+        {
+         "ten": "Tổng khởi nghĩa Tháng Tám",
+         "nam": 1945
+        }
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#khoi-nghia-bac-son-1940",
+        "overlays/chien-dich-tran-danh.json#binh-bien-do-luong-1941",
+        "overlays/chien-dich-tran-danh.json#phai-khat-na-ngan-1944",
+        "overlays/chien-dich-tran-danh.json#gianh-chinh-quyen-ha-noi-1945"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép địa điểm với sự kiện.",
+       "cap": [
+        [
+         "Nhà hát Lớn Hà Nội",
+         "Mít tinh ngày 19/8/1945"
+        ],
+        [
+         "Ngọ Môn, Huế",
+         "Vua Bảo Đại thoái vị"
+        ],
+        [
+         "Vườn hoa Ba Đình",
+         "Đọc Tuyên ngôn Độc lập"
+        ],
+        [
+         "Rừng Trần Hưng Đạo",
+         "Lập đội quân giải phóng"
+        ]
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#gianh-chinh-quyen-ha-noi-1945",
+        "overlays/chien-dich-tran-danh.json#gianh-chinh-quyen-hue-23-8-1945",
+        "journey/hanh-trinh.json#cach-mang-thang-tam-1945",
+        "overlays/chien-dich-tran-danh.json#phai-khat-na-ngan-1944"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Uỷ ban Khởi nghĩa ở Huế đã chớp thời cơ nào?",
+       "dap_an": "Cuộc mít tinh do nội các định tổ chức",
+       "nhieu": [
+        "Lúc quân Pháp vừa rời khỏi cảng",
+        "Đêm hội thả đèn trên sông Hương",
+        "Ngày nước lũ dâng cao quanh thành"
+       ],
+       "giai_thich": "Uỷ ban biến cuộc mít tinh ngày 23/8 thành cuộc giành chính quyền. Hơn 150.000 người đã dự cuộc mít tinh lịch sử hôm đó.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#gianh-chinh-quyen-hue-23-8-1945"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "khang-chien-chong-phap",
+     "ten": "Kháng chiến và Điện Biên Phủ",
+     "kien_thuc": "Đêm 19/12/1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến. Quân dân Hà Nội chiến đấu 60 ngày đêm để giam chân địch. Quân ta thắng ở Việt Bắc năm 1947, rồi chủ động tiến công trong Chiến dịch Biên giới 1950. Năm 1954, dưới sự chỉ huy của Đại tướng Võ Nguyên Giáp, chiến dịch Điện Biên Phủ toàn thắng, dẫn tới Hiệp định Genève.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Ai chỉ huy chiến dịch Điện Biên Phủ năm 1954?",
+       "dap_an": "Đại tướng Võ Nguyên Giáp",
+       "nhieu": [
+        "Đại tướng Văn Tiến Dũng",
+        "Trung tướng Đồng Sĩ Nguyên",
+        "Thiếu tướng Trần Đại Nghĩa"
+       ],
+       "giai_thich": "Ông là Đại tướng đầu tiên của Quân đội nhân dân Việt Nam.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dien-bien-phu-1954",
+        "overlays/anh-hung-can-hien-dai.json#vo-nguyen-giap"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Dân công chở lương thực lên Điện Biên Phủ bằng xe ___ được gia cố.",
+       "dap_an": "đạp thồ",
+       "nhieu": [
+        "ngựa kéo",
+        "xích lô",
+        "bò kéo"
+       ],
+       "giai_thich": "Dân công Trịnh Ngọc chở được 345,5 kg trong một chuyến.",
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#kv-xe-dap-tho-dien-bien-phu"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nhiệm vụ của quân dân Hà Nội trong 60 ngày đêm khói lửa là gì?",
+       "dap_an": "Giam chân quân Pháp trong thành phố",
+       "nhieu": [
+        "Mở đường vượt dãy Trường Sơn",
+        "Bảo vệ vua Bảo Đại ở Ngọ Môn",
+        "Đánh chiếm cứ điểm Đông Khê"
+       ],
+       "giai_thich": "Sau đó lực lượng ta rút an toàn qua gầm cầu Long Biên.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#60-ngay-dem-ha-noi-1946-1947"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Lòng chảo Điện Biên Phủ nằm ở đâu trên bản đồ?",
+       "lon": 103.0176,
+       "lat": 21.3831,
+       "ten_diem": "Điện Biên Phủ",
+       "giai_thich": "Chiến dịch kéo dài 56 ngày đêm, kết thúc ngày 7/5/1954.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dien-bien-phu-1954",
+        "journey/hanh-trinh.json#chien-thang-dien-bien-phu-1954"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Vừ A Dính khai ra cơ sở cách mạng khi bị thực dân Pháp bắt.",
+       "dung": false,
+       "giai_thich": "Anh bị tra tấn nhưng không khai báo, hy sinh năm 15 tuổi. Anh là người dân tộc Mông.",
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#vu-a-dinh"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép anh hùng với hành động.",
+       "cap": [
+        [
+         "Phan Đình Giót",
+         "Lấp lỗ châu mai ở Him Lam"
+        ],
+        [
+         "Tô Vĩnh Diện",
+         "Lấy thân mình chèn pháo"
+        ],
+        [
+         "Bế Văn Đàn",
+         "Lấy thân mình làm giá súng"
+        ],
+        [
+         "Cù Chính Lan",
+         "Dùng lựu đạn diệt xe tăng"
+        ]
+       ],
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#phan-dinh-giot",
+        "overlays/anh-hung-can-hien-dai.json#to-vinh-dien",
+        "overlays/anh-hung-can-hien-dai.json#be-van-dan",
+        "overlays/anh-hung-can-hien-dai.json#cu-chinh-lan"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Ý nghĩa của Chiến dịch Biên giới Thu Đông 1950 là gì?",
+       "dap_an": "Ta giành quyền chủ động ở Bắc Bộ",
+       "nhieu": [
+        "Pháp ký Hiệp định Genève với ta",
+        "Quân ta lần đầu có tên lửa lớn",
+        "Đất nước hoàn toàn thống nhất"
+       ],
+       "giai_thich": "Đây là chiến dịch đầu tiên quân ta chủ động tiến công quy mô lớn.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#chien-dich-bien-gioi-thu-dong-1950"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chiến thắng Điện Biên Phủ dẫn tới kết quả nào?",
+       "dap_an": "Hiệp định Genève được ký",
+       "nhieu": [
+        "Hiệp định Paris được ký",
+        "Vua Bảo Đại thoái vị",
+        "Đoàn 559 được giải tán"
+       ],
+       "giai_thich": "Hiệp định Genève công nhận độc lập, chủ quyền của Việt Nam.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dien-bien-phu-1954",
+        "timeline/moc-lich-su.json#su-kien-hiep-dinh-geneve-1954"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thong-nhat-bien-dao",
+   "ten": "Thống nhất đất nước và biển đảo",
+   "thoi_gian": "1954 – nay",
+   "mo_ta": "Kháng chiến chống Mỹ, thống nhất đất nước, chủ quyền Hoàng Sa và Trường Sa.",
+   "bai": [
+    {
+     "id": "dong-khoi-truong-son",
+     "ten": "Đồng Khởi và đường Trường Sơn",
+     "kien_thuc": "Sau Hiệp định Genève, đất nước tạm chia hai miền ở vĩ tuyến 17. Năm 1959, Đoàn 559 mở đường Trường Sơn để chi viện cho miền Nam. Năm 1960, nhân dân Bến Tre Đồng Khởi, giành quyền làm chủ. Những con tàu không số vượt biển chở vũ khí vào Nam. Trên các tuyến đường, thanh niên xung phong và nhân dân dũng cảm giữ mạch giao thông.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Phong trào Đồng Khởi năm 1960 gắn với tỉnh nào?",
+       "dap_an": "Bến Tre",
+       "nhieu": [
+        "Lạng Sơn",
+        "Thanh Hoá",
+        "Lâm Đồng"
+       ],
+       "giai_thich": "Nguyễn Thị Định là người lãnh đạo, sau trở thành nữ tướng đầu tiên của quân đội.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#dong-khoi-ben-tre-1960",
+        "overlays/chi-si-cach-mang.json#nguyen-thi-dinh"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Theo Hiệp định Genève, đất nước tạm chia hai miền ở vĩ tuyến ___.",
+       "dap_an": "17",
+       "nhieu": [
+        "13",
+        "16",
+        "20"
+       ],
+       "giai_thich": "Việc chia cắt là tạm thời, chờ tổng tuyển cử thống nhất.",
+       "tu": [
+        "timeline/moc-lich-su.json#su-kien-hiep-dinh-geneve-1954"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Nhiệm vụ của Đoàn 559 là gì?",
+       "dap_an": "Mở đường chi viện cho miền Nam",
+       "nhieu": [
+        "Bắn máy bay trên bầu trời Hà Nội",
+        "Đo đạc quần đảo ngoài Biển Đông",
+        "Xây dựng nhà máy ở miền Bắc"
+       ],
+       "giai_thich": "Đoàn trưởng đầu tiên là Võ Bẩm.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#doan-559-chuyen-hang-dau-tien-1959",
+        "overlays/anh-hung-can-hien-dai.json#vo-bam"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Ngã ba Đồng Lộc nằm ở đâu trên bản đồ?",
+       "lon": 105.7333,
+       "lat": 18.4667,
+       "ten_diem": "Ngã ba Đồng Lộc, Hà Tĩnh",
+       "giai_thich": "Tại đây, 10 nữ thanh niên xung phong hy sinh ngày 24/7/1968.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nga-ba-dong-loc-1968"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Chuyến tàu gỗ đầu tiên chở vũ khí vào Nam năm 1962 đã cập bến an toàn.",
+       "dung": true,
+       "giai_thich": "Tàu rời bến Đồ Sơn, chở 30 tấn vũ khí vào Vàm Lũng, Cà Mau.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#duong-ho-chi-minh-tren-bien-1961-1975"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với việc làm.",
+       "cap": [
+        [
+         "Ngô Thị Tuyển",
+         "Tiếp đạn bảo vệ cầu Hàm Rồng"
+        ],
+        [
+         "La Thị Tám",
+         "Đếm và cắm tiêu bom chưa nổ"
+        ],
+        [
+         "A Sanh",
+         "Chèo đò qua sông Pô Kô"
+        ],
+        [
+         "Nguyễn Viết Sinh",
+         "Gùi thồ hàng trên Trường Sơn"
+        ]
+       ],
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#ngo-thi-tuyen",
+        "overlays/anh-hung-can-hien-dai.json#la-thi-tam",
+        "overlays/anh-hung-can-hien-dai.json#a-sanh",
+        "overlays/anh-hung-can-hien-dai.json#nguyen-viet-sinh"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Câu «Nhắm thẳng quân thù mà bắn» là của ai?",
+       "dap_an": "Nguyễn Viết Xuân",
+       "nhieu": [
+        "Nguyễn Văn Trỗi",
+        "Nguyễn Viết Sinh",
+        "Nguyễn Phan Vinh"
+       ],
+       "giai_thich": "Ông là chính trị viên đại đội pháo cao xạ, hy sinh năm 1964.",
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#nguyen-viet-xuan"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao phải giữ thông đường ở Ngã ba Đồng Lộc?",
+       "dap_an": "Đây là đường độc đạo chi viện miền Nam",
+       "nhieu": [
+        "Đây là nơi đặt kinh đô thời chiến",
+        "Đây là lối duy nhất ra Trường Sa",
+        "Đây là cửa ngõ vào thành Hà Nội"
+       ],
+       "giai_thich": "Tuyến đường được giữ thông suốt trong sáu tháng bị đánh phá ác liệt năm 1968.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#nga-ba-dong-loc-1968"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mua-xuan-1975",
+     "ten": "Đại thắng mùa Xuân 1975",
+     "kien_thuc": "Cuối năm 1972, quân dân Hà Nội đánh thắng cuộc tập kích bằng máy bay B-52 trong 12 ngày đêm. Hiệp định Paris được ký năm 1973. Mùa Xuân 1975, quân ta mở Chiến dịch Tây Nguyên, giải phóng Huế, Đà Nẵng, rồi mở Chiến dịch Hồ Chí Minh. Trưa 30/4/1975, xe tăng tiến vào Dinh Độc Lập. Đất nước thống nhất sau 21 năm kháng chiến chống Mỹ.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Phi công nào bắn rơi máy bay B-52 tháng 12/1972?",
+       "dap_an": "Phạm Tuân",
+       "nhieu": [
+        "Bùi Quang Thận",
+        "Vũ Đăng Toàn",
+        "Nguyễn Văn Tập"
+       ],
+       "giai_thich": "Năm 1980, ông trở thành người châu Á đầu tiên bay vào vũ trụ.",
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#pham-tuan"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Trưa 30/4/1975, ai cắm cờ Giải phóng trên nóc Dinh Độc Lập?",
+       "dap_an": "Bùi Quang Thận",
+       "nhieu": [
+        "Phạm Tuân",
+        "Nguyễn Viết Xuân",
+        "Đồng Sĩ Nguyên"
+       ],
+       "giai_thich": "Ông chỉ huy xe tăng số hiệu 843.",
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#bui-quang-than",
+        "overlays/bao-vat-quoc-gia.json#bvqg-xe-tang-843"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Xe tăng húc đổ cổng chính Dinh Độc Lập mang số hiệu ___.",
+       "dap_an": "390",
+       "nhieu": [
+        "843",
+        "671",
+        "559"
+       ],
+       "giai_thich": "Đây là xe tăng T-59, nay là bảo vật quốc gia.",
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#bvqg-xe-tang-390",
+        "journey/hanh-trinh.json#thong-nhat-dat-nuoc-1975"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Dinh Độc Lập nằm ở đâu trên bản đồ?",
+       "lon": 106.6955,
+       "lat": 10.777,
+       "ten_diem": "Dinh Độc Lập, Thành phố Hồ Chí Minh",
+       "giai_thich": "Xe tăng tiến vào dinh trưa 30/4/1975, đánh dấu thắng lợi của chiến dịch.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#chien-dich-hcm-1975"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Chiến dịch Tây Nguyên mở đầu Tổng tiến công và nổi dậy mùa Xuân 1975.",
+       "dung": true,
+       "giai_thich": "Đòn đột phá then chốt là đánh chiếm thị xã Buôn Ma Thuột.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#tay-nguyen-1975"
+       ]
+      },
+      {
+       "kieu": "sap-xep",
+       "cau": "Sắp xếp các sự kiện theo thứ tự thời gian.",
+       "thu_tu": [
+        {
+         "ten": "«Điện Biên Phủ trên không»",
+         "nam": 1972
+        },
+        {
+         "ten": "Ký Hiệp định Paris",
+         "nam": 1973
+        },
+        {
+         "ten": "Chiến dịch Hồ Chí Minh toàn thắng",
+         "nam": 1975
+        },
+        {
+         "ten": "Đổi tên nước, thống nhất về nhà nước",
+         "nam": 1976
+        }
+       ],
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ha-noi-dien-bien-phu-tren-khong-1972",
+        "timeline/moc-lich-su.json#su-kien-hiep-dinh-paris-1973",
+        "timeline/moc-lich-su.json#chien-dich-ho-chi-minh-1975",
+        "timeline/moc-lich-su.json#su-kien-thong-nhat-doi-quoc-hieu-1976"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép hiện vật với câu chuyện.",
+       "cap": [
+        [
+         "Máy bay MiG-21 số 5121",
+         "Phạm Tuân bắn rơi máy bay B-52"
+        ],
+        [
+         "Tàu HQ-671",
+         "Chở vũ khí theo đường biển"
+        ],
+        [
+         "Chiếc gậy Trường Sơn",
+         "Giúp bộ đội hành quân trong rừng"
+        ],
+        [
+         "Bản đồ Quyết tâm",
+         "Vẽ năm hướng tiến vào Sài Gòn"
+        ]
+       ],
+       "tu": [
+        "overlays/bao-vat-quoc-gia.json#bvqg-mig21-5121",
+        "overlays/bao-vat-quoc-gia.json#bvqg-tau-hq-671",
+        "overlays/bao-vat-quoc-gia.json#kv-gay-truong-son",
+        "overlays/bao-vat-quoc-gia.json#bvqg-ban-do-quyet-tam-cdhcm"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Chiến thắng 12 ngày đêm cuối năm 1972 có ý nghĩa gì?",
+       "dap_an": "Buộc Mỹ ký Hiệp định Paris",
+       "nhieu": [
+        "Buộc Pháp ký Hiệp định Genève",
+        "Mở đầu phong trào Đồng Khởi",
+        "Lập ra Đoàn 559 ở Trường Sơn"
+       ],
+       "giai_thich": "Theo hiệp định, Hoa Kỳ cam kết rút hết quân khỏi miền Nam.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#ha-noi-dien-bien-phu-tren-khong-1972",
+        "timeline/moc-lich-su.json#su-kien-hiep-dinh-paris-1973"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hoang-sa-truong-sa",
+     "ten": "Hoàng Sa và Trường Sa",
+     "kien_thuc": "Quần đảo Hoàng Sa và quần đảo Trường Sa là lãnh thổ của Việt Nam. Từ thời chúa Nguyễn, đội Hoàng Sa đã hằng năm ra đo đạc, cắm mốc. Năm 1974, Trung Quốc dùng vũ lực đánh chiếm trái phép Hoàng Sa. Tháng 4 năm 1975, Hải quân ta giải phóng các đảo ở Trường Sa. Năm 1988, 64 chiến sĩ hy sinh khi bảo vệ chủ quyền ở khu vực Gạc Ma.",
+     "the": [
+      {
+       "kieu": "chon",
+       "cau": "Quần đảo Hoàng Sa và quần đảo Trường Sa thuộc chủ quyền nước nào?",
+       "dap_an": "Việt Nam",
+       "nhieu": [
+        "Trung Quốc",
+        "Nhật Bản",
+        "Hà Lan"
+       ],
+       "giai_thich": "Việt Nam có đầy đủ cơ sở pháp lý và bằng chứng lịch sử về chủ quyền.",
+       "tu": [
+        "timeline/moc-lich-su.json#hai-chien-hoang-sa-1974",
+        "overlays/huyen-su-khai-quoc.json#hai-doi-hoang-sa",
+        "overlays/chien-dich-tran-danh.json#giai-phong-truong-sa-1975"
+       ]
+      },
+      {
+       "kieu": "dien",
+       "cau": "Huyện đảo Hoàng Sa là đơn vị hành chính thuộc thành phố ___.",
+       "dap_an": "Đà Nẵng",
+       "nhieu": [
+        "Hải Phòng",
+        "Cần Thơ",
+        "Hà Nội"
+       ],
+       "giai_thich": "Nhà nước Việt Nam luôn khẳng định chủ quyền đối với Hoàng Sa.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#hai-chien-hoang-sa-1974"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Đảo nào được giải phóng đầu tiên ở Trường Sa năm 1975?",
+       "dap_an": "Song Tử Tây",
+       "nhieu": [
+        "Phan Vinh",
+        "Cô Lin",
+        "Len Đao"
+       ],
+       "giai_thich": "Trận đánh diễn ra sáng 14/4/1975.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#giai-phong-truong-sa-1975"
+       ]
+      },
+      {
+       "kieu": "ban-do",
+       "cau": "Đảo Song Tử Tây thuộc quần đảo Trường Sa nằm ở đâu trên bản đồ?",
+       "lon": 114.33,
+       "lat": 11.42,
+       "ten_diem": "Đảo Song Tử Tây, Trường Sa",
+       "giai_thich": "Đến ngày 29/4/1975, toàn bộ quần đảo Trường Sa được giải phóng.",
+       "tu": [
+        "overlays/chien-dich-tran-danh.json#giai-phong-truong-sa-1975"
+       ]
+      },
+      {
+       "kieu": "dung-sai",
+       "cau": "Dùng vũ lực chiếm đóng Hoàng Sa thì có được chủ quyền theo luật pháp quốc tế.",
+       "dung": false,
+       "giai_thich": "Chiếm đóng bằng vũ lực không tạo ra chủ quyền theo luật pháp quốc tế.",
+       "tu": [
+        "timeline/moc-lich-su.json#hai-chien-hoang-sa-1974"
+       ]
+      },
+      {
+       "kieu": "ghep",
+       "cau": "Ghép nhân vật với hành động bảo vệ Trường Sa năm 1988.",
+       "cap": [
+        [
+         "Trần Văn Phương",
+         "Chỉ huy chiến sĩ giữ lá cờ"
+        ],
+        [
+         "Nguyễn Văn Lanh",
+         "Giữ chặt cờ dù bị thương"
+        ],
+        [
+         "Vũ Phi Trừ",
+         "Chỉ huy tàu HQ-604"
+        ],
+        [
+         "Vũ Huy Lễ",
+         "Đưa tàu HQ-505 lên bãi Cô Lin"
+        ]
+       ],
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#tran-van-phuong",
+        "overlays/anh-hung-can-hien-dai.json#nguyen-van-lanh",
+        "overlays/anh-hung-can-hien-dai.json#vu-phi-tru",
+        "overlays/anh-hung-can-hien-dai.json#vu-huy-le",
+        "overlays/chien-dich-tran-danh.json#gac-ma-1988"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Vì sao thuyền trưởng Vũ Huy Lễ cho tàu HQ-505 lao lên bãi Cô Lin?",
+       "dap_an": "Để tàu thành cột mốc chủ quyền",
+       "nhieu": [
+        "Để sửa máy tàu rồi quay về",
+        "Để tránh bão lớn trên biển",
+        "Để chuyển gạo cho dân trên đảo"
+       ],
+       "giai_thich": "Khi đó tàu đã bị bắn cháy, ông bình tĩnh chỉ huy để giữ bãi.",
+       "tu": [
+        "overlays/anh-hung-can-hien-dai.json#vu-huy-le"
+       ]
+      },
+      {
+       "kieu": "chon",
+       "cau": "Hoạt động của đội Hoàng Sa cho thấy điều gì?",
+       "dap_an": "Việt Nam thực thi chủ quyền liên tục",
+       "nhieu": [
+        "Các chúa Nguyễn chỉ lo buôn bán xa",
+        "Người dân Lý Sơn mới biết đi biển",
+        "Triều Nguyễn không quan tâm biển đảo"
+       ],
+       "giai_thich": "Đội do các chúa Nguyễn lập ra, triều Nguyễn tiếp tục duy trì.",
+       "tu": [
+        "overlays/huyen-su-khai-quoc.json#hai-doi-hoang-sa"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

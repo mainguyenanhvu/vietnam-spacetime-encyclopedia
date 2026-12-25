@@ -94,6 +94,7 @@ export function dungTrangDau() {
       so_ban_do_co: docJson("media/ban-do-co.json").items.length,
       so_ban_do_co_anh: docJson("media/ban-do-co.json").items.filter((x) => x.anh).length,
       so_thu_muc_ban_do: (bnf.items ?? bnf).length,
+      so_nhan_vat: docJson("_index/nhan-vat.json").nguoi.length,
       so_kho_ban_do: docJson("media/kho-ban-do-xua.json").items.length,
     },
     thoi_ky: Object.fromEntries(Object.entries(ANH_THOI_KY).map(([k, v]) => [k, the(v, 500)])),
