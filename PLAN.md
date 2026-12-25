@@ -220,7 +220,7 @@ version_impact: MINOR
 - [x] 6 · Soát độc lập: kết luận BLOCKERS; vai trò, giới tính, thời kỳ và người trùng nay chốt tay ở `scripts/nhan-vat-chot-tay.mjs`.
 - [x] 7 · Cổng `validate_nhan_vat.mjs`, `validate_bai_hoc.mjs`, kịch bản smoke S11 (`--man`), 7 trạng thái «màn …» của `verify:tuongphan`, 3 màn của `verify:khunghinh`.
 - [x] 8 · Cổng chốt: số đo ở `RELEASE.md`.
-- [ ] 9 · Xuất bản: chờ chủ dự án.
+- [x] 9 · Xuất bản: chủ dự án duyệt 2026-12-25; `b925dda` lên `main`, lượt triển khai 51778128380 thành công; đã mở trang công khai bằng Chrome thật.
 
 **Còn mở sau đợt này.**
 - **46 mục `figures/danh-nhan.json`** từng ghi «Wikipedia tiếng Việt» cạnh một nguồn khác. Dòng đó đã gỡ, nội dung chưa đối chiếu lại với trang nhà nước.
