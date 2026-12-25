@@ -1,0 +1,156 @@
+/* Khung chung các màn hình lớn và ray điều hướng. */
+:root {
+  --ray-trai: 5.5rem;
+  --ray-duoi: 0px;
+}
+@media (max-width: 760px) {
+  :root {
+    --ray-trai: 0px;
+    --ray-duoi: 3.9rem;
+  }
+}
+
+#app {
+  position: relative;
+  margin-left: var(--ray-trai);
+  height: calc(100% - var(--ray-duoi));
+}
+
+.mh-khoa,
+.mh-khoa body {
+  overflow: hidden;
+}
+
+/* ── Ray điều hướng ────────────────────────────────────────────────────── */
+.ray {
+  position: fixed;
+  z-index: 68;
+  inset: 0 auto 0 0;
+  width: var(--ray-trai);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.4rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--mat);
+  border-right: 1px solid var(--vien);
+  font-family: var(--font);
+}
+.ray::-webkit-scrollbar {
+  display: none;
+}
+.ray-muc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+  min-height: 3.6rem;
+  justify-content: center;
+  padding: 0.4rem 0.15rem;
+  border: 0;
+  border-radius: var(--bo-vua);
+  background: transparent;
+  color: var(--chu-mem);
+  font: 600 0.72rem/1.2 var(--font);
+  text-align: center;
+  cursor: pointer;
+}
+.ray-muc:hover {
+  background: var(--lop-brand-nhe);
+  color: var(--brand-chu);
+}
+.ray-muc[aria-current="page"] {
+  background: var(--lop-brand-vua);
+  color: var(--brand-chu);
+}
+.ray-muc:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.ray-muc .bt-net {
+  width: 24px;
+  height: 24px;
+}
+@media (max-height: 640px) and (min-width: 761px) {
+  .ray-muc {
+    min-height: 3rem;
+    padding: 0.2rem 0.1rem;
+  }
+}
+@media (max-width: 760px) {
+  .ray {
+    inset: auto 0 0 0;
+    width: auto;
+    height: var(--ray-duoi);
+    flex-direction: row;
+    padding: 0.25rem 0.3rem;
+    overflow: auto hidden;
+    border-right: 0;
+    border-top: 1px solid var(--vien);
+  }
+  .ray-muc {
+    min-width: 4.15rem;
+    min-height: 0;
+    padding: 0.15rem;
+  }
+  .ray-muc .bt-net {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Mục đã có trên ray thì không lặp lại ở thanh trên. Nút vẫn nằm trong DOM vì
+   trang mở đầu và ray bấm hộ chúng. */
+#trang-dau-btn,
+#library-btn,
+#battle-btn,
+#journey-btn,
+#dtg-btn {
+  display: none !important;
+}
+
+/* ── Màn hình lớn ──────────────────────────────────────────────────────── */
+.mh {
+  position: fixed;
+  z-index: 65;
+  inset: 0 0 var(--ray-duoi) var(--ray-trai);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--nen-app);
+  color: var(--chu);
+  font-family: var(--font);
+  outline: none;
+}
+.mh-trong {
+  width: min(100%, 82rem);
+  margin: 0 auto;
+  padding: 1.4rem clamp(1rem, 3vw, 2.2rem) 3rem;
+}
+.mh button {
+  font-family: inherit;
+}
+.mh :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.mh-tai {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--chu-mem);
+}
+.mh:focus,
+.mh:focus-visible {
+  outline: none;
+  border-radius: 0;
+}
+
+/* Nút và ô nhập không tự thừa hưởng phông; MapLibre đặt phông riêng cho khung bản đồ. */
+button,
+input,
+select,
+textarea,
+.maplibregl-map {
+  font-family: var(--font);
+}

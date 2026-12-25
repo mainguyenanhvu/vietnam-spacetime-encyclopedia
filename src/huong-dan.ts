@@ -138,11 +138,16 @@ const khiBamNut =
     return () => document.removeEventListener("click", h, true);
   };
 
+const TREN_RAY: Record<string, string> = { "library-btn": "thu-vien", "battle-btn": "sa-do", "journey-btn": "hanh-trinh" };
+
 /** Nút do module khác dựng sau một lượt fetch — thiếu thì khoét sáng thanh nav. */
 const neoNut =
   (nutId: string) =>
   (): HTMLElement | null =>
-    document.getElementById(nutId) ?? document.getElementById("topbar-nav");
+    // Mục đã có trên ray điều hướng thì nút gốc bị ẩn: khoét sáng nút của ray.
+    document.querySelector<HTMLElement>(`[data-ray="${TREN_RAY[nutId]}"]`) ??
+    document.getElementById(nutId) ??
+    document.getElementById("topbar-nav");
 
 /** Nút đã bị gomNutTopbar() dồn vào menu «Khám phá» — phải bung menu ra đã. */
 function moMenuKhamPha(): void {
@@ -291,7 +296,7 @@ const VIEC: Viec[] = [
     nhan: "Mở Thư viện",
     loiBe: "Thư viện có hơn bảy trăm bài thơ, bài hát và câu chuyện. Bấm 📖 Thư viện xem thử!",
     loiNguoiLon: "Mở Thư viện — hơn 700 tác phẩm chia theo 15 chủ đề.",
-    goiY: "Nút 📖 Thư viện ở thanh trên cùng.",
+    goiY: "Nút «Thư viện» trên thanh điều hướng.",
     trongTour: true,
     neo: neoNut("library-btn"),
     nghe: khiPanelMo("library-panel"),
@@ -380,7 +385,7 @@ const VIEC: Viec[] = [
     nhan: "Xem một sa đồ trận đánh",
     loiBe: "Hơn hai trăm trận đánh đều có sơ đồ vẽ lại từng bước. Mở một trận xem quân ta đánh thế nào!",
     loiNguoiLon: "Mở một sa đồ chiến dịch — 240 trận dựng theo diễn biến chính sử.",
-    goiY: "Bấm một điểm trận đánh trên bản đồ, hoặc mở nút sa đồ trong menu «Khám phá».",
+    goiY: "Bấm một điểm trận đánh trên bản đồ, hoặc mở «Sa đồ trận» trên thanh điều hướng.",
     trongTour: false,
     neo: neoNut("battle-btn"),
     moTruoc: moMenuKhamPha,
@@ -392,7 +397,7 @@ const VIEC: Viec[] = [
     nhan: "Đi hết một chặng Hành trình lịch sử",
     loiBe: "Hành trình lịch sử dẫn bạn đi qua hai mươi hai chặng, từ vua Hùng tới ngày nay.",
     loiNguoiLon: "Mở «Hành trình lịch sử» — 22 chặng, đủ 5 nhóm phân kỳ.",
-    goiY: "Nút 🏛️ Hành trình lịch sử trong menu «Khám phá».",
+    goiY: "Nút «Hành trình» trên thanh điều hướng.",
     trongTour: false,
     neo: neoNut("journey-btn"),
     moTruoc: moMenuKhamPha,

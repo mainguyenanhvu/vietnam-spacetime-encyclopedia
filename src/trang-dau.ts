@@ -15,6 +15,10 @@ import { esc } from "./util/html";
 import { fetchJson } from "./util/fetch";
 import { rec, str, num } from "./types/parse";
 import { hideAllPanels } from "./panels";
+import { moManHinh } from "./man-hinh";
+import { chimLac } from "./chim-lac";
+import { svgChanDung } from "./chan-dung";
+import { htmlCanh } from "./truyen-canh";
 import { svgNet, type TenNet } from "./bieu-tuong";
 import { ghiCongAnh } from "./ghi-cong-anh";
 import { CHU_DE_KHO_BAN_DO, taiKhoBanDo, datTimKhoBanDo, type Tam } from "./kho-ban-do-xua";
@@ -156,6 +160,18 @@ function htmlThoiKy(): string {
     .join("");
 }
 
+/** Ba màn tranh vẽ, đặt ngay dưới phần giới thiệu. */
+function htmlManChinh(): string {
+  const cd = (ma: string, vai: string, thoiKy: string, nu = false): string => `<span>${svgChanDung({ ma, vai, thoiKy, nu })}</span>`;
+  const the = (man: string, con: string, lop: string, hinh: string, ten: string, mo: string): string =>
+    `<li><button type="button" class="td-man ${lop}" data-man="${man}" data-con="${con}"><span class="td-man-hinh">${hinh}</span><b>${ten}</b><span>${mo}</span></button></li>`;
+  return `<ul class="td-luoi-man">
+    ${the("nhan-vat", "", "td-man-nv", cd("ng", "tuong", "tran-ho") + cd("tr", "nu-tuong", "bac-thuoc", true) + cd("vu", "vua", "ly") + cd("ah", "anh-hung-llvt", "khang-chien"), "Nhân vật lịch sử", `${duLieu?.so_lieu.so_nhan_vat ? `${so(duLieu.so_lieu.so_nhan_vat)} vua, tướng, học giả, anh hùng, Mẹ Việt Nam Anh hùng` : "Vua, tướng, học giả, anh hùng, Mẹ Việt Nam Anh hùng"}, xếp theo thời kỳ.`)}
+    ${the("hoc", "", "td-man-hoc", chimLac("vui"), "Học sử", "Bài ngắn khoảng ba phút: chọn đáp án, xếp mốc, ghép cặp, chỉ vị trí trên bản đồ. Có điểm và danh hiệu khoa bảng.")}
+    ${the("truyen", "", "td-man-tr", htmlCanh("Đàn chim bay tới đảo, An Tiêm trồng dưa hấu, thuyền ghé đổi gạo", "dưa hấu", 2), "Truyện tranh", "Mai An Tiêm, Thánh Gióng, Tấm Cám, Thạch Sanh và nhiều truyện khác, mỗi đoạn một cảnh chuyển động.")}
+  </ul>`;
+}
+
 /** Thẻ lối vào chỉ hiện khi nút thật của nó đã có trên trang. */
 const coNut = (l: LoiVao): boolean => document.getElementById(l.nut) !== null;
 
@@ -245,11 +261,10 @@ function htmlSoLieu(): string {
   const o = (n: number, nhan: string) => `<div><dt>${so(n)}</dt><dd>${nhan}</dd></div>`;
   return `<dl class="td-so-lieu">
     ${o(s.so_muc, "mục dữ liệu")}
-    ${o(CFG.thoiKy.length, "thời kỳ trên bản đồ")}
+    ${o(s.so_nhan_vat ?? 0, "nhân vật lịch sử")}
     ${o(s.so_moc, "mốc lịch sử")}
     ${o(s.so_sa_do, "sa đồ trận đánh")}
     ${o((s.so_ban_do_co_anh ?? 0) + (s.so_kho_ban_do ?? 0), "bản đồ xưa có ảnh")}
-    ${o(s.so_thu_muc_ban_do, "bản ghi thư mục bản đồ")}
   </dl>`;
 }
 
@@ -297,6 +312,9 @@ function lopHtml(): string {
       <button type="button" class="td-muc-luc-vao" data-lam="dong">${svgNet("ban-do", 16)} Vào bản đồ</button>
     </nav>
 
+    <section class="td-phan" aria-labelledby="td-h-man">
+      <h3 id="td-h-man" class="td-h">Bắt đầu từ đây</h3>${htmlManChinh()}</section>
+
     <section class="td-phan" aria-labelledby="td-h-ky">
       <h3 id="td-h-ky" class="td-h">Mười ba thời kỳ trên bản đồ</h3>
       <p class="td-dan">Bấm một thời kỳ để mở bản đồ ở thời kỳ đó.</p>
@@ -317,7 +335,7 @@ function lopHtml(): string {
   </div>`;
 }
 
-function dongTrangDau(): void {
+export function dongTrangDau(): void {
   const lop = document.getElementById(ID_LOP);
   if (!lop) return;
   quanSatNut?.disconnect();
@@ -430,6 +448,12 @@ function noiSuKien(lop: HTMLElement): void {
       const i = Number(ky.dataset.ky);
       dongTrangDau();
       if (Number.isFinite(i)) CFG?.datPeriod(i);
+      return;
+    }
+    const man = t.closest<HTMLElement>("[data-man]");
+    if (man) {
+      dongTrangDau();
+      moManHinh(man.dataset.man ?? "", man.dataset.con ?? "");
       return;
     }
     const nut = t.closest<HTMLElement>("[data-nut]");

@@ -1,0 +1,218 @@
+/* Màn «Truyện tranh». */
+.tr-loai {
+  margin: 1.1rem 0;
+}
+.tr-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.2rem;
+}
+.tr-the {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--bong-1);
+  content-visibility: auto;
+  contain-intrinsic-size: 17rem 18rem;
+}
+.tr-the:hover {
+  box-shadow: var(--bong-2);
+}
+.tr-bia {
+  display: block;
+  width: 100%;
+}
+/* Kho truyện: tranh đứng yên, chỉ chuyển động ở trang đọc. */
+.tr-bia .tc-canh * {
+  animation: none;
+}
+.tr-chu {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem 1rem 1rem;
+}
+.tr-chu small {
+  font-weight: 600;
+  color: var(--brand-chu);
+}
+.tr-chu b {
+  font: 700 1.15rem/1.25 var(--font-hien-thi);
+}
+.tr-chu > span {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--chu-mem);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tc-canh {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  contain: strict;
+}
+.tc-canh svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tc-nen,
+.tc-nen svg,
+.tc-mua {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+}
+.tc-may {
+  position: absolute;
+  left: 0;
+  top: 2%;
+  width: 100%;
+  animation: tc-troi 26s ease-in-out infinite alternate;
+}
+.tc-vat {
+  position: absolute;
+  display: block;
+}
+.tc-vat svg {
+  overflow: visible;
+}
+.tc-nguoi {
+  transform-origin: 50% 100%;
+  animation: tc-nguoi 2.8s var(--tre, 0s) ease-in-out infinite;
+}
+.tc-nhun {
+  animation: tc-nhun 2.2s var(--tre, 0s) ease-in-out infinite;
+}
+.tc-lac {
+  transform-origin: 50% 100%;
+  animation: tc-lac 4.5s var(--tre, 0s) ease-in-out infinite;
+}
+.tc-bay {
+  animation: tc-bay 6s var(--tre, 0s) ease-in-out infinite alternate;
+}
+.tc-boi {
+  animation: tc-boi 5s var(--tre, 0s) ease-in-out infinite alternate;
+}
+.tc-song {
+  position: absolute;
+  left: -20%;
+  bottom: 13%;
+  width: 140%;
+  height: 7%;
+  opacity: 0.85;
+  animation: tc-boi 5s ease-in-out infinite alternate;
+}
+.tc-song svg {
+  height: 100%;
+}
+.tc-mua {
+  overflow: hidden;
+}
+.tc-mua svg {
+  position: absolute;
+  top: -30%;
+  height: 160%;
+  animation: tc-mua 0.7s linear infinite;
+}
+@keyframes tc-troi { to { transform: translateX(6%); } }
+@keyframes tc-nguoi { 50% { transform: rotate(1.6deg) translateY(-1.5%); } }
+@keyframes tc-nhun { 50% { transform: translateY(-4%); } }
+@keyframes tc-lac { 50% { transform: rotate(1.8deg); } }
+@keyframes tc-bay { from { transform: translate(-8%, 6%); } to { transform: translate(16%, -10%); } }
+@keyframes tc-boi { from { transform: translateX(-6%) rotate(-1.5deg); } to { transform: translateX(8%) rotate(1.5deg); } }
+@keyframes tc-mua { from { transform: translate(2%, -8%); } to { transform: translate(-2%, 8%); } }
+
+.tr-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: min(100%, 68rem, calc((100vh - 17rem) * 16 / 9));
+  min-width: min(100%, 40rem);
+  margin: 0 auto;
+  padding: 1rem clamp(0.8rem, 2vw, 1.4rem) 1.6rem;
+}
+.tr-doc header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.tr-doc h2 {
+  margin: 0;
+  font: 700 clamp(1.15rem, 2.6vw, 1.8rem)/1.2 var(--font-hien-thi);
+  color: var(--brand-chu);
+  text-align: center;
+}
+.tr-san {
+  position: relative;
+  overflow: hidden;
+  border: 6px solid var(--mat);
+  border-radius: 20px;
+  box-shadow: var(--bong-2);
+}
+.tr-mui {
+  position: absolute;
+  top: 50%;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-top: -1.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mat);
+  color: var(--brand-chu);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--bong-2);
+}
+.tr-mui.truoc { left: 0.8rem; }
+.tr-mui.sau { right: 0.8rem; }
+.tr-mui:disabled { visibility: hidden; }
+.tr-loi {
+  width: min(100%, 44rem);
+  min-height: 6.2rem;
+  margin: 0 auto;
+}
+.tr-loi > p {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.02rem, 1.7vw, 1.22rem);
+  line-height: 1.7;
+}
+.tr-loi h3 {
+  margin: 0.6rem 0 0.3rem;
+}
+.tr-cham {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+}
+.tr-cham button {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tr-cham button::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--chu-mem);
+}
+.tr-cham [aria-current]::before {
+  background: var(--brand);
+  border-color: var(--brand);
+}

@@ -11,7 +11,7 @@
 
 .td-lop {
   position: fixed;
-  inset: 0;
+  inset: 0 0 var(--ray-duoi) var(--ray-trai);
   /* Trên thanh trên (30) và lớp hướng dẫn (60/61), dưới dòng thời gian (66). */
   z-index: 64;
   overflow-y: auto;
@@ -631,4 +631,70 @@
   .td-loi-nut {
     transition: none;
   }
+}
+
+/* Ba màn tranh vẽ ở đầu trang. */
+.td-luoi-man {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.td-man {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  background: var(--mat);
+  color: var(--chu);
+  font: 400 0.9rem/1.55 var(--font);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--bong-1);
+}
+.td-man:hover {
+  box-shadow: var(--bong-2);
+}
+.td-man > b {
+  padding: 0.5rem 1.1rem 0;
+  font: 700 1.35rem/1.2 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.td-man > span:last-child {
+  padding: 0 1.1rem;
+}
+.td-man-hinh {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.td-man-nv .td-man-hinh {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.td-man-nv svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.td-man-nv .td-man-hinh > span {
+  overflow: hidden;
+}
+.td-man-hoc .td-man-hinh {
+  display: grid;
+  place-items: center;
+  background: var(--mat-3);
+}
+.td-man-hoc svg {
+  height: 11rem;
+  width: auto;
 }

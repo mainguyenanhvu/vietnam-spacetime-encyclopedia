@@ -13,6 +13,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 
 import type maplibregl from "maplibre-gl";
+import { manDangMo } from "./man-hinh";
 
 function docHash(): URLSearchParams {
   return new URLSearchParams(location.hash.replace(/^#/, ""));
@@ -55,6 +56,8 @@ export function initLienKetTrangThai(map: maplibregl.Map): void {
   const ghi = (): void => {
     window.clearTimeout(hen);
     hen = window.setTimeout(() => {
+      // Bản đồ nạp xong phía sau một màn lớn vẫn bắn moveend; lúc đó địa chỉ thuộc về màn ấy.
+      if (manDangMo()) return;
       const c = map.getCenter();
       const phan = new URLSearchParams();
       if (chon) phan.set("tk", chon.value);

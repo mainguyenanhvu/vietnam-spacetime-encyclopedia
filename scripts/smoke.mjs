@@ -31,6 +31,8 @@ const KEEP = process.argv.includes("--keep");
 const CHI_DU_PHONG = process.argv.includes("--du-phong");
 // `--panel`: chỉ chạy S10 (vị trí mọi panel). Chạy riêng cho nhanh khi sửa CSS panel.
 const CHI_PANEL = process.argv.includes("--panel");
+// `--man`: chỉ chạy S11 (ba màn Nhân vật, Học sử, Truyện tranh).
+const CHI_MAN = process.argv.includes("--man");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
 // Chrome ở /usr/bin/google-chrome. Không có nó thì cổng smoke chỉ chạy được
 // trên máy Windows của người viết, tức là không chạy ở chỗ cần nhất.
@@ -653,6 +655,88 @@ async function s8(cdp) {
   ].join("\n"));
 }
 
+/**
+ * S11 — ba màn lớn mở bằng ray điều hướng: danh bạ mở được hồ sơ, một bài học
+ * làm hết được (câu đầu cố ý sai: phải trừ một tim, quay lại cuối hàng, bài vẫn
+ * lưu với 2 sao), truyện lật được trang.
+ */
+async function s11(cdp) {
+  const r = await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const w = (ms) => new Promise((x) => setTimeout(x, ms));
+    const q = (s) => document.querySelector(s);
+    const loi = [];
+    const can = async (dieu, chu) => { if (!(await cho(dieu, 15000))) loi.push(chu); };
+    localStorage.removeItem("hoc_su");
+    if (!(await cho(() => q('[data-ray="nhan-vat"]'), 60000))) return { loi: ["không có ray điều hướng"], luot: 0 };
+    q('[data-ray="nhan-vat"]').click();
+    await can(() => document.querySelectorAll(".nv-the").length === 60, "danh bạ không hiện 60 thẻ");
+    const o = q("#nv-o"); o.value = "trieu da"; o.dispatchEvent(new Event("input", { bubbles: true }));
+    await can(() => /Triệu Đà/.test(q(".nv-the b")?.textContent ?? ""), "tìm không dấu «trieu da» không ra Triệu Đà");
+    q(".nv-the")?.click();
+    await can(() => q(".nv-hs h2") && document.querySelectorAll(".nv-nguon li").length > 0, "hồ sơ không có nguồn");
+    if (!location.hash.startsWith("#nhan-vat/")) loi.push("địa chỉ không theo hồ sơ");
+
+    location.hash = "#nhan-vat/nghe-an-ho-chi-minh";
+    await can(() => /Hồ Chí Minh/.test(q(".nv-hs h2")?.textContent ?? "") && document.querySelectorAll(".nv-nguon li").length > 0, "hồ sơ rút từ hồ sơ tỉnh không hiện nguồn");
+    if (/Anh hùng, liệt sĩ/.test(q(".nv-hs")?.textContent ?? "")) loi.push("sai vai trò của Chủ tịch Hồ Chí Minh");
+
+    q('[data-ray="hoc"]').click();
+    await can(() => q(".hs-nut"), "lộ trình không hiện");
+    const kho = (await (await fetch("data/games/bai-hoc.json")).json()).chuong[0].bai[0];
+    q(".hs-nut").click();
+    q("[data-lam=vao-the]").click();
+    let sai = false, luot = 0, tim = "";
+    while (!q(".hs-ket") && luot++ < kho.the.length + 4) {
+      const chu = q(".hs-cau").textContent;
+      const t = kho.the.find((x) => x.cau.replace("___", "") === chu);
+      if (!t) { loi.push("không nhận ra câu: " + chu); break; }
+      const nut = (v) => [...document.querySelectorAll(".hs-than [data-v]")].find((b) => b.dataset.v === v);
+      if (t.kieu === "ghep") for (const [a, b] of t.cap) { nut(a).click(); nut(b).click(); }
+      else if (t.kieu === "sap-xep") for (const x of t.thu_tu) nut(x.ten).click();
+      else if (t.kieu === "ban-do") {
+        await can(() => q(".hs-ghim"), "bản đồ của bài học không hiện");
+        const nhan = [...document.querySelectorAll(".hs-ban-do text")].map((n) => n.textContent).join("|");
+        if (!/Quần đảo Hoàng Sa/.test(nhan) || !/Quần đảo Trường Sa/.test(nhan)) loi.push("bản đồ bài học thiếu nhãn quần đảo");
+        const khung = q(".hs-ban-do svg, svg.hs-ban-do").getBoundingClientRect();
+        for (const n of document.querySelectorAll(".hs-ban-do .sd-mm-nhan-dao")) {
+          const b = n.getBoundingClientRect();
+          if (b.right > khung.right + 0.5 || b.left < khung.left - 0.5) loi.push("nhãn bị cắt ở mép bản đồ: " + n.textContent);
+        }
+        nut(kho.id + ":" + kho.the.indexOf(t)).dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      } else if (!sai && t.kieu === "chon") { nut(t.nhieu[0]).click(); sai = true; }
+      else nut(t.kieu === "dung-sai" ? String(t.dung) : t.dap_an).click();
+      if (t.kieu !== "ghep") q("[data-lam=cham]").click();
+      await w(30);
+      tim = q(".hs-tim").textContent;
+      q("[data-lam=tiep]").click();
+      await w(30);
+    }
+    const tt = JSON.parse(localStorage.getItem("hoc_su") ?? "{}");
+    if (tim !== "4") loi.push("số tim cuối bài là " + tim + ", mong 4");
+    if (tt.xong?.[kho.id] !== 2) loi.push("bài không được lưu với 2 sao: " + JSON.stringify(tt.xong));
+    if (!(tt.xp > 0) || tt.chuoi !== 1) loi.push("điểm hoặc chuỗi ngày không được lưu");
+    if (Object.keys(tt.on ?? {}).length !== kho.the.length) loi.push("lịch ôn thiếu câu");
+
+    q('[data-ray="truyen"]').click();
+    await can(() => document.querySelectorAll(".tr-the").length > 40, "kho truyện không hiện");
+    q('[data-truyen="su-tich-dua-hau"]')?.click();
+    const doan1 = q(".tr-loi")?.textContent;
+    q(".tr-mui.sau")?.click();
+    if (!doan1 || q(".tr-loi").textContent === doan1) loi.push("truyện không lật trang");
+    q('[data-toi="0"]')?.click();
+    (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    if (q(".tr-loi").textContent === doan1) loi.push("phím mũi tên không lật trang sau khi bấm chấm trang");
+    for (let i = 0; i < 2; i++) document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    if (q("#mh-lop")) loi.push("Escape không đóng màn");
+    localStorage.removeItem("hoc_su");
+    return { loi, luot };
+  })()`);
+  const nem = cdp.consoleMsgs.filter((s) => /\[uncaught\]/.test(s));
+  record("S11", "Nhân vật, Học sử, Truyện tranh: mở, dùng hết một lượt, lưu tiến trình", r.loi.length === 0 && nem.length === 0,
+    [...r.loi, `số lượt trả lời: ${r.luot}`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
+}
+
 /** S9 — nền bản đồ không tải được: giao diện vẫn dựng xong, nhãn chủ quyền vẫn có. */
 async function s9(cdp) {
   const r = await cdp.evaluate(`(async () => {
@@ -944,7 +1028,7 @@ async function main() {
     await cdp.send("Page.enable");
     await cdp.send("HeapProfiler.enable");
 
-    if (!CHI_DU_PHONG && !CHI_PANEL) {
+    if (!CHI_DU_PHONG && !CHI_PANEL && !CHI_MAN) {
       // ── Lượt tải A: ngày thật ──
       const glScript = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: GL_PROBE });
       cdp.reset();
@@ -1006,7 +1090,7 @@ async function main() {
       }
     }
 
-    if (!CHI_PANEL) {
+    if (!CHI_PANEL && !CHI_MAN) {
       // ── Lượt E: trình duyệt không tạo được ngữ cảnh WebGL ──
       // Mở địa chỉ KHÔNG có `#…`: đúng lượt vào đầu tiên của người mới tới.
       console.log("\n──────── LƯỢT E (không có WebGL) ────────");
@@ -1030,7 +1114,18 @@ async function main() {
     }
 
     // ── Lượt G: vị trí panel ở cỡ màn hình của chủ dự án, hai lượt tải riêng ──
-    if (!CHI_DU_PHONG) {
+    if (!CHI_DU_PHONG && !CHI_PANEL) {
+      console.log("\n──────── LƯỢT H (ba màn lớn) ────────");
+      const tatGl = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: KHONG_WEBGL });
+      cdp.reset();
+      await cdp.send("Page.navigate", { url: "about:blank" });
+      await sleep(400);
+      await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
+      await s11(cdp);
+      await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
+    }
+
+    if (!CHI_DU_PHONG && !CHI_MAN) {
       console.log("\n──────── LƯỢT G (vị trí panel) ────────");
       await s10(cdp);
     }

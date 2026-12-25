@@ -720,7 +720,7 @@ function lamHanhDong(lam: string, i: number, saDo: string): void {
 
 // ── Mở / đóng ──────────────────────────────────────────────────────────────
 
-function dongDongThoiGian(): void {
+export function dongDongThoiGian(): void {
   const lop = document.getElementById(ID_LOP);
   if (!lop) return;
   for (const f of donDep) f();

@@ -471,6 +471,76 @@ const TRANG_THAI = [
     },
   },
   {
+    ten: "màn nhân vật",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "nhan-vat"`);
+      await sleep(3500);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`document.querySelectorAll(".nv-the").length === 60`);
+    },
+  },
+  {
+    ten: "màn hồ sơ nhân vật",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "nhan-vat/trieu-da"`);
+      await sleep(3500);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".nv-hs .nv-nguon a")`);
+    },
+  },
+  {
+    ten: "màn học sử",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "hoc"`);
+      await sleep(3500);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`document.querySelectorAll(".hs-nut").length > 30`);
+    },
+  },
+  {
+    ten: "màn bài học đúng",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "hoc"`);
+      await sleep(3500);
+      await cdp.evaluate(`document.querySelector('.hs-nut').click(); document.querySelector('[data-lam=vao-the]').click(); [...document.querySelectorAll('.hs-chon')].find((b) => b.dataset.v === 'Các Vua Hùng').click(); document.querySelector('[data-lam=cham]').click()`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".hs-ok")`);
+    },
+  },
+  {
+    ten: "màn bài học sai",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "hoc"`);
+      await sleep(3500);
+      await cdp.evaluate(`document.querySelector('.hs-nut').click(); document.querySelector('[data-lam=vao-the]').click(); [...document.querySelectorAll('.hs-chon')].find((b) => b.dataset.v !== 'Các Vua Hùng').click(); document.querySelector('[data-lam=cham]').click()`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".hs-hong")`);
+    },
+  },
+  {
+    ten: "màn truyện tranh",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "truyen"`);
+      await sleep(3500);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`document.querySelectorAll(".tr-the").length > 40`);
+    },
+  },
+  {
+    ten: "màn đọc truyện",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "truyen/su-tich-dua-hau"`);
+      await sleep(3500);
+      await cdp.evaluate(`[...document.querySelectorAll('.tr-cham button')].pop().click()`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".tr-loi .nv-nguon")`);
+    },
+  },
+  {
     ten: "popup lớp phủ",
     lam: async (cdp) => {
       await cdp.evaluate(`(() => { const c = document.querySelector('#layer-control input[name=overlay]');

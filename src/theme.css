@@ -212,8 +212,10 @@
   --bong-2: 0 4px 12px -2px rgba(43, 35, 32, 0.12), 0 12px 32px -8px rgba(43, 35, 32, 0.24);
 
   /* Chữ */
-  --font: "Segoe UI Variable", "Segoe UI", Inter, system-ui, -apple-system,
-    "Roboto", "Helvetica Neue", sans-serif;
+  /* Be Vietnam Pro (OFL-1.1) tự lưu trữ, nạp ở main.ts: dấu tiếng Việt vẽ riêng,
+     không phụ thuộc phông của hệ điều hành. */
+  --font: "Be Vietnam Pro", "Segoe UI Variable", "Segoe UI", system-ui,
+    -apple-system, "Roboto", sans-serif;
   --font-tieu-de: var(--font);
   /* Chữ hiển thị cho tên trang, tiêu đề cấp 1–2 và trang mở đầu. Tự lưu trữ
      qua @fontsource-variable (OFL-1.1, có tập con tiếng Việt), nạp ở main.ts. */
@@ -314,7 +316,7 @@
   --bong-1: 0 2px 0 rgba(234, 88, 12, 0.18), 0 4px 12px rgba(234, 88, 12, 0.14);
   --bong-2: 0 6px 0 rgba(234, 88, 12, 0.16), 0 16px 36px -8px rgba(217, 70, 239, 0.28);
 
-  --font: "Segoe UI Variable", "Segoe UI", "Comic Neue", Inter, system-ui,
+  --font: "Be Vietnam Pro", "Segoe UI Variable", "Segoe UI", system-ui,
     -apple-system, "Roboto", sans-serif;
   --font-tieu-de: var(--font);
   /* Chế độ trẻ em giữ chữ không chân: nét mảnh của chữ có chân khó đọc với trẻ. */

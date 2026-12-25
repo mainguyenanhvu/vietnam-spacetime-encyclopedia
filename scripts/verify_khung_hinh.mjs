@@ -40,6 +40,9 @@ const MAN_HINH = [
   { ten: "sa-do-chi-lang-1427", hash: "#ban-do", js: moTran("chi-lang-1427"), kiem: "!!document.querySelector('.sd-svg-tq')" },
   { ten: "sa-do-dien-bien-phu-1954", hash: "#ban-do", js: moTran("dien-bien-phu-1954"), kiem: "!!document.querySelector('.sd-svg-tq')" },
   { ten: "hanh-trinh", hash: "#ban-do", js: bam("journey-btn"), kiem: "(() => { const p = document.getElementById('journey-panel'); return !!p && !p.hidden; })()" },
+  { ten: "nhan-vat", hash: "#nhan-vat", js: "", kiem: "document.querySelectorAll('.nv-the').length === 60" },
+  { ten: "hoc-su", hash: "#hoc", js: "", kiem: "!!document.querySelector('.hs-nut')" },
+  { ten: "truyen-doc", hash: "#truyen/su-tich-dua-hau", js: "", kiem: "!!document.querySelector('.tr-san .tc-vat')" },
   { ten: "viet-nam-trong-toi", hash: "#ban-do", js: bam("quocgia-btn"), kiem: "(() => { const p = document.getElementById('quocgia-panel'); return !!p && !p.hidden; })()" },
 ];
 

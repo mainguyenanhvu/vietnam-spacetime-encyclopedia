@@ -10,7 +10,7 @@ interface Card {
   distractors: string[];
 }
 
-interface Review {
+export interface Review {
   ef: number;
   reps: number;
   interval: number;
@@ -65,9 +65,8 @@ function saveMetric(m: QuizMetric): void {
 }
 
 /** SM-2 rút gọn: đúng → giãn kỳ ôn; sai → ôn lại ngay hôm sau. */
-function applyAnswer(cardId: string, ok: boolean): void {
-  const reviews = loadReviews();
-  const r = reviews[cardId] ?? { ef: 2.5, reps: 0, interval: 0, due: todayStr() };
+export function lichOnMoi(cu: Review | undefined, ok: boolean): Review {
+  const r = cu ? { ...cu } : { ef: 2.5, reps: 0, interval: 0, due: todayStr() };
   if (ok) {
     r.reps += 1;
     r.interval = r.reps === 1 ? 1 : r.reps === 2 ? 3 : Math.round(r.interval * r.ef);
@@ -78,11 +77,16 @@ function applyAnswer(cardId: string, ok: boolean): void {
     r.ef = Math.max(1.3, r.ef - 0.2);
   }
   r.due = addDays(r.interval);
-  reviews[cardId] = r;
+  return r;
+}
+
+function applyAnswer(cardId: string, ok: boolean): void {
+  const reviews = loadReviews();
+  reviews[cardId] = lichOnMoi(reviews[cardId], ok);
   localStorage.setItem(LS_REVIEWS, JSON.stringify(reviews));
 }
 
-function shuffle<T>(arr: T[]): T[] {
+export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

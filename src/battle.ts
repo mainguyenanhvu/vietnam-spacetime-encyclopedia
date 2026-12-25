@@ -181,7 +181,7 @@ const battleReady = (id: string): boolean => saDoIds.has(id);
 
 /** Nền bản đồ Việt Nam: 34 tỉnh + đảo, quần đảo chủ quyền. Dùng chung cho bản
  *  đồ định vị của một trận và bản đồ 290 trận ở Màn A. */
-function nenBanDoSvg(mm: BanDoNho, tinhLienQuan: string[], tenDayDu = false): string {
+export function nenBanDoSvg(mm: BanDoNho, tinhLienQuan: string[], tenDayDu = false): string {
   const lienQuan = new Set(tinhLienQuan);
   const tinh = mm.tinh
     .map(
@@ -195,7 +195,7 @@ function nenBanDoSvg(mm: BanDoNho, tinhLienQuan: string[], tenDayDu = false): st
   const dao = mm.dao
     .map((dv) => {
       const nhan = dv.ten.startsWith("Quần đảo")
-        ? `<text class="sd-mm-nhan-dao" x="${dv.x}" y="${dv.y + 16}" text-anchor="middle">${esc(tenDayDu ? dv.ten : dv.ten.replace("Quần đảo ", "QĐ. "))}</text>`
+        ? `<text class="sd-mm-nhan-dao" x="${tenDayDu ? mm.w - 6 : dv.x}" y="${dv.y + 16}" text-anchor="${tenDayDu ? "end" : "middle"}">${esc(tenDayDu ? dv.ten : dv.ten.replace("Quần đảo ", "QĐ. "))}</text>`
         : "";
       return `<path class="sd-mm-dao" d="${dv.d}"/><circle class="sd-mm-dao-cham" cx="${dv.x}" cy="${dv.y}" r="3.5"/>${nhan}`;
     })

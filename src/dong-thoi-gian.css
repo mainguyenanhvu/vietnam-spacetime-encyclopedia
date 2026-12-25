@@ -18,7 +18,7 @@
 
 .dtg-lop {
   position: fixed;
-  inset: 0;
+  inset: 0 0 var(--ray-duoi) var(--ray-trai);
   /* Trên panel (20) và topbar (30), trên lớp «cầm tay chỉ việc» (60/61), dưới
      trình đọc toàn văn (70) và link «bỏ qua tới bản đồ» (100). */
   z-index: 66;

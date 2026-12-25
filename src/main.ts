@@ -8,6 +8,12 @@ import type {
 import "maplibre-gl/dist/maplibre-gl.css";
 import "@fontsource-variable/playfair-display/wght.css";
 import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/latin-400.css";
+import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+import "@fontsource/be-vietnam-pro/latin-600.css";
+import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+import "@fontsource/be-vietnam-pro/latin-700.css";
 import "./style.css";
 import { apCheDoDaLuu, initCheDo, cheDoHienTai, SU_KIEN_DOI_CHE_DO } from "./chedo";
 import type { CheDo } from "./chedo";
@@ -50,6 +56,11 @@ import { initBanDoCo } from "./bandoco";
 import { initLienKetTrangThai } from "./lien-ket-trang-thai";
 import { initHuongDan } from "./huong-dan";
 import { initTrangDau } from "./trang-dau";
+import { initManHinh } from "./man-hinh";
+import { initRay } from "./ray-dieu-huong";
+import { initNhanVat } from "./nhan-vat";
+import { initHoc } from "./hoc";
+import { initTruyen } from "./truyen";
 import {
   taoBanDoGia,
   khoiDongBanDoThayThe,
@@ -2018,6 +2029,14 @@ initTrangDau({
     setPeriod(i);
   },
 });
+initNhanVat({
+  bayToi: (lon, lat) => map.flyTo({ center: [lon, lat], zoom: 12, essential: true }),
+});
+initHoc();
+initTruyen();
+initRay();
+// SAU khi ba màn đã đăng ký: địa chỉ `#nhan-vat/…` mở màn ngay lượt vào.
+initManHinh();
 // Phải chạy SAU mọi init* — nó gom những nút đã có mặt.
 gomNutTopbar();
 

@@ -42,6 +42,7 @@
  * trong file này vì cần chạy trong trình duyệt thật.
  * ============================================================================
  */
+import { moManHinh } from "./man-hinh";
 import { moPopup } from "./popup";
 import type { Map as MlMap } from "maplibre-gl";
 import { esc } from "./util/html";
@@ -91,6 +92,9 @@ interface SearchIndexItem {
   overlayId: string;
   overlayLabel: string;
   overlayIcon: string;
+  /** Màn hình và id mở ra khi chọn, thay cho việc bay tới toạ độ. */
+  man?: string;
+  manId?: string;
 }
 
 /** Chuẩn hoá chuỗi tiếng Việt về không dấu + chữ thường để so khớp tìm kiếm.
@@ -107,6 +111,20 @@ export function normalizeVi(s: string): string {
 
 
 let indexPromise: Promise<SearchIndexItem[]> | null = null;
+
+/** Nhân vật chưa có vị trí trên bản đồ và truyện kể: chọn thì mở hồ sơ hoặc truyện. */
+async function mucKhongToaDo(): Promise<SearchIndexItem[]> {
+  const [{ napDanhBa }, { napTenTruyen }] = await Promise.all([import("./nhan-vat"), import("./truyen")]);
+  const [d, truyen] = await Promise.all([napDanhBa(), napTenTruyen()]);
+  const muc = (man: string, id: string, ten: string, nhan: string): SearchIndexItem => ({
+    key: `${man}/${id}`, ten, norm: normalizeVi(ten), lon: 0, lat: 0, diaDiem: nhan,
+    overlayId: "", overlayLabel: nhan, overlayIcon: man === "truyen" ? "📖" : "👤", man, manId: id,
+  });
+  return [
+    ...(d?.nguoi ?? []).filter((n) => n.tep.startsWith("figures/")).map((n) => muc("nhan-vat", n.id, n.ten, d?.thoiKy[n.tk]?.ten ?? "Nhân vật")),
+    ...truyen.map((t) => muc("truyen", t.id, t.ten, "Truyện tranh")),
+  ];
+}
 
 /** Nạp lười + xây chỉ mục — chỉ chạy 1 lần / phiên (cache trong indexPromise),
  * bất kể initSearch() có được gọi lại hay không. */
@@ -134,7 +152,7 @@ function buildIndex(overlays: SearchOverlayConf[]): Promise<SearchIndexItem[]> {
       });
       return out;
     }),
-  ).then((groups) => groups.flat());
+  ).then(async (groups) => [...groups.flat(), ...(await mucKhongToaDo())]);
   return indexPromise;
 }
 
@@ -251,6 +269,7 @@ export function initSearch(
   async function selectResult(item: SearchIndexItem): Promise<void> {
     closeDropdown();
     input!.value = item.ten;
+    if (item.man) return moManHinh(item.man, item.manId);
     map.flyTo({ center: [item.lon, item.lat], zoom: Math.max(map.getZoom(), 11), essential: true });
     await onNeedLayer(item.overlayId);
     // Popup riêng, đơn giản — KHÔNG dùng lại popup HTML đầy đủ của từng lớp
