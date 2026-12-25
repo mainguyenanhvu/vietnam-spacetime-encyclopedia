@@ -9,7 +9,18 @@
 //
 // Tự chứa: initBattle() tạo nút mở + panel, không đụng vào main.ts.
 
+import { napBanDoNho, chieuBanDoNho, type BanDoNho } from "./ban-do-nho";
+import {
+  bamChuoi,
+  diemHopLe,
+  r1,
+  thanMuiTen,
+  veDiaHinh,
+  type DiaHinh,
+  type Diem,
+} from "./sado-dia-hinh";
 import { registerPanel, showOnly, hidePanel } from "./panels";
+import { giamChuyenDongNeuMayCham } from "./do-khung-hinh";
 import { esc, sourcesHtml } from "./util/html";
 
 type TideDir = "len" | "xuong";
@@ -29,18 +40,9 @@ const ARROW_BUDGET_PER_TRANSITION = 2;
 // Toạ độ là toạ độ KHUNG VẼ 1000×600, không phải kinh/vĩ độ — sa đồ là hình
 // minh hoạ, không theo tỉ lệ địa lý.
 
-type Diem = [number, number];
-type DiaHinhKieu = "nui" | "song" | "bien" | "duong" | "rung";
 type PhanTuKieu = "quan" | "mui-ten" | "thanh" | "cong-su" | "co" | "dia-danh" | "thuyen";
 /** `ta` = quân ta · `dich` = quân đối phương · vắng mặt = trung tính. */
 type Ben = "ta" | "dich";
-
-/** Phông nền — LUÔN hiện ở mọi bước, không nằm trong `hien`. */
-interface DiaHinh {
-  kieu: DiaHinhKieu;
-  diem: Diem[];
-  nhan?: string;
-}
 
 /** Phần tử bật/tắt theo bước; `id` chính là khoá dùng trong `buoc[].hien`. */
 interface PhanTu {
@@ -177,43 +179,9 @@ const battleDetailUrl = (id: string): string =>
 let saDoIds: ReadonlySet<string> = new Set<string>();
 const battleReady = (id: string): boolean => saDoIds.has(id);
 
-// ── Bản đồ định vị mini — «sa đồ phải đi kèm bản đồ» ─────────────────────
-// Silhouette 34 tỉnh + 5 đảo/quần đảo chủ quyền, sinh sẵn bởi
-// scripts/build_minimap_vn.mjs từ ranh giới thật. Sa đồ vẫn là hình minh hoạ
-// không tỉ lệ; minimap trả lời câu «trận này ở ĐÂU trên đất nước» bằng toạ độ
-// đã soát của lớp phủ chien-dich-tran-danh — không bịa thêm hình học nào.
-const MINIMAP_URL = `${import.meta.env.BASE_URL}data/geo/vn-minimap.json`;
-
-interface MiniMap {
-  w: number;
-  h: number;
-  tinh: { slug: string; ten: string; d: string }[];
-  dao: { ten: string; d: string; x: number; y: number }[];
-}
-
-// Hằng chiếu PHẢI khớp scripts/build_minimap_vn.mjs: silhouette được chiếu
-// lúc build, còn chấm vị trí trận chiếu lúc chạy — hai phép chiếu lệch nhau
-// là chấm rơi sai tỉnh mà không lỗi nào nổ ra.
-const MM_LON_MIN = 101.8;
-const MM_LAT_MIN = 4.6;
-const MM_LAT_MAX = 23.7;
-const MM_K = 560 / (MM_LAT_MAX - MM_LAT_MIN);
-const MM_CO_LAT = Math.cos((((MM_LAT_MIN + MM_LAT_MAX) / 2) * Math.PI) / 180);
-
-let miniMap: MiniMap | null | undefined; // undefined = chưa thử · null = nạp hỏng
-async function ensureMiniMap(): Promise<MiniMap | null> {
-  if (miniMap !== undefined) return miniMap;
-  try {
-    const res = await fetch(MINIMAP_URL);
-    if (!res.ok) throw new Error(String(res.status));
-    miniMap = (await res.json()) as MiniMap;
-  } catch {
-    miniMap = null; // minimap hỏng KHÔNG được kéo sập sa đồ
-  }
-  return miniMap;
-}
-
-function miniMapSvg(mm: MiniMap, item: BattleIndexItem | undefined, tinhLienQuan: string[]): string {
+/** Nền bản đồ Việt Nam: 34 tỉnh + đảo, quần đảo chủ quyền. Dùng chung cho bản
+ *  đồ định vị của một trận và bản đồ 290 trận ở Màn A. */
+function nenBanDoSvg(mm: BanDoNho, tinhLienQuan: string[], tenDayDu = false): string {
   const lienQuan = new Set(tinhLienQuan);
   const tinh = mm.tinh
     .map(
@@ -227,27 +195,30 @@ function miniMapSvg(mm: MiniMap, item: BattleIndexItem | undefined, tinhLienQuan
   const dao = mm.dao
     .map((dv) => {
       const nhan = dv.ten.startsWith("Quần đảo")
-        ? `<text class="sd-mm-nhan-dao" x="${dv.x}" y="${dv.y + 16}" text-anchor="middle">${esc(dv.ten.replace("Quần đảo ", "QĐ. "))}</text>`
+        ? `<text class="sd-mm-nhan-dao" x="${dv.x}" y="${dv.y + 16}" text-anchor="middle">${esc(tenDayDu ? dv.ten : dv.ten.replace("Quần đảo ", "QĐ. "))}</text>`
         : "";
       return `<path class="sd-mm-dao" d="${dv.d}"/><circle class="sd-mm-dao-cham" cx="${dv.x}" cy="${dv.y}" r="3.5"/>${nhan}`;
     })
     .join("");
+  return tinh + dao;
+}
+
+function miniMapSvg(mm: BanDoNho, item: BattleIndexItem | undefined, tinhLienQuan: string[]): string {
   let diem = "";
   if (item && typeof item.lat === "number" && typeof item.lon === "number") {
-    const x = Math.round((item.lon - MM_LON_MIN) * MM_K * MM_CO_LAT * 10) / 10;
-    const y = Math.round((MM_LAT_MAX - item.lat) * MM_K * 10) / 10;
+    const [x, y] = chieuBanDoNho(item.lon, item.lat);
     // r tính theo viewBox 449×560 nhưng minimap chỉ hiện ~148px — chấm nhỏ hơn
     // r=10 là biến mất trên màn hình thật (đã soi ảnh chụp).
     diem = `<circle class="sd-mm-diem-quang" cx="${x}" cy="${y}" r="22"/><circle class="sd-mm-diem" cx="${x}" cy="${y}" r="10"/>`;
   }
-  return `<svg class="sd-mm-svg" viewBox="0 0 ${mm.w} ${mm.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vị trí trận đánh trên bản đồ Việt Nam">${tinh}${dao}${diem}</svg>`;
+  return `<svg class="sd-mm-svg" viewBox="0 0 ${mm.w} ${mm.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vị trí trận đánh trên bản đồ Việt Nam">${nenBanDoSvg(mm, tinhLienQuan)}${diem}</svg>`;
 }
 
 /** Điền khối «vị trí» sau khi minimap nạp xong. Panel có thể đã chuyển sang
  *  trận khác trong lúc chờ fetch — kiểm `data-battle` sau await, điền nhầm
  *  trận là bản đồ nói dối mà console vẫn sạch. */
 async function dienViTri(battleId: string, tinhLienQuan: string[]): Promise<void> {
-  const mm = await ensureMiniMap();
+  const mm = await napBanDoNho();
   if (!mm) return;
   const host = document.getElementById("sd-vi-tri");
   if (!host || host.dataset["battle"] !== battleId) return;
@@ -300,9 +271,9 @@ function eraOf(nam: number): (typeof ERAS)[number] {
 function cardHtml(item: BattleIndexItem): string {
   const ready = battleReady(item.id);
   const nam = item.nam_hien_thi ?? String(item.nam);
-  const tag = ready
-    ? `<span class="sd-card-tag sd-card-tag-ready">✓ Có sa đồ diễn biến</span>`
-    : `<span class="sd-card-tag sd-card-tag-soon">○ Chưa có sa đồ</span>`;
+  // Thẻ chỉ gắn nhãn cho ca NGOẠI LỆ. Khi 290/290 trận đã có sa đồ, nhãn «Có sa
+  // đồ» lặp 290 lần không cho người đọc biết thêm gì.
+  const tag = ready ? "" : `<span class="sd-card-tag sd-card-tag-soon">Chưa có sa đồ</span>`;
   const place = item.dia_diem
     ? `<span class="sd-card-place muted">${esc(item.dia_diem)}</span>`
     : "";
@@ -316,56 +287,161 @@ function cardHtml(item: BattleIndexItem): string {
   </li>`;
 }
 
-function renderIndex(content: HTMLElement): void {
-  const items = indexItems ?? [];
-  const readyCount = items.filter((it) => battleReady(it.id)).length;
+/** Bỏ dấu, hạ chữ thường — gõ «bach dang» vẫn tìm ra «Bạch Đằng». */
+const boDau = (v: string): string =>
+  v
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
 
-  const chipDefs: { id: string; ten: string }[] = [
-    { id: "all", ten: "Tất cả" },
-    ...ERAS.map((e) => ({ id: e.id, ten: e.ten })),
-  ];
-  const chipsHtml = chipDefs
-    .map(
-      (c) =>
-        `<button type="button" class="sd-era-chip${eraFilter === c.id ? " active" : ""}" data-era="${c.id}">${esc(c.ten)}</button>`,
-    )
-    .join("");
+let tuKhoa = "";
 
-  const groups = ERAS.map((era) => ({
+function khopLoc(it: BattleIndexItem): boolean {
+  if (eraFilter !== "all" && eraOf(it.nam).id !== eraFilter) return false;
+  const k = boDau(tuKhoa.trim());
+  if (!k) return true;
+  return boDau(`${it.ten} ${it.dia_diem ?? ""} ${it.chi_huy ?? ""} ${it.nam_hien_thi ?? it.nam}`).includes(k);
+}
+
+/** Danh sách thẻ + trạng thái chấm trên bản đồ, theo bộ lọc hiện tại. Tách khỏi
+ *  renderIndex để gõ ô tìm không dựng lại ô tìm (mất tiêu điểm giữa chừng). */
+function veDanhSach(content: HTMLElement): void {
+  const host = content.querySelector<HTMLElement>("#sd-ix-ds");
+  if (!host) return;
+  const items = (indexItems ?? []).filter(khopLoc);
+  const groups = ERAS.map((era, i) => ({
     era,
+    i,
     items: items.filter((it) => eraOf(it.nam).id === era.id),
-  })).filter((g) => eraFilter === "all" || eraFilter === g.era.id);
-
-  const groupsHtml = groups.length
+  })).filter((g) => g.items.length > 0);
+  host.innerHTML = groups.length
     ? groups
         .map(
-          (g, i) => `<div class="sd-era-group">
-            <h3 class="sd-era-heading the-${(i % 6) + 1}">${esc(g.era.ten)} <span class="sd-era-count muted">(${g.items.length})</span></h3>
+          (g) => `<div class="sd-era-group">
+            <h3 class="sd-era-heading the-${g.i + 1}"><span class="sd-era-mau the-${g.i + 1}" aria-hidden="true"></span>${esc(g.era.ten)} <span class="sd-era-count">${g.items.length} trận</span></h3>
             <ul class="sd-card-list">${g.items.map(cardHtml).join("")}</ul>
           </div>`,
         )
         .join("")
-    : `<p class="muted">Không có trận nào trong thời kỳ này.</p>`;
+    : `<p class="muted">Không có trận đánh nào khớp với bộ lọc.</p>`;
+  const khop = new Set(items.map((it) => it.id));
+  content.querySelectorAll<SVGCircleElement>(".sd-ix-cham").forEach((c) => {
+    c.classList.toggle("sd-ix-cham-mo", !khop.has(c.dataset["battleId"] ?? ""));
+  });
+  const dem = content.querySelector<HTMLElement>("#sd-ix-dem");
+  if (dem) dem.textContent = `${items.length} trận`;
+}
+
+/** Bản đồ Việt Nam với mọi trận có toạ độ — mỗi chấm một trận, màu theo thời kỳ. */
+async function dienBanDoMucLuc(content: HTMLElement): Promise<void> {
+  const mm = await napBanDoNho();
+  const host = content.querySelector<HTMLElement>("#sd-ix-ban-do");
+  if (!host) return;
+  if (!mm) {
+    host.innerHTML = `<p class="muted">Không tải được bản đồ vị trí. Danh sách trận đánh bên cạnh vẫn dùng được.</p>`;
+    return;
+  }
+  const cham = (indexItems ?? [])
+    .filter((it) => typeof it.lat === "number" && typeof it.lon === "number")
+    .map((it) => {
+      const [x, y] = chieuBanDoNho(it.lon as number, it.lat as number);
+      const ky = ERAS.findIndex((e) => e.id === eraOf(it.nam).id) + 1;
+      return `<circle class="sd-ix-cham the-${ky}" data-battle-id="${esc(it.id)}" cx="${x}" cy="${y}" r="4.4"><title>${esc(it.ten)}</title></circle>`;
+    })
+    .join("");
+  host.innerHTML = `<svg class="sd-mm-svg sd-ix-svg" viewBox="0 0 ${mm.w} ${mm.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bản đồ Việt Nam đánh dấu vị trí các trận đánh">${nenBanDoSvg(mm, [], true)}${cham}</svg>`;
+  host.querySelector("svg")?.addEventListener("click", (ev) => {
+    const id = (ev.target as Element).closest<SVGElement>("[data-battle-id]")?.dataset["battleId"];
+    if (id) void openDetail(content, id);
+  });
+  veDanhSach(content);
+}
+
+function renderIndex(content: HTMLElement): void {
+  const items = indexItems ?? [];
+  const readyCount = items.filter((it) => battleReady(it.id)).length;
+  const namDau = Math.min(...items.map((it) => it.nam));
+  const namCuoi = Math.max(...items.map((it) => it.nam));
+
+  const chipDefs: { id: string; ten: string; so: number }[] = [
+    { id: "all", ten: "Tất cả", so: items.length },
+    ...ERAS.map((e) => ({
+      id: e.id as string,
+      ten: e.ten as string,
+      so: items.filter((it) => eraOf(it.nam).id === e.id).length,
+    })),
+  ];
+  const chipsHtml = chipDefs
+    .map(
+      (c, i) =>
+        `<button type="button" class="sd-era-chip${eraFilter === c.id ? " active" : ""}" data-era="${c.id}" aria-pressed="${eraFilter === c.id}">${i > 0 ? `<span class="sd-era-mau the-${i}" aria-hidden="true"></span>` : ""}${esc(c.ten)} <span class="sd-era-so">${c.so}</span></button>`,
+    )
+    .join("");
+  const conThieu = items.length - readyCount;
+  const ghiChu =
+    conThieu === 0
+      ? `${items.length} trận đánh và chiến dịch từ năm ${namDau} đến năm ${namCuoi}. Mỗi trận có sa đồ diễn biến từng bước, kèm nguồn.`
+      : `${items.length} trận đánh và chiến dịch từ năm ${namDau} đến năm ${namCuoi}. ${readyCount} trận có sa đồ diễn biến từng bước; ${conThieu} trận còn lại hiện thông tin cơ bản.`;
 
   content.innerHTML = `<div class="sd-index" id="sd-index">
-    <h2 class="sd-index-title">⚔️ Sa đồ chiến dịch — 4000 năm dựng nước &amp; giữ nước</h2>
-    <p class="sd-index-note muted">${readyCount}/${items.length} trận đã có sa đồ diễn biến từng bước. Các trận còn lại vẫn xem được thông tin cơ bản — đang biên soạn dần diễn biến chi tiết, không giả vờ đầy đủ.</p>
-    <div class="sd-era-filters" role="group" aria-label="Lọc theo thời kỳ">${chipsHtml}</div>
-    ${groupsHtml}
+    <div class="sd-ix-trai">
+      <div class="sd-ix-ban-do" id="sd-ix-ban-do"><p class="muted">Đang tải bản đồ vị trí…</p></div>
+      <p class="sd-ix-bd-chu muted">Mỗi chấm là một trận đánh, tô màu theo thời kỳ. Bấm vào chấm để mở sa đồ của trận đó.</p>
+    </div>
+    <div class="sd-ix-phai">
+      <h2 class="sd-index-title">Sa đồ chiến dịch</h2>
+      <p class="sd-index-note muted">${esc(ghiChu)}</p>
+      <div class="sd-ix-loc">
+        <label class="sd-ix-tim-nhan" for="sd-ix-tim">Tìm trận đánh</label>
+        <input type="search" id="sd-ix-tim" class="sd-ix-tim" placeholder="Ví dụ: Bạch Đằng, Điện Biên Phủ, Quang Trung" value="${esc(tuKhoa)}" autocomplete="off">
+        <span class="sd-ix-dem muted" id="sd-ix-dem" aria-live="polite"></span>
+      </div>
+      <div class="sd-era-filters" role="group" aria-label="Lọc theo thời kỳ">${chipsHtml}</div>
+      <div id="sd-ix-ds"></div>
+    </div>
   </div>`;
+
+  veDanhSach(content);
+  void dienBanDoMucLuc(content);
 
   content.querySelectorAll<HTMLButtonElement>(".sd-era-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       eraFilter = chip.dataset["era"] ?? "all";
-      renderIndex(content);
+      content.querySelectorAll<HTMLButtonElement>(".sd-era-chip").forEach((c) => {
+        const chon = c === chip;
+        c.classList.toggle("active", chon);
+        c.setAttribute("aria-pressed", String(chon));
+      });
+      veDanhSach(content);
     });
   });
-  content.querySelectorAll<HTMLButtonElement>(".sd-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      const id = card.dataset["battleId"];
-      if (id) void openDetail(content, id);
-    });
+  content.querySelector<HTMLInputElement>("#sd-ix-tim")?.addEventListener("input", (ev) => {
+    tuKhoa = (ev.currentTarget as HTMLInputElement).value;
+    veDanhSach(content);
   });
+  // Uỷ quyền trên khung danh sách: veDanhSach() dựng lại thẻ mỗi lần lọc, gắn
+  // trình nghe lên từng thẻ thì sau lần lọc đầu thẻ mới không còn bấm được.
+  const ds = content.querySelector<HTMLElement>("#sd-ix-ds");
+  ds?.addEventListener("click", (ev) => {
+    const id = (ev.target as Element).closest<HTMLElement>(".sd-card")?.dataset["battleId"];
+    if (id) void openDetail(content, id);
+  });
+  const soiCham = (ev: Event, bat: boolean): void => {
+    const id = (ev.target as Element).closest<HTMLElement>(".sd-card")?.dataset["battleId"];
+    content
+      .querySelectorAll<SVGCircleElement>(".sd-ix-cham-chon")
+      .forEach((c) => c.classList.remove("sd-ix-cham-chon"));
+    if (!bat || !id) return;
+    const c = content.querySelector<SVGCircleElement>(`.sd-ix-cham[data-battle-id="${CSS.escape(id)}"]`);
+    if (!c) return;
+    c.classList.add("sd-ix-cham-chon");
+    c.parentNode?.appendChild(c); // lên trên cùng, không bị chấm khác che
+  };
+  ds?.addEventListener("mouseover", (ev) => soiCham(ev, true));
+  ds?.addEventListener("focusin", (ev) => soiCham(ev, true));
+  ds?.addEventListener("mouseleave", (ev) => soiCham(ev, false));
 }
 
 // ── Màn B, chế độ rút gọn — trận chưa có sa đồ diễn biến ────────────────
@@ -373,13 +449,13 @@ function renderIndex(content: HTMLElement): void {
 function renderBasicDetail(content: HTMLElement, item: BattleIndexItem): void {
   const draftBadge =
     item.trang_thai === "draft"
-      ? `<span class="draft-badge">Bản nháp (chờ kiểm sử)</span>`
+      ? `<span class="draft-badge">Bản nháp — đang kiểm chứng nguồn</span>`
       : "";
   content.innerHTML = `<div class="sd-detail sd-detail-basic">
     <button type="button" class="sd-back" id="sd-back">◀ Quay lại danh sách trận đánh</button>
     <header class="sd-head">
       <h2 class="sd-title">⚔️ ${esc(item.ten)} ${draftBadge}</h2>
-      <p class="sd-index-note muted">Chưa có sa đồ diễn biến từng bước cho trận này — đang biên soạn dần. Dưới đây là thông tin cơ bản đã có.</p>
+      <p class="sd-index-note muted">Trận này chưa có sa đồ diễn biến từng bước. Thông tin cơ bản của trận đánh ở bên dưới.</p>
       <div class="sd-meta-hang">
         <dl class="sd-meta">
           ${item.chi_huy ? `<div><dt>Chỉ huy</dt><dd>${esc(item.chi_huy)}</dd></div>` : ""}
@@ -433,8 +509,36 @@ function nhamNhayVt(doan: string): string {
 // --dung-chu/--sai-chu nhìn gần như một với người mù màu đỏ–lục. Bốn ký hiệu
 // đầu vốn thuộc bản vẽ tay Bạch Đằng, giữ nguyên khi gỡ bản đó vì trình dựng
 // tổng quát dùng lại y hệt (hoạ tiết phe, đầu mũi tên, chuyển sắc chiều sâu).
-function saDoDefs(): string {
+function saDoDefs(hat: string): string {
   return `<defs>
+      <!-- Vệt màu mềm của bãi bồi, chân núi, vạt rừng: một bộ lọc cho cả nhóm. -->
+      <filter id="sd-f-mem" x="-5%" y="-5%" width="110%" height="110%">
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+      <!-- Loang màu của giấy cũ. Nhiễu chỉ làm KÊNH ALPHA; màu lấy từ token qua
+           feFlood nên đổi chế độ sáng/tối là vệt loang đổi theo. Số gieo theo
+           id trận: mỗi sa đồ một tờ giấy, mở lại vẫn đúng tờ đó. -->
+      <filter id="sd-f-loang" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.01" numOctaves="3" seed="${bamChuoi(hat) % 997}" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.05" result="a"/>
+        <feFlood style="flood-color: var(--luu-chu)" result="m"/>
+        <feComposite in="m" in2="a" operator="in"/>
+      </filter>
+      <pattern id="sd-p-song-bien" width="64" height="30" patternUnits="userSpaceOnUse">
+        <path class="sd-p-song-net" d="M3,9 q6,-6 12,0 t12,0"/>
+        <path class="sd-p-song-net" d="M36,24 q5,-5 10,0 t10,0"/>
+      </pattern>
+      <!-- Chân núi tan dần vào nền đất: núi không có đường đáy. -->
+      <linearGradient id="sd-g-nui-sang" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--sd-nui-sang)"/>
+        <stop offset="0.62" stop-color="var(--sd-nui-sang)" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="var(--sd-nui-sang)" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="sd-g-nui-toi" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--sd-nui-toi)"/>
+        <stop offset="0.62" stop-color="var(--sd-nui-toi)" stop-opacity="0.85"/>
+        <stop offset="1" stop-color="var(--sd-nui-toi)" stop-opacity="0"/>
+      </linearGradient>
       <!-- Chiều sâu dựng bằng CHUYỂN SẮC, không bằng thêm chi tiết: hai đầu
            chuyển sắc đều phái sinh từ token có sẵn qua color-mix, nên đổi chế
            độ người lớn ⇄ trẻ em là cả sa đồ đổi theo. -->
@@ -511,41 +615,12 @@ function saDoDefs(): string {
 const TQ_RONG = 1000;
 const TQ_CAO = 600;
 
-/** Làm tròn 1 chữ số thập phân — giữ chuỗi SVG gọn, không đổi hình. */
-const r1 = (n: number): string => String(Math.round(n * 10) / 10);
-
-/** Bỏ toạ độ hỏng: một điểm sai kiểu trong JSON không được làm gãy cả sa đồ. */
-function diemHopLe(ds: Diem[] | undefined): Diem[] {
-  return (ds ?? []).filter(
-    (p): p is Diem => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]),
-  );
-}
-
 function diemDon(p: Diem | undefined): Diem | null {
   const ds = diemHopLe(p ? [p] : []);
   return ds[0] ?? null;
 }
 
 const so = (v: number | undefined): number => (Number.isFinite(v) ? (v as number) : 0);
-
-/** Catmull-Rom → Bézier bậc ba: sông/đường/sống núi mềm thay vì gãy khúc. */
-function netMem(pts: Diem[]): string {
-  if (pts.length === 0) return "";
-  if (pts.length === 1) return `M${r1(pts[0][0])},${r1(pts[0][1])}`;
-  let d = `M${r1(pts[0][0])},${r1(pts[0][1])}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = i > 0 ? pts[i - 1] : pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = i + 2 < pts.length ? pts[i + 2] : p2;
-    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
-    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
-    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
-    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
-    d += ` C${r1(c1x)},${r1(c1y)} ${r1(c2x)},${r1(c2y)} ${r1(p2[0])},${r1(p2[1])}`;
-  }
-  return d;
-}
 
 /** Nhãn chữ có quầng --mat (kỹ thuật bản đồ chuẩn cho chữ đè nền đổi màu).
  *
@@ -607,6 +682,33 @@ export function veNenNhan(svg: SVGSVGElement): void {
   hop.sort((a, z) => a.b.y - z.b.y);
 
   const daDat: DOMRect[] = [];
+  // Khối quân, thuyền, thành đang hiện và dòng ghi chú ở chân khung là VẬT CẢN:
+  // nhãn né chúng như né một nhãn khác. Trước 2026-12-25 thuật toán chỉ gỡ
+  // nhãn khỏi nhãn, nên tấm nền của nhãn này phủ lên khối quân bên cạnh, hoặc
+  // một con thuyền đè lên tên sông. Hộp thu vào 5 đơn vị: nhãn của chính khối
+  // đó đặt sát mép dưới khối, không thu thì nó bị đẩy đi mà không cần.
+  const THU = 5;
+  for (const k of svg.querySelectorAll<SVGGElement>(".sd-khoi")) {
+    if (k.closest(".sd-layer-hidden")) continue;
+    try {
+      const b = k.getBBox();
+      const m = k.transform.baseVal.consolidate()?.matrix;
+      if (b.width > THU * 2 && b.height > THU * 2)
+        daDat.push(
+          new DOMRect(b.x + (m?.e ?? 0) + THU, b.y + (m?.f ?? 0) + THU, b.width - THU * 2, b.height - THU * 2),
+        );
+    } catch {
+      /* khối chưa dựng xong: bỏ qua, nhãn vẫn xếp được */
+    }
+  }
+  const ghiChu = svg.querySelector<SVGTextElement>(".sd-note-tq");
+  if (ghiChu) {
+    try {
+      daDat.push(ghiChu.getBBox());
+    } catch {
+      /* như trên */
+    }
+  }
   const DEM = 4; // đệm quanh chữ
   // Đáy khung: đẩy quá mức này là nhãn rơi ra ngoài viewBox và mất hẳn — đã
   // gặp đúng ca đó với «Ô Mã Nhi bị bắt sống» ở bước cuối trận Bạch Đằng.
@@ -734,53 +836,6 @@ function benMau(ben: Ben | undefined): BenMau {
 // giờ mượn màu phe: đo được nét này 5,55:1 (người lớn) / 6,66:1 (trẻ em) trên
 // nền đất, thừa ngưỡng 3:1 của WCAG 1.4.11. Phần tô bên trong chỉ là trang
 // trí (1,28–2,04:1) — thứ mang ngưỡng tương phản là ĐƯỜNG NÉT, không phải nền.
-
-function diaHinhSvg(dh: DiaHinh): string {
-  const pts = diemHopLe(dh.diem);
-  if (pts.length === 0) return "";
-  const d = netMem(pts);
-  const giua = pts[Math.floor((pts.length - 1) / 2)];
-  const nhan = dh.nhan ? nhanSvg(giua[0], giua[1] - 22, dh.nhan, true) : "";
-
-  switch (dh.kieu) {
-    case "song":
-      // Hai nét chồng: nét ngoài rộng hơn tạo mép sông thấy được, nét trong
-      // là lòng sông. Rẻ hơn nhiều so với dựng đa giác hai bờ từ đường tim.
-      // Nét thứ BA là dòng chảy: nét mảnh đứt quãng chạy dọc tim sông, cho
-      // sông có hướng và có chuyển động. Không có nó, sông đọc như con đường.
-      return `<g class="sd-dh sd-dh-song">
-        <path class="sd-song-mep" d="${d}"/>
-        <path class="sd-song-long" d="${d}"/>
-        <path class="sd-song-dong" d="${d}"/>
-        ${nhan}
-      </g>`;
-    case "bien":
-      return `<g class="sd-dh sd-dh-bien">
-        <path class="sd-bien-nuoc" d="${d} Z"/>
-        ${nhan}
-      </g>`;
-    case "nui":
-      return `<g class="sd-dh sd-dh-nui">
-        <path class="sd-nui-song" d="${d}"/>
-        ${pts.map((p) => `<path class="sd-nui-dinh" d="M${r1(p[0] - 30)},${r1(p[1] + 26)} L${r1(p[0])},${r1(p[1] - 26)} L${r1(p[0] + 30)},${r1(p[1] + 26)} Z"/>`).join("")}
-        ${nhan}
-      </g>`;
-    case "rung":
-      // Cây HAI TẦNG có thân, không phải tam giác đơn: tam giác đơn ở cỡ này
-      // đọc y hệt đỉnh núi, hai loại địa hình lẫn vào nhau (bắt được khi xem
-      // ảnh dựng thật, không phải khi đọc code).
-      return `<g class="sd-dh sd-dh-rung">
-        <path class="sd-rung-vung" d="${d} Z"/>
-        ${pts.map((p) => `<path class="sd-rung-cay" d="M${r1(p[0])},${r1(p[1] - 17)} L${r1(p[0] + 9)},${r1(p[1] - 3)} L${r1(p[0] + 4)},${r1(p[1] - 3)} L${r1(p[0] + 12)},${r1(p[1] + 8)} L${r1(p[0] - 12)},${r1(p[1] + 8)} L${r1(p[0] - 4)},${r1(p[1] - 3)} L${r1(p[0] - 9)},${r1(p[1] - 3)} Z M${r1(p[0] - 2)},${r1(p[1] + 8)} L${r1(p[0] - 2)},${r1(p[1] + 16)} L${r1(p[0] + 2)},${r1(p[1] + 16)} L${r1(p[0] + 2)},${r1(p[1] + 8)} Z"/>`).join("")}
-        ${nhan}
-      </g>`;
-    case "duong":
-      return `<g class="sd-dh sd-dh-duong">
-        <path class="sd-duong-net" d="${d}"/>
-        ${nhan}
-      </g>`;
-  }
-}
 
 // ── Phần tử bật/tắt theo bước ────────────────────────────────────────────
 
@@ -937,7 +992,10 @@ function muiTenSvg(p: PhanTu, m: BenMau): string {
   // Vạch hành quân: nét đứt sáng chạy DỌC THÂN mũi tên (CSS bật qua class
   // .sd-dong-on, applyStep giới hạn 3 mũi/bước vì dashoffset tốn paint).
   const nh = nhanCua(p);
-  return `<path class="sd-arrow" d="${d}" fill="none" stroke="${m.chu}" stroke-width="5.5" stroke-linecap="round" marker-end="url(#${dau})"${duoi}/>
+  // Thân nở dần về phía đầu mũi là một đa giác tô; nét sống ở giữa giữ nguyên
+  // class .sd-arrow vì hiệu ứng vẽ dần đo chiều dài của chính nét đó.
+  return `<path class="sd-arrow" d="${d}" fill="none" stroke="${m.chu}" stroke-width="3" stroke-linecap="round" marker-end="url(#${dau})"${duoi}/>
+    <path class="sd-arrow-than" d="${thanMuiTen(tu, [cx, cy], den)}" fill="${m.chu}"/>
     <path class="sd-arrow-dong" d="${d}" fill="none" aria-hidden="true"/>
     ${nh.chinh ? nhanSvg(nx, ny + 6, nh.chinh, false, nh.phu) : ""}`;
 }
@@ -987,17 +1045,34 @@ function phanTuSvg(p: PhanTu): string {
 const TQ_NGUONG_DAY = 14;
 
 function buildTongQuatSvg(b: Battle): string {
-  const diaHinh = (b.dia_hinh ?? []).map(diaHinhSvg).join("");
+  const donVi = (b.phan_tu ?? [])
+    .filter((p) => p.kieu !== "mui-ten")
+    .map((p) => ({
+      x: so(p.x),
+      y: so(p.y),
+      thuyen: p.kieu === "thuyen",
+      bo: p.kieu === "quan" || p.kieu === "thanh" || p.kieu === "cong-su",
+    }));
+  const diaHinh = veDiaHinh(
+    b.dia_hinh ?? [],
+    b.id,
+    (x, y, chu) => nhanSvg(x, y, chu, true),
+    donVi,
+  );
   const phanTu = (b.phan_tu ?? []).map(phanTuSvg).join("");
   const day = (b.phan_tu ?? []).length > TQ_NGUONG_DAY ? " sd-day" : "";
   return `<svg class="sd-svg sd-svg-tq${day}" viewBox="0 0 ${TQ_RONG} ${TQ_CAO}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sa đồ minh hoạ ${esc(b.ten)}">
-    ${saDoDefs()}
+    ${saDoDefs(b.id)}
     <rect class="sd-nen-dat" x="0" y="0" width="${TQ_RONG}" height="${TQ_CAO}"/>
+    <rect class="sd-nen-loang" x="0" y="0" width="${TQ_RONG}" height="${TQ_CAO}" filter="url(#sd-f-loang)" aria-hidden="true"/>
     <rect class="sd-nen-hat" x="0" y="0" width="${TQ_RONG}" height="${TQ_CAO}" filter="url(#sd-f-giay)" aria-hidden="true"/>
-    <g class="sd-cam"><g class="sd-dia-hinh" aria-hidden="true">${diaHinh}</g>
+    <g class="sd-cam">${diaHinh.nen}
     ${phanTu}
+    ${diaHinh.nhan}
     <g class="sd-fx" aria-hidden="true"></g></g>
     <rect class="sd-nen-vien" x="0" y="0" width="${TQ_RONG}" height="${TQ_CAO}" aria-hidden="true"/>
+    <rect class="sd-khung sd-khung-ngoai" x="4" y="4" width="${TQ_RONG - 8}" height="${TQ_CAO - 8}" rx="3" aria-hidden="true"/>
+    <rect class="sd-khung sd-khung-trong" x="10" y="10" width="${TQ_RONG - 20}" height="${TQ_CAO - 20}" rx="1" aria-hidden="true"/>
     <text class="sd-note-tq" x="${TQ_RONG / 2}" y="${TQ_CAO - 12}" text-anchor="middle">Sa đồ minh hoạ — không theo tỉ lệ</text>
   </svg>`;
 }
@@ -1598,7 +1673,7 @@ function renderFullDetail(content: HTMLElement): void {
 
   const draftBadge =
     b.trang_thai === "draft"
-      ? `<span class="draft-badge">Bản nháp (chờ kiểm sử)</span>`
+      ? `<span class="draft-badge">Bản nháp — đang kiểm chứng nguồn</span>`
       : "";
   const xungDot: XungDot = b.loai_xung_dot === "noi-chien" ? "noi-chien" : "ngoai-xam";
 
@@ -1625,15 +1700,57 @@ function renderFullDetail(content: HTMLElement): void {
     })
     .join("");
 
-  content.innerHTML = `<div class="sd-detail" id="sd-detail" data-xung-dot="${xungDot}">
-    <button type="button" class="sd-back" id="sd-back">◀ Quay lại danh sách trận đánh</button>
-    <header class="sd-head">
-      <h2 class="sd-title">⚔️ ${esc(b.ten)} ${draftBadge}</h2>
-      <p class="sa-do-disclaimer">⚠️ ${esc(b.sa_do_ghi_chu)}</p>
+  const tom = [
+    b.thoi_gian?.trim() || String(b.nam),
+    b.dia_diem,
+  ]
+    .filter(Boolean)
+    .map((v) => esc(String(v)))
+    .join(" · ");
+
+  content.innerHTML = `<div class="sd-detail sd-detail-day" id="sd-detail" data-xung-dot="${xungDot}">
+    <header class="sd-head sd-head-gon">
+      <button type="button" class="sd-back" id="sd-back">◀ Danh sách trận đánh</button>
+      <div class="sd-head-chu">
+        <h2 class="sd-title">${esc(b.ten)} ${draftBadge}</h2>
+        <p class="sd-head-tom muted">${tom}</p>
+      </div>
+      <button type="button" class="sd-nav sd-toan" id="battle-toan" aria-pressed="false">⛶ Toàn màn hình</button>
+    </header>
+
+    <div class="sd-san">
+      <div class="sd-san-trai">
+        <div class="sd-stage-wrap">
+          <div class="sd-svg-cuon">${buildTongQuatSvg(b)}</div>
+        </div>
+        <div class="sd-controls">
+          <button id="battle-prev" type="button" class="sd-nav">◀ Bước trước</button>
+          <span id="battle-step-count" class="sd-step-count"></span>
+          <button id="battle-next" type="button" class="sd-nav">Bước sau ▶</button>
+          ${b.buoc.length > 1 ? `<button id="battle-play" type="button" class="sd-nav sd-play" aria-pressed="false" title="Tự chuyển bước 5 giây một lần">▶ Phát</button>` : ""}
+          <button id="battle-cam" type="button" class="sd-nav sd-cam-nut" aria-pressed="true" title="Tự thu phóng vào khu vực diễn biến của bước đang xem">🎬 Thu phóng</button>
+          ${coThuyTrieu ? `<span id="battle-tide" class="tide-indicator"></span>` : ""}
+        </div>
+      </div>
+      <div class="sd-san-phai">
+        <div class="sd-step-rail${coMoc ? " sd-step-rail-moc" : ""}" role="tablist" aria-label="Các bước diễn biến">${stepRail}</div>
+        <div class="sd-narrative">
+          <h3 id="battle-step-title"></h3>
+          <p class="sd-buoc-meta" id="battle-step-meta" hidden></p>
+          <p id="battle-step-desc"></p>
+          <div id="battle-step-nguon"></div>
+          <div id="battle-doan"></div>
+        </div>
+        ${chuGiaiHtml(b)}
+        <p class="sa-do-disclaimer">${esc(b.sa_do_ghi_chu)}</p>
+      </div>
+    </div>
+
+    <section class="sd-ho-so" aria-label="Hồ sơ trận đánh">
       <div class="sd-meta-hang">
         <dl class="sd-meta">
           ${b.chi_huy ? `<div><dt>Chỉ huy</dt><dd>${esc(b.chi_huy)}</dd></div>` : ""}
-          ${b.doi_thu ? `<div><dt>Đối thủ</dt><dd>${esc(b.doi_thu)}</dd></div>` : ""}
+          ${b.doi_thu ? `<div><dt>Đối phương</dt><dd>${esc(b.doi_thu)}</dd></div>` : ""}
           ${b.dia_diem ? `<div><dt>Địa điểm</dt><dd>${esc(b.dia_diem)}</dd></div>` : ""}
           ${
             b.thoi_gian?.trim()
@@ -1643,43 +1760,37 @@ function renderFullDetail(content: HTMLElement): void {
         </dl>
         <div class="sd-vi-tri" id="sd-vi-tri" data-battle="${esc(b.id)}" hidden></div>
       </div>
-    </header>
-    ${lucLuongHtml(b)}
-
-    <div class="sd-stage-wrap">
-      <div class="sd-svg-cuon">${buildTongQuatSvg(b)}</div>
-      <div class="sd-step-rail${coMoc ? " sd-step-rail-moc" : ""}" role="tablist" aria-label="Các bước diễn biến">${stepRail}</div>
-    </div>
-
-    ${chuGiaiHtml(b)}
-
-    <div class="sd-controls">
-      <button id="battle-prev" type="button" class="sd-nav">◀ Bước trước</button>
-      <span id="battle-step-count" class="sd-step-count"></span>
-      <button id="battle-next" type="button" class="sd-nav">Bước sau ▶</button>
-      ${b.buoc.length > 1 ? `<button id="battle-play" type="button" class="sd-nav sd-play" aria-pressed="false" title="Tự chuyển bước 5 giây một lần">▶ Phát</button>` : ""}
-      <button id="battle-cam" type="button" class="sd-nav sd-cam-nut" aria-pressed="true" title="Camera tự thu phóng vào cụm diễn biến của bước">🎬 Thu phóng</button>
-      ${coThuyTrieu ? `<span id="battle-tide" class="tide-indicator"></span>` : ""}
-    </div>
-
-    <div class="sd-narrative">
-      <h3 id="battle-step-title"></h3>
-      <p class="sd-buoc-meta" id="battle-step-meta" hidden></p>
-      <p id="battle-step-desc"></p>
-      <div id="battle-step-nguon"></div>
-      <div id="battle-doan"></div>
-    </div>
-    ${vanTichHtml(b)}
-
-    <div class="sd-outcome">
-      ${b.ket_qua ? `<p><b>🏁 Kết quả:</b> ${esc(b.ket_qua)}</p>` : ""}
-      ${b.y_nghia ? `<p><b>🌟 Ý nghĩa:</b> ${esc(b.y_nghia)}</p>` : ""}
-    </div>
-    ${tonThatHtml(b)}
-    ${sourcesHtml(b.nguon)}
+      <div class="sd-outcome">
+        ${b.ket_qua ? `<p><b>Kết quả:</b> ${esc(b.ket_qua)}</p>` : ""}
+        ${b.y_nghia ? `<p><b>Ý nghĩa:</b> ${esc(b.y_nghia)}</p>` : ""}
+      </div>
+      ${lucLuongHtml(b)}
+      ${tonThatHtml(b)}
+      ${vanTichHtml(b)}
+      ${sourcesHtml(b.nguon)}
+    </section>
   </div>`;
 
+  const nutToan = document.getElementById("battle-toan") as HTMLButtonElement | null;
+  const khung = document.getElementById("battle-panel");
+  if (nutToan && khung) {
+    // Trình duyệt không cho toàn màn hình (iPhone, khung nhúng bị cấm) thì ẩn
+    // nút: một nút bấm không có tác dụng là lời hứa sai.
+    if (!document.fullscreenEnabled || !khung.requestFullscreen) nutToan.hidden = true;
+    nutToan.addEventListener("click", () => {
+      if (document.fullscreenElement) void document.exitFullscreen();
+      else if (khung.classList.contains(LOP_PHU_TRANG)) datPhuTrang(khung, false);
+      // Chrome trả «not granted» cho cả <html> trong cửa sổ đo 2026-12-25 dù
+      // fullscreenEnabled là true: lúc đó khung phủ kín trang thay thế.
+      else void khung.requestFullscreen().catch(() => datPhuTrang(khung, true));
+    });
+    dongBoNutToan(khung);
+  }
+  giamChuyenDongNeuMayCham();
+
   document.getElementById("sd-back")?.addEventListener("click", () => {
+    // Màn danh sách không có nút thoát chế độ phủ trang.
+    khung?.classList.remove(LOP_PHU_TRANG);
     dungTuPhat();
     currentBattle = null;
     renderIndex(content);
@@ -1792,6 +1903,26 @@ async function loadIndexIfNeeded(): Promise<boolean> {
   }
 }
 
+const LOP_PHU_TRANG = "sd-phu-trang";
+
+function dongBoNutToan(khung: HTMLElement): void {
+  const dangToan = document.fullscreenElement === khung || khung.classList.contains(LOP_PHU_TRANG);
+  const nut = document.getElementById("battle-toan");
+  if (nut) {
+    nut.textContent = dangToan ? "⛶ Thoát toàn màn hình" : "⛶ Toàn màn hình";
+    nut.setAttribute("aria-pressed", String(dangToan));
+  }
+  // Khung vẽ đổi cỡ: bề rộng chữ tính theo đơn vị khung không đổi, nhưng
+  // chạy lại để nhãn vừa dựng trong lúc chuyển chế độ được xếp đủ.
+  const noiDung = document.getElementById("battle-content");
+  if (noiDung) xepLaiNhan(noiDung);
+}
+
+function datPhuTrang(khung: HTMLElement, bat: boolean): void {
+  khung.classList.toggle(LOP_PHU_TRANG, bat);
+  dongBoNutToan(khung);
+}
+
 async function openIndex(): Promise<void> {
   const content = document.getElementById("battle-content");
   if (!content) return;
@@ -1841,12 +1972,15 @@ export function initBattle(): void {
   aside.hidden = true;
   aside.innerHTML = `<button id="battle-close" aria-label="Đóng">×</button><div id="battle-content"></div>`;
   app.appendChild(aside);
-  registerPanel("battle-panel");
+  registerPanel("battle-panel", () => {
+    dungTuPhat();
+    if (document.fullscreenElement === aside) void document.exitFullscreen();
+    aside.classList.remove(LOP_PHU_TRANG);
+  });
 
   btn.addEventListener("click", () => void openIndex());
-  document.getElementById("battle-close")?.addEventListener("click", () => {
-    hidePanel("battle-panel");
-  });
+  document.getElementById("battle-close")?.addEventListener("click", () => hidePanel("battle-panel"));
+  document.addEventListener("fullscreenchange", () => dongBoNutToan(aside));
 
   // Móc nối cho journey.ts: nút «Xem sa đồ trận này» của một chặng hành trình
   // phát CustomEvent kèm battle_id (journey.ts nối dây 2026-08-26) → nhảy

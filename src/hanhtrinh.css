@@ -1,38 +1,21 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   HÀNH TRÌNH LỊCH SỬ — redesign theo scratchpad/dacta_hanhtrinh_sado.md §3+§5.1
-   Sở hữu: journey.ts + file này. KHÔNG chỉnh style.css/theme.css từ đây —
-   mọi biến dùng bên dưới chỉ là ALIAS trỏ token đã có, không hex mới.
+   HÀNH TRÌNH LỊCH SỬ — màn hình rộng: ảnh tư liệu · bản đồ lộ trình · lời dẫn
+   · dải ảnh toàn bộ lộ trình. Sở hữu: journey.ts + tệp này.
 
-   `.journey-stage` (ID #journey-stage) GIỮ NGUYÊN, không đụng: figures3d.ts
-   đọc kích thước container qua class đó, CSS của nó đã có sẵn ở style.css.
+   Màn hình phải trọn vẹn khi không có WebGL; ô mô hình 3D (`.jn-3d`) chỉ xuất
+   hiện khi journey.ts dựng nó. `.journey-stage` (#journey-stage) vẫn là nơi
+   figures3d.ts gắn canvas; nền và overflow của nó khai ở style.css.
+
+   Tệp này được @import ở ĐẦU style.css, nên quy tắc `#journey-panel` của
+   style.css đứng sau. Mọi ghi đè ở đây đi qua `#journey-panel.jn-rong` (đặc
+   hiệu cao hơn), không dựa vào thứ tự.
+
+   Màu: chỉ token của theme.css. Chữ luôn nằm trên nền đặc (--mat, --mat-2),
+   không đặt chữ đè lên ảnh — verify:tuongphan đo được và ba chế độ đều đạt.
    ═══════════════════════════════════════════════════════════════════════ */
 
-:root {
-  --jn-progress-fill: var(--nhan);
-  /* Spec đề xuất --vien-ro cho track, nhưng đo thật nhan-vs-vien-ro chỉ
-     2,49:1 (chế độ người lớn) — dưới ngưỡng 3:1 phi văn bản. Đổi track sang
-     --mat-chim: đo lại 3,39:1 (người lớn) / 5,31:1 (trẻ em). Xem báo cáo. */
-  --jn-progress-track: var(--mat-chim);
-  /* Spec đề xuất --nhan cho nền chấm "đã qua", nhưng dấu ✓ màu --chu trên
-     nền --nhan chỉ đạt 4,16:1 (người lớn) / 3,07:1 (trẻ em) — dưới 4,5:1 chữ
-     nhỏ. Đổi sang --nhan-mo (nền nhạt) + chữ --chu: đo lại 10,67:1 / 12,60:1. */
-  --jn-step-done: var(--nhan-mo);
-  /* Spec đề xuất --nhan-mo cho viền chấm "đang ở", nhưng đây là VIỀN (phi
-     văn bản, cần 3:1) không phải nền chữ — nhan-mo quá nhạt để tách khỏi
-     nền --mat (1,3:1). Đổi sang --nhan (đậm hơn): đo lại 3,64:1 / 5,70:1. */
-  --jn-step-current-ring: var(--nhan);
-  --jn-step-upcoming-bg: var(--mat-chim);
-}
-
-/* ── Bí danh màu thời kỳ — DECORATIVE ONLY ─────────────────────────────
-   the-N/the-chu (nền đặc + chữ sáng) là cặp CÓ SẴN dùng cho .tl-badge-*,
-   nhưng đo thật: the-5/the-chu chỉ 3,64:1 (người lớn); the-2/3/4/5 kid mode
-   2,94–4,10:1 — dưới 4,5:1 chữ. Nếu dùng the-N làm CHỮ/NỀN chữ ở
-   .jn-era-title/.jn-scene-era sẽ vỡ tương phản. Ở đây the-N CHỈ dùng làm
-   viền trang trí mỏng (không mang thông tin DUY NHẤT — tên thời kỳ vẫn hiện
-   đầy đủ bằng chữ --chu/--chu-mem, luôn ≥4,5:1 cả hai chế độ), nên không vi
-   phạm WCAG 1.4.11 dù có vài tổ hợp cạnh 3:1 (the-3 chế độ trẻ em ~2,7-2,9:1
-   — điểm yếu của TOKEN có sẵn, không phải lỗi mới, xem báo cáo). */
+/* Màu thời kỳ chỉ làm viền trang trí; tên thời kỳ luôn hiện bằng chữ --chu
+   (the-N làm nền chữ không đạt 4,5:1 ở mọi chế độ). */
 .the-1 { --jn-era-accent: var(--the-1); }
 .the-2 { --jn-era-accent: var(--the-2); }
 .the-3 { --jn-era-accent: var(--the-3); }
@@ -40,291 +23,656 @@
 .the-5 { --jn-era-accent: var(--the-5); }
 .the-6 { --jn-era-accent: var(--the-6); }
 
-/* ── Khay «Toàn bộ lộ trình» — gập/mở, chịu được vài chục chặng ────────── */
-.jn-map {
-  border: 1px solid var(--vien-ro);
-  border-radius: var(--bo-vua);
-  background: var(--mat-2);
-  margin-bottom: var(--s-3);
-  overflow: hidden;
+/* ── Panel ──────────────────────────────────────────────────────────── */
+#journey-panel.jn-rong {
+  width: min(1180px, 96vw);
+  padding: var(--s-3);
 }
-
-.jn-map-toggle {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  border: none;
-  background: transparent;
+#journey-panel.jn-rong #journey-close {
+  float: none;
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  z-index: 5;
   color: var(--chu);
-  font-weight: var(--dam-manh);
-  font-size: var(--co-sm);
-  padding: var(--s-2) var(--s-3);
-  cursor: pointer;
-  text-align: left;
-}
-.jn-map-toggle:hover {
-  background: var(--lop-hover);
-}
-.jn-map-toggle::after {
-  content: "▾";
-  margin-left: auto;
-  opacity: 0.75;
-  font-size: 0.8em;
-}
-.jn-map-toggle[aria-expanded="true"]::after {
-  content: "▴";
-}
-.jn-map-count {
-  color: var(--chu-mem);
-  font-weight: var(--dam-thuong);
-  font-size: var(--co-xs);
-}
-
-/* Cuộn nội bộ — đây là chỗ UI "chịu được vài chục chặng": panel không cao
-   vô hạn theo số chặng, khay tự cuộn thay vì đẩy tràn màn hình. */
-.jn-map-body {
-  max-height: 42vh;
-  overflow-y: auto;
-  padding: 0 var(--s-3) var(--s-3);
-  border-top: 1px solid var(--vien-ro);
-}
-
-.jn-era + .jn-era {
-  margin-top: var(--s-3);
-}
-.jn-era-title {
-  font-size: var(--co-xs);
-  font-weight: var(--dam-manh);
-  color: var(--chu);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  border-left: 4px solid var(--jn-era-accent, var(--vien-ro));
-  padding: var(--s-1) 0 var(--s-1) var(--s-2);
-  margin: var(--s-2) 0 var(--s-1);
-}
-.jn-era-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--s-1);
-}
-
-.jn-step {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  border: 1px solid transparent;
-  background: transparent;
-  border-radius: var(--bo-nho);
-  padding: var(--s-1) var(--s-2);
-  cursor: pointer;
-  text-align: left;
-  color: var(--chu);
-  font-size: var(--co-sm);
-}
-.jn-step:hover {
-  background: var(--lop-hover);
-}
-.jn-step-current {
-  background: var(--mat);
-  border-color: var(--jn-step-current-ring);
-  border-width: 2px;
-  font-weight: var(--dam-vua);
-}
-.jn-step-dot {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: var(--bo-vien-tron);
-  font-size: var(--co-2xs);
-  font-weight: 700;
-  color: var(--chu);
-  background: var(--jn-step-upcoming-bg);
-  border: 1px solid var(--vien-ro);
-}
-.jn-step-done .jn-step-dot {
-  background: var(--jn-step-done);
-  border-color: var(--jn-step-done);
-}
-.jn-step-current .jn-step-dot {
-  background: var(--mat);
-  border: 2px solid var(--jn-step-current-ring);
-}
-.jn-step-label {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-.jn-step-label em {
-  color: var(--chu-mem);
-  font-style: normal;
-  font-size: var(--co-xs);
-}
-
-/* ── Thanh tiến độ — thay .journey-counter chữ suông ───────────────────── */
-.jn-nav-row {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  margin: var(--s-2) 0 var(--s-1);
-}
-.jn-nav {
-  flex: 0 0 auto;
-  border: 1px solid var(--vien-ro);
-  background: var(--mat);
-  color: var(--chu);
-  border-radius: var(--bo-vien-tron);
-  cursor: pointer;
-  font-size: var(--co-md);
   line-height: 1;
 }
-.jn-nav:hover:not(:disabled) {
-  background: var(--lop-brand-nhe);
-}
-.jn-nav:disabled {
-  background: var(--mat-chim);
-  color: var(--chu-nhat);
-  border-color: var(--vien-ro);
-  cursor: default;
-}
-.jn-progress {
-  flex: 1;
+#journey-content {
+  display: grid;
+  gap: var(--s-2);
   min-width: 0;
 }
-.jn-progress-track {
-  height: 0.5rem;
-  border-radius: var(--bo-vien-tron);
-  background: var(--jn-progress-track);
-  border: 1px solid var(--vien-ro);
-  overflow: hidden;
-}
-.jn-progress-fill {
-  height: 100%;
-  width: 100%;
-  border-radius: var(--bo-vien-tron);
-  background: var(--jn-progress-fill);
-  transform: scaleX(var(--pct, 0));
-  transform-origin: left;
-  transition: transform var(--dur-vua) var(--ease);
-}
-.jn-progress-text {
+.jn-cho {
+  margin: var(--s-6) var(--s-4);
+  color: var(--chu);
   text-align: center;
-  color: var(--chu-mem);
-  font-size: var(--co-xs);
-  font-weight: var(--dam-vua);
-  margin-bottom: var(--s-3);
 }
 
-/* ── Cảnh hiện tại ──────────────────────────────────────────────────── */
-.jn-scene-head {
+/* ── Hàng đầu: thời kỳ · số chặng · điều khiển ───────────────────────── */
+.jn-dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+  flex-wrap: wrap;
+  /* chừa chỗ cho nút đóng đặt tuyệt đối ở góc phải */
+  padding-right: calc(max(2.75rem, 44px) + var(--s-1));
+  min-height: max(2.75rem, 44px);
+}
+.jn-dau-trai {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.jn-ky {
+  font-size: var(--co-sm);
+  font-weight: var(--dam-vua);
+  color: var(--chu);
+  background: var(--mat-2);
+  border: 1px solid var(--vien-ro);
+  border-left: 5px solid var(--jn-era-accent, var(--vien-ro));
+  border-radius: var(--bo-nho);
+  padding: 0.25rem 0.7rem;
+}
+.jn-dem {
+  font-size: var(--co-sm);
+  font-weight: var(--dam-vua);
+  color: var(--chu-mem);
+  font-variant-numeric: tabular-nums;
+}
+.jn-dieu-khien {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.jn-nut {
+  min-width: max(2.75rem, 44px);
+  min-height: max(2.75rem, 44px);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-vien-tron);
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  font-size: var(--co-sm);
+  font-weight: var(--dam-vua);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-nhanh) var(--ease);
+}
+.jn-nut:hover:not(:disabled) {
+  background: var(--mat-2);
+}
+.jn-nut:disabled {
+  background: var(--mat-chim);
+  color: var(--chu-nhat);
+  cursor: default;
+}
+.jn-phat[aria-pressed="true"] {
+  background: var(--mat-2);
+  border-color: var(--nhan);
+  border-width: 2px;
+}
+
+/* Thanh tiến độ chia theo chặng; ô của chặng đang xem đầy dần khi tự phát. */
+.jn-tien-do {
+  display: flex;
+  gap: 2px;
+  height: 5px;
+}
+.jn-td-o {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--mat-chim);
+  border-radius: var(--bo-vien-tron);
+  overflow: hidden;
+}
+.jn-td-day {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--nhan);
+}
+
+/* ── Thân: sân khấu ảnh · bản đồ lộ trình · lời dẫn ──────────────────── */
+.jn-than {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.jn-san-khau {
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-vua);
+  overflow: hidden;
+  background: var(--mat);
+}
+.jn-khung-anh {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--nen-khung-video);
+}
+/* Mỗi ảnh một lớp; lớp mới hiện dần đè lên lớp cũ rồi lớp cũ bị gỡ. */
+.jn-lop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--dur-cham) var(--ease);
+}
+.jn-lop-hien {
+  opacity: 1;
+}
+.jn-lop.jn-lop-ra {
+  opacity: 0;
+}
+.jn-lop-nen {
+  position: absolute;
+  inset: -28px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.55);
+}
+.jn-anh {
+  position: relative;
+  display: block;
+}
+.jn-lop-phu .jn-anh {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Chân dung, tranh nhỏ: giữ cỡ gốc, chỉ thu lại khi lớn hơn khung. */
+.jn-lop-vua .jn-anh {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 2 * var(--s-3));
+  max-height: calc(100% - 2 * var(--s-3));
+  border-radius: var(--bo-nho);
+  box-shadow: var(--bong-2);
+}
+.jn-anh-chu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  background: var(--mat);
+  border-top: 1px solid var(--vien-ro);
+  font-size: var(--co-xs);
+  line-height: 1.4;
+}
+.jn-anh-chu:empty {
+  display: none;
+}
+.jn-anh-ten {
+  color: var(--chu);
+  font-weight: var(--dam-vua);
+}
+.jn-ghi-cong {
+  color: var(--chu-mem);
+}
+
+/* Ô mô hình 3D — chỉ có mặt khi trang tạo được ngữ cảnh WebGL. */
+.jn-3d {
+  position: absolute;
+  right: var(--s-2);
+  bottom: var(--s-2);
+  width: 136px;
+  height: 136px;
+  z-index: 2;
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-nho);
+  overflow: hidden;
+  box-shadow: var(--bong-2);
+}
+.jn-3d.jn-3d-lon {
+  inset: var(--s-2);
+  width: auto;
+  height: auto;
+}
+.jn-3d .journey-stage {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.jn-3d-nut {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: max(2.75rem, 44px);
+  min-height: max(2.75rem, 44px);
+  border: none;
+  border-radius: 0 0 0 var(--bo-nho);
+  background: var(--mat);
+  color: var(--chu);
+  font-size: var(--co-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.jn-cot-ban-do {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s-1);
-  margin-bottom: var(--s-2);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s-2);
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-vua);
+  background: var(--mat-2);
 }
-.jn-scene-era {
-  align-self: flex-start;
-  font-size: var(--co-2xs);
+.jn-ban-do {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 300px;
+}
+.jn-bd-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Quy tắc [hidden] của trình duyệt chỉ áp cho phần tử HTML, không áp cho SVG. */
+.jn-bd-svg [hidden] {
+  display: none;
+}
+/* Màu đất liền theo đúng công thức của bản đồ định vị sa đồ (sado.css). */
+.jn-bd-tinh {
+  fill: color-mix(in srgb, var(--chu-mem) 16%, var(--mat-3));
+  stroke: var(--mat);
+  stroke-width: 0.8;
+  transition: fill var(--dur-vua) var(--ease);
+}
+.jn-bd-tinh-nay {
+  fill: color-mix(in srgb, var(--nhan) 55%, var(--mat-3));
+  stroke: var(--nhan);
+  stroke-width: 1.4;
+}
+.jn-bd-dao {
+  fill: color-mix(in srgb, var(--chu-mem) 40%, var(--mat-3));
+  stroke: none;
+}
+.jn-bd-dao-cham {
+  fill: var(--chu-mem);
+}
+.jn-bd-nhan-dao {
+  fill: var(--chu);
+  font-size: 19px;
   font-weight: var(--dam-vua);
-  color: var(--chu-mem);
-  background: var(--mat-chim);
-  border-left: 3px solid var(--jn-era-accent, var(--vien-ro));
-  border-radius: 0 var(--bo-nho) var(--bo-nho) 0;
-  padding: 0.15rem 0.55rem;
+  paint-order: stroke fill;
+  stroke: var(--mat-2);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
-.jn-scene-title {
+/* Đường đã đi vẽ mảnh; chỉ đoạn vừa đi tới chặng đang xem mới vẽ đậm. */
+.jn-bd-da-qua,
+.jn-bd-doan {
+  fill: none;
+  stroke: var(--nhan);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jn-bd-da-qua {
+  stroke-width: 2;
+  opacity: 0.6;
+}
+.jn-bd-doan {
+  stroke-width: 4.5;
+}
+.jn-bd-cham {
+  fill: var(--mat);
+  stroke: var(--chu-nhat);
+  stroke-width: 2;
+}
+.jn-bd-cham.jn-bd-qua {
+  fill: var(--nhan);
+  stroke: var(--mat);
+}
+.jn-bd-cham.jn-bd-nay {
+  opacity: 0;
+}
+.jn-bd-hien {
+  transition: transform var(--dur-cham) var(--ease);
+}
+.jn-bd-tam {
+  fill: var(--brand);
+  stroke: var(--mat);
+  stroke-width: 3;
+}
+.jn-bd-quang {
+  fill: var(--brand);
+  opacity: 0.22;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.jn-ban-do-chu {
   margin: 0;
-}
-.jn-scene-year {
-  color: var(--chu-mem);
-  font-weight: var(--dam-thuong);
-  font-size: var(--co-md);
+  font-size: var(--co-2xs);
+  line-height: 1.35;
+  color: var(--chu);
+  text-align: center;
 }
 
+.jn-loi {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s-1) 0 0 var(--s-1);
+  color: var(--chu);
+}
+.jn-loi-than {
+  min-height: 0;
+  padding-right: var(--s-2);
+}
+.jn-loi-chan {
+  margin: var(--s-2) 0 0;
+}
+.jn-nam {
+  margin: 0 0 var(--s-1);
+  font-size: var(--co-sm);
+  font-weight: var(--dam-manh);
+  letter-spacing: 0.04em;
+  color: var(--brand-chu);
+  font-variant-numeric: tabular-nums;
+}
+.jn-tieu-de {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-hien-thi);
+  font-size: var(--co-2xl);
+  line-height: 1.22;
+  color: var(--chu);
+  text-wrap: balance;
+}
 .jn-narration {
-  border-left: 4px solid var(--nhan);
-  background: var(--mat-2);
+  margin: 0 0 var(--s-3);
   padding: var(--s-3);
-  margin: var(--s-2) 0;
+  border-left: 4px solid var(--nhan);
+  border-radius: 0 var(--bo-nho) var(--bo-nho) 0;
+  background: var(--mat-2);
   font-size: var(--co-lg);
   line-height: var(--cao-dong);
   font-style: italic;
+  color: var(--chu);
 }
-.jn-context {
+.jn-boi-canh h3 {
+  margin: 0 0 var(--s-1);
+  font-size: var(--co-xs);
+  font-weight: var(--dam-manh);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--chu-mem);
-  font-size: var(--co-sm);
-  margin: 0 0 var(--s-2);
 }
-
+.jn-boi-canh p {
+  margin: 0 0 var(--s-3);
+  font-size: var(--co-md);
+  line-height: var(--cao-dong);
+  color: var(--chu);
+}
 .jn-cta-battle {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  border: 1px solid var(--brand-dam);
-  background: var(--brand-dam);
-  color: var(--mat-3);
-  border-radius: var(--bo-nho);
-  padding: 0.45rem 0.9rem;
+  min-height: max(2.75rem, 44px);
+  padding: 0 var(--s-4);
+  border: none;
+  border-radius: var(--bo-vien-tron);
+  background: var(--brand);
+  color: var(--chu-tren-dac);
+  font: inherit;
+  font-weight: var(--dam-manh);
   cursor: pointer;
-  font-size: var(--co-md);
-  font-weight: var(--dam-vua);
-  margin-top: var(--s-2);
+  transition: background-color var(--dur-nhanh) var(--ease);
 }
 .jn-cta-battle:hover {
-  filter: brightness(1.08);
+  background: var(--brand-dam);
 }
 
-/* ── Chuyển cảnh — CSS @keyframes thuần, KHÔNG requestAnimationFrame.
-   .jn-scene mặc định opacity:1 KHÔNG animation — đây là trạng thái nghỉ luôn
-   đúng, không phụ thuộc animation engine. Đã kiểm THẬT trên Chrome: ép
-   animation-duration còn 0.01ms (giả lập prefers-reduced-motion) khiến
-   animationend KHÔNG bắn và fill-mode forwards/both KHÔNG áp dụng — phần tử
-   kẹt ở opacity:0 vĩnh viễn nếu tin vào fill-mode. Vì vậy .jn-scene-in chỉ
-   là lớp animation TẠM THỜI; journey.ts tự gỡ nó sau animationend (hoặc hẹn
-   giờ dự phòng nếu sự kiện không bắn) để phần tử rơi về rule mặc định ở
-   trên — đúng bất kể animation có chạy được hay không. */
-@keyframes jn-fade-out {
-  to {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+/* ── Dải ảnh toàn bộ lộ trình, nhóm theo thời kỳ ─────────────────────── */
+.jn-phim {
+  min-width: 0;
 }
-@keyframes jn-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.jn-phim-day {
+  display: flex;
+  gap: var(--s-2);
+  list-style: none;
+  margin: 0;
+  padding: 0 0 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
-.jn-scene {
+.jn-phim-ky {
+  flex: var(--jn-so, 1) 1 0%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 3px;
+  border-top: 3px solid var(--jn-era-accent, var(--vien-ro));
+}
+.jn-phim-ky-ten {
+  font-size: var(--co-2xs);
+  font-weight: var(--dam-vua);
+  line-height: 1.3;
+  color: var(--chu);
+  white-space: nowrap;
+}
+.jn-phim-o-day {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.jn-phim-o-day > li {
+  flex: 1 1 0;
+  min-width: 44px;
+}
+.jn-o {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 46px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid var(--vien-ro);
+  border-radius: var(--bo-nho);
+  overflow: hidden;
+  background: var(--mat-chim);
+  cursor: pointer;
+}
+.jn-o img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: opacity var(--dur-nhanh) var(--ease);
+}
+.jn-o:hover img,
+.jn-o[aria-current] img {
   opacity: 1;
 }
-.jn-scene-out {
-  animation: jn-fade-out var(--dur-nhanh) var(--ease) forwards;
+.jn-o[aria-current] {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand);
 }
-.jn-scene-in {
-  animation: jn-fade-in var(--dur-vua) var(--ease-nhan) both;
+.jn-o-so {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  min-width: 1.5em;
+  padding: 0 0.3em;
+  border-radius: var(--bo-vien-tron);
+  background: var(--mat);
+  color: var(--chu);
+  font-size: var(--co-2xs);
+  font-weight: var(--dam-manh);
+  line-height: 1.5;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* Chặng đã qua: thêm viền, giữ nền --mat. Nền --nhan-mo ở chế độ tối là
+   vàng nhạt, chữ --chu sáng đặt lên đó không đọc được. */
+.jn-o-qua .jn-o-so {
+  box-shadow: 0 0 0 2px var(--nhan);
 }
 
-/* ── Vùng chạm tối thiểu 44×44px ──────────────────────────────────────────
-   🔴 `2.75rem` KHÔNG bằng 44px, dù chú thích cũ ở đây viết «luật 2,75rem
-   (44px)». theme.css đặt html { font-size: 0.94rem } nên 1rem = 15,04px và
-   2.75rem ra 41,4px. Đo trên Chrome ngày 2026-08-26: ◀ ▶ của hành trình
-   41×41px, nút «Toàn bộ lộ trình» cao 41px — dưới ngưỡng suốt từ khi khối
-   này ra đời. Sửa như style.css và sado.css: max(2.75rem, 44px).
-   Đừng viết lại thành `rem` trần. */
-.jn-map-toggle,
-.jn-step,
-.jn-nav,
-.jn-cta-battle {
-  min-height: max(2.75rem, 44px);
-  min-width: max(2.75rem, 44px);
+/* ── Màn rộng: panel cao đúng khoảng giữa topbar và thanh thời gian, ba cột,
+      chỉ cột lời dẫn cuộn ─────────────────────────────────────────────── */
+@media (min-width: 900px) {
+  #journey-panel.jn-rong:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    height: var(--panel-maxh);
+    overflow: hidden;
+  }
+  #journey-panel.jn-rong #journey-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .jn-than {
+    grid-template-columns: minmax(0, 1.25fr) clamp(180px, 19%, 230px) minmax(0, 1.1fr);
+    min-height: 0;
+  }
+  .jn-khung-anh {
+    aspect-ratio: auto;
+  }
+  .jn-ban-do {
+    height: auto;
+  }
+  .jn-loi-than {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  /* Từ khoá black chỉ là kênh alpha của mặt nạ, không phải màu hiển thị. */
+  .jn-loi-than.jn-loi-con {
+    mask-image: linear-gradient(to bottom, black calc(100% - 2.4rem), transparent);
+  }
+  /* Chặng không có ảnh đã kiểm nguồn: bản đồ lộ trình thay sân khấu. */
+  .jn-than.jn-khong-anh {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+.jn-than.jn-khong-anh .jn-san-khau {
+  display: none;
+}
+
+/* ── Màn hẹp: xếp dọc, panel tự cuộn (overflow của style.css) ─────────── */
+@media (max-width: 899.98px) {
+  /* Lời dẫn đứng ngay dưới ảnh; bản đồ lộ trình xuống sau. */
+  .jn-loi {
+    order: 2;
+  }
+  .jn-cot-ban-do {
+    order: 3;
+  }
+  .jn-ban-do {
+    height: 260px;
+  }
+  .jn-than.jn-khong-anh .jn-ban-do {
+    height: 340px;
+  }
+  .jn-tieu-de {
+    font-size: var(--co-xl);
+  }
+  .jn-phim-o-day > li {
+    flex: 0 0 56px;
+  }
+  .jn-3d {
+    width: 108px;
+    height: 108px;
+  }
+}
+
+/* ── Chuyển động — chỉ khi người dùng không yêu cầu giảm chuyển động.
+      theme.css ép animation về 0,01ms khi `reduce`; khai ở đây để ảnh không
+      đứng ở khung hình cuối của hiệu ứng lia. ─────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .jn-lop-phu .jn-anh {
+    animation: 22s var(--ease) infinite alternate both;
+  }
+  .jn-lop-phu .jn-kb-1 { animation-name: jn-lia-1; }
+  .jn-lop-phu .jn-kb-2 { animation-name: jn-lia-2; }
+  .jn-lop-phu .jn-kb-3 { animation-name: jn-lia-3; }
+  .jn-lop-phu .jn-kb-4 { animation-name: jn-lia-4; }
+  .jn-lop-vua .jn-anh {
+    animation: jn-lia-nhe 18s var(--ease) infinite alternate both;
+  }
+  .jn-bd-quang {
+    animation: jn-nhip 1.8s var(--ease) infinite;
+  }
+  .jn-bd-doan-ve {
+    stroke-dasharray: 1;
+    animation: jn-ve-doan 0.9s var(--ease) both;
+  }
+  .jn-loi-vao > * {
+    animation: jn-chu-vao var(--dur-cham) var(--ease-nhan) both;
+  }
+  .jn-loi-vao > :nth-child(2) { animation-delay: 60ms; }
+  .jn-loi-vao > :nth-child(3) { animation-delay: 120ms; }
+  .jn-loi-vao > :nth-child(n + 4) { animation-delay: 180ms; }
+  .jn-td-day {
+    transition: width 0.1s linear;
+  }
+}
+@keyframes jn-lia-1 {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.14) translate(-2.5%, -1.5%); }
+}
+@keyframes jn-lia-2 {
+  from { transform: scale(1.14) translate(2.5%, 1.5%); }
+  to { transform: scale(1.02) translate(0, 0); }
+}
+@keyframes jn-lia-3 {
+  from { transform: scale(1.04) translate(-2%, 1%); }
+  to { transform: scale(1.12) translate(2%, -1%); }
+}
+@keyframes jn-lia-4 {
+  from { transform: scale(1.12) translate(0, -2%); }
+  to { transform: scale(1.03) translate(0, 1.5%); }
+}
+@keyframes jn-lia-nhe {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+@keyframes jn-nhip {
+  0% { transform: scale(0.5); opacity: 0.45; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+@keyframes jn-ve-doan {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes jn-chu-vao {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Máy không có GPU (xem ghi chú cùng tên ở cuối sado.css): hiệu ứng lia ảnh và
+   vòng nhấp nháy lặp vô hạn làm màn này còn 51 khung hình trong 3 giây (đo
+   2026-12-25, Chrome headless `--disable-gpu`). Chuyển mờ giữa hai chặng và
+   đoạn đường vẽ dần vẫn giữ. */
+:is(.khong-webgl, .chuyen-dong-nhe) .jn-lop-phu .jn-anh,
+:is(.khong-webgl, .chuyen-dong-nhe) .jn-lop-vua .jn-anh,
+:is(.khong-webgl, .chuyen-dong-nhe) .jn-bd-quang {
+  animation: none;
+}
+
+/* Nút nằm trên khung ảnh nền đen: vòng focus mặc định của chế độ trẻ em đo
+   2,96:1 trên nền ấy (verify:tuongphan 2026-12-25, ngưỡng 3:1). */
+.jn-3d-nut:focus-visible {
+  outline-color: var(--nhan-sang);
 }

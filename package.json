@@ -15,7 +15,8 @@
     "validate": "node scripts/run_validators.mjs",
     "smoke": "node --experimental-websocket scripts/smoke.mjs",
     "verify:chuquyen": "node --experimental-websocket scripts/verify_chu_quyen.mjs",
-    "verify:tuongphan": "node --experimental-websocket scripts/verify_tuong_phan.mjs"
+    "verify:tuongphan": "node --experimental-websocket scripts/verify_tuong_phan.mjs",
+    "verify:khunghinh": "node --experimental-websocket scripts/verify_khung_hinh.mjs"
   },
   "dependencies": {
     "@fontsource-variable/playfair-display": "5.3.1",

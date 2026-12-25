@@ -101,6 +101,15 @@ for (const file of files) {
   // không có lỗi nào trong console — đúng loại hỏng câm mà cổng phải bắt.
   if (b.sa_do_kieu !== "tong-quat")
     fail(w, `sa_do_kieu phải là "tong-quat" (đang: ${JSON.stringify(b.sa_do_kieu)})`);
+  // Trình dựng bỏ qua sông dưới 2 điểm để sa đồ không gãy; dữ liệu như vậy
+  // vẫn là lỗi vì con sông biến mất khỏi hình mà không có báo hiệu nào.
+  for (const dh of b.dia_hinh ?? []) {
+    const hopLe = (dh.diem ?? []).filter(
+      (p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]),
+    ).length;
+    if (dh.kieu === "song" && hopLe < 2)
+      fail(w, `dia_hinh: sông «${dh.nhan ?? "không nhãn"}» có ${hopLe} điểm hợp lệ, cần ít nhất 2`);
+  }
   const phanTuIds = new Set((b.phan_tu ?? []).map((p) => p.id));
   if (!Array.isArray(b.buoc) || b.buoc.length === 0) fail(w, "thiếu buoc[]");
   else

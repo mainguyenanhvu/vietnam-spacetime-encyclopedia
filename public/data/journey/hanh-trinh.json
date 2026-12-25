@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "«Hành trình lịch sử» — người dùng hoá thân đi qua các mốc dựng nước & giữ nước. Lời dẫn ngôi thứ hai («Bạn là…») mang tính nhập vai giáo dục, dựa trên sự kiện có thật theo chính sử/SGK; mỗi chặng liên kết một nhân vật (figure_id khớp figures3d) và có thể mở sa đồ trận (battle_id). trang_thai=draft cho tới khi có người kiểm sử (cổng §9).",
+  "ghi_chu": "«Hành trình lịch sử» — người dùng hoá thân đi qua các mốc dựng nước & giữ nước. Lời dẫn ngôi thứ hai («Bạn là…») mang tính nhập vai giáo dục, dựa trên sự kiện có thật theo chính sử/SGK; mỗi chặng liên kết một nhân vật (figure_id khớp figures3d) và có thể mở sa đồ trận (battle_id). trang_thai=draft cho tới khi có người kiểm sử (cổng §9). Ảnh mỗi chặng: «anh_tu» = \"tệp#id\" (đường dẫn tệp tính từ public/data) trỏ tới mục dữ liệu đã có ảnh (ảnh, ghi công, giấy phép đọc từ mục đó lúc chạy, không chép lại); hoặc bộ «anh» + «anh_nguon» + «anh_giay_phep» + «anh_chu_thich» cho ảnh Wikimedia Commons chưa có trong kho (bản ghi Commons đã mở kiểm 2026-12-25). «anh_chu_thich» (tuỳ chọn) thay chú thích của mục được trỏ. Vị trí trên bản đồ lộ trình đọc từ «vi_tri_tu» (cùng dạng), không có thì từ «anh_tu»; toạ độ không chép vào tệp này.",
   "items": [
     {
       "id": "dung-nuoc",
@@ -16,7 +16,8 @@
         "Đại Việt sử ký toàn thư (ngoại kỷ)",
         "SGK Lịch sử 6 — NXB Giáo dục Việt Nam"
       ],
-      "thoi_ky": "Dựng nước"
+      "thoi_ky": "Dựng nước",
+      "anh_tu": "timeline/moc-lich-su.json#trieu-dai-hung-vuong-van-lang"
     },
     {
       "id": "khoi-nghia-hai-ba-trung",
@@ -34,7 +35,8 @@
       "nguon": [
         "Đại Việt sử ký toàn thư (ngoại kỷ)",
         "SGK Lịch sử 6 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#khoi-nghia-hai-ba-trung-40"
     },
     {
       "id": "khoi-nghia-ba-trieu",
@@ -53,7 +55,8 @@
         "Đại Việt sử ký toàn thư (ngoại kỷ)",
         "Khâm định Việt sử thông giám cương mục (tiền biên)",
         "SGK Lịch sử 6 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#khoi-nghia-ba-trieu-248"
     },
     {
       "id": "ly-bi-van-xuan",
@@ -73,7 +76,10 @@
         "Đại Việt sử ký toàn thư (bản kỷ, kỷ nhà Tiền Lý)",
         "Khâm định Việt sử thông giám cương mục (tiền biên)",
         "SGK Lịch sử 6 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "overlays/danh-nhan-quan-su-co-trung-dai.json#ly-nam-de",
+      "anh_chu_thich": "Tranh vẽ vua Lý Nam Đế (Lý Bí)",
+      "vi_tri_tu": "timeline/moc-lich-su.json#khoi-nghia-ly-bi-542"
     },
     {
       "id": "mai-thuc-loan-phung-hung",
@@ -93,7 +99,8 @@
         "Đại Việt sử ký toàn thư (ngoại kỷ)",
         "Khâm định Việt sử thông giám cương mục (tiền biên)",
         "SGK Lịch sử 6 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#khoi-nghia-phung-hung-766"
     },
     {
       "id": "bach-dang-938",
@@ -112,7 +119,8 @@
         "Đại Việt sử ký toàn thư (ngoại kỷ, quyển V)",
         "SGK Lịch sử 6 — NXB Giáo dục Việt Nam"
       ],
-      "thoi_ky": "Bắc thuộc và đấu tranh giành độc lập"
+      "thoi_ky": "Bắc thuộc và đấu tranh giành độc lập",
+      "anh_tu": "timeline/moc-lich-su.json#tran-bach-dang-938"
     },
     {
       "id": "dinh-bo-linh-dep-loan",
@@ -131,7 +139,8 @@
         "Đại Việt sử ký toàn thư (bản kỷ, kỷ nhà Đinh)",
         "Khâm định Việt sử thông giám cương mục (chính biên)",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#nha-dinh-bat-dau-968"
     },
     {
       "id": "le-hoan-chong-tong",
@@ -152,7 +161,9 @@
         "Đại Việt sử ký toàn thư (bản kỷ, kỷ nhà Tiền Lê)",
         "Khâm định Việt sử thông giám cương mục (chính biên)",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#nha-tien-le-bat-dau-980",
+      "vi_tri_tu": "timeline/moc-lich-su.json#tran-bach-dang-981"
     },
     {
       "id": "doi-do-thang-long",
@@ -171,7 +182,8 @@
         "Chiếu dời đô (Thiên đô chiếu)",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
       ],
-      "thoi_ky": "Kỷ nguyên độc lập"
+      "thoi_ky": "Kỷ nguyên độc lập",
+      "anh_tu": "timeline/moc-lich-su.json#su-kien-chieu-doi-do-1010"
     },
     {
       "id": "ly-thuong-kiet-nhu-nguyet",
@@ -190,7 +202,8 @@
         "Đại Việt sử ký toàn thư (bản kỷ, kỷ nhà Lý)",
         "Khâm định Việt sử thông giám cương mục (chính biên)",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#khang-chien-chong-tong-lan-2-1075"
     },
     {
       "id": "chong-nguyen-mong",
@@ -209,7 +222,8 @@
         "Hịch tướng sĩ",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
       ],
-      "thoi_ky": "Kỷ nguyên độc lập"
+      "thoi_ky": "Kỷ nguyên độc lập",
+      "anh_tu": "timeline/moc-lich-su.json#tran-bach-dang-1288"
     },
     {
       "id": "tran-nhan-tong-yen-tu",
@@ -226,7 +240,9 @@
       "nguon": [
         "Đại Việt sử ký toàn thư (bản kỷ, kỷ nhà Trần)",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "overlays/unesco.json#quan-the-yen-tu-vinh-nghiem-con-son-kiep-bac",
+      "anh_chu_thich": "Núi Yên Tử"
     },
     {
       "id": "lam-son",
@@ -245,7 +261,8 @@
         "Lam Sơn thực lục",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
       ],
-      "thoi_ky": "Kỷ nguyên độc lập"
+      "thoi_ky": "Kỷ nguyên độc lập",
+      "anh_tu": "timeline/moc-lich-su.json#khoi-nghia-lam-son-1418"
     },
     {
       "id": "dong-da-1789",
@@ -264,7 +281,8 @@
         "Hoàng Lê nhất thống chí",
         "SGK Lịch sử 8 — NXB Giáo dục Việt Nam"
       ],
-      "thoi_ky": "Kỷ nguyên độc lập"
+      "thoi_ky": "Kỷ nguyên độc lập",
+      "anh_tu": "timeline/moc-lich-su.json#tran-ngoc-hoi-dong-da-1789"
     },
     {
       "id": "nguyen-anh-lap-trieu-nguyen",
@@ -283,7 +301,8 @@
       "nguon": [
         "Đại Nam thực lục (chính biên, đệ nhất kỷ)",
         "SGK Lịch sử 7 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#nha-nguyen-bat-dau-1802"
     },
     {
       "id": "truong-dinh-nguyen-trung-truc",
@@ -302,7 +321,9 @@
       "nguon": [
         "Đại Nam thực lục (chính biên)",
         "SGK Lịch sử 8 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "overlays/chien-dich-tran-danh.json#tran-nhat-tao-1861",
+      "anh_chu_thich": "Mô hình trận Nhật Tảo năm 1861: nghĩa quân của Nguyễn Trung Trực đốt tàu Espérance"
     },
     {
       "id": "can-vuong",
@@ -320,7 +341,10 @@
       "trang_thai": "reviewed",
       "nguon": [
         "SGK Lịch sử 8 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "overlays/vua-hoang-de.json#ham-nghi",
+      "anh_chu_thich": "Văn bản thời vua Hàm Nghi",
+      "vi_tri_tu": "timeline/moc-lich-su.json#khoi-nghia-huong-khe-1885"
     },
     {
       "id": "phan-boi-chau-phan-chau-trinh",
@@ -337,7 +361,9 @@
       "trang_thai": "reviewed",
       "nguon": [
         "SGK Lịch sử 8 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh_tu": "overlays/danh-nhan-van-hoa-can-hien-dai.json#phan-boi-chau",
+      "anh_chu_thich": "Chân dung Phan Bội Châu"
     },
     {
       "id": "nguyen-ai-quoc-ra-di-tim-duong",
@@ -354,7 +380,12 @@
       "nguon": [
         "Bảo tàng Hồ Chí Minh — trưng bày về ngày Bác ra đi tìm đường cứu nước (5/6/1911)",
         "SGK Lịch sử 8 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Ben_Nha_Rong_ve_dem.JPG/960px-Ben_Nha_Rong_ve_dem.JPG",
+      "anh_nguon": "Wikimedia Commons — Eternal Dragon · https://commons.wikimedia.org/wiki/File:Ben_Nha_Rong_ve_dem.JPG",
+      "anh_giay_phep": "CC BY 3.0",
+      "anh_chu_thich": "Bến Nhà Rồng vào buổi tối (ảnh chụp tháng 1 năm 2013)",
+      "vi_tri_tu": "overlays/di-tich-cach-mang.json#ben-nha-rong"
     },
     {
       "id": "cach-mang-thang-tam-1945",
@@ -371,7 +402,12 @@
       "nguon": [
         "Hồ Chí Minh toàn tập — Tuyên ngôn Độc lập (2/9/1945), NXB Chính trị quốc gia Sự thật",
         "SGK Lịch sử 9 — NXB Giáo dục Việt Nam"
-      ]
+      ],
+      "anh": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Ba_Dinh_Square_2007.jpg/960px-Ba_Dinh_Square_2007.jpg",
+      "anh_nguon": "Wikimedia Commons — Rungbachduong · https://commons.wikimedia.org/wiki/File:Ba_Dinh_Square_2007.jpg",
+      "anh_giay_phep": "CC BY-SA 3.0",
+      "anh_chu_thich": "Quảng trường Ba Đình, Hà Nội (ảnh chụp tháng 8 năm 2007)",
+      "vi_tri_tu": "timeline/moc-lich-su.json#trieu-dai-khai-sinh-vndcch-1945"
     },
     {
       "id": "chien-thang-dien-bien-phu-1954",
@@ -389,7 +425,12 @@
       "nguon": [
         "SGK Lịch sử 9 — NXB Giáo dục Việt Nam",
         "Thông tấn xã Việt Nam"
-      ]
+      ],
+      "anh": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/%C4%90i%E1%BB%87n_Bi%C3%AAn_Ph%E1%BB%A7%2C_chi%E1%BA%BFn_h%C3%A0o.jpg/960px-%C4%90i%E1%BB%87n_Bi%C3%AAn_Ph%E1%BB%A7%2C_chi%E1%BA%BFn_h%C3%A0o.jpg",
+      "anh_nguon": "Wikimedia Commons — Pilip from Hanoi, Vietnam · https://commons.wikimedia.org/wiki/File:%C4%90i%E1%BB%87n_Bi%C3%AAn_Ph%E1%BB%A7,_chi%E1%BA%BFn_h%C3%A0o.jpg",
+      "anh_giay_phep": "CC BY-SA 2.0",
+      "anh_chu_thich": "Chiến hào tại khu di tích chiến trường Điện Biên Phủ (ảnh chụp năm 2007)",
+      "vi_tri_tu": "timeline/moc-lich-su.json#chien-dich-dien-bien-phu-1954"
     },
     {
       "id": "thong-nhat-dat-nuoc-1975",
@@ -407,7 +448,8 @@
       "nguon": [
         "SGK Lịch sử 9 — NXB Giáo dục Việt Nam",
         "Thông tấn xã Việt Nam"
-      ]
+      ],
+      "anh_tu": "timeline/moc-lich-su.json#chien-dich-ho-chi-minh-1975"
     }
   ]
 }

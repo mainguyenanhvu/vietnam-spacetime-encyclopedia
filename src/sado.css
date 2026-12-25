@@ -1318,3 +1318,579 @@
     animation: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   2026-12-25 — Bố cục rộng và địa hình vẽ tự nhiên.
+
+   Chủ dự án xem trên Chrome thật 1536×730 và bác bản trước: mở «Sa đồ chiến
+   dịch» thì thấy một danh sách chữ; mở một trận thì sa đồ nằm dưới nếp gấp,
+   sau khối thông tin và bảng lực lượng; sông là một ống thẳng có vạch đứt ở
+   giữa, núi là tam giác trơn. Đợt này sửa cả hai:
+     1. khung chiếm cả vùng dưới thanh tiêu đề, sa đồ đứng ở màn hình đầu cạnh
+        lời kể của bước đang xem;
+     2. địa hình do src/sado-dia-hinh.ts dựng: sông uốn khúc có bãi bồi, dãy
+        núi có sườn sáng sườn tối, tán rừng, biển có dải nước nông.
+
+   Vẫn giữ: không hex mới (mọi màu là color-mix từ token), chữ luôn trên tấm
+   nền --mat, phe phân biệt bằng hình dạng và hoạ tiết.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --sd-nui-sang: color-mix(in srgb, var(--luu-chu) 9%, var(--mat));
+  --sd-nui-toi: color-mix(in srgb, var(--luu-chu) 40%, var(--sd-nen-bo));
+  --sd-rung-tan: color-mix(in srgb, var(--dung-chu) 32%, var(--sd-nen-bo));
+  --sd-rung-bong: color-mix(in srgb, var(--dung-chu) 68%, var(--chu));
+  --sd-bo-song: color-mix(in srgb, var(--tin-chu) 60%, var(--chu-mem));
+  --sd-duong-dat: color-mix(in srgb, var(--luu-chu) 58%, var(--sd-nen-bo));
+}
+
+/* ── Khung: cả vùng dưới thanh tiêu đề ─────────────────────────────────────
+   `aside#battle-panel` để thắng `#battle-panel` của style.css (sado.css được
+   @import ở đầu style.css nên đứng TRƯỚC nó trong tầng). `--thanh-duoi-h` là
+   chiều cao thật của thanh dòng thời gian, main.ts đo và ghi vào. `--sd-san-cao` là chiều cao còn lại cho khung
+   vẽ sau khi trừ tiêu đề trận và hàng nút. */
+aside#battle-panel {
+  top: var(--topbar-h);
+  left: 0;
+  right: 0;
+  bottom: var(--thanh-duoi-h);
+  width: auto;
+  max-height: none;
+  transform: none;
+  border-radius: 0;
+  border-width: 1px 0 0;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.75rem) 1.25rem;
+  --sd-san-cao: calc(100vh - var(--topbar-h) - var(--thanh-duoi-h) - 11.5rem);
+}
+aside#battle-panel:fullscreen {
+  top: 0;
+  bottom: 0;
+  border: none;
+  overflow-y: auto;
+  --sd-san-cao: calc(100vh - 10.5rem);
+}
+/* Thay cho :fullscreen khi trình duyệt từ chối yêu cầu toàn màn hình: khung
+   phủ kín trang, trên thanh đầu và thanh dòng thời gian (z-index 30). */
+aside#battle-panel.sd-phu-trang {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 40;
+  border: none;
+  overflow-y: auto;
+  --sd-san-cao: calc(100vh - 10.5rem);
+}
+aside#battle-panel #battle-close {
+  float: none;
+  position: absolute;
+  top: 0.55rem;
+  right: 0.75rem;
+  z-index: 3;
+  min-width: max(2.75rem, 44px);
+  min-height: max(2.75rem, 44px);
+  border-radius: var(--bo-nho);
+  color: var(--chu);
+}
+aside#battle-panel #battle-close:hover {
+  background: var(--lop-hover);
+}
+
+/* ── Màn A: bản đồ vị trí bên trái, danh sách bên phải ─────────────────── */
+.sd-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.sd-index-title {
+  font-family: var(--font-tieu-de);
+  font-size: var(--co-2xl);
+  margin: 0 3rem 0.2rem 0;
+}
+.sd-ix-ban-do {
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-vua);
+  background: color-mix(in srgb, var(--tin-nen) 45%, var(--mat));
+  padding: 0.5rem;
+}
+.sd-ix-svg {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+}
+.sd-ix-bd-chu {
+  margin: 0.4rem 0 0;
+  font-size: var(--co-xs);
+  text-align: center;
+}
+.sd-ix-cham {
+  stroke: var(--mat);
+  stroke-width: 1.1;
+  cursor: pointer;
+  transition:
+    r var(--dur-nhanh) var(--ease),
+    opacity var(--dur-nhanh) var(--ease);
+}
+/* Năm thời kỳ, năm SẮC khác nhau. Dải --the-1…5 là năm bậc đậm nhạt của cùng
+   một màu đỏ nâu: đặt lên bản đồ thì năm thời kỳ đọc thành một. */
+.sd-ix-cham.the-1 { fill: var(--nhan-huyen-su); }
+.sd-ix-cham.the-2 { fill: var(--luu-chu); }
+.sd-ix-cham.the-3 { fill: var(--tin-chu); }
+.sd-ix-cham.the-4 { fill: var(--brand); }
+.sd-ix-cham.the-5 { fill: var(--dung-chu); }
+.sd-ix-cham:hover,
+.sd-ix-cham-chon {
+  r: 9px;
+  stroke: var(--chu);
+  stroke-width: 2;
+}
+.sd-ix-cham-mo {
+  opacity: 0.1;
+  pointer-events: none;
+}
+.sd-ix-loc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+}
+.sd-ix-tim-nhan {
+  font-size: var(--co-sm);
+  font-weight: 600;
+  color: var(--chu-mem);
+}
+.sd-ix-tim {
+  flex: 1 1 16rem;
+  max-width: 32rem;
+  min-height: max(2.75rem, 44px);
+  padding: 0 0.95rem;
+  border: 1px solid var(--vien-ro);
+  border-radius: var(--bo-vien-tron);
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+}
+.sd-ix-tim:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.sd-ix-dem {
+  font-size: var(--co-sm);
+}
+.sd-era-mau {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  border: 1px solid var(--mat);
+}
+.sd-era-mau.the-1 { background: var(--nhan-huyen-su); }
+.sd-era-mau.the-2 { background: var(--luu-chu); }
+.sd-era-mau.the-3 { background: var(--tin-chu); }
+.sd-era-mau.the-4 { background: var(--brand); }
+.sd-era-mau.the-5 { background: var(--dung-chu); }
+.sd-era-so {
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+.sd-era-heading .sd-era-count::before {
+  content: "· ";
+}
+.sd-card {
+  grid-template-columns: 5.2rem 1fr auto;
+  transition:
+    border-color var(--dur-nhanh) var(--ease),
+    box-shadow var(--dur-nhanh) var(--ease),
+    transform var(--dur-nhanh) var(--ease);
+}
+.sd-card:hover {
+  border-color: var(--brand-dam);
+  box-shadow: var(--bong-1);
+  transform: translateY(-1px);
+}
+.sd-card-year {
+  font-family: var(--font-tieu-de);
+  font-size: var(--co-md);
+  color: var(--brand-dam);
+}
+@media (min-width: 700px) {
+  .sd-card-list {
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .sd-index {
+    grid-template-columns: minmax(280px, 27%) minmax(0, 1fr);
+    align-items: start;
+  }
+  .sd-ix-trai {
+    position: sticky;
+    top: 0;
+  }
+  .sd-ix-svg {
+    max-height: calc(100vh - var(--topbar-h) - 3rem - 6.5rem);
+  }
+}
+
+/* ── Màn B: sa đồ bên trái, lời kể bên phải, hồ sơ ở dưới ──────────────── */
+.sd-head-gon {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  margin: 0 3.2rem 0.6rem 0;
+}
+.sd-head-gon .sd-back {
+  margin: 0;
+}
+.sd-head-chu {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.sd-head-gon .sd-title {
+  margin: 0;
+  font-family: var(--font-tieu-de);
+  font-size: var(--co-xl);
+  line-height: 1.25;
+}
+.sd-head-tom {
+  margin: 0.1rem 0 0;
+  font-size: var(--co-sm);
+}
+.sd-san {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.sd-san-trai,
+.sd-san-phai {
+  min-width: 0;
+}
+.sd-san-trai .sd-stage-wrap {
+  margin: 0;
+}
+.sd-san-trai .sd-svg-cuon {
+  max-width: calc(var(--sd-san-cao) * 5 / 3);
+  margin-inline: auto;
+}
+.sd-svg-tq {
+  display: block;
+  border: none;
+  border-radius: var(--bo-nho);
+  box-shadow: var(--bong-2);
+}
+.sd-san-trai .sd-controls {
+  justify-content: center;
+  margin: 0.6rem 0 0;
+}
+.sd-san-phai .sd-step-rail {
+  margin-top: 0;
+}
+.sd-san-phai .sd-narrative {
+  margin-top: 0.4rem;
+}
+.sd-san-phai .sd-narrative h3 {
+  font-family: var(--font-tieu-de);
+  font-size: var(--co-lg);
+  margin: 0 0 0.3rem;
+}
+.sd-san-phai .sd-narrative p {
+  line-height: 1.6;
+}
+.sd-san-phai .sa-do-disclaimer {
+  margin: 0.8rem 0 0;
+}
+.sd-ho-so {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--vien);
+}
+.sd-ho-so .sd-vi-tri {
+  flex-basis: 210px;
+}
+.sd-toan[hidden] {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .sd-san {
+    grid-template-columns: minmax(520px, calc(var(--sd-san-cao) * 5 / 3)) minmax(300px, 1fr);
+    align-items: start;
+  }
+  /* Cột lời kể cuộn trong chính nó, cao bằng khung vẽ cộng hàng nút: lời kể
+     dài không đẩy sa đồ ra khỏi màn hình. */
+  .sd-san-phai {
+    max-height: calc(max(312px, var(--sd-san-cao)) + 3.6rem);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    scrollbar-gutter: stable;
+  }
+}
+
+/* ── Nền giấy và khung bản đồ ─────────────────────────────────────────── */
+.sd-nen-loang {
+  opacity: 0.14;
+  pointer-events: none;
+}
+.sd-khung {
+  fill: none;
+  stroke: var(--sd-net-dia-hinh);
+  pointer-events: none;
+}
+.sd-khung-ngoai {
+  stroke-width: 2.4;
+  opacity: 0.75;
+}
+.sd-khung-trong {
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+
+/* ── Vệt màu mềm: bãi bồi ven sông, chân núi, vạt rừng ─────────────────── */
+.sd-song-bai {
+  fill: none;
+  stroke: color-mix(in srgb, var(--dung-chu) 22%, var(--sd-nen-bo));
+  stroke-width: 76;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+.sd-nui-loang {
+  fill: none;
+  stroke: var(--sd-nui-toi);
+  stroke-width: 88;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.32;
+}
+.sd-rung-vung {
+  fill: var(--sd-rung-tan);
+  stroke: none;
+  opacity: 0.55;
+}
+.sd-rung-dai {
+  fill: none;
+  stroke: var(--sd-rung-tan);
+  stroke-width: 84;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+
+/* ── Sông ──────────────────────────────────────────────────────────────── */
+.sd-song-mep {
+  stroke: var(--sd-bo-song);
+  stroke-width: 28;
+}
+/* Màu phẳng thay cho chuyển sắc theo hộp bao: đoạn sông nằm ngang hay thẳng
+   đứng có hộp bao cao 0, chuyển sắc `objectBoundingBox` khi đó không vẽ ra gì. */
+.sd-song-long {
+  stroke: color-mix(in srgb, var(--sd-nen-song) 80%, var(--tin-chu));
+  stroke-width: 24;
+}
+.sd-song-sang {
+  fill: none;
+  stroke: color-mix(in srgb, var(--sd-nen-song) 55%, var(--mat));
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+/* Gợn nước: các vệt ngắn dài không đều trôi theo dòng. Vạch đứt đều nhau ở
+   bản trước làm sông đọc thành đường có vạch kẻ tim. */
+.sd-song-dong {
+  stroke: var(--mat);
+  stroke-width: 1.8;
+  stroke-dasharray: 9 31 4 44 13 37;
+  opacity: 0.9;
+  animation: sd-chay 6s linear infinite;
+}
+@keyframes sd-chay {
+  to {
+    stroke-dashoffset: -138;
+  }
+}
+.sd-svg-tq .sd-song-mep.sd-song-duoi-1 {
+  stroke-width: 19;
+}
+.sd-svg-tq .sd-song-long.sd-song-duoi-1 {
+  stroke-width: 15;
+}
+.sd-svg-tq .sd-song-mep.sd-song-duoi-2 {
+  stroke-width: 11;
+}
+.sd-svg-tq .sd-song-long.sd-song-duoi-2 {
+  stroke-width: 7;
+}
+
+/* ── Biển ──────────────────────────────────────────────────────────────── */
+.sd-bien-nuoc {
+  fill: color-mix(in srgb, var(--sd-nen-song) 76%, var(--tin-chu));
+  stroke: none;
+}
+.sd-bien-song {
+  fill: url(#sd-p-song-bien);
+  opacity: 0.4;
+}
+/* Sóng trôi: vạch đứt chạy dọc các hàng sóng. Hoạ tiết .sd-bien-song đứng yên;
+   cho nó trượt bằng transform làm sa đồ còn 9 khung hình mỗi giây trên máy
+   không có GPU (đo 2026-12-25, xem gonBien trong sado-dia-hinh.ts). */
+.sd-bien-gon {
+  fill: none;
+  stroke: var(--mat);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 22 58 12 96 30 74;
+  opacity: 0.75;
+  animation: sd-song-bien 14s linear infinite;
+}
+@keyframes sd-song-bien {
+  to {
+    stroke-dashoffset: -292;
+  }
+}
+.sd-p-song-net {
+  fill: none;
+  stroke: var(--mat);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.sd-bien-nong {
+  fill: none;
+  stroke: var(--mat);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sd-bien-nong-3 {
+  stroke-width: 76;
+  opacity: 0.14;
+}
+.sd-bien-nong-2 {
+  stroke-width: 46;
+  opacity: 0.2;
+}
+.sd-bien-nong-1 {
+  stroke-width: 20;
+  opacity: 0.32;
+}
+.sd-bien-bo {
+  fill: none;
+  stroke: var(--sd-bo-song);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Đường đất ─────────────────────────────────────────────────────────── */
+.sd-duong-vien {
+  fill: none;
+  stroke: var(--sd-duong-dat);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sd-duong-net {
+  stroke: color-mix(in srgb, var(--luu-nen) 60%, var(--mat));
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+
+/* ── Núi và cây ────────────────────────────────────────────────────────────
+   `non-scaling-stroke`: núi con vẽ ở tỉ lệ 0,42–1,25 của cùng một hình, nét
+   theo tỉ lệ thì núi nhỏ có nét mảnh như sợi tóc, núi lớn có nét thô. */
+.sd-nui-than {
+  fill: url(#sd-g-nui-sang);
+  stroke: none;
+}
+.sd-nui-toi {
+  fill: url(#sd-g-nui-toi);
+  stroke: none;
+}
+.sd-nui-net {
+  fill: none;
+  stroke: var(--sd-net-dia-hinh);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sd-nui-vach {
+  fill: none;
+  stroke: var(--sd-net-dia-hinh);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+.sd-cay-tan {
+  fill: var(--sd-rung-tan);
+  stroke: var(--sd-rung-bong);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sd-cay-bong {
+  fill: var(--sd-rung-bong);
+  opacity: 0.5;
+}
+
+/* ── Mũi tên tiến quân: thân nở dần về đầu mũi ─────────────────────────── */
+.sd-arrow {
+  filter: none;
+}
+.sd-arrow-than {
+  opacity: 0.92;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+}
+.sd-arrow-draw + .sd-arrow-than {
+  animation: sd-than-hien 0.75s var(--ease) both;
+}
+@keyframes sd-than-hien {
+  from,
+  55% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-bien-gon,
+  .sd-arrow-draw + .sd-arrow-than {
+    animation: none;
+  }
+  .sd-card,
+  .sd-ix-cham {
+    transition: none;
+  }
+}
+
+/* Màn hình hẹp: tiêu đề trận xuống hai dòng nên khung vẽ nhường thêm chỗ.
+   Nhãn trạng thái không ngắt giữa chừng. */
+@media (max-width: 700px) {
+  aside#battle-panel {
+    --sd-san-cao: calc(100vh - var(--topbar-h) - var(--thanh-duoi-h) - 13rem);
+  }
+}
+.sd-head-gon .draft-badge {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ── Máy không có GPU ──────────────────────────────────────────────────────
+   main.ts gắn `khong-webgl` lên <html> khi không tạo được bản đồ WebGL; trên
+   Chrome của chủ dự án đó là dấu hiệu tiến trình GPU đã mất và CPU vẽ mọi
+   khung hình. Đo 2026-12-25 bằng Chrome headless `--disable-gpu`, sa đồ Bạch
+   Đằng 1288: 27 khung hình trong 3 giây khi ba chuyển động lặp dưới đây chạy,
+   161 đến 182 khi chúng dừng (bản công khai trước đó: 132). Chuyển động theo
+   bước (quân xuất trận, mũi tên vẽ dần, thu phóng) vẫn giữ vì chỉ chạy dưới
+   một giây. Cổng: `npm run verify:khunghinh`.
+   `chuyen-dong-nhe`: máy có WebGL chạy bằng phần mềm đo 65 khung hình trong
+   3 giây và không mang `khong-webgl`; src/do-khung-hinh.ts đếm khung hình
+   lúc sa đồ mở rồi gắn lớp này. */
+:is(.khong-webgl, .chuyen-dong-nhe) .sd-song-dong,
+:is(.khong-webgl, .chuyen-dong-nhe) .sd-bien-gon,
+:is(.khong-webgl, .chuyen-dong-nhe) .sd-layer.sd-dong-on .sd-arrow-dong {
+  animation: none;
+}
