@@ -10,7 +10,7 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ## 2026-12-25 (đợt 3) — Màn «Mô hình 3D»: 57 mô hình, xoay được khi trình duyệt không có WebGL
 
-⏳ **Trên nhánh `feat/mo-rong-noi-dung-dot4`, chưa lên trang công khai.**
+✅ **Đã lên trang công khai 2026-12-26**: `main` = `1d403ac`; lượt `deploy.yml` 51878436633 đạt ở `build` và `deploy`. Chrome thật 1536×730, WebGL tắt, trên trang công khai: 57 thẻ, Khuê Văn Các xoay được; mở lại kho thì 15 thẻ đầu vẽ xong sau khoảng 3,4 giây.
 
 | Việc | Trước | Sau |
 |---|---|---|
