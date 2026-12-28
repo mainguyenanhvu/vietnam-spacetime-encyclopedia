@@ -8,6 +8,31 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-28 — Phim sa bàn · Hỏi sử liệu · Thi thử · Bảo tàng 3D · bản đồ xưa so với nay
+
+**Chủ dự án yêu cầu 2026-12-28:** phim sa đồ chiến dịch theo kiểu đoạn phim Facebook 1640003464115551; đủ tính năng của hoclichsu.com và maparchive.vn; dùng OpenUI; làm hết việc trong `PLAN.md`.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Phim trận đánh | sa đồ phẳng bấm từng bước | 290 trận có phim địa hình nổi, phụ đề, tiếng trống, lời đọc bằng giọng Việt của máy, khung dọc, tải video; `npm run phim -- <id>` xuất MP4 |
+| Hỏi bằng câu | ô tìm theo tên | `#hoi`: hiểu năm, thế kỷ, năm trước Công nguyên, triều đại, loại mục; trả lời bằng con số, trục năm và thẻ mở được; giao diện viết bằng OpenUI Lang |
+| Thi | bài học ngắn | `#thi`: đề theo thời kỳ, đồng hồ đếm ngược, chấm điểm, giải thích từng câu |
+| Mô hình 3D | danh sách thẻ | `#bao-tang`: sáu phòng đi bộ được, không cần WebGL |
+| Chủ tịch Hồ Chí Minh | một hồ sơ | `#bac-ho`: 17 mốc có nguồn, nêu chỗ hai nguồn ghi ngày 3/6 và 5/6/1911 |
+| Bản đồ xưa | kho ảnh | trang từng tờ, thu phóng, liên kết tới vùng đang xem, hai tờ cạnh nhau, «Kéo màn», «Kính lúp», thanh trượt xưa và nay |
+| Dòng thời gian | một cột | thêm cách xem ba cột và nút đọc to |
+| Panel | một cỡ | Vừa, Rộng, Toàn màn hình |
+| Tình trạng dữ liệu | chỉ có trong tài liệu | `#du-lieu` |
+
+- **Dữ liệu:** 14 Mẹ Việt Nam Anh hùng và 30 Anh hùng lực lượng vũ trang mới, đều `draft`; 57 mục đối chiếu danh hiệu; 341 bản ghi trong 33 tệp soát lại nguồn; sửa toạ độ `hung-linh-1885` và Võ Thị Tần; gỡ hai nhận định về niên hiệu chỉ có nguồn Wikipedia.
+- **Màn hình 390px và máy không có WebGL:** nút đóng đi theo khi cuộn; thông báo bản đồ giản lược không che nhãn quần đảo; 10 thời kỳ chưa có ranh giới hiện tên nước.
+- **Biểu tượng:** hàng popup, ô cảnh báo và hồ sơ tỉnh dùng bộ nét vẽ thay emoji.
+- **Cổng mới:** `validate_ghi_chu.mjs` (đỏ với 6 lỗi trên bản `nien-hieu.json` cũ), `validate_tinh_trang.mjs`, kịch bản smoke S13, 8 trạng thái của `verify:tuongphan`.
+- **Soát độc lập: CONCERNS**, 11 phát hiện, không có lỗi chặn; 10 phát hiện đã sửa: câu hỏi «Nha Trang» bị hiểu thành nhà Trần, năm trước Công nguyên bị hiểu thành năm sau, địa chỉ kẹt ở `#sa-do/…`, cuộn trên phim làm phim dừng, phim không ghi «Bản nháp», ba cột ghi «Kho chưa có mốc» khi đang lọc. Phát hiện thứ 11 là hai tệp nháp trong `docs/`, không đưa vào bản ghi.
+- **Kiểm chứng:** `npm run validate` 26/26 · `npm run build` rc=0 · `npm run smoke` rc=0, 15 đạt, 0 hỏng, 1 kịch bản chỉ ghi số đo · `verify:chuquyen` rc=0 · `verify:khunghinh` 18/18 · `verify:tuongphan` ba chế độ: lượt đầy đủ trượt 6 nhóm ở ba màn (hỏi sử liệu, bảo tàng, dòng thời gian), đã sửa và đo lại riêng ba màn đó, 0 trượt · mở bản dựng bằng Chrome thật 1536×730
+
+---
+
 ## 2026-12-25 (đợt 3) — Màn «Mô hình 3D»: 57 mô hình, xoay được khi trình duyệt không có WebGL
 
 ✅ **Đã lên trang công khai 2026-12-26**: `main` = `1d403ac`; lượt `deploy.yml` 51878436633 đạt ở `build` và `deploy`. Chrome thật 1536×730, WebGL tắt, trên trang công khai: 57 thẻ, Khuê Văn Các xoay được; mở lại kho thì 15 thẻ đầu vẽ xong sau khoảng 3,4 giây.

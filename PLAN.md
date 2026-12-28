@@ -24,9 +24,9 @@ Gộp từ 17 file kế hoạch rời của các phiên 2026-07-17 → 2026-07-2
 **Luật rút ra từ đợt 3:** Chrome thật của máy làm việc là màn hình chủ dự án xem. Trang không chạy trong Chrome thật là lỗi của trang; Chrome headless chỉ dùng để đo thêm. Mã khởi động không đặt sau một tài nguyên có thể vắng (WebGL, máy chủ ngoài, sự kiện `load`). Hai kịch bản smoke S8, S9 giữ luật này: `node --experimental-websocket scripts/smoke.mjs --du-phong`.
 
 **Còn mở sau đợt 3.**
-- Bản đồ thay thế chưa có: tên nước ở 10 thời kỳ không có ranh giới số hoá, ô «Đối chiếu», Nam tiến, ảnh bản đồ cổ phủ lên bản đồ. `verify:tuongphan` chưa đo trạng thái không WebGL (thông báo «Bản đồ giản lược», nhãn SVG).
+- Bản đồ thay thế chưa có: ô «Đối chiếu», Nam tiến, ảnh bản đồ cổ phủ lên bản đồ. Tên nước ở 10 thời kỳ không có ranh giới số hoá đã có từ 2026-12-28. `verify:tuongphan` chưa đo trạng thái không WebGL.
 - Nguyên nhân Chrome thật mất WebGL trong ngày 2026-12-24 (có lúc 05:47 UTC, mất lúc 13:21 UTC) chưa xác định; `chrome://gpu` chưa đọc.
-- Giao diện học từ hoclichsu.com và maparchive.vn, chưa làm: ~~(1) thanh điều hướng luôn hiện tên 8 mục thay menu «Khám phá»~~ (xong 2026-12-25); (2) trang riêng cho từng tờ bản đồ xưa với bảng lọc và sắp xếp được, trục thập niên; (3) dòng thời gian có dải chip năm dính và bộ lọc theo dòng sự kiện; (4) trang tình trạng dữ liệu: số mục có nguồn, số mục `draft`, số tờ chờ đọc mặt giấy.
+- Giao diện học từ hoclichsu.com và maparchive.vn: xong 2026-12-28, xem khối `PLAN_phim-sa-ban` bên dưới.
 
 ✅ **2026-12-24 (đợt 2) — ĐÃ XUẤT BẢN.** Chủ dự án duyệt; `main` = `89e7f62`; lượt `deploy.yml` 51593632440 đạt ở cả `build` lẫn `deploy`, tự kích hoạt sau lượt đẩy. Kiểm trang công khai bằng Chrome headless sau triển khai (Chrome thật trên máy làm việc không có WebGL): trang mở đầu hiện 13 thẻ thời kỳ và 17/17 ảnh, số liệu 8.133 · 13 · 201 · 290 · 89 · 525; bản đồ hiện nhãn «Quần đảo Hoàng Sa (Việt Nam)» và «Quần đảo Trường Sa (Việt Nam)»; kho ảnh 77 tờ; dòng thời gian 201 mốc, 67 sự kiện thế giới, 38 ảnh; 0 lỗi trang.
 
@@ -193,6 +193,35 @@ Ca thật: mục «Đình, chùa **Hổ** Lao» (Đông Triều) khớp giả **
 
 ---
 
+## PLAN_phim-sa-ban — 2026-12-28
+
+```yaml
+status: done-on-branch     # trạng thái xuất bản ghi ở RELEASE.md
+merge_base: 5b9ad69
+security_required: false
+test_tier: T2
+version_impact: MINOR
+```
+
+**Mục tiêu.** Chủ dự án yêu cầu 2026-12-28: làm phim sa bàn theo kiểu đoạn phim Facebook 1640003464115551; có mọi tính năng của hoclichsu.com và maparchive.vn; dùng OpenUI; làm hết việc trong tệp này.
+
+**Việc và tiêu chí nghiệm thu.**
+- [x] 1 · Phim sa bàn (`#phim[/id]`): địa hình nổi, hình lính, mũi tên, phụ đề, lời đọc, trống trận, khung dọc, xuất MP4 bằng `npm run phim -- <id>`.
+- [x] 2 · Hỏi sử liệu (`#hoi`), giao diện dựng bằng OpenUI Lang; câu trả lời lấy nguyên văn từ kho.
+- [x] 3 · Thi thử (`#thi`), bảo tàng 3D đi bộ (`#bao-tang`), cuộc đời Chủ tịch Hồ Chí Minh (`#bac-ho`), có gì mới (`#co-gi-moi`).
+- [x] 4 · Trang từng tờ bản đồ xưa có thu phóng, liên kết tới vùng đang xem, đặt hai tờ cạnh nhau; «Kéo màn» và «Kính lúp» trên bản đồ; thanh trượt xưa và nay.
+- [x] 5 · Dòng thời gian ba cột và nút đọc to; ba cỡ khung cho panel; tình trạng dữ liệu (`#du-lieu`).
+- [x] 6 · Dữ liệu: 14 Mẹ Việt Nam Anh hùng, 30 Anh hùng lực lượng vũ trang, 57 mục đối chiếu danh hiệu, soát nguồn 33 tệp.
+
+**Còn mở sau đợt này.**
+- **Cần máy chủ nên trang tĩnh không làm được:** đăng nhập, bảng xếp hạng chung, trợ lý trò chuyện dùng mô hình ngôn ngữ.
+- **Chờ chủ dự án quyết:** mục Nguyễn Thị Năm; quy ước ghim mười cô gái Đồng Lộc; trường `loai` của `pham-thanh-trung`, `ngo-den`, `luong-van-tuy`.
+- **10 người mới chưa xác định còn sống hay đã mất;** 44 mục người mới ở trạng thái `draft`.
+- **Mẹ Việt Nam Anh hùng ở Hòa Bình** chưa có thêm nguồn mở được.
+- **Kéo màn và Kính lúp** cần WebGL; trình duyệt không có WebGL dùng thanh trượt xưa và nay.
+
+---
+
 ## PLAN_nhan-vat-hoc-su-truyen — 2026-12-25
 
 ```yaml
@@ -227,12 +256,12 @@ version_impact: MINOR
 - **Mẹ Việt Nam Anh hùng** chưa có mục nào ở Yên Bái, Bắc Kạn, Hòa Bình, Hà Nam, Nam Định, Kon Tum, Ninh Thuận, Bình Phước, Trà Vinh (tên tỉnh cũ). Cần đối chiếu thêm: Nguyễn Thị Kim, Lê Thị Đắc, Vũ Thị Sen.
 - **Anh hùng lực lượng vũ trang còn mỏng:** phi công, tên lửa, ra đa, quân y, biên giới 1979. Mục mới của đợt chỉ đọc lại một phần với trang gốc; mọi mục mới ở trạng thái `draft`.
 - **Nguồn yếu:** Lê Cung Hoàng, Lê Duy Phường, Vũ Quỳnh; mục Khúc Thừa Dụ chỉ dựa trên Znews. Nguồn vênh nhau: Đô đốc Tuyết, Lê Văn Khôi.
-- **Toạ độ của sa đồ `hung-linh-1885`** còn đặt ở Trịnh Vạn.
+- ~~**Toạ độ của sa đồ `hung-linh-1885`** còn đặt ở Trịnh Vạn.~~ Xong 2026-12-28.
 - **Truyện của dân tộc Giáy** chưa có nguồn mở được.
 - **Mô hình 3D** (57 mô hình, `RELEASE.md` đợt 3): 22 mô hình nhân vật còn dáng đơn giản, chưa có nét mặt; tàu Amiral Latouche-Tréville, pháo Điện Biên Phủ, xe tăng 390 và lễ đài Ba Đình còn là bản dựng cũ; trang Cục Di sản văn hoá về tháp Phổ Minh không mở được ngày 2026-12-25 (504), số 14 tầng lấy từ đoạn trích của trang đó trong kết quả tìm kiếm.
 - **Mục `tieu-doan-ten-lua-57-ha-2-b52-1972`** có câu nội bộ «Đây là mục con tách riêng… (vòng 8)» trong `mo_ta` công khai.
 - **Facebook `deartue`** đòi đăng nhập nên chưa xem được; phim hoạt hình và phim lịch sử mới đọc qua bài viết, chưa xem phim.
-- **Học từ hoclichsu.com và maparchive.vn, chưa làm:** trang riêng cho từng tờ bản đồ xưa, dải chip năm của dòng thời gian, trang tình trạng dữ liệu.
+- ~~**Học từ hoclichsu.com và maparchive.vn:** trang riêng cho từng tờ bản đồ xưa, dải chip năm, trang tình trạng dữ liệu.~~ Xong 2026-12-28.
 
 ---
 
@@ -269,13 +298,13 @@ version_impact: MINOR
 
 **Còn mở sau đợt này.**
 - **Chuyển động lặp dừng trên máy dựng hình bằng CPU.** Gợn sông, sóng biển, vạch hành quân của sa đồ, hiệu ứng lia ảnh và ô mô hình 3D của hành trình chỉ chạy khi máy đo được từ 45 khung hình mỗi giây trở lên. Số đo ở sa đồ Bạch Đằng 1288 (Chrome headless `--disable-gpu`): bản công khai trước đợt 132 khung hình trong 3 giây, bản mới có chuyển động lặp 27, không có 161 đến 182. Luồng chính rảnh; thời gian nằm ở khâu ghép lớp bằng CPU (khoảng 80 ô ghép mỗi khung hình, 31 lớp). Đã thử và chưa đạt ngưỡng: bỏ `will-change` của `.sd-cam` (27), tách địa hình sang SVG riêng (35), bỏ bộ lọc mờ của `.sd-dh-loang` cùng ẩn bảng lớp có `backdrop-filter` (59). Hướng chưa thử: đưa các nét chuyển động sang một SVG phủ riêng và gỡ hết lớp ghép bên trong SVG chính.
-- **Học từ hoclichsu.com, chưa làm:** địa chỉ riêng cho từng trận và nút chia sẻ; ba cỡ khung Vừa, Rộng, Toàn màn hình (mới có nút toàn màn hình); phim tự chạy có lời đọc.
+- ~~**Học từ hoclichsu.com:** địa chỉ riêng cho từng trận, nút chia sẻ, ba cỡ khung, phim tự chạy có lời đọc.~~ Xong 2026-12-28.
 - **Bản đồ định vị trong một trận** ghi «QĐ. Hoàng Sa», «QĐ. Trường Sa» vì bề ngang 148px; bản đồ mục lục sa đồ và bản đồ lộ trình của hành trình ghi đủ «Quần đảo»; cả ba chưa có «(Việt Nam)» như bản đồ chính.
 - **34 mục của `anh-hung-can-hien-dai`** có `loai` nêu danh hiệu (`anh-hung-llvt` 18, `liet-si-tieu-bieu` 15, `ah-lao-dong` 1) mà tên, mô tả và chiến công không nêu: cần đối chiếu nguồn của từng mục rồi bổ sung lời văn hoặc đổi `loai` (cùng việc với mục «129 khẳng định» ở trên).
 - **Chuỗi gợi ý của ô tìm đổi thành «null»** sau khi tiện ích điều khiển Chrome gửi phím Escape. Mã của trang không có lệnh nào ghi thuộc tính này (0 kết quả tìm, hai móc bắt lệnh ghi trong trang không ghi nhận gì), và Chrome headless không có tiện ích nhận phím Escape thật thì chuỗi giữ nguyên. Chưa kiểm bằng bàn phím của chủ dự án.
-- **Màn hình 390px:** nút đóng của sa đồ đè lên bản đồ nhỏ; nút đóng của panel dài trôi khỏi tầm nhìn khi cuộn; thông báo «Bản đồ giản lược» lúc mở rộng che nhãn Hoàng Sa.
-- **Sa đồ:** thu phóng theo bước cắt nhãn ở mép khung; 4 đối tượng địa hình kiểu `thanh` chưa được vẽ; ký hiệu đặt sát góc khung bị cắt ở một số trận.
-- **Hành trình:** ảnh chặng 17 có chữ in sẵn và bị cắt mép; nhánh «chặng không có ảnh» có mã nhưng chưa chụp vì cả 22 chặng đều có ảnh; hai mục dữ liệu (`phan-boi-chau`, `ly-nam-de`) có trường tác giả «Unknown author», màn hình hiện «Tác giả chưa rõ».
+- ~~**Màn hình 390px:** nút đóng của sa đồ, nút đóng của panel dài, thông báo «Bản đồ giản lược» che nhãn Hoàng Sa.~~ Xong 2026-12-28.
+- **Sa đồ:** ký hiệu đặt sát góc khung bị cắt ở một số trận. Nhãn cắt ở mép khung và tường thành xong 2026-12-28.
+- **Hành trình:** nhánh «chặng không có ảnh» chưa chụp vì cả 22 chặng đều có ảnh; `phan-boi-chau` và `ly-nam-de` có trường tác giả «Unknown author». Ảnh chặng 17 hiện trọn khung từ 2026-12-28.
 - **10 chuỗi dữ liệu** dùng «ông ta», «hắn», «y»: cổng chỉ đếm, chưa có quyết định của chủ dự án.
 
 ---
@@ -337,7 +366,7 @@ version_impact: MINOR
 - **Hai niên đại agent `ghi-chu` nghi sai, chưa kiểm với nguồn, chưa sửa:** ngày Trùng Quang đế bị bắt ghi «3/1413» (`timeline/nien-hieu.json`); năm 612 trong mục `an-nam-do-ho-phu` (`geo/don-vi-hanh-chinh-xua.json`). Việc cần làm: mở chính sử (ĐVSKTT, Cương mục) đối chiếu rồi mới sửa (bất biến #3, #4).
 - **Tờ bản đồ agent `kho-ban-do` để riêng cho chủ dự án, chưa có trong kho ảnh lẫn danh sách chờ:** `Paracels1827.jpg` (1827, David Rumsey; nhan đề chạm danh sách từ của bộ lọc chủ quyền); 7 hải đồ phạm vi rộng thế kỷ XVII–XVIII (Blaeu 1679, Thornton 1699 và 1701, La Vigne Macey 1715, hai tờ Bodleian 1701–1715, một hải đồ Hà Lan của BnF); bản in lại năm 1863 của An Nam đại quốc họa đồ. Ngoài ra 219 tờ qua được luật 1–5 nhưng bị loại vì trần 150 tờ của lượt thu đầu. Danh sách ở báo cáo của agent trong phiên 2026-12-24; lượt thu sau cần chạy lại bước thu để lấy lại.
 - **67 sự kiện thế giới** đều `trang_thai: draft` và đang hiện, như 4.411 mục `draft` khác của kho; agent ghi câu trích có năm cho 67/67 nguồn, phiên điều phối mở lại 3 trang (UNESCO 1081, Met «Augustan Rule», Columbia «Taiping») và cả 3 khớp.
-- **Emoji còn lại** ở hàng popup lớp phủ và ở ô cảnh báo cương vực («⚠️»); đợt này mới thay thanh trên, hàng chip, bảng lớp, dòng thời gian, trang mở đầu.
+- **Emoji còn lại** ở truyện, câu đố, «Đường lên đỉnh», danh sách lớp trong ô tìm kiếm. Hàng popup, ô cảnh báo, hồ sơ tỉnh đã dùng bộ nét vẽ từ 2026-12-28.
 - ~~**Trình duyệt không tạo được WebGL** thì trang trắng~~ — đã sửa ở đợt 3 (`26d8915`): bản đồ SVG thay thế kèm thông báo; smoke S8.
 - **Kho ngoài:** Nakala (ảnh IGN bộ Indochine 1:100.000) đóng tới 2027-01-04, thử lại sau ngày đó; API bản đồ của Library of Congress trả 403 cho máy; thư xin phép CartoMundi/IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`): chủ dự án chọn tự gửi (2026-12-24); bản nháp đã có bản tiếng Pháp, bản tiếng Anh và số bộ đã đếm (25); còn chỗ `[Email]` và địa chỉ nhận lấy ở trang «Contacts» của CartoMundi.
 
@@ -571,7 +600,7 @@ của Tổng cục Thống kê / Bộ TN&MT; GeoNames; bộ shapefile VN cấp 3
 - [x] ~~Nữ TNXP Đồng Lộc ↔ Võ Thị Tần trùng marker~~ → đã tự giải quyết sau đợt bỏ mục gộp, cách nhau 3,75 km.
 - [x] ✅ **Tra 2026-08-28 — KHÔNG phải toạ độ giữ chỗ, và mô tả cũ ở đây sai bản chất.** Cả 9 mục ghi `dia_diem: "Quê: huyện Can Lộc, tỉnh Hà Tĩnh"`. `18.4, 105.77` là **tâm huyện quê, có chủ ý**, đúng như trường `dia_diem` tự khai — không phải số giữ chỗ để ai đó đi «sửa» về cụm hy sinh. Đúng dạng bẫy đã ghi: *số vênh nhau thường là hai thứ khác nhau được đo, không phải lỗi.*
 - [ ] ⚠️ **Nhưng lộ ra một chỗ vênh THẬT: cùng Tiểu đội 4, cùng ngày hy sinh, hai quy ước ghim khác nhau.** `vo-thi-tan` (tiểu đội trưởng) ghim tại **nơi hy sinh** — `dia_diem: "Ngã ba Đồng Lộc…"`, 18.399 / 105.7551, `cao`. Chín đồng đội ghim tại **quê**, `trung`. Mười người, một sự kiện, hai quy ước — nên trên bản đồ cụm Đồng Lộc chỉ hiện 1/10 cô. Đây mới là lỗi, và nó **không** sửa được bằng cách đổi toạ độ: phải chốt quy ước «ghim người theo quê hay theo nơi làm nên tên tuổi» rồi áp nhất quán. Quy ước đó ảnh hưởng toàn kho nhân vật chứ không riêng 9 mục này. **QUYẾT ĐỊNH CỦA CHỦ DỰ ÁN.** **M**
-- [ ] ⚠️ **Và một chỗ vênh thứ hai, cùng vùng, cả hai đều `cao`:** `di-tich-cach-mang/nga-ba-dong-loc` ghi 18.4275 / 105.7361, `anh-hung-can-hien-dai/vo-thi-tan` ghi 18.399 / 105.7551 — **cách nhau 3,4 km cho cùng một địa điểm**. Một trong hai sai, hoặc hai mục đang trỏ hai điểm khác nhau trong quần thể mà không nói ra. Cần một nguồn toạ độ để phân xử; đừng chọn bừa cái nào. **S**
+- [x] ⚠️ **Và một chỗ vênh thứ hai, cùng vùng, cả hai đều `cao`:** `di-tich-cach-mang/nga-ba-dong-loc` ghi 18.4275 / 105.7361, `anh-hung-can-hien-dai/vo-thi-tan` ghi 18.399 / 105.7551 — **cách nhau 3,4 km cho cùng một địa điểm**. Một trong hai sai, hoặc hai mục đang trỏ hai điểm khác nhau trong quần thể mà không nói ra. Cần một nguồn toạ độ để phân xử; đừng chọn bừa cái nào. **S** **Xong 2026-12-28**: `vo-thi-tan` về 18.3982/105.7402. Quy ước ghim của chín đồng đội còn chờ chủ dự án (dòng trên).
 - [x] ✅ **94 Mẹ VNAH đặt nhầm lớp — CHỦ DỰ ÁN CHỌN PHƯƠNG ÁN A, ĐÃ CHUYỂN 2026-08-28.** `anh-hung-can-hien-dai` **509 → 415**, `me-vnah` **65 → 159**. Kho không mất mục nào; nội dung, toạ độ, nguồn giữ nguyên từng byte — chỉ đổi lớp chứa.
   **Vì sao an toàn, đã kiểm trước khi chuyển chứ không sau:** hai lớp **cùng lược đồ** (cùng wrapper `ghi_chu/ngay_cap_nhat/sources/items`, cùng bộ trường) · **0 va id** · **0 dòng sổ §9** trỏ tới 94 mục · **0 dòng `MIEN_TRU_CO_HO_SO`** · **0 lần id xuất hiện ở bất kỳ tệp nào ngoài lớp nguồn** · cả **5 script có danh sách tệp cứng** (`gen_section9`, `gen_section9_tiers`, `promote_curated`, `commons_photos`, `validate_overlays`) **đều đã liệt `me-vnah.json`** — nếu thiếu thì 94 mục sẽ lặng lẽ rơi khỏi sàng §9. **Đây là chỗ phải kiểm đầu tiên khi chuyển mục giữa hai lớp.**
   Màu không đổi: lớp đích dùng `circleColor: "#db2777"` đúng bằng màu mà biểu thức `match` của lớp nguồn vốn gán cho `loai: me-vnah`. Nhánh ấy nay là mã chết, đã gỡ khỏi `overlays-config.ts`.
@@ -835,15 +864,15 @@ với truy vấn dạng `(gallica all "paracels") and (dc.type all "carte")`. Tr
 
 Luật đã chốt: ghi chú nội bộ nằm ở `ghi_chu_bien_tap` (không render), `ghi_chu` là thứ người đọc thấy. Đợt 2026-12-24 đã dọn và đặt cổng cho `media/ban-do-co.json` (`validate_media.mjs`, luật `VAN_NOI_BO`). Quét các tập còn lại mà renderer in `ghi_chu` cấp mục (35 lớp phủ · `don-vi-hanh-chinh-xua` · `moc-lich-su` · `nien-hieu`) còn **18 mục / 3 tệp**:
 
-- [ ] `overlays/di-tich-qgdb.json` **7 mục** — popup in «Toạ độ lấy từ Wikipedia…», «không tìm được điểm POI trên OSM/Wikipedia». Vừa là văn quy trình, vừa cho thấy toạ độ lấy từ nguồn bị bác: tra lại toạ độ từ cổng nhà nước hoặc chuyển sang neo tâm xã (§7.17), rồi dời câu xuất xứ sang `ghi_chu_bien_tap`. **S**
-- [ ] `geo/don-vi-hanh-chinh-xua.json` **4 mục** (`quan-giao-chi`, `an-nam-do-ho-phu`, `tt-son-tay`, `tinh-1831-tuyen-quang`) — đoạn «⚠️ Ánh xạ 2026-08-25 — TRA THÊM VẪN KHÔNG ĐƯỢC…», «mọi lần truy vết đều dẫn về Wikipedia (cấm)». Tách câu cho người đọc khỏi nhật ký tra cứu. Riêng `an-nam-do-ho-phu`: câu đầu nói «tên đủ 12 châu chưa tra được», đoạn sau lại liệt kê đủ 12 tên — phải quyết câu nào còn đúng trước khi tách. **S**
-- [ ] `timeline/nien-hieu.json` **7 mục** — tiền tố «Sửa 2026-07-27:», «Dị bản 2026-07-27:». Câu «Sửa…» là nhật ký, dời đi; câu «Dị bản…» là nêu chỗ vênh giữa hai nguồn, giữ lại và bỏ ngày. **S**
-- [ ] Dọn xong thì mở rộng luật `VAN_NOI_BO` thành cổng riêng cho mọi `ghi_chu` có render. Mẫu đã dùng để đo: `tra thêm|chưa kết nối|nguồn cấm|wikipedia|WebFetch|curl|HTTP \d{3}|đừng sửa|agent|ánh xạ 20\d\d|20\d\d-\d\d-\d\d\s*[—:-]|🔎|không mở được|bị chặn`. **S**
+- [x] `overlays/di-tich-qgdb.json` **7 mục** — popup in «Toạ độ lấy từ Wikipedia…», «không tìm được điểm POI trên OSM/Wikipedia». Vừa là văn quy trình, vừa cho thấy toạ độ lấy từ nguồn bị bác: tra lại toạ độ từ cổng nhà nước hoặc chuyển sang neo tâm xã (§7.17), rồi dời câu xuất xứ sang `ghi_chu_bien_tap`. **S** **Xong 2026-12-28**: 0 `ghi_chu` còn văn quy trình.
+- [x] `geo/don-vi-hanh-chinh-xua.json` **4 mục** (`quan-giao-chi`, `an-nam-do-ho-phu`, `tt-son-tay`, `tinh-1831-tuyen-quang`) — đoạn «⚠️ Ánh xạ 2026-08-25 — TRA THÊM VẪN KHÔNG ĐƯỢC…», «mọi lần truy vết đều dẫn về Wikipedia (cấm)». Tách câu cho người đọc khỏi nhật ký tra cứu. Riêng `an-nam-do-ho-phu`: câu đầu nói «tên đủ 12 châu chưa tra được», đoạn sau lại liệt kê đủ 12 tên — phải quyết câu nào còn đúng trước khi tách. **S** **Xong 2026-12-28**.
+- [x] `timeline/nien-hieu.json` **7 mục** — tiền tố «Sửa 2026-07-27:», «Dị bản 2026-07-27:». Câu «Sửa…» là nhật ký, dời đi; câu «Dị bản…» là nêu chỗ vênh giữa hai nguồn, giữ lại và bỏ ngày. **S** **Xong 2026-12-28**.
+- [x] Dọn xong thì mở rộng luật `VAN_NOI_BO` thành cổng riêng cho mọi `ghi_chu` có render. Mẫu đã dùng để đo: `tra thêm|chưa kết nối|nguồn cấm|wikipedia|WebFetch|curl|HTTP \d{3}|đừng sửa|agent|ánh xạ 20\d\d|20\d\d-\d\d-\d\d\s*[—:-]|🔎|không mở được|bị chặn`. **S** **Xong 2026-12-28**: `scripts/validate_ghi_chu.mjs` đọc 248 trường trong 39 tệp; chạy trên bản `nien-hieu.json` trước `0e8be40` thì đỏ với 6 lỗi.
 
 ### ⚠️ 2026-12-24 — smoke S1 đỏ vì 4 cảnh báo trình điều khiển GL, có từ trước
 
 `npm run smoke` cho 8 đạt · 1 hỏng. S1 đếm 4 dòng `[warning] GL Driver Message … GPU stall due to ReadPixels`; HTTP ≥ 400: 0, không lỗi trang. Chạy lại trên bản checkout sạch của commit đầu nhánh (không có thay đổi của đợt 2026-12-24) cho đúng 4 dòng đó, nên lỗi không do đợt này. Lượt smoke gần nhất được ghi là 9/0 (2026-09-23). **Chỉ đỏ trên máy làm việc:** bước smoke trong lượt `deploy.yml` 51520706228 (ubuntu-latest, cùng cờ swiftshader) xanh ngày 2026-12-24. Bọc `WebGLRenderingContext.prototype.readPixels` trước khi trang tải rồi chờ 16 giây: 0 lời gọi từ mã trang (lượt đo đó không ghi console, nên chưa đối chiếu được với 4 cảnh báo).
-- [ ] Tìm nơi gọi `readPixels` trên context WebGL lúc tải trang (`src/` không có lời gọi trực tiếp) rồi quyết: sửa nơi gọi, hay cho S1 bỏ qua thông điệp hiệu năng của trình điều khiển. Nới bộ lọc của S1 là nới một cổng — chủ dự án duyệt. **S**
+- [x] Tìm nơi gọi `readPixels` trên context WebGL lúc tải trang (`src/` không có lời gọi trực tiếp) rồi quyết: sửa nơi gọi, hay cho S1 bỏ qua thông điệp hiệu năng của trình điều khiển. Nới bộ lọc của S1 là nới một cổng — chủ dự án duyệt. **S** **Xong 2026-12-24**: chủ dự án duyệt cho S1 bỏ qua đúng chuỗi cảnh báo đó.
 
 ### Bảy bản vá cứu từ phiên 2026-07-26 — phán quyết đã đối chiếu mã hiện tại
 

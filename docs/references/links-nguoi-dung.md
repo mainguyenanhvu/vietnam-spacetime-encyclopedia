@@ -153,3 +153,12 @@ Nguồn tự tìm cùng đợt:
 | Bài phân tích giao diện Duolingo trên mascofast.com | lộ trình, tim, điểm, chuỗi ngày, «N câu đúng liên tiếp» → màn «Học sử» |
 | Bài về hoạ tiết truyền thống trong hoạt hình Việt Nam trên tapchimythuat.vn | mảng phẳng, màu tranh Đông Hồ; đối chiếu với tranh của màn «Truyện tranh», không đổi mã |
 | github.com/mohitagw15856/historyscapes (MIT) | ba giọng đọc cho một sự kiện; không dùng mã |
+
+## 2026-12-28 — phim sa đồ chiến dịch
+
+| Nguồn | Xem được gì | Đã áp dụng |
+|---|---|---|
+| facebook.com/reel/1640003464115551 | mở được, xem hình và nhịp dựng | màn «Phim sa bàn» (`#phim`): địa hình nổi, hình lính theo đội, mũi tên chạy, phụ đề, lời đọc, khung dọc; hình và lời lấy từ sa đồ của dự án |
+| hoclichsu.com | mở lại toàn bộ khu vực công khai | hỏi sử liệu, thi thử, bảo tàng 3D, cuộc đời Chủ tịch Hồ Chí Minh, có gì mới, dòng thời gian ba cột, ba cỡ khung |
+| maparchive.vn | mở lại | trang từng tờ, hai tờ cạnh nhau, kéo màn, kính lúp, liên kết tới vùng đang xem |
+| github.com/thesysdev/openui | mã nguồn tại `b9ed7d22` | kỹ năng toàn cục `openui`; `src/openui/` của dự án |
