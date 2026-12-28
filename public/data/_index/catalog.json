@@ -1,11 +1,28 @@
 {
   "tong": {
-    "so_file": 411,
-    "so_muc": 8546,
-    "so_byte": 16142513,
+    "so_file": 412,
+    "so_muc": 8547,
+    "so_byte": 16234190,
     "ngay_sinh": "2026-12-28"
   },
   "files": [
+    {
+      "file": "battles-dia-hinh/_index.json",
+      "mien": "battles-dia-hinh",
+      "so_muc": 1,
+      "byte": 40411,
+      "kieu_boc_ngoai": "ban-ghi-don",
+      "truong_nguon_cap_muc": "nguon",
+      "truong_nguon_cap_file": null,
+      "phu_nguon_cap_muc_pct": 100,
+      "truong_pho_bien": [
+        "ghi_chu",
+        "nguon",
+        "tran"
+      ],
+      "sha256": "872a9ca8797050b90f3185a104a96329479c99824b9aa419da8f8de3b015c9e2",
+      "mo_ta": "SINH TỰ ĐỘNG bởi scripts/build_dia_hinh_tran.mjs."
+    },
     {
       "file": "battles/60-ngay-dem-ha-noi-1946-1947.json",
       "mien": "battles",
@@ -259,7 +276,7 @@
       "file": "battles/bao-ve-bien-gioi-quang-ninh-1979.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6151,
+      "byte": 6762,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -281,14 +298,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "5125567447bee24fd5f93f4bd589f0b03bb9aa02b45ed966842f0cbe29b0180b",
+      "sha256": "8f77468139d11683bd533d87b6486d1238ae0809ca501ec61f55c3533a26a2cb",
       "mo_ta": "Sa đồ Chiến đấu bảo vệ biên giới Quảng Ninh 1979 — NỘI DUNG NHẠY CẢM (cùng chủ đề với các mục T2 đã liệt kê trong docs/section9-sensitive.json như bien-gioi-phia-bac-1979, mat-tran-vi-xuyen-1984-1989, gac-ma-1988)."
     },
     {
       "file": "battles/bao-ve-cau-cam-nghe-an-1965-1968.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5219,
+      "byte": 5726,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -310,7 +327,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "c9365f1a3a00638a37556bc758823a975c8647173b6dba7aaffac1e89542e2e3",
+      "sha256": "767c337f0b84caa34eb14fc835ed4348c9666842e5004ee7bf4aef1b010da4f2",
       "mo_ta": "Sa đồ Bảo vệ cầu Cấm (Nghệ An) — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -375,7 +392,7 @@
       "file": "battles/bao-ve-cau-song-thuong-bac-giang.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4256,
+      "byte": 5272,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -397,7 +414,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "b637c65dc315af19a3edd021432bfb848bb462b0c522a137cc4f813a3b3af573",
+      "sha256": "466f2d8ebbcde3c78b698cb3a7daa4cbbe7fe5ac944dd71d362617e126b2a060",
       "mo_ta": "Sa đồ Bảo vệ cầu Sông Thương (Bắc Giang) — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -462,7 +479,7 @@
       "file": "battles/biet-dong-sai-gon-dai-su-quan-my-1968.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4495,
+      "byte": 5002,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -484,14 +501,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "af2a85f159780fbea6c8005a2da6f28ba460eacbf3fa9fe7ce7ed158484a0338",
+      "sha256": "bf0cc232b3a0d510698fa2e06f40d394cb3e93b5c9d0125eee8cb17c8e58b6d6",
       "mo_ta": "Sa đồ Biệt động Sài Gòn đánh Đại sứ quán Mỹ 1968 — bản chi tiết hoá riêng một mũi biệt động, bổ sung cho tong-tien-cong-mau-than-1968-sai-gon (tổng quát) cùng đợt — không lặp nội dung, đúng như overlay tự ghi chú."
     },
     {
       "file": "battles/biet-dong-sai-gon-danh-dinh-doc-lap-1968.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5599,
+      "byte": 6744,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -513,7 +530,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "89f8af8c49ce2fd559e0c79596cef5b52359c663ff90002115465f6a85c6b4c7",
+      "sha256": "03c71f114933e398e5239f4c10891ffcc252f53fcba333f117093d02e8bcaf32",
       "mo_ta": "Sa đồ Biệt động Sài Gòn đánh Dinh Độc Lập 1968 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -926,7 +943,7 @@
       "file": "battles/chien-dau-bao-ve-bien-gioi-an-giang-1977-1978.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5982,
+      "byte": 7003,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -948,7 +965,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "a02161b0ad3d6a2314e0bb888caedcaed19d31d0f80f4854e233b966c73fc068",
+      "sha256": "00ce8ff89fdac31d1c85ad7af4ff67124e973b5ee493ba39b0b6874dadfd4cdf",
       "mo_ta": "Sa đồ Chiến đấu bảo vệ biên giới An Giang 1977-1978 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -1071,7 +1088,7 @@
       "file": "battles/chien-dau-bao-ve-bien-gioi-tay-ninh-1977.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6901,
+      "byte": 7332,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -1093,7 +1110,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "b03c6b8cba3c5750da69ce6f2408552dd8c427f75eac10a81c13106148f8e14c",
+      "sha256": "edf48f5bc119e2ee49134c784d83ddb957d1e26e9edd416fb85a8f7803707ecf",
       "mo_ta": "Sa đồ Chiến đấu bảo vệ biên giới Tây Ninh 1977 — lô E."
     },
     {
@@ -1477,7 +1494,7 @@
       "file": "battles/chien-dich-plei-me-ia-drang-1965.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5035,
+      "byte": 5534,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -1499,7 +1516,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "8acaf484fe0759ee3c35d8712db4b6c46c8449ff61028d676374d6a490a7d61e",
+      "sha256": "bd0b6505b45d6ac24646f3fe87dc19be02a4e8c42f3732598d31f600d45d0979",
       "mo_ta": "Sa đồ Chiến dịch Plei Me – Ia Đrăng 1965 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -1535,7 +1552,7 @@
       "file": "battles/chien-dich-thuong-duc-1974.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6034,
+      "byte": 7233,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -1557,7 +1574,7 @@
         "y_nghia",
         "trang_thai"
       ],
-      "sha256": "56033ec329d90e505e0bb0f59a2172a615d933c2d8a564468d0e6c8db3b006bf",
+      "sha256": "ac3b4e62292e669a39a379eac43b7487de8a96f8f958486ab475433d5ae48ed5",
       "mo_ta": "Sa đồ Chiến dịch Thượng Đức — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -1970,7 +1987,7 @@
       "file": "battles/chien-thang-tran-dau-hai-quan-1964.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4285,
+      "byte": 5153,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -1992,7 +2009,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "dd459aa806577d500c3d1de6898ee5f1de93ab83c75b841c2d392efa83380c80",
+      "sha256": "f47d99f5519811ed28c4adfb12beafc9afd8e20809d5938e9f381841d2f5d761",
       "mo_ta": "Sa đồ chiến thắng trận đầu Hải quân nhân dân Việt Nam 1964 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -2028,7 +2045,7 @@
       "file": "battles/chong-can-xe-da-phon-cu-chi-1967.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6920,
+      "byte": 7450,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2050,7 +2067,7 @@
         "y_nghia",
         "trang_thai"
       ],
-      "sha256": "858b9497fe6ac53fdc1d381198c4178b9b178566f45b2a471e130231b0a2df8b",
+      "sha256": "d64e7708d21e399674a5f848a3ecf77073cebb232673c6d322a61bccf54e280c",
       "mo_ta": "Sa đồ Chống càn Xê-đa-Phôn (Cedar Falls) vào Củ Chi – Tam giác sắt — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -2086,7 +2103,7 @@
       "file": "battles/chua-nguyen-bac-tien-nghe-an-1655-1660.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4314,
+      "byte": 4730,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2108,14 +2125,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "af1fefb4f3809aa496d5bea67c557b33347f3076b6ffe54fff50de50a5988b8d",
+      "sha256": "820cf30c70a8d08044bb215eb4a6d22133dadc3b0633327540130dd546027dcc",
       "mo_ta": "Sa đồ Chúa Nguyễn Bắc tiến, chiếm 7 huyện Nghệ An 1655–1660 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/chua-nguyen-chiem-nam-bo-chinh-1630.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4630,
+      "byte": 5174,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2137,14 +2154,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "ba1199b9a3a8c4ee965f43449484d318233504c56c4bdffb16cd54504e4daff8",
+      "sha256": "a07491fc2f398e177e198c8db6583729a510ea12623562b6d7cffadeab73e9c1",
       "mo_ta": "Sa đồ chúa Nguyễn chiếm châu Nam Bố Chính 1630 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/chua-nguyen-danh-chan-lap-mo-xoai-1658.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4029,
+      "byte": 4555,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2166,14 +2183,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "ffda27ac1e1987d10e74a570f4aad07f76e357116830ab7724edd24b3bc2d03a",
+      "sha256": "3cc1c71efbbc6b02f3b71b436dc9d1ac91153adbebd5bc5e21b2bd8e0121cfe4",
       "mo_ta": "Sa đồ chiến dịch chúa Nguyễn Phúc Tần đánh Chân Lạp tại Mô Xoài 1658 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/chua-nguyen-diet-chiem-thanh-1692.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4456,
+      "byte": 5036,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2195,14 +2212,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "b5a59b026bd76c33ca1d9ddedcede8ad4d65c18bfcac7b06f1b882682c7a3b62",
+      "sha256": "2fb835d84fc1b8f695ae9051478436238d37765da5bc47155c117b2021e3054f",
       "mo_ta": "Sa đồ chiến dịch chúa Nguyễn Phúc Chu dẹp Chiêm Thành 1692-1693 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/chua-nguyen-lap-dinh-thai-khang-1653.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3898,
+      "byte": 4335,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2224,14 +2241,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "1d66499ce9c023db72bfa83c25111a2a22ceeaed0265414bbe9e083f05d530a5",
+      "sha256": "6c11e52225791294134aad22b82b204ea2e7238763ffb56ff582916f66e44514",
       "mo_ta": "Sa đồ chiến dịch chúa Nguyễn Phúc Tần lập dinh Thái Khang 1653 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/chua-nguyen-lap-phu-phu-yen-1611.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4235,
+      "byte": 4811,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2253,14 +2270,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "c8e6db3ffdf7b338b6921f73c5e43a1c7b0727ef5f7586a57cf67200ff51d3ca",
+      "sha256": "cda1d60ac0f16345082117bd0b97b142ed689ecd30dd8b7d7272bb1deb8f3e8b",
       "mo_ta": "Sa đồ chiến dịch chúa Nguyễn lập phủ Phú Yên 1611 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/cua-eo-thuan-an-1643.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3785,
+      "byte": 4295,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2282,14 +2299,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "b86cfbb0d974bbfb85ba190129b09bcd534b04d3061cf9599d09600034d28a32",
+      "sha256": "6c5289f5da8b41d58f9c3258d1d697868bff21b9f625d57827d8cda6bdda6635",
       "mo_ta": "Sa đồ thuỷ chiến cửa Eo 1643 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/cuoc-noi-day-ba-nhan-tien-bot-1833.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4154,
+      "byte": 4638,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2311,14 +2328,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "56ed27e2121acfc757fd9b9af19a0f52eb5e70feb8152d59e8f8ccaa8d7f90d2",
+      "sha256": "47610fa3439a6042858bf3e67f9249fba33c7ebe06af30ebb1cf32f82dbec50a",
       "mo_ta": "Sa đồ cuộc nổi dậy Ba Nhàn – Tiền Bột 1833–1843 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/dac-cong-hai-quan-126-cua-viet-1966-1973.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5218,
+      "byte": 5817,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2340,7 +2357,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "f2aed0afba634a447655cd67c122647c5eb0c229ad2ae0f03c577ff4ce25913b",
+      "sha256": "af140a8cc0ea1529289d1506c009ece6746a36e31ab4e3ae4bbbeed9af191160",
       "mo_ta": "Sa đồ Lữ đoàn Đặc công Hải quân 126 tại Cửa Việt – Đông Hà — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -2405,7 +2422,7 @@
       "file": "battles/dai-doi-tnxp-915-bac-thai-1972.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4894,
+      "byte": 5442,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2427,7 +2444,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "88cf934046a5bced64eb9d76afc82372930f9b3a84b78463501540f05f142c83",
+      "sha256": "1b8737e3514e9b1779f547ffde7c2c6a6d76cbfc2a72346b9ea92c254db6d321",
       "mo_ta": "Sa đồ Đại đội Thanh niên xung phong 915 (Bắc Thái) — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -2463,7 +2480,7 @@
       "file": "battles/dai-nam-cuu-van-tuong-tran-ninh-1827.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6438,
+      "byte": 7378,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2485,7 +2502,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "62f35193355c394867b98eedd73d0f46711502c5c7554fa745fcaf92d495df4b",
+      "sha256": "365c95025f44c20892c7f5e1d06b5233d6a8d25aa5e29cace1a684099e4abf13",
       "mo_ta": "Bám ket_qua + mo_ta đã duyệt trong chien-dich-tran-danh.json nguyên văn."
     },
     {
@@ -2550,7 +2567,7 @@
       "file": "battles/dao-bach-long-vi-chien-dau-bao-ve.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4577,
+      "byte": 5143,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -2572,7 +2589,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "3b41a45eed29ffee9fcf4c447a1787f607bf09dc19c120a0a717adc318c68360",
+      "sha256": "fbce3a402c61be4c8fc595b05843863fcd839a3a5798119494d5f0fe51c74ac0",
       "mo_ta": "Sa đồ Đảo Bạch Long Vĩ chiến đấu bảo vệ — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -2985,7 +3002,7 @@
       "file": "battles/duong-ho-chi-minh-tren-bien-1961-1975.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6220,
+      "byte": 6736,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3007,14 +3024,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "7297c41cf9614dc08e49e6633fb20bd001c40131de70db0005cb4ce2f0fb85db",
+      "sha256": "9cd6561dc124ec5237cb5e91c943c4778c6a1921ca2f0b41ef1338fbabb8870c",
       "mo_ta": "Sa đồ Đường Hồ Chí Minh trên biển 1961-1975 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/duong-ong-xang-dau-truong-son.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5238,
+      "byte": 5884,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3036,7 +3053,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "2d4f3bf0ec3c658c11ae4c7c38e4d4ff2c32ab1c8e2ee23933c0de657adf6c22",
+      "sha256": "3629b3dadb7e873723a86bb75edec20c8920dad7f2783eb419099dd9933437cd",
       "mo_ta": "Sa đồ Đường ống xăng dầu Trường Sơn — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -3159,7 +3176,7 @@
       "file": "battles/giai-phong-phu-quoc-tho-chu-1975.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6921,
+      "byte": 7458,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3181,14 +3198,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "dfed01d3928bf0b930ffe397868f3eb662d28bd57d07cd4f5950c86963ce2df5",
+      "sha256": "2314c9013f028bd5827926388e392039285429c6c2e069cb5482cbd8f3578d49",
       "mo_ta": "Sa đồ Giải phóng Phú Quốc – Thổ Chu 1975 — lô E."
     },
     {
       "file": "battles/giai-phong-thi-xa-thai-nguyen-1945.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5579,
+      "byte": 6162,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3210,7 +3227,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "08f5ee6285b38f28751814f419904704e5885fab649d1308fa26154a7e27d505",
+      "sha256": "acae03679bdd27ee325fd9cf92fc26075f74d82e50842ca60cb314721cda19a0",
       "mo_ta": "Sa đồ giải phóng thị xã Thái Nguyên 20/8/1945 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -3507,7 +3524,7 @@
       "file": "battles/hai-duong-quang-yen-dep-cuop-bien-1849.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4448,
+      "byte": 5751,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3529,7 +3546,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "703dabf5afecace5836b1a1fde33310ded26d594fa84bdd78032edbedbcc4b71",
+      "sha256": "835056deb9a20a9a38de53e23ccfabad8971d1f353d92e5347028c5a8bdb6dfa",
       "mo_ta": "Sa đồ dựng theo mo_ta ĐÃ DUYỆT trong chien-dich-tran-danh.json, KHÔNG suy diễn thêm diễn biến chiến thuật ngoài nguồn."
     },
     {
@@ -3565,7 +3582,7 @@
       "file": "battles/hang-tam-co-duong-20-1972.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6271,
+      "byte": 6750,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3587,7 +3604,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "49c405db682deeff7ac026743e8b5b75984f1bb93f306fb2c5fa6692ec19c84e",
+      "sha256": "12653e27b27c5ba0ccad9c2a627860dbfa857c149559223fa199dc280dc37514",
       "mo_ta": "Sa đồ Hang Tám Cô, đường 20 Quyết Thắng 1972 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -3710,7 +3727,7 @@
       "file": "battles/hung-linh-1885.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4381,
+      "byte": 4818,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3732,7 +3749,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "987aa024f282aa9a6030a26d3bc1cac4424760862b92f461cbf1392c8c89c052",
+      "sha256": "afa1a50f3b1b8ad290160204b15f6058579f4bf321445862fbc25fdb8789694d",
       "mo_ta": "Sa đồ khởi nghĩa Hùng Lĩnh 1885–1892 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -3942,7 +3959,7 @@
       "file": "battles/khoi-nghia-duong-thanh-819.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4284,
+      "byte": 5291,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -3964,7 +3981,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "64334347ede512b7be03fc48cd170452a0d2e6ff3ab0a1f56e1796330b8c196f",
+      "sha256": "b6418239f3dfdd69f6bc56f40a5da2c514b41796704da7a3395bc95ce4af0e23",
       "mo_ta": "Bám ket_qua đã duyệt trong chien-dich-tran-danh.json nguyên văn."
     },
     {
@@ -4406,7 +4423,7 @@
       "file": "battles/le-duy-luong-khoi-binh-chi-ne-1833.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4454,
+      "byte": 5001,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4428,14 +4445,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "19e11f0aa0d21b2884987cd03b80e1d59433903fff92f28312cd8c997e929f06",
+      "sha256": "802a474a015622b9d1bf83e18122eda187c6b2534f49ecb4d50cc1a69e3e75db",
       "mo_ta": "Sa đồ Lê Duy Lương khởi binh, đánh chiếm đồn Chi Nê (1833) — phần 1/2, tiếp nối bởi trieu-dinh-dep-le-duy-luong-1838 — MINH HOẠ theo diễn biến chính sử/TTXVN, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/le-hoan-phat-chiem-thanh-982.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4040,
+      "byte": 5167,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4457,7 +4474,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "49bc594bb5eacfe59df30dd8250fc1363973020ccd195e28dffcda0c3d5cbc12",
+      "sha256": "93c54bc2a87aa24537e76a913c810df0504f899af0c85567d783b00afcc61489",
       "mo_ta": "Sa đồ chiến dịch Lê Hoàn phạt Chiêm Thành 982 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -4493,7 +4510,7 @@
       "file": "battles/le-van-duyet-ho-tong-nac-ong-chan-1813.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4554,
+      "byte": 5087,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4515,14 +4532,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "908224c0a63f89ab7c160659e3973cdab19fc0f07273689b5e4cc196ec185049",
+      "sha256": "320afc46b814443b30d5e60e6a33fa6b1028e726b2654781cb5f10f0e0169be8",
       "mo_ta": "Sa đồ Lê Văn Duyệt hộ tống Nặc Ông Chân về Nam Vang (1813) — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/le-van-khoi-chiem-thanh-phien-an-1833.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4422,
+      "byte": 4865,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4544,14 +4561,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "ffbe920656c095c4b5d61f0b85a017ca0e298e797bdb365a4df6e6699380b032",
+      "sha256": "73117abf50964ba2a272467d9b692a3fe162b7b7a7b828679357ae5c789b53e8",
       "mo_ta": "Sa đồ Lê Văn Khôi chiếm thành Phiên An, khởi đầu 1833 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/lu-doan-316-dac-cong-vung-tau-1974.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4749,
+      "byte": 5312,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4573,7 +4590,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "0a395470deb63bbffb26f1d9dc4eea1064f48a184e58ba3e6a98b2841263553c",
+      "sha256": "398da8ae71f6bd47b4d61b983b0b6d4637033c287c83dbe4c133fa714ef8a6a9",
       "mo_ta": "Sa đồ Lữ đoàn 316 đặc công đánh chìm tàu chiến tại Vũng Tàu — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -4696,7 +4713,7 @@
       "file": "battles/ly-tu-tien-dinh-kien-687.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4219,
+      "byte": 5178,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4718,7 +4735,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "cbd8dd0987bb499b497c29e89379aea4b2748985c8aa63b7f4d2f2bafbe1ddb6",
+      "sha256": "421434f31d0c5a8812b224f813f7d86fab02e46a5a6372d3258a2b0c7dbd46a6",
       "mo_ta": "Nguồn RẤT MỎNG — chỉ một dòng tóm tắt từ scov.gov.vn, giống hệt overlay đã duyệt (chien-dich-tran-danh.json)."
     },
     {
@@ -4783,7 +4800,7 @@
       "file": "battles/mai-xuan-thuong-hy-sinh-1887.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4380,
+      "byte": 4852,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4805,14 +4822,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "c0a157c13a3a8a9ccb044c7d066b1dee2c31ac478fffa6551cf99a74b5df58d7",
+      "sha256": "cb2c0b359acdb32083d5d526e25b640bb491ac1158544c2a130cfc66fabef92a",
       "mo_ta": "Sa đồ Mai Xuân Thưởng bị bắt, hành hình (1887) — phần 2/2, tiếp theo mai-xuan-thuong-dung-co-1885 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/mat-ha-tien-vao-tay-xiem-1771.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3811,
+      "byte": 4332,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4834,7 +4851,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "4a1a9abd186780cc2dac8723a72ffc42a3a9825957220a1f9ae0121e34427d4d",
+      "sha256": "73fc63b2f3374625e65274ae84bdfd4971e8eae92114512b95adfcbb55887122",
       "mo_ta": "Sa đồ chiến dịch Hà Tiên rơi vào tay quân Xiêm 1771 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -4899,7 +4916,7 @@
       "file": "battles/nac-ong-don-noi-day-tran-tay-thanh-1840.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4860,
+      "byte": 5292,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4921,7 +4938,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "67d746f7765f350be3e7a1a63b13d437f71f03a761ea6ac2ec90dd1900d5040b",
+      "sha256": "fcb3b5aefd4c6b763c65fc9505c3f432231894121f738dd80d48baa9c7ef77ae",
       "mo_ta": "Sa đồ Nặc Ông Đôn nổi dậy, quân Xiêm tiến vào Trấn Tây thành (1840) — phần 1/3 chuỗi Trấn Tây thành, tiếp nối bởi truong-minh-giang-rut-quan-an-giang-1841 rồi dai-nam-vay-oudong-hoa-uoc-1845 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -4957,7 +4974,7 @@
       "file": "battles/nam-chieu-cao-bien-khoi-phuc-dai-la-863.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6283,
+      "byte": 7195,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -4979,7 +4996,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "0ed63b79720234f45a8f854de8342e10654fc50dfd7826dfa631ebf44c91f30d",
+      "sha256": "dcc9c25381c268cebe370bb609b2af13cd1f75debe8a4de1b68d0a0fd936eb36",
       "mo_ta": "Bám nguyên văn ket_qua/ghi_chu đã duyệt trong chien-dich-tran-danh.json (nguồn: scov.gov.vn — Việt Nam sử lược, Trần Trọng Kim)."
     },
     {
@@ -5015,7 +5032,7 @@
       "file": "battles/nga-ba-dong-loc-1968.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 6509,
+      "byte": 7289,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5037,7 +5054,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "555cfb4061d8a116d889b3e61ea4a218998a6e2feee44c8be21b711e00e5ffea",
+      "sha256": "0b42fcafb75b648cacec487115effeb19b7b9ad9d812447b225342ad04d0d214",
       "mo_ta": "Sa đồ Ngã ba Đồng Lộc 1968 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -5160,7 +5177,7 @@
       "file": "battles/nguyen-anh-bac-tien-ha-thang-long-1802.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4406,
+      "byte": 4920,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5182,7 +5199,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "6f024a163b75f74aaf762fb52aedebeb5944b9143d977deb3ef8e6d83169afa4",
+      "sha256": "738b6aefa568e3ed02de81c977cf77e8552e3d5906a9697247658e43174728b1",
       "mo_ta": "Sa đồ Nguyễn Ánh Bắc tiến, hạ Thăng Long, lập triều Nguyễn 1802 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -5421,7 +5438,7 @@
       "file": "battles/nong-van-van-khoi-binh-bao-lac-1833.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3758,
+      "byte": 4223,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5443,7 +5460,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "0c619cfbdd47b3bc3270440e4e29cea680c7f54bead548ccfb5cdc0677706338",
+      "sha256": "5cbd815f0fb6d2f6d8063f6c79fdf30064faf7e26b0a8e7fc6e8c016df1c2611",
       "mo_ta": "Sa đồ khởi nghĩa Nông Văn Vân, khởi đầu 1833 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -5537,7 +5554,7 @@
       "file": "battles/phan-ba-vanh-danh-tra-ly-lan-hai-1826.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3304,
+      "byte": 3803,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5559,7 +5576,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "86f4809a659fa33875944e9031b8f8f04a55fb4bb37fb7eab01057a6c13c559e",
+      "sha256": "02d73e391e74003d8798b2bd2a012fcc0ed13189e03f6e87c4c97dfaf4aa53b2",
       "mo_ta": "Sa đồ khởi nghĩa Phan Bá Vành, giai đoạn cao trào 1826 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -5595,7 +5612,7 @@
       "file": "battles/phong-trao-van-than-nghe-tinh-1874.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5158,
+      "byte": 5559,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5617,7 +5634,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "a0fa0feaeb413be6bda5bad040141df81f1bc510fb622c40a160dff263fef2d1",
+      "sha256": "317ab4c752d20d7f597f9b374a07d60e7bf8199696d57decb5605bcc2683adff",
       "mo_ta": "Sa đồ phong trào Văn Thân Nghệ – Tĩnh (1874) — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -5682,7 +5699,7 @@
       "file": "battles/quang-yen-dep-cuop-bien-1828.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3420,
+      "byte": 3983,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5704,14 +5721,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "e1831a34f9eedb18bf4e1697ab71167aa51759a2456a2a05abaae1a1097e6bc9",
+      "sha256": "537df7a43a43cc9c8e195917f1f34ec279dfda2629cc868efba6d889bab77b9a",
       "mo_ta": "Bám nguyên văn ket_qua/mo_ta đã duyệt trong chien-dich-tran-danh.json."
     },
     {
       "file": "battles/quang-yen-dep-cuop-bien-1829.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3327,
+      "byte": 4018,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5733,14 +5750,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "2122a30a2ba164ab09327e1b5a2e4f678267012fc9959ca16bc7177e384394a2",
+      "sha256": "ec041019b9bc0bed76871a6572ec451d0ccb4e96c7b2aa6292a8137eeab5ea47",
       "mo_ta": "Bám nguyên văn ket_qua/mo_ta đã duyệt trong chien-dich-tran-danh.json."
     },
     {
       "file": "battles/quang-yen-dep-cuop-bien-1844.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3119,
+      "byte": 3769,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5762,7 +5779,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "8438b119186f1a898e0f24b282e4a279e3dac1f7111e0118d69b0767c62923bf",
+      "sha256": "7c254ada16807b28e342ee9fa6304fe258ec50eb2dce286ad26d917b84dd5999",
       "mo_ta": "Sa đồ dựng theo mo_ta ĐÃ DUYỆT trong chien-dich-tran-danh.json, KHÔNG suy diễn thêm diễn biến chiến thuật ngoài nguồn."
     },
     {
@@ -5827,7 +5844,7 @@
       "file": "battles/su-doan-968-quan-tinh-nguyen-nam-lao.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4839,
+      "byte": 5300,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -5849,7 +5866,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "28b0e970f2039f3814c6fec4051de3459fa95ef19bcb41158e705d8b6e561820",
+      "sha256": "d863a60090fd457cae2eaa634bb5e1e3ede305392ab2487bf0bef44b59807a80",
       "mo_ta": "Sa đồ Sư đoàn 968 — Quân tình nguyện Việt Nam tại Nam Lào — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -6030,7 +6047,7 @@
       "file": "battles/tay-son-diet-chua-nguyen-gia-dinh-1777.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4377,
+      "byte": 4844,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6052,7 +6069,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "bb23c07aa71c94774867601327d57808711f8afe7b96add4eb07d9c53c529a89",
+      "sha256": "d31166f789863a784ba7d9fc1cf5d369895c88679354ee0e69598f8d26584d66",
       "mo_ta": "Sa đồ chiến dịch Tây Sơn diệt chúa Nguyễn tại Gia Định 1777 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -6146,7 +6163,7 @@
       "file": "battles/tieng-sam-duong-5.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4340,
+      "byte": 4914,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6168,14 +6185,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "d95a40a89c19ca5bed575bb68a5bd37f60ba81b3731f2f9f4d32c91fadf45cd1",
+      "sha256": "606b7afb5c2fb6da31ff1e74d2926559500db80dd7f590bb15a2725c72934b9e",
       "mo_ta": "Sa đồ \"Tiếng sấm đường 5\" – đánh giao thông chống Pháp — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/tieu-ap-dep-cuop-bien-1835.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3798,
+      "byte": 4506,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6197,14 +6214,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "bc32777f4c442a2e7ff9e69d29d4d68a0da60d97b37db0b812baf7d6e04ce6d3",
+      "sha256": "160374f364be7a1d2370012f19fc37d11152204309a3d59c9770d28d09f5e4f7",
       "mo_ta": "Sa đồ dựng theo mo_ta ĐÃ DUYỆT trong chien-dich-tran-danh.json, KHÔNG suy diễn thêm diễn biến chiến thuật ngoài nguồn."
     },
     {
       "file": "battles/tieu-doan-ten-lua-57-ha-2-b52-1972.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5040,
+      "byte": 5940,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6226,7 +6243,7 @@
         "y_nghia",
         "trang_thai"
       ],
-      "sha256": "e14e53e8a2fd8cdae99cd3522e790753ceeb799b97bc9dd188e669c831b39f8e",
+      "sha256": "ea8bae79fc5d1b2f26a897d07e0cfb2fa6263d068aed42fb80f9f140a6c07ae2",
       "mo_ta": "Sa đồ Tiểu đoàn tên lửa 57 hạ 2 B-52 trong 10 phút — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -6262,7 +6279,7 @@
       "file": "battles/tieu-doan-ten-lua-77-ban-roi-b52-1972.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5607,
+      "byte": 6165,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6284,7 +6301,7 @@
         "y_nghia",
         "trang_thai"
       ],
-      "sha256": "e79e897833e1b09ae734db5fed82338420e1ad2da21dcc25064d5bf29db261eb",
+      "sha256": "22fd0a3d839b97891f266e7130adc12522b08deef0b776126c976cea2b93de49",
       "mo_ta": "Sa đồ Tiểu đoàn tên lửa 77 bắn rơi 4 'pháo đài bay' B-52 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -6407,7 +6424,7 @@
       "file": "battles/tra-lu-that-thu-phan-ba-vanh-bi-bat-1827.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4139,
+      "byte": 4591,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6429,7 +6446,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "5c443d0e4fb6c392ee1e534c94d91523b28c928d019237b6d4d712e5294eddcb",
+      "sha256": "6b97c840e5a3a6a07151b11790653271e3f971b350b6e427d8968add2b34b8e8",
       "mo_ta": "Sa đồ khởi nghĩa Phan Bá Vành, kết thúc 1827 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -6639,7 +6656,7 @@
       "file": "battles/tran-chu-tan-kra-1968.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4495,
+      "byte": 5036,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6661,7 +6678,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "aa7f4f6f1f4be833f724526e124d488af0426a89984fbf9e866d3a72496b1f1d",
+      "sha256": "7ace92d06fd34fc96dcecd50b17fdefea193f0d2261f209d216bfb8b522489c7",
       "mo_ta": "Sa đồ Trận Chư Tan Kra — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
@@ -6958,7 +6975,7 @@
       "file": "battles/tran-la-nga-1948.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4195,
+      "byte": 4783,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -6980,7 +6997,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "b5c95d3e858cb3ab58581941464263278c485564f2d774af4845bbc413f08073",
+      "sha256": "b41662cfa01be5cfec291f9f5fea46553b2b6b10d1c0ed3bfeb08d0064ab78ad",
       "mo_ta": "Sa đồ Trận La Ngà — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -7132,7 +7149,7 @@
       "file": "battles/tran-nhat-tao-1861.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3684,
+      "byte": 4120,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7154,7 +7171,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "3e89945faa298d4c805d22230fc5e38a54abc41f620a71ccc5b15d6de2830312",
+      "sha256": "74992a4bbaa6e4927b86e51cebbe9b6ccc88aa71e69bfabcaed40d037bf0e155",
       "mo_ta": "Sa đồ trận Nhật Tảo 1861 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -7248,7 +7265,7 @@
       "file": "battles/tran-tau-o-duong-13-1972.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5433,
+      "byte": 6509,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7270,14 +7287,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "f2300bfc9f6f9b9bc0a72eace428ee8749ecd9b5a84fc7f8f4a8516ac82f6a43",
+      "sha256": "bb85d09a971460d4c62fb1b078df56ade17492f6597515f4619b05beb7dfdc40",
       "mo_ta": "Sa đồ Chốt chặn Tàu Ô trên đường 13, 1972 — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/tran-thanh-bien-hoa-1861.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3803,
+      "byte": 4245,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7299,7 +7316,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "04724271dd2d817e8cbf67afc73a8f8fd0a4aa72c7224abc9fe2bb224f29db0c",
+      "sha256": "1528ed1d4b0c55e1c12cb1ab56102a1f81ea7ead0ec1b8aee9f7e2f957cabebf",
       "mo_ta": "Sa đồ Pháp đánh chiếm thành Biên Hòa (1861) — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -7712,7 +7729,7 @@
       "file": "battles/trieu-dinh-dep-le-duy-luong-1838.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4428,
+      "byte": 4941,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7734,14 +7751,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "29be0194bc4d2c5c0200ca5056fb96c2223dee33ced74e2507006a04716b61b7",
+      "sha256": "03ffb38881d00c42acb1c9e2102d48c6ceca0100b905c7ff27ec8f8871b9b0b5",
       "mo_ta": "Sa đồ triều đình dẹp tan khởi nghĩa Lê Duy Lương (1838) — phần 2/2, tiếp theo le-duy-luong-khoi-binh-chi-ne-1833 — MINH HOẠ theo diễn biến chính sử/TTXVN, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/trieu-dinh-giai-vay-cao-bang-lang-son-1834.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4336,
+      "byte": 5250,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7763,7 +7780,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "ce850608d4bf69de72b0455e39ecc851007c34eb2caaf7ad779f14f7822186ec",
+      "sha256": "999c20fc3a60bf0b5d1d461c40e698c2e8e94d5769d735abb3a2db7c0b0c02b6",
       "mo_ta": "Sa đồ triều đình phản công, giải vây Cao Bằng – Lạng Sơn (1834), một chặng trong cuộc nổi dậy Nông Văn Vân — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -7886,7 +7903,7 @@
       "file": "battles/trung-doi-nu-dan-quan-hoa-loc-1967.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3859,
+      "byte": 4895,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7908,14 +7925,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "f87595fdd652a547460f17cdb55ee8d8ce77caa0f13e80d9aa8c39c6f4c21163",
+      "sha256": "5b535d19bb6243f3ac93d50a72fbe8814983fa8963ba8945884971f5e7cd2b9e",
       "mo_ta": "Sa đồ Trung đội nữ dân quân Hoa Lộc — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ."
     },
     {
       "file": "battles/trung-doi-nu-du-kich-cu-chi-1965.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5046,
+      "byte": 5992,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7937,14 +7954,14 @@
         "y_nghia",
         "trang_thai"
       ],
-      "sha256": "b826b109adb56848edfdcab8e79dfd187ea81656dfe863bd786808e95a69d22b",
+      "sha256": "fa14ccfcaf5368d131304f444844625b685483317710fc6e411348da4bbcbd7e",
       "mo_ta": "Sa đồ Trung đội nữ du kích Củ Chi — MINH HOẠ theo diễn biến chính sử/tư liệu nhà nước, KHÔNG theo tỉ lệ địa lý."
     },
     {
       "file": "battles/truong-luy-quang-ngai-1819.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 5399,
+      "byte": 5878,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7966,14 +7983,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "dc6e57f226936f1c9d8de85c81004cb8857d530d42d601caec7e3e6006ae5511",
+      "sha256": "9efa87f6ddb6a584fe81bb27836f0c639a36f7e9d356eed0f42c86245350d121",
       "mo_ta": "Bám mo_ta + ket_qua đã duyệt trong chien-dich-tran-danh.json nguyên văn."
     },
     {
       "file": "battles/truong-minh-giang-rut-quan-an-giang-1841.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4298,
+      "byte": 5208,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -7995,7 +8012,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "a1958d98a201c276dbb0d36b8b655615cd3aafb5a2753e6021fe49ca67f33048",
+      "sha256": "31489a2d8123c918237371a9f34173e298c022c1260577c1d8cef2b4fc9c7e4d",
       "mo_ta": "Sa đồ Trương Minh Giảng rút quân khỏi Trấn Tây thành về An Giang (1841) — phần 2/3 chuỗi Trấn Tây thành, tiếp theo nac-ong-don-noi-day-tran-tay-thanh-1840, tiếp nối bởi dai-nam-vay-oudong-hoa-uoc-1845 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -8118,7 +8135,7 @@
       "file": "battles/van-ninh-dep-cuop-bien-1843.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3573,
+      "byte": 4146,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -8140,14 +8157,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "e1185133d08ff280f710cafe3f4b25bcd34ba718473984f7cbd15f03a1f02fd5",
+      "sha256": "5dfba1dcbca2694e6e896510cdd2c6fae02533e17b10d6ca9aa5495211763a87",
       "mo_ta": "Sa đồ dựng theo mo_ta ĐÃ DUYỆT trong chien-dich-tran-danh.json, KHÔNG suy diễn thêm diễn biến chiến thuật ngoài nguồn."
     },
     {
       "file": "battles/van-ninh-dep-cuop-bien-trinh-that-1802.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4166,
+      "byte": 4836,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -8169,14 +8186,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "492b65a298c875c8fb1826010f0fff03a43d94add12d5926e30f52a2df22f473",
+      "sha256": "1ae748aa115c9444267e5efda20ad2bba2ac1ef47815ffca6dd17a3f34c41e8f",
       "mo_ta": "Bám nguyên văn ket_qua/mo_ta đã duyệt trong chien-dich-tran-danh.json."
     },
     {
       "file": "battles/van-ninh-giac-tau-o-dau-hang-1810.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3473,
+      "byte": 4044,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -8198,14 +8215,14 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "ce1d7ef78c3ecade0d862b6c3a7b0252c7c4c9c7e3defc9fa8aae13df63634a1",
+      "sha256": "eeb6469a72b722f0e55db915e0e1ab1e8eb825060459a50e8c5b5861e5f32d25",
       "mo_ta": "Bám nguyên văn ket_qua/mo_ta đã duyệt trong chien-dich-tran-danh.json."
     },
     {
       "file": "battles/van-trung-ngoc-mao-nong-van-van-tu-thieu-1835.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 3336,
+      "byte": 3772,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -8227,7 +8244,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "c5d4d4d4472f138ce071c0e983c8542f49068812ef366ec0094420b023b42ff5",
+      "sha256": "b9201d4ee8a733d14580fcb26262bd40e3aa896d2cc0748a3cde4a2259c9f002",
       "mo_ta": "Sa đồ khởi nghĩa Nông Văn Vân, kết thúc 1835 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -8350,7 +8367,7 @@
       "file": "battles/xiem-chiem-ha-tien-chau-doc-1833.json",
       "mien": "battles",
       "so_muc": 1,
-      "byte": 4650,
+      "byte": 5653,
       "kieu_boc_ngoai": "ban-ghi-don",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -8372,7 +8389,7 @@
         "ket_qua",
         "y_nghia"
       ],
-      "sha256": "1a15f2a6c3e5983c87f789615a1cb16e0c715c0fdf1dfa79ba9b5f9445db893d",
+      "sha256": "dec84ecf93f46f03d2a44ebfd92df3d1af203233bb2c201f17c24f0729121639",
       "mo_ta": "Sa đồ quân Xiêm đánh chiếm Hà Tiên – Châu Đốc (1833) — phần 1/2, tiếp nối bởi tran-vam-nao-co-ho-1834 — MINH HOẠ theo diễn biến chính sử, KHÔNG theo tỉ lệ địa lý."
     },
     {
@@ -8572,7 +8589,7 @@
       "file": "figures/nhan-vat-bo-sung.json",
       "mien": "figures",
       "so_muc": 322,
-      "byte": 371056,
+      "byte": 372576,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": null,
@@ -8589,7 +8606,7 @@
         "nguon",
         "trang_thai"
       ],
-      "sha256": "60c364950a71085a6798ef2e84538dc0a6646f10c9b1fd6eaa7a58d4774e081f",
+      "sha256": "cb12e21971343b31e612f119b49dd13e8f7616bd92b16c59acb7b03f430ce5a3",
       "mo_ta": "Dữ liệu miền «figures» — tệp nhan-vat-bo-sung."
     },
     {
@@ -9444,7 +9461,7 @@
       "file": "overlays/anh-hung-can-hien-dai.json",
       "mien": "overlays",
       "so_muc": 415,
-      "byte": 557544,
+      "byte": 560363,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -9463,7 +9480,7 @@
         "nguon",
         "nam_sinh"
       ],
-      "sha256": "b127a0f0d3e13eba083537b679dfd604a1e44d942ed4ee53274680dfffc34982",
+      "sha256": "ae88d1a179c9757df72467b0193bbe565e507684dfaf067345f248c5e9322ea2",
       "mo_ta": "Anh hùng cận–hiện đại Việt Nam (thế kỷ 20–21): đại tướng QĐND, Anh hùng LLVTND, Anh hùng Lao động."
     },
     {
@@ -9983,7 +10000,7 @@
       "file": "overlays/me-vnah.json",
       "mien": "overlays",
       "so_muc": 173,
-      "byte": 232023,
+      "byte": 232056,
       "kieu_boc_ngoai": "items[]",
       "truong_nguon_cap_muc": "nguon",
       "truong_nguon_cap_file": "sources",
@@ -10002,7 +10019,7 @@
         "nam_hien_thi",
         "ghi_chu_bien_tap"
       ],
-      "sha256": "d41f1b8a762a0ab45bc7b376056869bd4334fbd107392e9dae220487a0cc3d89",
+      "sha256": "244ca12b8be0e851e0f9cb3651a3eddc5f75c2d9a7666b171e798cb4dafc9840",
       "mo_ta": "Mẹ Việt Nam Anh hùng — đại diện tiêu biểu + tượng đài tưởng niệm (cả nước ~140.000 Mẹ VNAH, chỉ chọn vài gương tiêu biểu qua nguồn chính thống)."
     },
     {

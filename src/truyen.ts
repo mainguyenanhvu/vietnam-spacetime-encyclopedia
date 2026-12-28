@@ -80,7 +80,7 @@ function veTrang(): void {
   const giuTieuDiem = (document.activeElement as HTMLElement | null)?.dataset.di;
   goc.innerHTML = `<div class="tr-doc"><header><button type="button" class="nv-nut" data-di="ve">← Kho truyện</button><h2>${esc(t.ten)}</h2>
       <button type="button" class="nv-nut" data-di="chay" aria-pressed="${tuChay}">${tuChay ? "Dừng" : giong() ? "Nghe kể" : "Tự chạy"}</button></header>
-    <div class="tr-san">${htmlCanh(het ? t.ke[t.ke.length - 1] : t.ke[i], t.ten, mam)}
+    <div class="tr-san">${htmlCanh(het ? t.ke[t.ke.length - 1] : t.ke[i], t.ten, mam, i ? t.ke[i - 1] : "")}
       <button type="button" class="tr-mui truoc" data-di="truoc" aria-label="Đoạn trước"${i ? "" : " disabled"}>‹</button>
       <button type="button" class="tr-mui sau" data-di="sau" aria-label="Đoạn sau"${het ? " disabled" : ""}>›</button></div>
     <div class="tr-loi" aria-live="polite">${

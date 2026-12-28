@@ -15,6 +15,7 @@ const doc = (p) => JSON.parse(readFileSync(join(DATA, p), "utf8"));
 export const TEN_MIEN = {
   overlays: "Lớp phủ trên bản đồ",
   battles: "Sa đồ trận đánh",
+  "battles-dia-hinh": "Địa hình thật cho phim sa bàn",
   figures: "Nhân vật theo tỉnh và bổ sung",
   provinces: "Hồ sơ 34 tỉnh, thành phố",
   timeline: "Dòng thời gian, niên hiệu, sự kiện",

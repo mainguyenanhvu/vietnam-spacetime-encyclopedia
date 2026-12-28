@@ -841,8 +841,8 @@ async function s13(cdp) {
     }
 
     location.hash = "#hoi/" + encodeURIComponent("Bạch Đằng");
-    await can(() => document.querySelectorAll(".oui-the").length >= 4, "hỏi «Bạch Đằng» không ra mục nào");
-    const the = [...document.querySelectorAll(".oui-the b")].map((b) => b.textContent);
+    await can(() => document.querySelectorAll("#hsl-kq .oui-the").length >= 4, "hỏi «Bạch Đằng» không ra mục nào");
+    const the = [...document.querySelectorAll("#hsl-kq .oui-the b")].map((b) => b.textContent);
     if (!/Bạch Đằng/.test(the[0] ?? "") || the.filter((t) => /Bạch Đằng/.test(t)).length < 4) loi.push("mục mang tên «Bạch Đằng» không đứng đầu: " + the.join(" | "));
 
     location.hash = "#thi";

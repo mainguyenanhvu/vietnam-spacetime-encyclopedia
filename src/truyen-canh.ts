@@ -3,7 +3,9 @@
 // Mỗi đoạn kể thành một cảnh: bầu trời, địa hình, tối đa ba nhân vật và ba vật.
 // Mỗi vật là một thẻ <svg> riêng đặt theo phần trăm khung: chuyển động áp lên cả
 // thẻ nên trình duyệt chỉ dời lớp, không vẽ lại (đo 2026-12-25: SVG lớn có phần tử
-// chuyển động lặp còn 27/132 khung hình trên máy không có GPU).
+// chuyển động lặp còn 27/132 khung hình trên máy không có GPU). Nhân vật ở trang đọc
+// cũng theo cách đó: đầu, mí mắt, miệng, cánh tay, cẳng tay và chân là các thẻ riêng
+// xoay quanh khớp.
 
 const p = (d: string, mau: string, them = ""): string => `<path d="${d}" fill="${mau}"${them}/>`;
 const n = (d: string, mau: string, day = 2): string =>
@@ -17,8 +19,18 @@ type Nguoi = "trai" | "gai" | "vua" | "hoang-hau" | "ong" | "ba" | "but" | "tien
 const DA = "#f0c39a";
 const TOC = "#2d211c";
 
-/** Hình người đứng trong ô 60×100, chân ở y=98. */
-function nguoi(k: Nguoi): string {
+interface BoPhan {
+  than: string;
+  chan: [string, string];
+  tay: [string, string];
+  cang: [string, string];
+  dau: string;
+  mi: string;
+  mieng: string;
+}
+
+/** Hình người đứng trong ô 60×100, chân ở y=98, tách theo khớp. */
+function boPhan(k: Nguoi): BoPhan {
   const nu = k === "gai" || k === "hoang-hau" || k === "ba" || k === "tien";
   const [ao, vien, quan] = ({
     trai: ["#8a5a33", "#e6c99a", "#4a3524"], gai: ["#c2453a", "#f6d9a8", "#3a2b3f"], vua: ["#e2ab2f", "#a3271f", "#a3271f"],
@@ -26,11 +38,14 @@ function nguoi(k: Nguoi): string {
     but: ["#f5e3a8", "#c98b3a", "#d9b25c"], tien: ["#7fc1c4", "#fdf3d8", "#5a9aa6"], linh: ["#a4502f", "#e6b54a", "#5a2f1e"],
     be: ["#d9562f", "#ffe0a3", "#6a3b22"], "trang-si": ["#8b2f25", "#e2ab2f", "#4a241b"], quan: ["#2f5d7c", "#e9dcc0", "#22394a"],
   } as Record<Nguoi, string[]>)[k];
+  const chan: [string, string] = nu
+    ? [p("M21 92h8v6h-9q-1-3 1-6z", vien), p("M31 92h8q2 3 1 6h-9z", vien)]
+    : [p("M22 72h7v24h-8z", quan), p("M31 72h7l1 24h-8z", quan)];
   const than = nu
     ? p("M21 46q9-5 18 0l7 48q-16 6-32 0z", ao) + p("M27 46h6l2 50h-10z", vien, ' opacity=".55"') + p("M20 60q10 5 20 0l1 6q-11 5-22 0z", vien)
-    : p("M22 72h7v24h-8zM31 72h7l1 24h-8z", quan) + p("M19 47q11-6 22 0l4 30q-15 5-30 0z", ao) + n("M26 46l5 9 5-9", vien, 2.4) + p("M17 64q13 5 26 0v5q-13 5-26 0z", vien);
-  const tay = n("M20 50Q12 60 15 70", ao, 6) + n("M40 50q9 6 6 18", ao, 6) + c(15, 72, 3, DA) + c(46, 69, 3, DA);
-  const mat = `${c(30, 30, 12.5, DA)}${c(25.5, 31, 1.5, TOC)}${c(34.5, 31, 1.5, TOC)}${n("M27 36q3 2.600 6 0", "#9c4a34", 1.4)}${c(23, 34.500, 2, "#f0a184")}${c(37, 34.500, 2, "#f0a184")}`;
+    : p("M19 47q11-6 22 0l4 30q-15 5-30 0z", ao) + n("M26 46l5 9 5-9", vien, 2.4) + p("M17 64q13 5 26 0v5q-13 5-26 0z", vien);
+  const tay: [string, string] = [n("M21 50L15.500 60", ao, 6), n("M39 50L45.500 59", ao, 6)];
+  const mat = `${c(30, 30, 12.5, DA)}${c(25.5, 31, 1.5, TOC)}${c(34.5, 31, 1.5, TOC)}${c(23, 34.500, 2, "#f0a184")}${c(37, 34.500, 2, "#f0a184")}`;
   const bac = "#ece8e0";
   const dau: Record<Nguoi, string> = {
     trai: p("M17 30q-1-15 13-15t13 15q-4-8-13-8t-13 8z", TOC) + p("M17 24q13-8 26 0v-4q-13-8-26 0z", "#c2453a"),
@@ -51,7 +66,31 @@ function nguoi(k: Nguoi): string {
     linh: n("M50 20v78", "#7a4a22", 2.6) + p("m50 8 4 13h-8z", "#cfd6da"), "trang-si": n("M50 34v40", "#dfe6ea", 3.4) + n("M45 68h10", "#e2ab2f", 3),
     tien: n("M12 46Q-2 70 14 90M46 46q16 24 2 46", "#fdf3d8", 3),
   };
-  return than + tay + mat + dau[k] + (cam[k] ?? "");
+  return {
+    than, chan, tay,
+    cang: [n("M15.500 60L15 69", ao, 6) + c(15, 72, 3, DA), (cam[k] ?? "") + n("M45.500 59L46 66", ao, 6) + c(46, 69, 3, DA)],
+    dau: mat + dau[k],
+    mi: `<ellipse cx="25.500" cy="31" rx="2.600" ry="2.300" fill="${DA}"/><ellipse cx="34.500" cy="31" rx="2.600" ry="2.300" fill="${DA}"/>` + n("M23.500 31.500h4M32.500 31.500h4", TOC, 1),
+    mieng: n("M27 36q3 2.600 6 0", "#9c4a34", 1.4),
+  };
+}
+
+const khungNguoi = (h: string, lop = ""): string => `<svg${lop ? ` class="${lop}"` : ""} viewBox="0 0 60 100">${h}</svg>`;
+
+/** Bản một thẻ cho bìa truyện: đứng yên nên không cần tách khớp. */
+function nguoiPhang(k: Nguoi): string {
+  const b = boPhan(k);
+  return khungNguoi(b.chan.join("") + b.than + b.mieng.replace(/^/, b.dau) + b.tay.join("") + b.cang.join(""));
+}
+
+function nguoiKhop(k: Nguoi, hanh: Hanh): string {
+  const b = boPhan(k);
+  const tay = (i: 0 | 1): string => `<i class="tk-tay tk-${i ? "p" : "t"}">${khungNguoi(b.tay[i])}<i class="tk-cang">${khungNguoi(b.cang[i])}</i></i>`;
+  return (
+    khungNguoi(b.chan[0], "tk-chan tk-t") + khungNguoi(b.chan[1], "tk-chan tk-p") +
+    `<i class="tk-tren">${khungNguoi(b.than)}<i class="tk-dau">${khungNguoi(b.dau)}${khungNguoi(b.mieng, "tk-mieng")}${khungNguoi(b.mi, "tk-mi")}` +
+    `${hanh === "khoc" ? khungNguoi(p("M25 34q-2 4 0 5 2-1 0-5z", "#6db7e0") + p("M35 34q-2 4 0 5 2-1 0-5z", "#6db7e0"), "tk-le") : ""}</i>${tay(0)}${tay(1)}</i>`
+  );
 }
 
 // ── Vật ────────────────────────────────────────────────────────────────────
@@ -159,18 +198,50 @@ const LUAT_VAT: [RegExp, string, number, string, "dat" | "troi" | "nuoc" | "sau"
   [tu("lửa|cháy|đốt|bếp"), "lua", 12, "nhun", "dat"], [tu("sen"), "sen", 18, "", "dat"], [tu("lúa|gạo|nếp|thóc|ruộng"), "lua_gao", 24, "lac", "dat"], [tu("hoá đá|hóa đá|vọng phu"), "da-vong-phu", 13, "", "sau"], [tu("đá|tảng đá|hang"), "da", 20, "", "sau"],
   [tu("đền|miếu|lập đền|thờ|chùa"), "den", 28, "", "sau"], [tu("cung điện|kinh đô|xây thành|thành ốc|cổ loa|kinh thành|hoàng cung"), "cung-dien", 36, "", "sau"], [tu("nhà|làng|túp lều|lều|xóm"), "nha-tranh", 30, "", "sau"], [tu("hoa"), "hoa", 16, "lac", "dat"],
 ];
+type Hanh = "danh" | "khoc" | "lay" | "ngu" | "chay" | "lam" | "vui" | "noi" | "di" | "dung";
+/** Thứ tự là thứ tự ưu tiên khi một người có nhiều động từ trong cùng đoạn. */
+const LUAT_HANH: [RegExp, Hanh][] = ([
+  ["đánh|chém|giết|bắn|xông|giao chiến|đấu|diệt|vung|nhổ", "danh"], ["khóc|buồn|thương tiếc|than thở|nức nở|đau xót|tủi", "khoc"],
+  ["lạy|quỳ|cúi|khấn|tạ ơn|bái|dâng|cầu xin|xin tha", "lay"], ["ngủ|chiêm bao|nằm mơ|ốm nặng|thiếp đi", "ngu"], ["chạy|trốn|đuổi|phi", "chay"],
+  ["đốn|gánh|cày|gieo|trồng|dệt|nấu|đào|nhặt|gói|giã|cuốc|hái|câu|kéo|xây|đẽo|vác|khiêng|bắt|làm ruộng", "lam"], ["mừng|vui|cười|sung sướng|hạnh phúc|reo|hát|cưới|múa", "vui"],
+  ["nói|bảo|hỏi|kể|dặn|gọi|đáp|thưa|phán|truyền|hẹn|khuyên|ra lệnh|thách", "noi"], ["đi|đến|về|lên đường|trở lại|tới|bước|lên|xuống", "di"],
+] as [string, Hanh][]).map(([s, h]) => [new RegExp(tu(s).source, "giu"), h]);
+
+/** Mỗi động từ thuộc về người được nhắc gần nhất đứng trước nó. */
+function chiaHanh(loi: string, ds: Nguoi[]): Map<Nguoi, Hanh> {
+  const nhac = ds.flatMap((k) => LUAT_NGUOI.filter(([, x]) => x === k).flatMap(([r]) => [...loi.matchAll(new RegExp(r.source, "giu"))].map((m) => ({ k, o: m.index ?? 0 }))));
+  nhac.sort((a, b) => b.o - a.o);
+  const ra = new Map<Nguoi, Hanh>();
+  for (const [r, h] of LUAT_HANH)
+    for (const m of loi.matchAll(r)) {
+      const k = nhac.find((x) => x.o < (m.index ?? 0))?.k ?? ds[0];
+      if (!ra.has(k)) ra.set(k, h);
+    }
+  return ra;
+}
+
+/** Những kiểu nhân vật được nhắc trong đoạn, nhiều nhất ba. */
+const nguoiTrong = (loi: string, chu: string): Nguoi[] => {
+  const ds = [...new Set(LUAT_NGUOI.filter(([r]) => r.test(loi)).map(([, k]) => k))].slice(0, 3);
+  return ds.length ? ds : [dau(LUAT_NGUOI, chu) ?? "trai"];
+};
+
 const dau = <T>(ds: [RegExp, T][], s: string): T | undefined => ds.find(([r]) => r.test(s))?.[1];
 
 /**
  * Dựng cảnh cho một đoạn. `chu` là tên truyện: nhân vật và vật trong tên luôn
- * được giữ khi đoạn kể không nhắc thứ gì vẽ được.
+ * được giữ khi đoạn kể không nhắc thứ gì vẽ được. `truoc` là lời đoạn ngay trước
+ * (chuỗi rỗng ở đoạn đầu): người chưa có mặt thì bước vào từ mép khung. Bỏ trống
+ * tham số này thì cảnh đứng yên.
  */
-export function htmlCanh(loi: string, chu: string, mam: number): string {
+export function htmlCanh(loi: string, chu: string, mam: number, truocDo?: string): string {
   const troi = dau(LUAT_TROI, loi) ?? "ngay";
   const dat = dau(LUAT_DAT, loi) ?? "dong";
   const trong = dat === "cung" || dat === "thuy";
-  const nguoiCo = [...new Set(LUAT_NGUOI.filter(([r]) => r.test(loi)).map(([, k]) => k))].slice(0, 3);
-  if (!nguoiCo.length) nguoiCo.push(dau(LUAT_NGUOI, chu) ?? "trai");
+  const nguoiCo = nguoiTrong(loi, chu);
+  const dong = truocDo !== undefined;
+  const daCo = truocDo ? nguoiTrong(truocDo, chu) : [];
+  const hanh = dong ? chiaHanh(loi, nguoiCo) : new Map<Nguoi, Hanh>();
   let vat = LUAT_VAT.filter(([r]) => r.test(loi));
   if (!vat.length) vat = LUAT_VAT.filter(([r]) => r.test(chu));
   if (!vat.length) vat = [LUAT_VAT.find((v) => v[1] === "nha-tranh")!];
@@ -194,7 +265,13 @@ export function htmlCanh(loi: string, chu: string, mam: number): string {
     truocDat.filter((v) => v[1] === "thuyen").map((v) => o("thuyen", trai ? 62 : 8, dat === "bien" ? 14 : 8, v[2], v[3], !trai)).join("") +
     (dat === "bien" && truocDat.some((v) => v[1] === "thuyen") ? `<div class="tc-song">${SONG}</div>` : "") +
     truocDat.filter((v) => v[1] !== "thuyen").map((v, i) => o(v[1], xVat(i, v[2]), dat === "thuy" && v[4] === "nuoc" ? 36 : san + (i % 2) * 4, v[2], v[3], !trai)).join("") +
-    nguoiCo.map((k, i) => `<span class="tc-vat tc-nguoi" style="left:${xNguoi(i)}%;bottom:${san + (i % 2) * 4}%;width:${k === "be" ? 9 : 12.5}%;--tre:${i * -0.7}s"><svg viewBox="0 0 60 100">${nguoi(k)}</svg></span>`).join("") +
+    nguoiCo.map((k, i) => {
+      const dat = `left:${xNguoi(i)}%;bottom:${san + (i % 2) * 4}%;width:${k === "be" ? 9 : 12.5}%`;
+      if (!dong) return `<span class="tc-vat" style="${dat}">${nguoiPhang(k)}</span>`;
+      const h = hanh.get(k) ?? "dung";
+      const vao = !daCo.includes(k) || h === "di" || h === "chay";
+      return `<span class="tc-vat tk ${vao ? "tk-vao" : ""}" style="${dat};--huong:${trai ? -1 : 1};--k:${i}"><i class="tk-nguoi tk-${h}${k === "tien" || k === "but" ? " tk-tien" : ""}"><i class="${trai ? "" : "tk-lat"}">${nguoiKhop(k, h)}</i></i></span>`;
+    }).join("") +
     (troi === "bao" ? `<div class="tc-mua">${MUA}</div>` : "") +
     `</div>`
   );

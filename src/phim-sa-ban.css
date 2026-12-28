@@ -135,7 +135,8 @@
 .ph-nho {
   position: absolute;
   right: 0.8rem;
-  top: 0.8rem;
+  /* Dưới hướng bắc và thước tỉ lệ vẽ sẵn ở góc khung phim. */
+  top: 18%;
   width: min(22%, 11rem);
   border: 2px solid rgba(247, 236, 210, 0.85);
   border-radius: 6px;
@@ -341,4 +342,25 @@
   font-family: var(--font);
   font-weight: 500;
   vertical-align: middle;
+}
+.ph-nguon {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+}
+.ph-nguon summary {
+  min-height: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ph-nguon ul {
+  max-height: 9rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.45;
+}
+.ph-nguon a {
+  color: var(--brand-chu);
 }

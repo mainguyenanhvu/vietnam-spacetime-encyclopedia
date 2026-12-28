@@ -14,6 +14,8 @@ import {
   type DiaHinh,
   type Diem,
 } from "../sado-dia-hinh";
+import type { DiaHinhThat } from "./dia-hinh-that";
+import { dungMatDat } from "./nen-that";
 
 /** Phạm vi thế giới, đơn vị của khung sa đồ 1000×600 cộng lề để camera nhìn ra ngoài. */
 export const TG = { x: -240, y: -240, w: 1480, h: 1080 } as const;
@@ -59,7 +61,7 @@ const canvas = (w: number, h: number): [HTMLCanvasElement, CanvasRenderingContex
 };
 
 /** Nhiễu giá trị hai chiều, lặp lại theo `hat`. */
-function nhieu(hat: number): (x: number, y: number) => number {
+export function nhieu(hat: number): (x: number, y: number) => number {
   const o = new Float32Array(4096);
   const r = boSo(hat);
   for (let i = 0; i < o.length; i++) o[i] = r();
@@ -89,11 +91,136 @@ function trongDaGiac(p: Diem, ds: Diem[]): boolean {
   return trong;
 }
 
+/** Thu nhỏ màu (trung bình) và độ cao (lớn nhất) 2, 4, 8 lần. */
+function thuNho(w: number, h: number, mau: Int32Array, cao: Float32Array): Nen["xa"] {
+  const xa: Nen["xa"] = [];
+  let truoc = { w, h, mau, cao };
+  for (let c = 0; c < 3; c++) {
+    const w2 = truoc.w >> 1;
+    const h2 = truoc.h >> 1;
+    const m2 = new Int32Array(w2 * h2);
+    const c2 = new Float32Array(w2 * h2);
+    const m = truoc.mau;
+    const z = truoc.cao;
+    for (let j = 0; j < h2; j++)
+      for (let i = 0; i < w2; i++) {
+        const k = j * 2 * truoc.w + i * 2;
+        const a = m[k];
+        const e = m[k + 1];
+        const f = m[k + truoc.w];
+        const q = m[k + truoc.w + 1];
+        c2[j * w2 + i] = Math.max(z[k], z[k + 1], z[k + truoc.w], z[k + truoc.w + 1]);
+        m2[j * w2 + i] =
+          (((a >>> 2) & 0x3f3f3f3f) + ((e >>> 2) & 0x3f3f3f3f) + ((f >>> 2) & 0x3f3f3f3f) + ((q >>> 2) & 0x3f3f3f3f)) | 0;
+      }
+    truoc = { w: w2, h: h2, mau: m2, cao: c2 };
+    xa.push(truoc);
+  }
+  return xa;
+}
+
 /** Điểm (đơn vị sa đồ) nằm trên mặt nước hay không. */
 export function trenNuoc(nen: Nen, x: number, y: number): boolean {
   const i = Math.round((x - TG.x) * nen.ti);
   const j = Math.round((y - TG.y) * nen.ti);
   return i >= 0 && j >= 0 && i < nen.w && j < nen.h && nen.mau[j * nen.w + i] >>> 24 < 128;
+}
+
+interface DiaHinhCo extends DiaHinh {
+  pts: Diem[];
+}
+
+function veDuong(g: CanvasRenderingContext2D, hop: DiaHinhCo[]): void {
+  for (const d of hop)
+    if (d.kieu === "duong") {
+      const p = new Path2D(netMem(d.pts));
+      g.strokeStyle = "rgba(94,74,42,.55)";
+      g.lineWidth = 15;
+      g.stroke(p);
+      g.strokeStyle = "#bba372";
+      g.lineWidth = 10;
+      g.stroke(p);
+    }
+}
+
+/** Tường thành, công sự, làng: vẽ nền lên `g`, phần tường nổi lên `gg`, nhà cửa vào `vat`. */
+function veCongTrinh(g: CanvasRenderingContext2D, gg: CanvasRenderingContext2D, hop: DiaHinhCo[], thanh: ThanhLuy[], lang: Diem[], vat: VatNen[], rnd: () => number): void {
+  // ── Thành luỹ: tường nổi, mái cổng ──
+  const tuong = (ve: (k: CanvasRenderingContext2D) => void, day: number, sang: string): void => {
+    for (const [k, mau, rong] of [[g, "#6b5a41", day + 3], [g, sang, day], [gg, "#fff", day]] as const) {
+      k.strokeStyle = mau;
+      k.lineWidth = rong;
+      k.beginPath();
+      ve(k);
+      k.stroke();
+    }
+  };
+  for (const d of hop)
+    if (d.kieu === "thanh") {
+      const ds = d.pts;
+      g.fillStyle = "rgba(150,130,92,.5)";
+      g.beginPath();
+      ds.forEach((p, n) => (n ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])));
+      g.fill();
+      tuong((k) => {
+        ds.forEach((p, n) => (n ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1])));
+        k.closePath();
+      }, 6, "#a99470");
+    }
+  for (const t of thanh) {
+    const r = t.loai === "thanh" ? 30 : 17;
+    g.fillStyle = t.loai === "thanh" ? "#a48f66" : "#9a8458";
+    g.fillRect(t.x - r, t.y - r * 0.8, r * 2, r * 1.6);
+    tuong((k) => k.rect(t.x - r, t.y - r * 0.8, r * 2, r * 1.6), t.loai === "thanh" ? 6 : 3.4, t.loai === "thanh" ? "#ab9a7c" : "#8a6f47");
+    const n = t.loai === "thanh" ? 7 : 3;
+    for (let k = 0; k < n; k++)
+      vat.push({
+        x: t.x + (((k % 3) - 1) * r) / 1.9 + (rnd() - 0.5) * 4,
+        y: t.y + (Math.floor(k / 3) - 0.8) * r * 0.42 + (rnd() - 0.5) * 3,
+        loai: t.loai === "thanh" ? "nha" : "leu",
+        co: t.loai === "thanh" ? 1 : 0.8,
+      });
+  }
+  for (const p of lang) {
+    for (let k = 0; k < 9; k++) {
+      const a = rnd() * 6.28;
+      const r = 6 + rnd() * 17;
+      vat.push({ x: p[0] + Math.cos(a) * r, y: p[1] - 24 + Math.sin(a) * r * 0.7, loai: "nha", co: 0.75 + rnd() * 0.3 });
+    }
+    for (let k = 0; k < 34; k++) {
+      const a = (k / 34) * 6.28;
+      vat.push({ x: p[0] + Math.cos(a) * (29 + rnd() * 6), y: p[1] - 24 + Math.sin(a) * (21 + rnd() * 5), loai: "tre", co: 0.7 + rnd() * 0.4 });
+    }
+  }
+}
+
+/** Nền cho trận có địa hình thật: sông, núi, rừng lấy từ số liệu; đường và thành luỹ từ hồ sơ. */
+function dungNenThat(id: string, that: DiaHinhThat, hop: DiaHinhCo[], thanh: ThanhLuy[], lang: Diem[], ti: number): Nen {
+  const w = Math.round(TG.w * ti);
+  const h = Math.round(TG.h * ti);
+  const rnd = boSo(bamChuoi(id) ^ 0x77);
+  const [cPhu, g] = canvas(w, h);
+  const [cGo, gg] = canvas(w, h);
+  for (const k of [g, gg]) {
+    k.setTransform(ti, 0, 0, ti, -TG.x * ti, -TG.y * ti);
+    k.lineCap = "round";
+    k.lineJoin = "round";
+  }
+  const vat: VatNen[] = [];
+  veDuong(g, hop);
+  veCongTrinh(g, gg, hop, thanh, lang, vat, rnd);
+  const vuong = [...thanh.map((t) => ({ x: t.x, y: t.y, r: t.loai === "thanh" ? 42 : 26 })), ...lang.map((p) => ({ x: p[0], y: p[1] - 24, r: 40 }))];
+  const m = dungMatDat(id, that, w, h, ti, g.getImageData(0, 0, w, h).data, gg.getImageData(0, 0, w, h).data, (x, y) => vuong.some((v) => Math.hypot(v.x - x, v.y - y) < v.r));
+  cPhu.width = cGo.width = 0;
+  const [anhNho, gNho] = canvas(200, 120);
+  const nho = gNho.createImageData(200, 120);
+  const o32 = new Uint32Array(nho.data.buffer);
+  for (let j = 0; j < 120; j++)
+    for (let i = 0; i < 200; i++) o32[j * 200 + i] = m.mau[Math.round((j * 5 + 2 - TG.y) * ti) * w + Math.round((i * 5 + 2 - TG.x) * ti)] | (255 << 24);
+  gNho.putImageData(nho, 0, 0);
+  const nen: Nen = { ti, w, h, mau: m.mau, cao: m.cao, xa: thuNho(w, h, m.mau, m.cao), vat: [], anhNho };
+  nen.vat = [...vat, ...m.vat].filter((q) => !trenNuoc(nen, q.x, q.y));
+  return nen;
 }
 
 export function dungNen(
@@ -103,7 +230,12 @@ export function dungNen(
   lang: Diem[],
   donVi: { x: number; y: number; thuyen: boolean; bo: boolean }[],
   ti: number,
+  that: DiaHinhThat | null = null,
 ): Nen {
+  const hop = diaHinh
+    .map((d) => ({ ...d, pts: diemHopLe(d.diem) }))
+    .filter((d) => d.pts.length > (d.kieu === "song" ? 1 : 0));
+  if (that) return dungNenThat(id, that, hop, thanh, lang, ti);
   const w = Math.round(TG.w * ti);
   const h = Math.round(TG.h * ti);
   const hat = bamChuoi(id);
@@ -116,9 +248,6 @@ export function dungNen(
     k.lineCap = "round";
     k.lineJoin = "round";
   }
-  const hop = diaHinh
-    .map((d) => ({ ...d, pts: diemHopLe(d.diem) }))
-    .filter((d) => d.pts.length > (d.kieu === "song" ? 1 : 0));
   const nui = hop.filter((d) => d.kieu === "nui");
   const nhieuNui = nui.length >= 3;
 
@@ -190,16 +319,7 @@ export function dungNen(
       if (trongDaGiac(p, ds)) vat.push({ x: p[0], y: p[1], loai: "cay", co: 0.75 + rnd() * 0.55 });
     }
   }
-  for (const d of hop)
-    if (d.kieu === "duong") {
-      const p = new Path2D(netMem(d.pts));
-      g.strokeStyle = "rgba(94,74,42,.55)";
-      g.lineWidth = 15;
-      g.stroke(p);
-      g.strokeStyle = "#bba372";
-      g.lineWidth = 10;
-      g.stroke(p);
-    }
+  veDuong(g, hop);
   const nuocVe = (p: Path2D, rong: number): void => {
     if (rong) {
       g.strokeStyle = "#b9a878";
@@ -253,53 +373,7 @@ export function dungNen(
       nuocVe(new Path2D(d.pts.length <= 3 ? bienTuDuong(d.pts, donVi, 300).d : bienKin(d.pts)), 0);
   for (const d of hop) if (d.kieu === "song") nuocVe(new Path2D(netMem(keoDai(d))), 30);
 
-  // ── Thành luỹ: tường nổi, mái cổng ──
-  const tuong = (ve: (k: CanvasRenderingContext2D) => void, day: number, sang: string): void => {
-    for (const [k, mau, rong] of [[g, "#6b5a41", day + 3], [g, sang, day], [gg, "#fff", day]] as const) {
-      k.strokeStyle = mau;
-      k.lineWidth = rong;
-      k.beginPath();
-      ve(k);
-      k.stroke();
-    }
-  };
-  for (const d of hop)
-    if (d.kieu === "thanh") {
-      const ds = d.pts;
-      g.fillStyle = "rgba(150,130,92,.5)";
-      g.beginPath();
-      ds.forEach((p, n) => (n ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])));
-      g.fill();
-      tuong((k) => {
-        ds.forEach((p, n) => (n ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1])));
-        k.closePath();
-      }, 6, "#a99470");
-    }
-  for (const t of thanh) {
-    const r = t.loai === "thanh" ? 30 : 17;
-    g.fillStyle = t.loai === "thanh" ? "#a48f66" : "#9a8458";
-    g.fillRect(t.x - r, t.y - r * 0.8, r * 2, r * 1.6);
-    tuong((k) => k.rect(t.x - r, t.y - r * 0.8, r * 2, r * 1.6), t.loai === "thanh" ? 6 : 3.4, t.loai === "thanh" ? "#ab9a7c" : "#8a6f47");
-    const n = t.loai === "thanh" ? 7 : 3;
-    for (let k = 0; k < n; k++)
-      vat.push({
-        x: t.x + (((k % 3) - 1) * r) / 1.9 + (rnd() - 0.5) * 4,
-        y: t.y + (Math.floor(k / 3) - 0.8) * r * 0.42 + (rnd() - 0.5) * 3,
-        loai: t.loai === "thanh" ? "nha" : "leu",
-        co: t.loai === "thanh" ? 1 : 0.8,
-      });
-  }
-  for (const p of lang) {
-    for (let k = 0; k < 9; k++) {
-      const a = rnd() * 6.28;
-      const r = 6 + rnd() * 17;
-      vat.push({ x: p[0] + Math.cos(a) * r, y: p[1] - 24 + Math.sin(a) * r * 0.7, loai: "nha", co: 0.75 + rnd() * 0.3 });
-    }
-    for (let k = 0; k < 34; k++) {
-      const a = (k / 34) * 6.28;
-      vat.push({ x: p[0] + Math.cos(a) * (29 + rnd() * 6), y: p[1] - 24 + Math.sin(a) * (21 + rnd() * 5), loai: "tre", co: 0.7 + rnd() * 0.4 });
-    }
-  }
+  veCongTrinh(g, gg, hop, thanh, lang, vat, rnd);
 
   const px = g.getImageData(0, 0, w, h).data;
   const nuoc = gn.getImageData(0, 0, w, h).data;
@@ -400,29 +474,7 @@ export function dungNen(
     }
   }
 
-  const xa: Nen["xa"] = [];
-  let truoc = { w, h, mau, cao };
-  for (let c = 0; c < 3; c++) {
-    const w2 = truoc.w >> 1;
-    const h2 = truoc.h >> 1;
-    const m2 = new Int32Array(w2 * h2);
-    const c2 = new Float32Array(w2 * h2);
-    const m = truoc.mau;
-    const z = truoc.cao;
-    for (let j = 0; j < h2; j++)
-      for (let i = 0; i < w2; i++) {
-        const k = j * 2 * truoc.w + i * 2;
-        const a = m[k];
-        const e = m[k + 1];
-        const f = m[k + truoc.w];
-        const q = m[k + truoc.w + 1];
-        c2[j * w2 + i] = Math.max(z[k], z[k + 1], z[k + truoc.w], z[k + truoc.w + 1]);
-        m2[j * w2 + i] =
-          (((a >>> 2) & 0x3f3f3f3f) + ((e >>> 2) & 0x3f3f3f3f) + ((f >>> 2) & 0x3f3f3f3f) + ((q >>> 2) & 0x3f3f3f3f)) | 0;
-      }
-    truoc = { w: w2, h: h2, mau: m2, cao: c2 };
-    xa.push(truoc);
-  }
+  const xa = thuNho(w, h, mau, cao);
 
   const [anhNho, gNho] = canvas(200, 120);
   gNho.drawImage(cMau, -TG.x * ti, -TG.y * ti, 1000 * ti, 600 * ti, 0, 0, 200, 120);

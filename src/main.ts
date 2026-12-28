@@ -35,6 +35,7 @@ import { initJourney } from "./journey";
 import { initQuocGia } from "./quocgia";
 import { initTimeline } from "./timeline";
 import { initMocLichSu, capNhatMoc } from "./moc-lich-su";
+import { doiThoiKy, initKhungBanDo } from "./khung-ban-do";
 import { initDongThoiGian } from "./dong-thoi-gian";
 import { initThuVien, loadLiterature, htmlVanThoTinh } from "./thuvien";
 import { esc } from "./util/html";
@@ -164,6 +165,8 @@ const NAM_MOC_KY: number[] = [
   -2879, -700, -257, -204, -111, 544, 602, 968, 1054, 1802, 1887, 1945, 2025,
 ];
 const NAM_KET_MOC = 2026;
+/** Tên ngắn đặt dưới thanh trượt; cùng thứ tự với PERIODS. */
+const TEN_NGAN_KY = ["Xích Quỷ", "Văn Lang", "Âu Lạc", "Nam Việt", "Bắc thuộc", "Vạn Xuân", "Tự chủ", "Đại Cồ Việt", "Đại Việt", "Đại Nam", "Pháp thuộc", "63 tỉnh", "34 tỉnh"];
 
 // Khai TRƯỚC setPeriod: setPeriod được gọi từ vài chỗ chạy sớm trong lúc bản
 // đồ nạp, để `let` xuống dưới là dính vùng chết (TDZ).
@@ -2186,7 +2189,9 @@ function setPeriod(i: number): void {
   if (oChon && Number(oChon.value) !== i) oChon.value = String(i);
   // Note mốc chỉ bung ra khi NGƯỜI DÙNG đổi thời kỳ. Lúc khởi động setPeriod
   // cũng chạy, mà một hộp tự hiện lên che bản đồ ngay khi mở trang thì phiền.
-  capNhatMoc(i, daDoiThoiKy);
+  // Bảng thời kỳ đang mở thì nó giới thiệu thời kỳ; note mốc chỉ bung khi bấm đúng vạch mốc.
+  capNhatMoc(i, daDoiThoiKy && !document.documentElement.classList.contains("co-bang-ky"));
+  doiThoiKy(i);
   if (!coWebGL) veThoiKyThayThe(p);
 }
 
@@ -2232,14 +2237,23 @@ function buildTimeline(): void {
     daDoiThoiKy = true;
     setPeriod(Number(slider.value));
   });
+  const doi = (i: number): void => {
+    daDoiThoiKy = true;
+    setPeriod(i);
+  };
+  initKhungBanDo({
+    ky: PERIODS.map((p, i) => ({ id: p.id, ngan: TEN_NGAN_KY[i], nhan: p.nhan })),
+    hienTai: currentPeriod,
+    dat: doi,
+    doiCo: () => {
+      if (!coWebGL) canLaiToanCanh();
+    },
+  });
   void initMocLichSu({
     namKy: NAM_MOC_KY,
     tenKy: PERIODS.map((p) => p.nhan),
     namKet: NAM_KET_MOC,
-    datPeriod: (i) => {
-      daDoiThoiKy = true;
-      setPeriod(i);
-    },
+    datPeriod: doi,
   });
 }
 

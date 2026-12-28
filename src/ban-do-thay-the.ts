@@ -26,6 +26,14 @@ const LON = (x: number): number => x / (CO_VI * DON_VI) + KINH_TAY;
 const LAT = (y: number): number => VI_BAC - y / DON_VI;
 const lam = (n: number): string => n.toFixed(1);
 
+/** Nền độ cao và độ sâu; phạm vi khớp ANH trong scripts/build_nen_dia_hinh.mjs. */
+const NEN = {
+  "khu-vuc": { tay: 80, dong: 148, nam: -4, bac: 34 },
+  "viet-nam": { tay: 101.5, dong: 110, nam: 8, bac: 23.7 },
+};
+/** Từ mức phóng này thì tải nền nét hơn và hiện tên tỉnh. */
+const PHONG_NET = 5.9;
+
 interface KhungNhin {
   x: number;
   y: number;
@@ -63,7 +71,9 @@ interface LopDiem {
 interface TrangThai {
   hop: HTMLElement;
   svg: SVGSVGElement;
+  gNen: SVGGElement;
   gKy: SVGGElement;
+  gTen: SVGGElement;
   gDiem: SVGGElement;
   gNhan: SVGGElement;
   ghim: SVGPathElement;
@@ -89,6 +99,18 @@ const el = <K extends keyof SVGElementTagNameMap>(ten: K, lop = ""): SVGElementT
   return e;
 };
 
+function anhNen(ten: keyof typeof NEN): SVGImageElement {
+  const v = NEN[ten];
+  const a = el("image");
+  a.setAttribute("href", `${import.meta.env.BASE_URL}images/nen-dia-hinh/${ten}.webp`);
+  a.setAttribute("x", lam(X(v.tay)));
+  a.setAttribute("y", lam(Y(v.bac)));
+  a.setAttribute("width", lam(X(v.dong) - X(v.tay)));
+  a.setAttribute("height", lam(Y(v.nam) - Y(v.bac)));
+  a.setAttribute("preserveAspectRatio", "none");
+  return a;
+}
+
 const donViMoiPx = (): number => (tt ? khung.w / Math.max(tt.svg.clientWidth, 1) : 1);
 
 /**
@@ -112,7 +134,9 @@ function khungToanCanh(): KhungNhin {
   // đảo Trường Sa (Việt Nam)», đo 2026-12-25 ở bề ngang 390px. Chừa lề phải bằng
   // bề rộng cụm nút để nhãn chủ quyền nằm trọn ngoài nó.
   const cumNut = tt?.hop.querySelector<HTMLElement>(".bdtt-nut");
-  const lePhai = rong < 900 && cumNut ? cumNut.offsetWidth + 24 : 14;
+  // Màn hình rộng: bảng thời kỳ mở sẵn bên phải, chừa lề để Trường Sa không khuất sau nó.
+  const bangPhai = rong >= 900 ? document.querySelector<HTMLElement>("#tk-bang:not([hidden])")?.offsetWidth ?? 0 : 0;
+  const lePhai = rong < 900 && cumNut ? cumNut.offsetWidth + 24 : bangPhai ? bangPhai + 28 : 14;
   const dvPx = Math.max(RONG / Math.max(rong - leTrai - lePhai, 50), CAO / Math.max(cao - leTren - 14, 50));
   const w = rong * dvPx;
   const h = cao * dvPx;
@@ -135,7 +159,10 @@ function datKhung(k: KhungNhin): void {
   tt.svg.setAttribute("viewBox", `${lam(khung.x)} ${lam(khung.y)} ${lam(khung.w)} ${lam(khung.h)}`);
   tt.hop.style.setProperty("--bdtt-le-tren", `${phanBiChe("#chip-bar", "bottom") + 12}px`);
   const dv = donViMoiPx();
-  for (const t of tt.gNhan.querySelectorAll<SVGTextElement>("text")) {
+  const net = mucPhongHienTai() >= PHONG_NET;
+  tt.hop.classList.toggle("bdtt-gan", net);
+  if (net && tt.gNen.childElementCount < 2) tt.gNen.appendChild(anhNen("viet-nam"));
+  for (const t of tt.svg.querySelectorAll<SVGTextElement>(".bdtt-nhan text, .bdtt-ten text")) {
     t.setAttribute("font-size", lam(Number(t.dataset.co ?? 12.5) * dv));
     t.setAttribute("stroke-width", lam(3.2 * dv));
   }
@@ -277,8 +304,9 @@ export function khoiDongBanDoThayThe(
   hop.innerHTML = `<div class="bdtt">
     <div class="bdtt-bao" role="status">
       <details>
-        <summary><strong>Bản đồ giản lược</strong> — trình duyệt này không bật được WebGL</summary>
-        <p>Nền bản đồ, chế độ 3D và ảnh bản đồ cổ phủ lên bản đồ không hiển thị. Ranh giới các thời kỳ,
+        <summary><strong>Bản đồ giản lược</strong>: WebGL đang tắt</summary>
+        <p>Nền đường phố, chế độ 3D và ảnh bản đồ cổ phủ lên bản đồ không hiển thị; nền độ cao, độ sâu
+          (Terrain Tiles: SRTM, GMTED, ETOPO1) thay cho nền đường phố. Ranh giới các thời kỳ,
           lớp phủ điểm, thư viện và các mục khác dùng bình thường.</p>
         <p>Cách bật lại WebGL:</p>
         <ol>
@@ -303,13 +331,16 @@ export function khoiDongBanDoThayThe(
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Bản đồ giản lược lãnh thổ Việt Nam, có quần đảo Hoàng Sa và quần đảo Trường Sa");
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  const gNen = el("g", "bdtt-nen");
+  gNen.appendChild(anhNen("khu-vuc"));
   const gKy = el("g", "bdtt-ky");
+  const gTen = el("g", "bdtt-ten");
   const gDiem = el("g", "bdtt-diem");
   const ghim = el("path", "bdtt-ghim");
   const gNhan = el("g", "bdtt-nhan");
-  svg.append(gKy, gDiem, ghim, gNhan);
+  svg.append(gNen, gKy, gTen, gDiem, ghim, gNhan);
   goc.prepend(svg);
-  tt = { hop: goc, svg, gKy, gDiem, gNhan, ghim, chuThich, bamDiem };
+  tt = { hop: goc, svg, gNen, gKy, gTen, gDiem, gNhan, ghim, chuThich, bamDiem };
   datNhanChuQuyen();
   datKhung(khungToanCanh());
   noiThaoTac(goc, svg);
@@ -444,7 +475,55 @@ function duongNet(g: GeoJSON.Geometry, nguongCham: number): { net: string; cham:
 
 const MAU_KY: Record<string, string> = { "Bắc Kỳ": "#2563eb", "Trung Kỳ": "#ca8a04", "Nam Kỳ": "#059669" };
 
-function veTinh(f: GeoJSON.Feature, i: number, tk: ThoiKyThayThe): SVGGElement {
+const MAU_TINH = ["#e2a03f", "#7fae63", "#d97f56", "#56a39b", "#c9b04a", "#c7818f"];
+
+/** Tỉnh giáp nhau (chung đỉnh ranh giới) không trùng màu. */
+function chiaMau(ds: GeoJSON.Feature[]): string[] {
+  const chu = new Map<string, Set<number>>();
+  ds.forEach((f, i) => {
+    for (const v of cacVong(f.geometry))
+      for (const [lon, lat] of v) {
+        const k = `${lon.toFixed(2)},${lat.toFixed(2)}`;
+        const s = chu.get(k);
+        if (s) s.add(i);
+        else chu.set(k, new Set([i]));
+      }
+  });
+  const ke = ds.map(() => new Set<number>());
+  for (const s of chu.values()) if (s.size > 1) for (const a of s) for (const b of s) if (a !== b) ke[a].add(b);
+  const ra: number[] = [];
+  ds.forEach((_, i) => {
+    const da = new Set([...ke[i]].map((k) => ra[k]));
+    const chon = MAU_TINH.map((_m, m) => (m + i) % MAU_TINH.length).find((m) => !da.has(m));
+    ra[i] = chon ?? i % MAU_TINH.length;
+  });
+  return ra.map((m) => MAU_TINH[m]);
+}
+
+/** Tên tỉnh đặt ở giữa vòng ranh giới lớn nhất. */
+function tenTinh(f: GeoJSON.Feature, tk: ThoiKyThayThe): SVGTextElement | null {
+  const p = (f.properties ?? {}) as Record<string, unknown>;
+  const ten = p[tk.khoaTen];
+  if (typeof ten !== "string" || p.loai === "quan-dao" || p.loai === "dao") return null;
+  let lon = 0;
+  let lat = 0;
+  let lon2 = 0;
+  for (const v of cacVong(f.geometry)) {
+    let s = 0;
+    let x = 0;
+    let y = 0;
+    for (let i = 1; i < v.length; i++) {
+      const c = v[i - 1][0] * v[i][1] - v[i][0] * v[i - 1][1];
+      s += c;
+      x += (v[i - 1][0] + v[i][0]) * c;
+      y += (v[i - 1][1] + v[i][1]) * c;
+    }
+    if (Math.abs(s) > lon2) [lon2, lon, lat] = [Math.abs(s), x / (3 * s), y / (3 * s)];
+  }
+  return lon2 ? nhanChu([ten.replace(/^(?:Tỉnh|Thành phố)\s+/i, "")], lon, lat, "", 11) : null;
+}
+
+function veTinh(f: GeoJSON.Feature, i: number, tk: ThoiKyThayThe, mau: string): SVGGElement {
   const p = (f.properties ?? {}) as Record<string, unknown>;
   const loai = typeof p.loai === "string" ? p.loai : "";
   const laDao = loai === "quan-dao" || loai === "dao";
@@ -458,7 +537,7 @@ function veTinh(f: GeoJSON.Feature, i: number, tk: ThoiKyThayThe): SVGGElement {
     const d = el("path", "bdtt-net");
     d.setAttribute("d", net);
     const mauKy = typeof p.ky === "string" ? MAU_KY[p.ky] : undefined;
-    if (mauKy && !laDao && tk.bam) d.style.fill = mauKy;
+    if (!laDao && tk.bam) d.style.fill = mauKy ?? mau;
     nhom.appendChild(d);
   }
   if (cham) {
@@ -501,7 +580,9 @@ export async function veThoiKy(tk: ThoiKyThayThe): Promise<void> {
   tt.chuThich.hidden = tt.chuThich.textContent === "";
   tinhDangVe = geo?.features ?? [];
   bamTinh = tk.bam;
-  tt.gKy.replaceChildren(...tinhDangVe.map((f, i) => veTinh(f, i, tk)));
+  const mau = tk.bam ? chiaMau(tinhDangVe) : [];
+  tt.gKy.replaceChildren(...tinhDangVe.map((f, i) => veTinh(f, i, tk, mau[i])));
+  tt.gTen.replaceChildren(...(tk.bam ? tinhDangVe.flatMap((f) => tenTinh(f, tk) ?? []) : []));
   datNhanChuQuyen();
   if (tk.tenNuoc) tt.gNhan.prepend(nhanChu([tk.tenNuoc.ten], tk.tenNuoc.lon, tk.tenNuoc.lat, "bdtt-ten-nuoc", 24));
   for (const f of them?.features ?? []) {

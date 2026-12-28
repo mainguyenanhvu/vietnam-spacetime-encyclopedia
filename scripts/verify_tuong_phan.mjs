@@ -26,8 +26,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = 5190; // 5173 vite · 5188 smoke · 5189 verify:chuquyen
-const CDP_PORT = 9224;
+// TP_PORT đổi cả cổng vite lẫn cổng CDP (cộng 4000) để chạy hai chế độ cùng lúc.
+const PORT = Number(process.env.TP_PORT ?? 5190); // 5173 vite · 5188 smoke · 5189 verify:chuquyen
+const CDP_PORT = PORT + 4034;
 // `localhost` chứ không phải 127.0.0.1: localStorage gắn theo origin, và phép
 // đo đặt chế độ bằng localStorage trước khi nạp lại trang.
 const ORIGIN = `http://localhost:${PORT}/`;
@@ -583,7 +584,7 @@ const TRANG_THAI = [
       await sleep(4000);
       await cdp.evaluate(`0`);
       await sleep(900);
-      return cdp.evaluate(`document.querySelectorAll(".oui-the").length > 3`);
+      return cdp.evaluate(`document.querySelectorAll("#hsl-kq .oui-the").length > 3`);
     },
   },
   {

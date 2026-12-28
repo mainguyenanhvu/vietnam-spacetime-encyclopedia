@@ -5,7 +5,9 @@ import type { Diem } from "../sado-dia-hinh";
 import type { BoVeSaBan, MayQuay, Vat } from "./bo-ve";
 import type { LoaiHinh, MauPhe } from "./hinh-linh";
 import { dungKichBan, type CanhPhim, type Doan, type KichBan, type TranPhim } from "./kich-ban";
+import type { DiaHinhThat } from "./dia-hinh-that";
 import { dungNen, trenNuoc, type Nen } from "./nen";
+import { phongDai } from "./nen-that";
 
 export interface TuyChonVe {
   muiTen: boolean;
@@ -66,26 +68,54 @@ export function mayTai(kb: KichBan, i: number, t: number): MayQuay {
 
 const LA_THUYEN = ["thuyen", "tau", "xuong"];
 
-/** Điểm nước gần nhất trong tầm 90 đơn vị; không có thì giữ nguyên chỗ. */
-function veNuoc(nen: Nen, p: Diem): Diem {
-  for (let r = 0; r <= 90; r += 6)
-    for (let a = 0; a < 16; a++) {
-      const q: Diem = [p[0] + Math.cos((a * Math.PI) / 8) * r, p[1] + Math.sin((a * Math.PI) / 8) * r];
-      if (trenNuoc(nen, q[0], q[1])) return q;
-    }
+/**
+ * Chỗ gần nhất trong tầm `xa` là nước (hoặc là đất) mà quanh nó phần lớn cũng vậy;
+ * không có thì giữ nguyên chỗ. Tìm khoảng rộng trước, rồi mới nhận lòng sông hẹp.
+ */
+function dichVe(nen: Nen, p: Diem, nuoc: boolean, xa: number): Diem {
+  for (const [ho, can] of nuoc ? ([[24, 6], [9, 5], [0, 0]] as const) : ([[20, 6], [0, 0]] as const))
+    for (let r = 0; r <= xa; r += 6)
+      for (let a = 0; a < (r ? 16 : 1); a++) {
+        const q: Diem = [p[0] + Math.cos((a * Math.PI) / 8) * r, p[1] + Math.sin((a * Math.PI) / 8) * r];
+        if (q[0] < -120 || q[0] > 1120 || q[1] < -120 || q[1] > 720 || trenNuoc(nen, q[0], q[1]) !== nuoc) continue;
+        let dem = 0;
+        for (let k = 0; k < 8; k++) if (trenNuoc(nen, q[0] + Math.cos((k * Math.PI) / 4) * ho, q[1] + Math.sin((k * Math.PI) / 4) * ho) === nuoc) dem++;
+        if (dem >= can) return q;
+      }
   return p;
 }
 
-/** Kịch bản và mặt đất của một trận. Thuyền mà sa đồ đặt sát bờ được dời xuống nước. */
+/** Kịch bản và mặt đất của một trận. Thuyền, bãi cọc được dời xuống nước, quân bộ lên bờ. */
 export function dungPhim(tran: TranPhim, dayDu: boolean, ti: number, san?: Nen): { kb: KichBan; nen: Nen } {
   const kb = dungKichBan(tran, dayDu);
-  const nen = san ?? dungNen(tran.id, tran.diaHinh, kb.thanh, kb.lang, kb.donVi, ti);
+  const nen = san ?? dungNen(tran.id, tran.diaHinh, kb.thanh, kb.lang, kb.donVi, ti, tran.that);
   for (const c of kb.canh)
     for (const d of c.doan) {
-      if (!LA_THUYEN.includes(d.loai)) continue;
-      d.den = veNuoc(nen, d.den);
-      if (d.tu) d.tu = veNuoc(nen, d.tu);
+      const nuoc = LA_THUYEN.includes(d.loai);
+      if (d.loai === "may-bay" || (!nuoc && (!tran.that || giuaBien(nen, d)))) continue;
+      const den = dichVe(nen, d.den, nuoc, nuoc ? 260 : 70);
+      for (const n of c.nhan) if (Math.hypot(n.x - d.den[0], n.y - d.den[1]) < 0.5) [n.x, n.y] = den;
+      if (d.tu && d.giua) {
+        const tu = dichVe(nen, d.tu, nuoc, nuoc ? 260 : 70);
+        d.giua = [d.giua[0] + (den[0] - d.den[0] + tu[0] - d.tu[0]) / 2, d.giua[1] + (den[1] - d.den[1] + tu[1] - d.tu[1]) / 2];
+        d.tu = tu;
+      }
+      d.den = den;
     }
+  if (tran.that) {
+    // Bãi cọc giữ hình rải của nó, dời cả cụm về giữa dòng.
+    const coc = kb.trangTri.filter((v) => v.loai === "coc");
+    if (coc.length) {
+      const tam: Diem = [coc.reduce((s, v) => s + v.x, 0) / coc.length, coc.reduce((s, v) => s + v.y, 0) / coc.length];
+      const den = dichVe(nen, tam, true, 200);
+      for (const v of coc) {
+        v.x = den[0] + (v.x - tam[0]) * 0.55;
+        v.y = den[1] + (v.y - tam[1]) * 0.55;
+      }
+      kb.trangTri = kb.trangTri.filter((v) => v.loai !== "coc" || trenNuoc(nen, v.x, v.y));
+      for (const c of kb.canh) for (const n of c.nhan) if (Math.hypot(n.x - tam[0], n.y - tam[1]) < 40 && /cọc/i.test(n.chu)) [n.x, n.y] = den;
+    }
+  }
   return { kb, nen };
 }
 
@@ -327,7 +357,7 @@ function veNhan(g: G, bv: BoVeSaBan, nen: Nen, c: CanhPhim, u: number, ti: numbe
   g.globalAlpha = mo;
   for (const { n, chan, dinh } of ds) {
     if (!chan || !dinh) continue;
-    const dong = xuongDong(g, n.chu, W * (W < H ? 0.36 : 0.2), 2);
+    const dong = xuongDong(g, n.chu, W * (W < H ? 0.36 : 0.2), n.chu.includes("(ngoài khung") ? 4 : 2);
     const w = Math.max(...dong.map((s) => g.measureText(s).width)) + co * 1.1;
     const h = dong.length * co * 1.25 + co * 0.5;
     const x = kep(chan.x * ti - w / 2, 6, W - w - 6);
@@ -406,10 +436,114 @@ function veBanDo(g: G, bd: BanDoNho, tinh: string[], vt: [number, number] | null
   g.restore();
 }
 
+/** Bỏ địa chỉ web khỏi dòng nguồn để đọc được trên phim. */
+export const boDiaChi = (n: string): string => n.replace(/\s*[—·-]?\s*https?:\/\/\S+/g, "").trim();
+
+/** Điều người xem cần biết về nền của phim này. */
+export function ghiDiaHinh(d: DiaHinhThat): string {
+  const lan = phongDai(d);
+  const so = d.neo.length;
+  return `Địa hình ngày nay theo số liệu độ cao vệ tinh và OpenStreetMap, khung ngang ${d.km.toLocaleString("vi")} km${lan > 1.15 ? `, chiều cao phóng ${lan.toFixed(1).replace(".", ",")} lần` : ""}. ${so ? `${so} vị trí đặt theo toạ độ địa danh; các vị trí khác gần đúng theo sa đồ.` : "Vị trí các cánh quân gần đúng theo sa đồ."}${d.boHo ? " Hồ chứa nằm cao hơn mực nước biển trên 12 m không vẽ vì phần lớn đắp sau năm diễn ra trận." : ""}`;
+}
+
+/** Thẻ sử liệu trên nền giấy, đè lên cảnh đang chiếu. */
+function veTrich(g: G, trich: { sach: string; doan: string; nguon: string }, mo: number, W: number, H: number, fs: number): void {
+  g.globalAlpha = mo;
+  g.fillStyle = "rgba(14,12,8,.42)";
+  g.fillRect(0, 0, W, H);
+  const le = fs * 1.5;
+  const rong = Math.min(W * 0.86, fs * 27);
+  g.font = `italic 600 ${fs * 1.08}px ${CHU_TD}`;
+  const dong = xuongDong(g, `«${trich.doan.replace(/^[«“"]|[»”"]$/g, "")}»`, rong - le * 2, 12);
+  g.font = `700 ${fs * 0.68}px ${CHU}`;
+  const sach = xuongDong(g, trich.sach, rong - le * 2, 3);
+  g.font = `500 ${fs * 0.56}px ${CHU}`;
+  const nguon = trich.nguon ? xuongDong(g, `Dẫn theo: ${boDiaChi(trich.nguon)}`, rong - le * 2, 2) : [];
+  const cao = le * 2 + fs * (1.3 + dong.length * 1.5 + 0.5 + sach.length * 0.95 + nguon.length * 0.8);
+  const x = (W - rong) / 2;
+  let y = (H - cao) / 2 + (1 - mo) * fs;
+  g.save();
+  g.shadowColor = "rgba(0,0,0,.5)";
+  g.shadowBlur = fs;
+  g.shadowOffsetY = fs * 0.3;
+  hop(g, x, y, rong, cao, fs * 0.3, "#f3e8cd");
+  g.restore();
+  g.strokeStyle = "#b08d4c";
+  g.lineWidth = Math.max(1, fs * 0.06);
+  g.strokeRect(x + fs * 0.42, y + fs * 0.42, rong - fs * 0.84, cao - fs * 0.84);
+  g.textAlign = "left";
+  g.textBaseline = "alphabetic";
+  y += le + fs * 0.55;
+  g.fillStyle = "#9b2f1d";
+  g.font = `700 ${fs * 0.62}px ${CHU}`;
+  g.fillText("SỬ LIỆU", x + le, y);
+  y += fs * 1.65;
+  g.fillStyle = "#2b2117";
+  g.font = `italic 600 ${fs * 1.08}px ${CHU_TD}`;
+  for (const s of dong) {
+    g.fillText(s, x + le, y);
+    y += fs * 1.5;
+  }
+  y += fs * 0.1;
+  g.fillStyle = "#5c4320";
+  g.font = `700 ${fs * 0.68}px ${CHU}`;
+  for (const s of sach) {
+    g.fillText(s, x + le, y);
+    y += fs * 0.95;
+  }
+  g.fillStyle = "#6b5838";
+  g.font = `500 ${fs * 0.56}px ${CHU}`;
+  for (const s of nguon) {
+    g.fillText(s, x + le, y);
+    y += fs * 0.8;
+  }
+  g.globalAlpha = 1;
+}
+
+/** La bàn và thước tỉ lệ: chỉ có nghĩa khi nền là địa hình thật. */
+function veThuoc(g: G, km: number, may: MayQuay, W: number, fs: number): void {
+  const moiKm = (W / may.rong) * (1000 / km);
+  const so = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200].filter((k) => k * moiKm <= W * 0.17).pop();
+  if (!so) return;
+  const dai = so * moiKm;
+  const x = W - fs * 1.2;
+  const y = fs * 3.7;
+  g.save();
+  g.shadowColor = "rgba(0,0,0,.75)";
+  g.shadowBlur = fs * 0.25;
+  g.strokeStyle = g.fillStyle = "#fff";
+  g.lineWidth = Math.max(1.5, fs * 0.09);
+  g.beginPath();
+  g.moveTo(x - dai, y - fs * 0.22);
+  g.lineTo(x - dai, y);
+  g.lineTo(x, y);
+  g.lineTo(x, y - fs * 0.22);
+  g.stroke();
+  g.font = `600 ${fs * 0.56}px ${CHU}`;
+  g.textAlign = "right";
+  g.textBaseline = "alphabetic";
+  g.fillText(`${String(so).replace(".", ",")} km`, x, y - fs * 0.4);
+  g.translate(x - fs * 0.6, fs * 1.55);
+  g.rotate(-may.xoay);
+  g.beginPath();
+  g.moveTo(0, -fs * 0.75);
+  g.lineTo(fs * 0.3, fs * 0.5);
+  g.lineTo(0, fs * 0.25);
+  g.lineTo(-fs * 0.3, fs * 0.5);
+  g.closePath();
+  g.fill();
+  g.rotate(may.xoay);
+  g.textAlign = "right";
+  g.textBaseline = "middle";
+  g.fillText("Bắc", -fs * 0.65, 0);
+  g.restore();
+}
+
 function veTam(g: G, kb: KichBan, c: CanhPhim, u: number, W: number, H: number, fs: number, tc: TuyChonVe, t: number): void {
   const doc = W < H;
   const mo = Math.min(muot(u / 0.6), c.kieu === "mo" ? muot((c.dai - u) / 0.7) : 1);
   g.globalAlpha = mo;
+  if (c.trich) return veTrich(g, c.trich, mo, W, H, fs);
   g.fillStyle = c.kieu === "mo" ? "#1d1710" : "rgba(24,18,12,.84)";
   g.fillRect(0, 0, W, H);
   g.textBaseline = "alphabetic";
@@ -443,18 +577,14 @@ function veTam(g: G, kb: KichBan, c: CanhPhim, u: number, W: number, H: number, 
   } else {
     g.textAlign = "center";
     const rong = Math.min(W - le * 2, fs * 30);
-    const trich = c.trich;
-    const than = trich ? `«${trich.doan.replace(/^[«“"]|[»”"]$/g, "")}»` : tr.ketQua;
-    g.font = trich ? `italic 600 ${fs * 1.1}px ${CHU_TD}` : `500 ${fs * 0.95}px ${CHU}`;
-    const dong = xuongDong(g, than, rong, doc ? 14 : 9);
+    g.font = `500 ${fs * 0.95}px ${CHU}`;
+    const dong = xuongDong(g, tr.ketQua, rong, doc ? 14 : 9);
     let y = H / 2 - (dong.length * fs * 1.5) / 2;
     g.fillStyle = "#d9b468";
-    if (!trich) {
-      g.save();
-      g.font = `700 ${fs * 1.3}px ${CHU_TD}`;
-      g.fillText("Kết quả", W / 2, y - fs * 1.1);
-      g.restore();
-    }
+    g.save();
+    g.font = `700 ${fs * 1.3}px ${CHU_TD}`;
+    g.fillText("Kết quả", W / 2, y - fs * 1.1);
+    g.restore();
     g.fillStyle = "#f7ecd2";
     y += fs;
     for (const s of dong) {
@@ -463,19 +593,17 @@ function veTam(g: G, kb: KichBan, c: CanhPhim, u: number, W: number, H: number, 
     }
     g.fillStyle = "#d9b468";
     g.font = `600 ${fs * 0.7}px ${CHU}`;
-    const chan = trich ? trich.sach : `Nguồn: ${tr.nguon.slice(0, 3).map((n) => n.replace(/\s*[—·-]?\s*https?:\/\/\S+/g, "")).join("; ")}`;
+    const chan = `Nguồn: ${tr.nguon.slice(0, 4).map(boDiaChi).join("; ")}`;
     y += fs * 0.4;
     for (const s of xuongDong(g, chan, rong, 4)) {
       g.fillText(s, W / 2, y);
       y += fs * 1;
     }
-    if (!trich) {
-      g.fillStyle = "#cbbd9b";
-      g.font = `400 ${fs * 0.6}px ${CHU}`;
-      for (const s of xuongDong(g, `${tr.nhap ? "Bản nháp, đang kiểm chứng nguồn. " : ""}${tr.ghiChu}`, rong, 4)) {
-        g.fillText(s, W / 2, y + fs * 0.4);
-        y += fs * 0.9;
-      }
+    g.fillStyle = "#cbbd9b";
+    g.font = `400 ${fs * 0.6}px ${CHU}`;
+    for (const s of xuongDong(g, `${tr.nhap ? "Bản nháp, đang kiểm chứng nguồn. " : ""}${tr.that ? ghiDiaHinh(tr.that) : tr.ghiChu}`, rong, 5)) {
+      g.fillText(s, W / 2, y + fs * 0.4);
+      y += fs * 0.9;
     }
   }
   g.globalAlpha = 1;
@@ -513,6 +641,7 @@ export function veKhung(g: G, bv: BoVeSaBan, kb: KichBan, nen: Nen, t: number, W
     for (const d of c.doan) if (d.tu) veMuiTen(g, bv, nen, d, d.cu ? 1 : muot((u - 0.3) / Math.max(1.6, c.dai * 0.3)), ti, 1 - 0.68 * (d.cu ? 1 : muot((u - c.dai * 0.45) / (c.dai * 0.2))));
 
   if (!tc.the) return;
+  if (kb.tran.that) veThuoc(g, kb.tran.that.km, may, W, fs);
 
   // Thẻ tên cảnh.
   const le = fs * 0.9;
@@ -543,16 +672,38 @@ export function veKhung(g: G, bv: BoVeSaBan, kb: KichBan, nen: Nen, t: number, W
   if (tc.phuDe) tranDuoi = H - fs * (W < H ? 7.4 : 4.4);
   if (tc.nhan) veNhan(g, bv, nen, c, u, ti, W, H, fs, le * 1.3 + caoThe, tranDuoi);
 
+  // Dải tối ở chân khung giữ chữ đọc được trên mọi màu đất.
+  // Bước không có nguồn riêng thì dẫn nguồn chung của hồ sơ và gọi đúng tên như vậy.
+  const rieng = c.nguon.length > 0;
+  const nguon = tc.phuDe && c.kieu === "buoc" ? [...new Set((rieng ? c.nguon : kb.tran.nguon).map((n) => boDiaChi(n).split(" — ")[0]))].slice(0, 3).join(" · ") : "";
+  if (pd || nguon) {
+    const cao = fs * (W < H ? 9 : 6);
+    const nen2 = g.createLinearGradient(0, H - cao, 0, H);
+    nen2.addColorStop(0, "rgba(12,10,6,0)");
+    nen2.addColorStop(1, "rgba(12,10,6,.82)");
+    g.fillStyle = nen2;
+    g.fillRect(0, H - cao, W, cao);
+  }
+  if (nguon) {
+    g.font = `500 ${fs * 0.52}px ${CHU}`;
+    g.textAlign = "left";
+    g.textBaseline = "alphabetic";
+    g.fillStyle = "#e6dabb";
+    g.fillText(xuongDong(g, `${rieng ? "Nguồn" : "Nguồn của hồ sơ"}: ${nguon}`, W - le * 2, 1)[0] ?? "", le, H - fs * 0.45);
+  }
   if (pd) {
     g.font = `600 ${fs}px ${CHU}`;
     g.textAlign = "center";
     g.textBaseline = "middle";
     const ds = xuongDong(g, pd.chu, Math.min(W * 0.88, fs * 26), 4);
-    const w = Math.max(...ds.map((s) => g.measureText(s).width)) + fs * 1.3;
-    const h = ds.length * fs * 1.32 + fs * 0.6;
-    const y = H - h - fs * (W < H ? 3.4 : 0.9);
-    hop(g, (W - w) / 2, y, w, h, fs * 0.25, "rgba(16,13,9,.84)");
+    const y = H - ds.length * fs * 1.32 - fs * (W < H ? 3.4 : 1.2);
+    g.lineJoin = "round";
+    g.lineWidth = fs * 0.2;
+    g.strokeStyle = "rgba(12,10,6,.85)";
     g.fillStyle = "#fff";
-    ds.forEach((s, k) => g.fillText(s, W / 2, y + fs * 0.3 + fs * 1.32 * (k + 0.5)));
+    ds.forEach((s, k) => {
+      g.strokeText(s, W / 2, y + fs * 1.32 * (k + 0.5));
+      g.fillText(s, W / 2, y + fs * 1.32 * (k + 0.5));
+    });
   }
 }

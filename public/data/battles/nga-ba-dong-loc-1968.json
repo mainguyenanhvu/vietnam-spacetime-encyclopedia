@@ -142,5 +142,19 @@
     "Ngày 24-7-1968: 10 nữ thanh niên xung phong hy sinh ở Ngã ba Đồng Lộc — Báo Quân đội nhân dân — https://www.qdnd.vn/tu-lieu-ho-so/ngay-nay-nam-xua/ngay-24-7-1968-10-nu-thanh-nien-xung-phong-hy-sinh-o-nga-ba-dong-loc-699576",
     "Ngã ba Đồng Lộc - bản hùng ca bất tử của chủ nghĩa anh hùng cách mạng Việt Nam — Cổng TTĐT UBND xã An Lộc, tỉnh Đồng Nai — https://anloc.dongnai.gov.vn/vi/news/van-hoa-xa-hoi/nga-ba-dong-loc-ban-hung-ca-bat-tu-cua-chu-nghia-anh-hung-cach-mang-viet-nam-1047.html"
   ],
-  "ghi_chu_bien_tap": "Tên và tuổi 10 TNXP, đơn vị (Tiểu đội 4, Đại đội 552, Tổng đội 55) lấy từ anloc.dongnai.gov.vn (cổng UBND xã, gov.vn) — đã mở trang xác nhận. Số liệu 'đợt bom thứ 15 trong ngày' và '50.000 quả bom 4-10/1968' cùng nguồn. Không đưa trường trich_van_tich dù nguồn có trích thư Võ Thị Tần, vì nội dung WebFetch trả về đã qua xử lý của mô hình tóm tắt, không chắc khớp byte-for-byte với bản gốc để qua cổng verify_trich_van_tich.mjs."
+  "ghi_chu_bien_tap": "Tên và tuổi 10 TNXP, đơn vị (Tiểu đội 4, Đại đội 552, Tổng đội 55) lấy từ anloc.dongnai.gov.vn (cổng UBND xã, gov.vn) — đã mở trang xác nhận. Số liệu 'đợt bom thứ 15 trong ngày' và '50.000 quả bom 4-10/1968' cùng nguồn. Không đưa trường trich_van_tich dù nguồn có trích thư Võ Thị Tần, vì nội dung WebFetch trả về đã qua xử lý của mô hình tóm tắt, không chắc khớp byte-for-byte với bản gốc để qua cổng verify_trich_van_tich.mjs.",
+  "trich_van_tich": [
+    {
+      "sach": "Thư của liệt sĩ Võ Thị Tần gửi mẹ",
+      "doan": "Ban đêm chúng nó thắp đèn để chúng con làm đường. Còn ban ngày, chúng đem bom giết cá để chúng con cải thiện.",
+      "nguon_trich": "Bảo tàng Phụ nữ Việt Nam — https://baotangphunu.org.vn/project/art-installation-strange-life",
+      "buoc": 3
+    },
+    {
+      "sach": "Thư của liệt sĩ Võ Thị Tần gửi mẹ",
+      "doan": "Bom đạn của chúng có thể làm rung chuyển cả núi rừng, nhưng không thể làm rung chuyển trái tim chúng con.",
+      "nguon_trich": "Bảo tàng Phụ nữ Việt Nam — https://baotangphunu.org.vn/project/art-installation-strange-life",
+      "buoc": 6
+    }
+  ]
 }

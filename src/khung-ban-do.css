@@ -1,0 +1,342 @@
+/* Khung của màn «Bản đồ»: thanh trên sáng, thanh thời gian và bảng thời kỳ.
+   Thanh trên và thanh dưới đổi nghĩa các biến màu «trên nền tối» ngay trong phạm vi của
+   mình, nên mọi quy tắc cũ dùng biến đó tự theo. Chế độ trẻ em giữ thanh màu riêng. */
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) #topbar,
+:root:not([data-che-do="tre-em"]) #timeline-bar {
+  --focus: var(--brand-chu);
+  --chu-tren-nghich: var(--chu);
+  --tieu-de-tren-nghich: var(--brand-chu);
+  --vien-nhan-ro: var(--vien-ro);
+  --vien-nhan: var(--vien);
+  --vien-nhan-nhe: var(--vien);
+  --nen-mat-mo: var(--mat);
+  --nen-mat-mo-dam: var(--mat-2);
+  background: var(--mat);
+  color: var(--chu);
+  box-shadow: 0 1px 0 var(--vien), 0 6px 24px rgba(40, 20, 10, 0.07);
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) #topbar {
+  gap: 0.55rem 0.9rem;
+  border-bottom: 0;
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) #topbar .subtitle {
+  color: var(--chu-mem);
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) #vn-search {
+  max-width: 34rem;
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) #vn-search-input {
+  background-color: var(--mat-2);
+  border-color: var(--vien);
+  box-shadow: none;
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) #vn-search-input:focus {
+  background-color: var(--mat);
+  border-color: var(--brand-chu);
+  box-shadow: 0 0 0 3px var(--lop-brand-vua);
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) .chip {
+  border-color: var(--vien);
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) .chip:hover {
+  border-color: var(--brand-nhat);
+}
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) .chip.chip-active,
+:root:not([data-che-do="tre-em"]) body:not(.kid-mode) #topbar-nav button.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--chu-tren-dac);
+  box-shadow: none;
+}
+
+/* ── Thanh thời gian ── */
+#timeline-bar {
+  gap: 1rem;
+  border-top: 0;
+}
+#timeline-bar label[for="timeline"] {
+  display: none;
+}
+#tk-nut {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+#tk-nut button {
+  display: grid;
+  place-items: center;
+  width: max(2.6rem, 40px);
+  height: max(2.6rem, 40px);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--chu);
+  cursor: pointer;
+}
+#tk-nut button:hover {
+  background: var(--lop-hover);
+}
+#tk-nut #tk-chay {
+  width: max(3rem, 46px);
+  height: max(3rem, 46px);
+  background: var(--brand);
+  color: var(--chu-tren-dac);
+}
+:root:not([data-che-do="tre-em"]) #moc-ticks .moc-tick {
+  background: color-mix(in srgb, var(--moc-mau, var(--vien-ro)) 55%, var(--chu));
+}
+:root:not([data-che-do="tre-em"]) #timeline {
+  --nhan-mo: var(--brand);
+  --nhan-sang: var(--brand);
+  --vien-nhan-nhe: var(--vien-ro);
+}
+:root:not([data-che-do="tre-em"]) #timeline::-webkit-slider-thumb {
+  background: var(--mat);
+  border: 4px solid var(--brand);
+}
+:root:not([data-che-do="tre-em"]) #timeline::-moz-range-thumb {
+  background: var(--mat);
+  border: 4px solid var(--brand);
+}
+#ky-nhan {
+  position: relative;
+  height: 1.25rem;
+  font-size: var(--co-xs);
+}
+#ky-nhan span {
+  position: absolute;
+  left: calc(9.5px + var(--x) * (100% - 19px));
+  transform: translateX(-50%);
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  color: var(--chu-mem);
+  white-space: nowrap;
+  cursor: pointer;
+}
+#ky-nhan span:first-child {
+  transform: translateX(-9.5px);
+  padding-left: 0;
+}
+#ky-nhan span:last-child {
+  transform: translateX(calc(-100% + 9.5px));
+  padding-right: 0;
+}
+#ky-nhan span:hover {
+  color: var(--chu);
+}
+#ky-nhan .dang {
+  color: var(--brand-chu);
+  font-weight: 700;
+}
+:root[data-che-do="tre-em"] #ky-nhan span {
+  color: inherit;
+}
+@media (max-width: 1800px) {
+  :root[data-che-do="tre-em"] #ky-nhan span:nth-child(even):not(.dang) {
+    display: none;
+  }
+}
+#period-label {
+  max-width: 17rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  text-align: left;
+}
+:root:not([data-che-do="tre-em"]) #period-label {
+  color: var(--brand-chu);
+  border-color: var(--vien);
+}
+#period-label::after {
+  content: none;
+}
+
+/* ── Bảng thời kỳ ── */
+#tk-bang {
+  position: absolute;
+  top: var(--panel-top);
+  right: 0.75rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 20.5rem;
+  max-height: var(--panel-maxh);
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  background: var(--mat);
+  color: var(--chu);
+  box-shadow: var(--bong-2);
+}
+#tk-bang[hidden],
+#tk-mo[hidden] {
+  display: none;
+}
+#tk-bang > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.4rem 0 1rem;
+  font-size: var(--co-sm);
+  color: var(--chu-mem);
+}
+#tk-dong {
+  width: max(2.75rem, 44px);
+  height: max(2.75rem, 44px);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--chu);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+#tk-dong:hover {
+  background: var(--lop-hover);
+}
+#tk-noi-dung {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 1rem;
+  scrollbar-width: thin;
+}
+#tk-noi-dung .oui-trang h3 {
+  margin: 0;
+  color: var(--brand-chu);
+}
+#tk-noi-dung .oui-doan {
+  margin: 0.15rem 0 0.8rem;
+  font-size: var(--co-sm);
+  color: var(--chu-mem);
+}
+#tk-noi-dung .oui-hang-so {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  gap: 0.4rem;
+}
+#tk-noi-dung .oui-so {
+  padding: 0.45rem 0.5rem;
+  border-radius: 12px;
+  background: var(--mat-2);
+}
+#tk-noi-dung .oui-so b {
+  font-size: 1.35rem;
+}
+#tk-noi-dung .oui-so span {
+  display: block;
+  font-size: var(--co-2xs);
+  line-height: 1.25;
+}
+#tk-noi-dung .oui-nhom {
+  gap: 0.3rem;
+}
+#tk-noi-dung .oui-nhom .nv-ky {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0 0.55rem;
+  font-size: var(--co-xs);
+}
+#tk-noi-dung .oui-truc {
+  height: 2.2rem;
+  margin: 0.4rem 0.4rem 0.9rem;
+  font-size: var(--co-xs);
+}
+#tk-noi-dung .oui-ds {
+  display: block;
+  margin: 0 0 0.8rem;
+}
+#tk-noi-dung .oui-the {
+  width: 100%;
+  gap: 0.1rem;
+  padding: 0.6rem 0.3rem;
+  border: 0;
+  border-top: 1px solid var(--vien);
+  border-radius: 0;
+  background: transparent;
+}
+#tk-noi-dung .oui-the:hover {
+  background: var(--mat-2);
+  box-shadow: none;
+}
+#tk-noi-dung .oui-the em,
+#tk-noi-dung .oui-the i {
+  display: none;
+}
+#tk-noi-dung .oui-the b {
+  font: 600 var(--co-md)/1.35 var(--font);
+}
+#tk-noi-dung .oui-the small {
+  color: var(--brand-chu);
+  font-weight: 600;
+}
+#tk-noi-dung .oui-the span {
+  font-size: var(--co-sm);
+  color: var(--chu-mem);
+}
+#tk-mo {
+  position: absolute;
+  top: var(--panel-top);
+  right: 0.75rem;
+  z-index: 9;
+  min-height: max(2.75rem, 44px);
+  padding: 0 1rem;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background: var(--mat);
+  color: var(--brand-chu);
+  font: 600 var(--co-sm) / 1 var(--font);
+  cursor: pointer;
+  box-shadow: var(--bong-2);
+}
+/* Hồ sơ tỉnh, thư viện và các bảng khác mở ra thì nhường chỗ. */
+#app:has(> aside:not([hidden])) #tk-bang,
+#app:has(> aside:not([hidden])) #tk-mo {
+  visibility: hidden;
+}
+
+/* Thông báo và cụm nút phóng đứng cạnh bảng, không nằm dưới nó. */
+.co-bang-ky .bdtt-nut,
+.co-bang-ky .maplibregl-ctrl-bottom-right {
+  right: 21.5rem;
+}
+.co-bang-ky .bdtt-bao {
+  right: 22rem;
+}
+.bdtt-bao {
+  width: auto;
+  max-width: min(25rem, calc(100% - 1.5rem));
+  border-color: var(--vien);
+  border-radius: 14px;
+  background: var(--mat);
+}
+html:not(.co-bang-ky) .bdtt-bao {
+  margin-top: 3.4rem;
+}
+.bdtt-nut {
+  border-color: var(--vien);
+  border-radius: 14px;
+  box-shadow: var(--bong-1);
+}
+
+@media (max-width: 1200px) {
+  #ky-nhan {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  #tk-bang {
+    left: 0.75rem;
+    width: auto;
+    z-index: 12;
+  }
+  #tk-mo {
+    top: auto;
+    bottom: calc(var(--thanh-duoi-h) + 0.75rem);
+    left: 0.75rem;
+    right: auto;
+  }
+  #timeline-bar #tk-nut button:not(#tk-chay) {
+    display: none;
+  }
+}

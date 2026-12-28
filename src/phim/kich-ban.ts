@@ -8,6 +8,7 @@ import { bamChuoi, diemHopLe, type DiaHinh, type Diem } from "../sado-dia-hinh";
 import { rec, str, num, arr, strs } from "../types/parse";
 import type { LoaiHinh, MauPhe } from "./hinh-linh";
 import type { MayQuay } from "./bo-ve";
+import { phepDoi, type DiaHinhThat } from "./dia-hinh-that";
 import type { ThanhLuy, VatNen } from "./nen";
 
 interface PhanTu {
@@ -20,6 +21,8 @@ interface PhanTu {
   quy_mo: string;
   tu?: Diem;
   den?: Diem;
+  /** Vị trí thật ở ngoài khung hình; chữ chỉ hướng. */
+  ngoai?: string;
 }
 
 export interface TranPhim {
@@ -33,20 +36,66 @@ export interface TranPhim {
   tinh: string[];
   diaHinh: DiaHinh[];
   phanTu: PhanTu[];
-  buoc: { tieuDe: string; moTa: string; thoiGian: string; diaDanh: string; hien: string[] }[];
-  trich: { sach: string; doan: string; buoc: number }[];
+  buoc: { so: number; tieuDe: string; moTa: string; thoiGian: string; diaDanh: string; hien: string[]; nguon: string[] }[];
+  trich: { sach: string; doan: string; buoc: number; nguon: string }[];
   ketQua: string;
   ghiChu: string;
   nguon: string[];
   noiChien: boolean;
   nhap: boolean;
+  /** Địa hình thật quanh trận; null thì mặt đất vẽ theo sa đồ. */
+  that: DiaHinhThat | null;
 }
 
-export function docTran(raw: unknown): TranPhim {
+const HUONG: Record<string, [number, number, string]> = {
+  B: [0, -1, "phía bắc"],
+  ĐB: [1, -0.8, "phía đông bắc"],
+  Đ: [1, 0, "phía đông"],
+  ĐN: [1, 0.8, "phía đông nam"],
+  N: [0, 1, "phía nam"],
+  TN: [-1, 0.8, "phía tây nam"],
+  T: [-1, 0, "phía tây"],
+  TB: [-1, -0.8, "phía tây bắc"],
+};
+
+/**
+ * Dời mọi phần tử của sa đồ vẽ tay về địa hình thật. Sông, núi, rừng vẽ tay bỏ đi vì
+ * nền đã có sông, núi thật; đường vẽ tay cũng bỏ; tường thành dời theo cùng phép đổi.
+ */
+function datTheoDiaHinh<T extends { phan_tu: PhanTu[]; dia_hinh: DiaHinh[] }>(tho: T, that: DiaHinhThat): T {
+  const theoId = new Map(that.neo.map((n) => [n.id, [n.x, n.y] as Diem]));
+  const bien = new Map(that.ngoai.map((n, i) => {
+    const [ux, uy, chu] = HUONG[n.huong] ?? [0, 0, ""];
+    // Nhiều nơi cùng hướng thì xếp dọc theo mép khung.
+    const k = (that.ngoai.slice(0, i).filter((m) => m.huong === n.huong).length + 1) >> 1;
+    const lech = that.ngoai.slice(0, i).filter((m) => m.huong === n.huong).length % 2 ? k * 130 : -k * 130;
+    return [n.id, { x: 500 + ux * 440 + (ux ? 0 : lech), y: 300 + uy * 245 + (ux ? lech * 0.6 : 0), chu }] as const;
+  }));
+  const neo = tho.phan_tu.flatMap((p) => {
+    const den = theoId.get(p.id);
+    return den && p.kieu !== "mui-ten" ? [{ tu: [p.x, p.y] as Diem, den }] : [];
+  });
+  const mep = tho.phan_tu.flatMap((p) => {
+    const b = bien.get(p.id);
+    return b && p.kieu !== "mui-ten" ? [{ tu: [p.x, p.y] as Diem, den: [b.x, b.y] as Diem }] : [];
+  });
+  const doi = phepDoi(neo, mep);
+  return {
+    ...tho,
+    phan_tu: tho.phan_tu.map((p) => {
+      const [x, y] = doi([p.x, p.y]);
+      const b = bien.get(p.id);
+      return { ...p, x, y, ...(b?.chu ? { ngoai: b.chu } : {}), ...(p.tu ? { tu: doi(p.tu) } : {}), ...(p.den ? { den: doi(p.den) } : {}) };
+    }),
+    dia_hinh: tho.dia_hinh.filter((d) => d.kieu === "thanh").map((d) => ({ ...d, diem: d.diem.map(doi) })),
+  };
+}
+
+export function docTran(raw: unknown, that: DiaHinhThat | null = null): TranPhim {
   const r = rec(raw);
   const diem = (v: unknown): Diem | undefined =>
     Array.isArray(v) && v.length > 1 && Number.isFinite(v[0]) && Number.isFinite(v[1]) ? [Number(v[0]), Number(v[1])] : undefined;
-  const tran = canKhung({
+  const tho = {
     phan_tu: arr(r.phan_tu, (x) => {
       const p = rec(x);
       const ben = str(p.ben);
@@ -66,7 +115,8 @@ export function docTran(raw: unknown): TranPhim {
       const d = rec(x);
       return { kieu: str(d.kieu) as DiaHinh["kieu"], diem: diemHopLe(d.diem as Diem[]), nhan: str(d.nhan) };
     }),
-  });
+  };
+  const tran = that ? datTheoDiaHinh(tho, that) : canKhung(tho);
   return {
     id: str(r.id),
     ten: str(r.ten),
@@ -80,17 +130,18 @@ export function docTran(raw: unknown): TranPhim {
     phanTu: tran.phan_tu ?? [],
     buoc: arr(r.buoc, (x) => {
       const b = rec(x);
-      return { tieuDe: str(b.tieu_de), moTa: str(b.mo_ta), thoiGian: str(b.thoi_gian), diaDanh: str(b.dia_danh), hien: strs(b.hien) };
+      return { so: num(b.id) ?? 0, tieuDe: str(b.tieu_de), moTa: str(b.mo_ta), thoiGian: str(b.thoi_gian), diaDanh: str(b.dia_danh), hien: strs(b.hien), nguon: strs(b.nguon) };
     }),
     trich: arr(r.trich_van_tich, (x) => {
       const t = rec(x);
-      return { sach: str(t.sach), doan: str(t.doan), buoc: num(t.buoc) ?? 0 };
+      return { sach: str(t.sach), doan: str(t.doan), buoc: num(t.buoc) ?? 0, nguon: str(t.nguon_trich) };
     }),
     ketQua: str(r.ket_qua),
     ghiChu: str(r.sa_do_ghi_chu),
     nguon: strs(r.nguon),
     noiChien: str(r.loai_xung_dot) === "noi-chien",
     nhap: str(r.trang_thai) === "draft",
+    that,
   };
 }
 
@@ -138,7 +189,9 @@ export interface CanhPhim {
   co: { x: number; y: number; phe: MauPhe; cu: boolean }[];
   may: [MayQuay, MayQuay];
   sung: boolean;
-  trich?: { sach: string; doan: string };
+  trich?: { sach: string; doan: string; nguon: string };
+  /** Nguồn của riêng cảnh này; để trống khi hồ sơ chỉ nêu nguồn chung. */
+  nguon: string[];
 }
 
 export interface KichBan {
@@ -229,9 +282,10 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
   const phe = (b: string): MauPhe => (b === "ta" ? "xanh" : tran.noiChien ? "vang" : "do");
   const theoId = new Map(tran.phanTu.map((p) => [p.id, p]));
   const canh: CanhPhim[] = [];
+  const trich = chonTrich(tran);
   let gio = 0;
-  const them = (c: Omit<CanhPhim, "bat" | "ten" | "sung">): void => {
-    canh.push({ ...c, bat: gio, ten: tran.ten, sung: tran.nam >= 1400 });
+  const them = (c: Omit<CanhPhim, "bat" | "ten" | "sung" | "nguon"> & { nguon?: string[] }): void => {
+    canh.push({ nguon: [], ...c, bat: gio, ten: tran.ten, sung: tran.nam >= 1400 });
     gio += c.dai;
   };
   const phuDeCua = (chu: string, tre: number): [PhuDe[], number] => {
@@ -249,6 +303,12 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
   const rong: MayQuay = { x: toan.x, y: toan.y, rong: Math.max(560, toan.rong), xoay: 0, doc: 0.62 };
   them({ kieu: "mo", dai: 5.5, tieuDe: tran.ten, phu: tran.thoiGian, phuDe: [], doan: [], nhan: [], co: [], may: [rong, rong] });
 
+  /** Lời sử liệu hiện trên chính cảnh vừa kể, máy quay lùi chậm. */
+  const themTrich = (t: TranPhim["trich"][number]): void => {
+    const m = canh[canh.length - 1].may[1];
+    them({ kieu: "trich", dai: Math.max(5.5, t.doan.length / KY_TU_GIAY + 2.2), tieuDe: "", phu: "", phuDe: [], doan: [], nhan: [], co: [], may: [m, { ...m, rong: m.rong * 1.22, xoay: m.xoay + 0.1 }], trich: t });
+  };
+
   let truoc = new Set<string>();
   let dichTruoc: Doan[] = [];
   tran.buoc.forEach((b, i) => {
@@ -261,7 +321,8 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
     for (const p of hien) {
       const cu = truoc.has(p.id);
       const hat = bamChuoi(p.id);
-      const chu = [p.nhan, p.quy_mo].filter(Boolean)[0] ?? "";
+      const ten = [p.nhan, p.quy_mo].filter(Boolean)[0] ?? "";
+      const chu = ten && p.ngoai ? `${ten} (ngoài khung, ${p.ngoai})` : ten;
       if (p.kieu === "mui-ten") {
         if (!p.tu || !p.den) continue;
         const dx = p.den[0] - p.tu[0];
@@ -323,16 +384,13 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
     const B: MayQuay = danh
       ? { x: danh[0] * 0.65 + k.x * 0.35, y: danh[1] * 0.65 + k.y * 0.35, rong: Math.max(190, k.rong * 0.56), xoay: -0.14 * chieu, doc: 0.5 }
       : { x: k.x, y: k.y, rong: Math.max(210, k.rong * 0.78), xoay: -0.12 * chieu, doc: 0.6 };
-    them({ kieu: "buoc", dai: Math.max(6, het + 1), tieuDe: b.tieuDe, phu: [b.thoiGian, b.diaDanh].filter(Boolean).join(" · "), phuDe, doan, nhan, co, may: [A, B] });
+    them({ kieu: "buoc", dai: Math.max(6, het + 1), tieuDe: b.tieuDe, phu: [b.thoiGian, b.diaDanh].filter(Boolean).join(" · "), phuDe, doan, nhan, co, may: [A, B], nguon: b.nguon });
     truoc = new Set(b.hien);
+    const t = trich.get(i);
+    if (t) themTrich(t);
   });
 
-  const trich = tran.trich
-    .filter((t) => t.doan.length >= 24 && t.doan.length <= 300)
-    .sort((a, b) => b.buoc - a.buoc || a.doan.length - b.doan.length)[0];
   const cuoi = canh[canh.length - 1].may[1];
-  if (trich)
-    them({ kieu: "trich", dai: Math.max(5.5, trich.doan.length / KY_TU_GIAY + 2), tieuDe: "", phu: "", phuDe: [], doan: [], nhan: [], co: [], may: [cuoi, cuoi], trich });
   them({ kieu: "ket", dai: Math.max(6, tran.ketQua.length / KY_TU_GIAY + 2.5), tieuDe: "Kết quả", phu: "", phuDe: [], doan: [], nhan: [], co: [], may: [cuoi, cuoi] });
 
   const co = (k: string): PhanTu[] => tran.phanTu.filter((p) => p.kieu === k);
@@ -348,6 +406,20 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
       .filter((p) => p.kieu !== "mui-ten")
       .map((p) => ({ x: p.x, y: p.y, thuyen: p.kieu === "thuyen", bo: p.kieu === "quan" || p.kieu === "thanh" || p.kieu === "cong-su" })),
   };
+}
+
+const TRICH_TOI_DA = 4;
+
+/** Mỗi bước nhiều nhất một đoạn sử liệu, cả phim nhiều nhất bốn; đoạn không gắn bước thì đứng sau bước cuối. */
+function chonTrich(tran: TranPhim): Map<number, TranPhim["trich"][number]> {
+  const ra = new Map<number, TranPhim["trich"][number]>();
+  const ds = tran.trich.filter((t) => t.doan.length >= 24 && t.doan.length <= 300).sort((a, b) => a.doan.length - b.doan.length);
+  for (const t of ds) {
+    const k = tran.buoc.findIndex((b, i) => (b.so || i + 1) === t.buoc);
+    const i = k < 0 ? tran.buoc.length - 1 : k;
+    if (ra.size < TRICH_TOI_DA && i >= 0 && !ra.has(i)) ra.set(i, t);
+  }
+  return ra;
 }
 
 /**

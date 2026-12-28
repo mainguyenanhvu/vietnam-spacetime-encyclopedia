@@ -11,9 +11,10 @@ import { esc } from "./util/html";
 import { arr, num, rec, str } from "./types/parse";
 import { TrongTran } from "./phim/am-thanh";
 import { BoVeSaBan, type MayQuay } from "./phim/bo-ve";
-import { MAU_PHE, canhTai, doDon, dungPhim, mayLinh, mayTai, veKhung, type TuyChonVe } from "./phim/canh";
+import { MAU_PHE, boDiaChi, canhTai, doDon, dungPhim, ghiDiaHinh, mayLinh, mayTai, veKhung, type TuyChonVe } from "./phim/canh";
 import { docTran, type KichBan, type TranPhim } from "./phim/kich-ban";
 import type { Nen } from "./phim/nen";
+import { napChiMucDiaHinh, napDiaHinhThat } from "./phim/dia-hinh-that";
 import { giongViet } from "./doc-to";
 
 interface MucPhim {
@@ -76,7 +77,10 @@ async function napMuc(): Promise<void> {
     .sort((a, b) => a.nam - b.nam || a.ten.localeCompare(b.ten, "vi"));
 }
 
-const napTran = async (id: string): Promise<TranPhim> => docTran(await napJson(`battles/${encodeURIComponent(id)}.json`));
+const napTran = async (id: string): Promise<TranPhim> => {
+  const [raw, that] = await Promise.all([napJson(`battles/${encodeURIComponent(id)}.json`), napDiaHinhThat(id)]);
+  return docTran(raw, that);
+};
 
 // ── Kho phim ──
 
@@ -227,6 +231,7 @@ class Phong {
   private khung(tran: TranPhim): void {
     const phe = tran.noiChien ? "vang" : "do";
     const nut = (lam: string, chu: string, bat: boolean): string => `<button type="button" class="ph-tat" data-lam="${lam}" aria-pressed="${bat}">${chu}</button>`;
+    const nguon = [...new Set([...tran.nguon, ...tran.buoc.flatMap((b) => b.nguon), ...tran.trich.map((t) => t.nguon)].filter(Boolean))];
     this.o.innerHTML = `<div class="ph-phong">
       <div class="ph-tren"><button type="button" class="nv-nut" data-lam="ve">← Kho phim</button><h2>${escVan(tran.ten)}${tran.nhap ? ` <span class="draft-badge">Bản nháp — đang kiểm chứng nguồn</span>` : ""}</h2>
         <span><button type="button" class="nv-nut" data-lam="sa-do">${svgNet("kiem", 18)} Sa đồ và nguồn</button><button type="button" class="nv-nut" data-lam="chep">Chép liên kết</button></span></div>
@@ -244,12 +249,22 @@ class Phong {
           <p class="ph-bao" role="status"></p></div></div>
       <aside class="ph-ben"><p class="ph-chu-giai"><i style="background:${MAU_PHE.xanh.sang}"></i>${tran.noiChien ? "Bên thứ nhất" : "Quân ta"} <i style="background:${MAU_PHE[phe].sang}"></i>${tran.noiChien ? "Bên thứ hai" : "Đối phương"}</p>
         <h3>Các cảnh</h3><ol class="ph-canh"></ol>
-        <p class="ph-ghi">Vị trí các cánh quân lấy theo sa đồ của trận; ruộng, cây, nhà và số hình lính là minh hoạ, không theo tỉ lệ. ${escVan(tran.ghiChu)}</p></aside></div>`;
+        <details class="ph-nguon" open><summary>Nguồn của phim (${nguon.length})</summary><ul>${nguon.map((n) => {
+          const u = n.match(/https?:\/\/[^\s)]+/)?.[0];
+          return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${escVan(boDiaChi(n) || u)}</a>` : escVan(n)}</li>`;
+        }).join("")}</ul></details>
+        <details class="ph-nguon"><summary>Địa hình và phần minh hoạ</summary><p class="ph-ghi">${tran.that ? escVan(ghiDiaHinh(tran.that)) : `Nền dựng theo sa đồ. ${escVan(tran.ghiChu)}`} Ruộng, cây, nhà và số hình lính là minh hoạ, không theo tỉ lệ.</p>
+        <p class="ph-ghi ph-nguon-nen"></p></details></aside></div>`;
     const lay = <T extends Element>(s: string): T => {
       const x = this.o.querySelector<T>(s);
       if (!x) throw new Error(`Thiếu ${s}`);
       return x;
     };
+    if (tran.that)
+      void napChiMucDiaHinh().then((ix) => {
+        const o = this.o.querySelector(".ph-nguon-nen");
+        if (o && ix?.nguon.length) o.textContent = `Nguồn của nền địa hình: ${ix.nguon.map(boDiaChi).join("; ")}.`;
+      });
     this.c = lay<HTMLCanvasElement>(".ph-c");
     this.nho = lay<HTMLCanvasElement>(".ph-nho");
     this.dsCanh();
@@ -327,6 +342,9 @@ class Phong {
   }
 
   private veNho(): void {
+    // Tấm mở đầu và tấm kết quả có bản đồ Việt Nam: hình thu nhỏ không được che hai quần đảo.
+    const kieu = this.kb.canh[canhTai(this.kb, this.t)].kieu;
+    this.nho.style.visibility = kieu === "mo" || kieu === "ket" ? "hidden" : "";
     const g = this.nho.getContext("2d");
     if (!g) return;
     const k = 200 / 1000;

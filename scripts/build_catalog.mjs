@@ -27,6 +27,7 @@ export const DOMAIN_DEFAULT_WRAP = {
   literature: "items",
   provinces: "record",
   battles: "record",
+  "battles-dia-hinh": "record",
   games: "items",
   streets: "lien_ket",
   timeline: "items",

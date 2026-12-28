@@ -54,6 +54,7 @@
 .nv-ky {
   flex: 0 0 auto;
   display: grid;
+  align-content: center;
   gap: 0.05rem;
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--vien-ro);

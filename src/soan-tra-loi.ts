@@ -95,7 +95,7 @@ export function timTraLoi(kho: MucTim[], y: YHoi, toiDa = 60): MucTim[] {
 }
 
 const NUT: Record<MucTim["loai"], string> = { "Trận đánh": "Xem phim sa bàn", "Nhân vật": "Mở hồ sơ", "Sự kiện": "Mở dòng thời gian", "Mô hình 3D": "Xoay mô hình" };
-const gon = (s: string): string => (s.length > 190 ? `${s.slice(0, 190).replace(/\s+\S*$/, "")}…` : s);
+const gon = (s: string, dai = 190): string => (s.length > dai ? `${s.slice(0, dai).replace(/\s+\S*$/, "")}…` : s);
 
 /** Chuỗi JSON là chuỗi hợp lệ của OpenUI Lang; nội dung kho không thoát ra ngoài chuỗi được. */
 export function soanChuongTrinh(q: string, kq: MucTim[]): string {
@@ -114,5 +114,33 @@ export function soanChuongTrinh(q: string, kq: MucTim[]): string {
     ...(nhieu ? [`chon = ChonNhom("Nhóm kết quả", ${s(["Tất cả", ...loai])}, $nhom)`] : []),
     `truc = TrucNam(loc)`,
     `ds = DanhSach(loc)`,
+  ].join("\n");
+}
+
+/** Bảng «Toàn cảnh thời kỳ» trên bản đồ: số mục của kho trong đoạn năm và các mục đầu mỗi nhóm. */
+export function soanThoiKy(ten: string, nhan: string, tu: number, den: number, kho: MucTim[]): string {
+  const s = JSON.stringify;
+  const trong = kho.filter((m) => m.so !== 0 && m.so >= tu && m.so < den);
+  const loai = (["Trận đánh", "Sự kiện", "Nhân vật", "Mô hình 3D"] as const).filter((l) => trong.some((m) => m.loai === l));
+  // Câu hỏi có khoảng năm chỉ đọc được khi cả hai đầu sau Công nguyên.
+  const hoi = tu > 0 ? `Từ ${tu} đến ${den - 1}` : "";
+  const dong = loai.flatMap((l) => {
+    const ds = trong.filter((m) => m.loai === l).sort((a, b) => a.so - b.so);
+    // Lấy rải đều theo năm để thấy cả đoạn, không chỉ những năm đầu.
+    const buoc = Math.max(1, ds.length / 12);
+    return Array.from({ length: Math.min(12, ds.length) }, (_, i) => ds[Math.floor(i * buoc)]).map((m) => ({ loai: m.loai, ten: m.ten, nam: m.nam, so: m.so, mo: gon(m.mo, 96), dia: m.dia, nut: NUT[m.loai] }));
+  });
+  if (!loai.length) return [`root = Trang(${s(ten)}, [nhan, loi])`, `nhan = Doan(${s(nhan)})`, `loi = Doan("Kho chưa có mục nào ghi năm thuộc đoạn này.")`].join("\n");
+  return [
+    `root = Trang(${s(ten)}, [nhan, so, chon, truc, ds${hoi ? ", hoi" : ""}])`,
+    `nhan = Doan(${s(nhan)})`,
+    `$nhom = ${s(loai[0])}`,
+    `kq = ${s(dong)}`,
+    `loc = @Filter(kq, "loai", "==", $nhom)`,
+    `so = HangSo([${loai.map((l) => `SoLieu(${s(l === "Mô hình 3D" ? "mô hình 3D" : l.toLowerCase())}, ${trong.filter((m) => m.loai === l).length})`).join(", ")}])`,
+    `chon = ChonNhom("Nhóm mục", ${s(loai)}, $nhom)`,
+    `truc = TrucNam(loc)`,
+    `ds = DanhSach(loc)`,
+    ...(hoi ? [`hoi = Nut("Hỏi thêm về thời kỳ này", @OpenUrl(${s(`#hoi/${encodeURIComponent(hoi)}`)}))`] : []),
   ].join("\n");
 }

@@ -8,6 +8,29 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-28 (đợt 2) — Phim sa bàn trên địa hình thật · truyện tranh có cử động · khung mới cho màn Bản đồ
+
+⏳ **Trên nhánh `feat/mo-rong-noi-dung-dot4`, chưa đăng.**
+
+**Chủ dự án yêu cầu 2026-12-28:** phim sa bàn đẹp hơn, sát vùng đất thật, có sử liệu và nguồn; nhân vật truyện tranh cử động nhiều hơn; giao diện bản đồ hiện đại hơn, dùng OpenUI.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Nền phim | vẽ theo sa đồ | 290/290 trận có độ cao, sông, biển, rừng thật (Terrain Tiles, OpenStreetMap); 126 trận có điểm neo theo địa danh; phim có thước tỉ lệ và hướng bắc |
+| Vị trí quân | không nói rõ mức chính xác | phim ghi số vị trí đặt theo toạ độ; phần tử ở xa mang nhãn «ngoài khung» kèm hướng |
+| Nguồn trong phim | nút mở sa đồ | dòng nguồn ở từng cảnh, thẻ sử liệu nguyên văn, danh sách nguồn bấm được cạnh phim |
+| Trích sử liệu | 163 trận, 334 đoạn | 235 trận, 425 đoạn |
+| Truyện tranh | nhân vật đứng yên | 9 hành động theo lời kể: đi, chạy, nói, lạy, khóc, vui, làm, đánh, ngủ |
+| Màn Bản đồ | thanh trượt trần | nút chạy qua thời kỳ, tên 13 thời kỳ, bảng «Toàn cảnh thời kỳ» dựng bằng OpenUI Lang, nền địa hình nổi và sáu màu tỉnh khi không có WebGL |
+
+- **Trích sử liệu:** ba lượt tra đưa về 162 đoạn; 71 đoạn bị loại vì là lời văn của bài báo, vì trùng ý hoặc vì trang nguồn chỉ mở được bằng tay.
+- **Dữ liệu:** mười cô gái Đồng Lộc ghim ở nơi hy sinh; ba người đổi `loai` thành Anh hùng LLVTND; 5 người có thêm ngày mất theo nguồn.
+- **Lỗi tìm ra khi kiểm và đã sửa:** ô tìm kiếm trên thanh sáng mất dấu tiêu điểm; bảng thời kỳ làm lượt mở bản đồ tải 1,91 MB, vượt ngưỡng 1,40 MB của S7, nay đọc tệp soạn sẵn 105 KB; người ngủ trong truyện nằm đè lên người đứng cạnh.
+- **Cổng mới:** `validate_dia_hinh_tran.mjs` (đỏ khi thiếu một ảnh và khi một điểm neo ra ngoài khung), `validate_thoi_ky.mjs` (đỏ khi chưa có tệp soạn sẵn).
+- **Kiểm chứng:** `npm run validate` 28/28 · `npm run build` rc=0 · smoke lượt đầy đủ 14 đạt, 1 hỏng (S13: phép đo đọc nhầm bảng thời kỳ nằm sau màn), sửa phép đo rồi chạy lại nhóm S11–S13: 3 đạt, 0 hỏng · `verify:chuquyen` 13/13 thời kỳ · `verify:khunghinh` 18/18 · `verify:tuongphan` ba chế độ, 35 trạng thái mỗi chế độ, 0 trượt · phim Điện Biên Phủ chạy 45 khung hình mỗi giây khi trình duyệt không có GPU · chương trình OpenUI của 13 thời kỳ qua trình kiểm cú pháp, 0 lỗi
+
+---
+
 ## 2026-12-28 — Phim sa bàn · Hỏi sử liệu · Thi thử · Bảo tàng 3D · bản đồ xưa so với nay
 
 ✅ **Đã đăng trên trang công khai 2026-12-28**: `main` = `5a464f6`; lượt `deploy.yml` 52294276493 đạt ở `build` và `deploy`. Chrome thật 1536×730 trên trang công khai: kho phim 290 thẻ, phim Ngọc Hồi – Đống Đa chạy, `#hoi`, `#thi`, `#bao-tang`, `#bac-ho` và trang tờ bản đồ 1838 mở được.

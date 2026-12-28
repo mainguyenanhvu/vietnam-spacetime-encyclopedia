@@ -72,6 +72,7 @@
   inset: 0;
   height: 100% !important;
 }
+.tr-san .tc-nen { animation: tc-day-may 14s ease-out both; }
 .tc-may {
   position: absolute;
   left: 0;
@@ -86,10 +87,124 @@
 .tc-vat svg {
   overflow: visible;
 }
-.tc-nguoi {
-  transform-origin: 50% 100%;
-  animation: tc-nguoi 2.8s var(--tre, 0s) ease-in-out infinite;
+/* Nhân vật có khớp. Mọi chuyển động là transform hoặc opacity của từng thẻ. */
+.tk {
+  aspect-ratio: 60 / 100;
 }
+.tk i,
+.tk svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.tk-lat { transform: scaleX(-1); }
+.tk-chan.tk-t { transform-origin: 42% 74%; }
+.tk-chan.tk-p { transform-origin: 58% 74%; }
+.tk-tren { transform-origin: 50% 74%; }
+.tk-dau { transform-origin: 50% 43%; }
+.tk-tay.tk-t { transform-origin: 35% 50%; }
+.tk-tay.tk-p { transform-origin: 65% 50%; }
+.tk-t > .tk-cang { transform-origin: 26% 60%; }
+.tk-p > .tk-cang { transform-origin: 76% 59%; }
+.tk-mieng { transform-origin: 50% 36.5%; }
+.tk-mi { opacity: 0; animation: tk-nhay 4.6s calc(var(--k) * -1.3s) linear infinite; }
+.tk-le { animation: tk-le 1.6s ease-in infinite; }
+
+.tk {
+  --vao: 0s;
+}
+.tk-vao {
+  --vao: 1.8s;
+  animation: tk-vao 1.8s calc(var(--k) * 0.35s) cubic-bezier(0.3, 0.4, 0.5, 1) backwards;
+}
+.tk {
+  --sau: calc(var(--vao) + var(--k) * 0.35s);
+}
+.tk-tren { animation: tk-tho 3.2s calc(var(--k) * -0.8s) ease-in-out infinite; }
+.tk-dau { animation: tk-dau 5s calc(var(--k) * -1.4s) ease-in-out infinite; }
+.tk-tay.tk-t { animation: tk-tay-t 3.2s calc(var(--k) * -0.8s) ease-in-out infinite; }
+.tk-tay.tk-p { animation: tk-tay-p 3.2s calc(var(--k) * -0.8s) ease-in-out infinite; }
+/* Bước vào: chân và tay so le trong đúng quãng đi vào. */
+.tk-vao .tk-chan { animation: tk-chan 0.45s calc(var(--k) * 0.35s) ease-in-out 5 alternate; }
+.tk-vao .tk-chan.tk-p { animation-direction: alternate-reverse; }
+
+.tk-di .tk-chan,
+.tk-chay .tk-chan { animation: tk-chan 0.45s ease-in-out infinite alternate; }
+.tk-di .tk-chan.tk-p,
+.tk-chay .tk-chan.tk-p { animation-direction: alternate-reverse; }
+.tk-di .tk-tay,
+.tk-chay .tk-tay { animation: tk-vung 0.45s ease-in-out infinite alternate; }
+.tk-di .tk-tay.tk-p,
+.tk-chay .tk-tay.tk-p { animation-direction: alternate-reverse; }
+.tk-di { animation: tk-qua-lai 7s var(--sau) ease-in-out infinite; }
+.tk-chay { animation: tk-chay-qua 3s var(--sau) ease-in-out infinite alternate; }
+.tk-chay .tk-chan { animation-duration: 0.24s; }
+.tk-chay .tk-tay { animation-duration: 0.24s; }
+.tk-chay .tk-tren { animation: tk-lao 0.48s ease-in-out infinite; }
+
+.tk-noi .tk-tay.tk-p { animation: tk-noi-tay 2.6s var(--sau) ease-in-out infinite; }
+.tk-noi .tk-tay.tk-p > .tk-cang { animation: tk-noi-cang 1.3s var(--sau) ease-in-out infinite alternate; }
+.tk-noi .tk-dau { animation: tk-gat 1.3s var(--sau) ease-in-out infinite; }
+.tk-noi .tk-mieng,
+.tk-vui .tk-mieng { animation: tk-mieng 0.34s var(--sau) ease-in-out infinite alternate; }
+
+.tk-vui { animation: tk-nhay-len 0.9s var(--sau) cubic-bezier(0.3, 0, 0.4, 1) infinite; }
+.tk-vui .tk-tay.tk-t { animation: tk-gio-t 0.9s var(--sau) ease-in-out infinite; }
+.tk-vui .tk-tay.tk-p { animation: tk-gio-p 0.9s var(--sau) ease-in-out infinite; }
+
+.tk-khoc .tk-tren { animation: tk-nac 1.1s ease-in-out infinite; }
+.tk-khoc .tk-dau { animation: tk-cui-dau 2.2s ease-in-out infinite; }
+.tk-khoc .tk-tay.tk-t { animation: none; transform: rotate(-32deg); }
+.tk-khoc .tk-tay.tk-t > .tk-cang { animation: tk-lau 1.1s ease-in-out infinite alternate; }
+
+.tk-danh .tk-tren { animation: tk-xoc 1.1s var(--sau) ease-in-out infinite; }
+.tk-danh .tk-tay.tk-p { animation: tk-chem 1.1s var(--sau) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+.tk-danh .tk-tay.tk-t { animation: tk-gio-t 1.1s var(--sau) ease-in-out infinite; }
+.tk-danh .tk-chan.tk-p { transform: rotate(-14deg); }
+
+.tk-lay .tk-tren { animation: tk-vai 3s var(--sau) ease-in-out infinite; }
+.tk-lay .tk-tay.tk-t { animation: none; transform: rotate(-38deg); }
+.tk-lay .tk-tay.tk-t > .tk-cang { transform: rotate(-42deg); }
+.tk-lay .tk-tay.tk-p { animation: none; transform: rotate(38deg); }
+.tk-lay .tk-tay.tk-p > .tk-cang { transform: rotate(42deg); }
+
+.tk-lam .tk-tren { animation: tk-lam 1.5s var(--sau) ease-in-out infinite; }
+.tk-lam .tk-tay { animation: tk-lam-tay 1.5s var(--sau) ease-in-out infinite; }
+
+.tk-ngu { transform-origin: 50% 96%; transform: translate(calc(var(--huong) * -30%), -9%) rotate(calc(var(--huong) * -82deg)); }
+.tk-ngu .tk-mi { opacity: 1; animation: none; }
+
+.tk-tien.tk-dung,
+.tk-tien.tk-noi { animation: tk-lo-lung 3.6s ease-in-out infinite; }
+
+@keyframes tk-vao { from { transform: translateX(calc(var(--huong) * 260%)); } }
+@keyframes tk-nhay { 0%, 94%, 100% { opacity: 0; } 95%, 98% { opacity: 1; } }
+@keyframes tk-le { from { transform: none; opacity: 1; } to { transform: translateY(12%); opacity: 0; } }
+@keyframes tk-tho { 50% { transform: translateY(-1%) rotate(0.8deg); } }
+@keyframes tk-dau { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes tk-tay-t { 50% { transform: rotate(7deg); } }
+@keyframes tk-tay-p { 50% { transform: rotate(-7deg); } }
+@keyframes tk-chan { from { transform: rotate(20deg); } to { transform: rotate(-20deg) translateY(-3%); } }
+@keyframes tk-vung { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes tk-noi-tay { 0%, 100% { transform: rotate(-18deg); } 45% { transform: rotate(-74deg); } 70% { transform: rotate(-52deg); } }
+@keyframes tk-noi-cang { from { transform: rotate(-10deg); } to { transform: rotate(-52deg); } }
+@keyframes tk-gat { 50% { transform: translateY(1.5%) rotate(5deg); } }
+@keyframes tk-mieng { from { transform: scaleY(0.6); } to { transform: scaleY(2.4); } }
+@keyframes tk-gio-t { 0%, 100% { transform: rotate(60deg); } 50% { transform: rotate(135deg); } }
+@keyframes tk-gio-p { 0%, 100% { transform: rotate(-60deg); } 50% { transform: rotate(-135deg); } }
+@keyframes tk-nac { 50% { transform: translateY(1.6%) rotate(3deg); } }
+@keyframes tk-cui-dau { 0%, 100% { transform: rotate(9deg) translateY(2%); } 50% { transform: rotate(13deg) translateY(3%); } }
+@keyframes tk-lau { from { transform: rotate(-118deg); } to { transform: rotate(-136deg); } }
+@keyframes tk-xoc { 0%, 100% { transform: rotate(-7deg); } 45% { transform: rotate(13deg) translateX(6%); } }
+@keyframes tk-chem { 0%, 100% { transform: rotate(-125deg); } 45% { transform: rotate(-28deg); } }
+@keyframes tk-vai { 0%, 20%, 100% { transform: none; } 50%, 70% { transform: rotate(34deg); } }
+@keyframes tk-lam { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(24deg); } }
+@keyframes tk-lam-tay { 0%, 100% { transform: rotate(-78deg); } 50% { transform: rotate(-26deg); } }
+@keyframes tk-lao { 0%, 100% { transform: rotate(9deg); } 50% { transform: rotate(9deg) translateY(-3%); } }
+@keyframes tk-qua-lai { 0%, 100% { transform: none; } 50% { transform: translateX(calc(var(--huong) * -45%)); } }
+@keyframes tk-chay-qua { to { transform: translateX(calc(var(--huong) * -90%)); } }
+@keyframes tk-nhay-len { 0%, 100% { transform: none; } 45% { transform: translateY(-9%); } }
+@keyframes tk-lo-lung { 50% { transform: translateY(-5%); } }
 .tc-nhun {
   animation: tc-nhun 2.2s var(--tre, 0s) ease-in-out infinite;
 }
@@ -124,8 +239,11 @@
   height: 160%;
   animation: tc-mua 0.7s linear infinite;
 }
+@keyframes tc-day-may { to { transform: scale(1.06) translateY(-1%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tc-canh * { animation: none !important; }
+}
 @keyframes tc-troi { to { transform: translateX(6%); } }
-@keyframes tc-nguoi { 50% { transform: rotate(1.6deg) translateY(-1.5%); } }
 @keyframes tc-nhun { 50% { transform: translateY(-4%); } }
 @keyframes tc-lac { 50% { transform: rotate(1.8deg); } }
 @keyframes tc-bay { from { transform: translate(-8%, 6%); } to { transform: translate(16%, -10%); } }

@@ -36,7 +36,9 @@ export interface Vat {
   ngam?: number;
 }
 
-const SUONG = [186, 190, 178] as const;
+const SUONG = [196, 205, 203] as const;
+/** Màu trời ở đỉnh khung. */
+const TROI = [104, 146, 184] as const;
 const TIEU_CU = 1.25;
 
 export class BoVeSaBan {
@@ -108,7 +110,7 @@ export class BoVeSaBan {
     // Bầu trời: sương dày dần về đường chân trời.
     for (let y = 0; y < h; y++) {
       const k = Math.min(1, Math.max(0, (chan - y) / (h * 0.7)));
-      const mau = (255 << 24) | ((sb + 22 * k) << 16) | ((sg + 6 * k) << 8) | (sr - 14 * k);
+      const mau = (255 << 24) | ((sb + (TROI[2] - sb) * k) << 16) | ((sg + (TROI[1] - sg) * k) << 8) | (sr + (TROI[0] - sr) * k);
       px.fill(mau >>> 0, y * w, (y + 1) * w);
     }
     sau.fill(1e9);
