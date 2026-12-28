@@ -7,6 +7,8 @@ const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), "../public/
 const VAN_NOI_BO =
   /tra thêm|chưa kết nối|nguồn cấm|wikipedia|webfetch|\bcurl\b|HTTP \d{3}|đừng sửa|\bagent\b|ánh xạ 20\d\d|(?:sửa|dị bản|tra lại|cập nhật) 20\d\d-\d\d-\d\d|🔎|không mở được|bị chặn/i;
 
+const VAN_TRA_CUU = /\bneo theo\b|tạm neo|dù đã tìm|không tra được|cần tra thêm/i;
+
 const tep = [
   ...readdirSync(path.join(DATA, "overlays")).filter((f) => f.endsWith(".json")).map((f) => `overlays/${f}`),
   "geo/don-vi-hanh-chinh-xua.json",
@@ -26,6 +28,9 @@ const duyet = (o, noi, id) => {
       dem++;
       const m = VAN_NOI_BO.exec(v);
       if (m) loi.push(`${noi} · ${ten}: «${m[0]}» trong ghi_chu — …${v.slice(Math.max(0, m.index - 40), m.index + 60)}…`);
+    } else if ((k === "mo_ta" || k === "dia_diem") && typeof v === "string") {
+      const m = VAN_TRA_CUU.exec(v);
+      if (m) loi.push(`${noi} · ${ten}: «${m[0]}» trong ${k}`);
     } else if (typeof v === "object") duyet(v, noi, ten);
   }
 };
