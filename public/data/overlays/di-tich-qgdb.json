@@ -1256,7 +1256,7 @@
       "nguon": [
         "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
       ],
-      "ghi_chu": "Toạ độ là tâm điểm đại diện của vùng bảo vệ cảnh quan Tràng An (khu vực Nam Hoa Lư, Ninh Bình) trên OpenStreetMap.",
+      "ghi_chu": "Toạ độ là tâm điểm đại diện của vùng bảo vệ cảnh quan Tràng An (khu vực Nam Hoa Lư, Ninh Bình).",
       "diem_thanh_phan": [
         {
           "ten": "Động, chùa Bích Động",
@@ -1289,7 +1289,7 @@
           ]
         }
       ],
-      "ghi_chu_bien_tap": "CẢNH BÁO TRÙNG UNESCO TRỰC TIẾP — không tạo bản ghi độc lập nếu unesco.json đã có mục này."
+      "ghi_chu_bien_tap": "CẢNH BÁO TRÙNG UNESCO TRỰC TIẾP — không tạo bản ghi độc lập nếu unesco.json đã có mục này. [Chuyển từ ghi_chu: «trên OpenStreetMap»]"
     },
     {
       "id": "van-mieu-quoc-tu-giam-qgdb",
@@ -1363,11 +1363,12 @@
           "ten_khac": [
             "Chùa Trình(KDT Yên Tử)"
           ],
-          "mo_ta": "ĐỘ TIN CẬY THẤP — nguồn dsvh.gov.vn liệt kê các điểm thuộc Yên Tử gồm Bí Thượng, Suối Tắm, Cầm Thực, Lân, Giải Oan, Hoa Yên, Một Mái, Bảo Sái, Vân Tiêu, Đồng, Hòn Ngọc, Huệ Quang — không có tên «Chùa Trình» trực tiếp. «Chùa Trình» là tên dân gian cho ngôi chùa đầu tuyến hành hương, nhiều khả năng chính là Chùa Bí Thượng. CẦN XÁC MINH trước khi xuất bản.",
+          "mo_ta": "ĐỘ TIN CẬY THẤP — nguồn dsvh.gov.vn liệt kê các điểm thuộc Yên Tử gồm Bí Thượng, Suối Tắm, Cầm Thực, Lân, Giải Oan, Hoa Yên, Một Mái, Bảo Sái, Vân Tiêu, Đồng, Hòn Ngọc, Huệ Quang — không có tên «Chùa Trình» trực tiếp. «Chùa Trình» là tên dân gian cho ngôi chùa đầu tuyến hành hương, nhiều khả năng chính là Chùa Bí Thượng.",
           "nam_hien_thi": "Trung tâm Phật giáo Trúc Lâm từ thời Trần, thế kỷ XIII",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/di-tich-lich-su-va-danh-lam-thang-canh-yen-tu-2962"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «CẦN XÁC MINH trước khi xuất bản.»]"
         }
       ]
     },
@@ -1762,19 +1763,21 @@
           "ten": "Dốc Con Mèo",
           "dia_diem": "xã Hồng Vân (nay A Lưới 1), huyện A Lưới, TP Huế",
           "ten_khac": "Dốc Con Mèo (DTLS Trường Sơn)",
-          "mo_ta": "Khả năng cao đây là CÙNG một điểm di tích với mục 'Dốc Con Mèo – Đường B45A' ở trên, input liệt kê thành 2 dòng riêng.",
+          "mo_ta": "Điểm này nhiều khả năng trùng với điểm 'Dốc Con Mèo – Đường B45A' trong cùng danh sách.",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/di-tich-lich-su-duong-truong-son-duong-ho-chi-minh-2969"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «Khả năng cao đây là CÙNG một điểm di tích với mục 'Dốc Con Mèo – Đường B45A' ở trên, input liệt kê thành 2 dòng riêng.»]"
         },
         {
           "ten": "Dốc Con Mèo – Đường B45A",
           "dia_diem": "xã Hồng Vân (nay A Lưới 1), huyện A Lưới, TP Huế",
           "ten_khac": "Đường B45A (DTLS Trường Sơn)",
-          "mo_ta": "Đường B45A qua Dốc Con Mèo là điểm trọng yếu trong mạng lưới đường Trường Sơn tại A Lưới, cửa ngõ chi viện người và vũ khí từ hậu phương miền Bắc cho chiến trường miền Nam, Lào, Campuchia. GHI CHÚ: nguồn mô tả 'Dốc Con Mèo – đường B45A' như MỘT thực thể; input tách 2 mục riêng (mục này và mục kế tiếp) — cân nhắc gộp.",
+          "mo_ta": "Đường B45A qua Dốc Con Mèo là điểm trọng yếu trong mạng lưới đường Trường Sơn tại A Lưới, cửa ngõ chi viện người và vũ khí từ hậu phương miền Bắc cho chiến trường miền Nam, Lào, Campuchia. Nguồn mô tả 'Dốc Con Mèo – đường B45A' là một địa điểm.",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/di-tich-lich-su-duong-truong-son-duong-ho-chi-minh-2969"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «GHI CHÚ: nguồn mô tả 'Dốc Con Mèo – đường B45A' như MỘT thực thể; input tách 2 mục riêng (mục này và mục kế tiếp) — cân nhắc gộp.»]"
         },
         {
           "ten": "Địa đạo Động So – A Túc",
@@ -1829,7 +1832,7 @@
           "ten_khac": [
             "KM0 - đường 10 và Sở chỉ huy Bộ tư lệnh 559 (thuộc DTLS Trường Sơn)"
           ],
-          "mo_ta": "Km0 của tuyến đường 10 và khu vực đóng Sở chỉ huy cơ bản của Bộ Tư lệnh 559 khi chuyển về xã Hiền Ninh đầu năm 1972. ⚠️ KHÁC với điểm «Km0» nổi tiếng hơn tại Tân Kỳ, Nghệ An — đây là Km0 của một nhánh đường khác.",
+          "mo_ta": "Km0 của tuyến đường 10 và khu vực đóng Sở chỉ huy cơ bản của Bộ Tư lệnh 559 khi chuyển về xã Hiền Ninh đầu năm 1972. Điểm này khác với «Km0» ở Tân Kỳ, Nghệ An: đây là Km0 của một nhánh đường khác.",
           "nam_hien_thi": "Kháng chiến chống Mỹ, đầu năm 1972 trở đi",
           "nguon": [
             "Cổng du lịch tỉnh Quảng Bình — https://dukhach.quangbinh.gov.vn/3cms/khu-vuc-so-chi-huy-co-ban-cua-bo-tu-lenh-559-hoi-truong-bo-tu-lenh-nha-tho-ho-nguyen-nha-tho-ho-truong-phong-khach-bo-tu-lenh-559.htm",
@@ -2142,11 +2145,12 @@
           "ten": "Đồn Phai Khắt",
           "dia_diem": "xã Tam Kim, huyện Nguyên Bình, tỉnh Cao Bằng",
           "ten_khac": "Đồn Phay Khắt (Di tích Rừng Trần Hưng Đạo)",
-          "mo_ta": "Đồn Phai Khắt (input ghi 'Phay Khắt' — tên chính thức theo dsvh.gov.vn là 'Phai Khắt') là nơi Đội Việt Nam Tuyên truyền Giải phóng quân đánh trận đầu tiên ngày 25/12/1944.",
+          "mo_ta": "Đồn Phai Khắt là nơi Đội Việt Nam Tuyên truyền Giải phóng quân đánh trận đầu tiên ngày 25/12/1944.",
           "nam_hien_thi": "25/12/1944",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/di-tich-lich-su-rung-tran-hung-dao-2973"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «(input ghi 'Phay Khắt' — tên chính thức theo dsvh.gov.vn là 'Phai Khắt')»]"
         },
         {
           "ten": "Vạ Phá",
@@ -2449,12 +2453,13 @@
         },
         {
           "ten": "Đền Kim Đằng",
-          "dia_diem": "Phường Lam Sơn (tên trước sáp nhập 2025; danh sách gốc ghi «Sơn Nam»), thành phố Hưng Yên, tỉnh Hưng Yên",
+          "dia_diem": "Phường Lam Sơn (tên trước sáp nhập 2025), thành phố Hưng Yên, tỉnh Hưng Yên",
           "mo_ta": "Một trong 16 di tích tiêu biểu thuộc quần thể Phố Hiến.",
           "nam_hien_thi": "Thời kỳ Phố Hiến phồn thịnh, thế kỷ XVI–XVII",
           "nguon": [
             "Báo Hưng Yên — https://baohungyen.vn/tham-khu-di-tich-quoc-gia-dac-biet-pho-hien-3169709.html"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ dia_diem: «; danh sách gốc ghi «Sơn Nam»»]"
         },
         {
           "ten": "Đền Mẫu Hưng Yên",
@@ -2467,12 +2472,13 @@
         },
         {
           "ten": "Đền Mây",
-          "dia_diem": "Phường Lam Sơn (tên trước sáp nhập 2025; danh sách gốc ghi «Sơn Nam»), thành phố Hưng Yên, tỉnh Hưng Yên",
+          "dia_diem": "Phường Lam Sơn (tên trước sáp nhập 2025), thành phố Hưng Yên, tỉnh Hưng Yên",
           "mo_ta": "Một trong 16 di tích tiêu biểu thuộc quần thể Phố Hiến.",
           "nam_hien_thi": "Thời kỳ Phố Hiến phồn thịnh, thế kỷ XVI–XVII",
           "nguon": [
             "Báo Hưng Yên — https://baohungyen.vn/tham-khu-di-tich-quoc-gia-dac-biet-pho-hien-3169709.html"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ dia_diem: «; danh sách gốc ghi «Sơn Nam»»]"
         },
         {
           "ten": "Đền Nam Hòa (Bãi Sậy)",
@@ -2600,11 +2606,12 @@
           "ten_khac": [
             "Lăng Đường Gio(Khu lăng mộ và đền thờ các vị Vua triều Lý)"
           ],
-          "mo_ta": "Lăng mộ vua Lý Thần Tông trong khu Sơn lăng cấm địa. Việc gán tên địa danh «Đường Gio» với vị vua cụ thể lấy theo tên gọi dân gian, chưa đối chiếu trực tiếp với văn bản quyết định gốc.",
+          "mo_ta": "Lăng mộ vua Lý Thần Tông trong khu Sơn lăng cấm địa. Việc gán tên địa danh «Đường Gio» với vị vua cụ thể lấy theo tên gọi dân gian.",
           "nam_hien_thi": "Thời Lý, thế kỷ XII",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/di-tich-lich-su-khu-lang-mo-va-den-tho-cac-vi-vua-trieu-ly-2983"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «, chưa đối chiếu trực tiếp với văn bản quyết định gốc»]"
         },
         {
           "ten": "Lăng Đường Thuấn — Lăng vua Lý Anh Tông",
@@ -2612,11 +2619,12 @@
           "ten_khac": [
             "Lăng Đường Thuấn(Khu lăng mộ và đền thờ các vị Vua triều Lý)"
           ],
-          "mo_ta": "Lăng mộ vua Lý Anh Tông trong khu Sơn lăng cấm địa. Tên gọi địa danh lấy theo tên dân gian, chưa đối chiếu trực tiếp với văn bản quyết định gốc.",
+          "mo_ta": "Lăng mộ vua Lý Anh Tông trong khu Sơn lăng cấm địa. Tên gọi địa danh lấy theo tên dân gian.",
           "nam_hien_thi": "Thời Lý, thế kỷ XII",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/di-tich-lich-su-khu-lang-mo-va-den-tho-cac-vi-vua-trieu-ly-2983"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «, chưa đối chiếu trực tiếp với văn bản quyết định gốc»]"
         },
         {
           "ten": "Lăng vua Lý Huệ Tông",
@@ -2739,7 +2747,8 @@
       "nguon": [
         "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
       ],
-      "ghi_chu": "Toạ độ tại địa danh Tà Thiết, xã Lộc Thành, huyện Lộc Ninh (Bình Phước cũ) - nơi đặt Căn cứ Tà Thiết, Bộ Chỉ huy Quân Giải phóng miền Nam Việt Nam (theo OpenStreetMap)."
+      "ghi_chu": "Toạ độ tại địa danh Tà Thiết, xã Lộc Thành, huyện Lộc Ninh (Bình Phước cũ) - nơi đặt Căn cứ Tà Thiết, Bộ Chỉ huy Quân Giải phóng miền Nam Việt Nam.",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «(theo OpenStreetMap)»]"
     },
     {
       "id": "chien-truong-dien-bien-phu-bo-sung-them-23-diem-di-tich",
@@ -2799,8 +2808,8 @@
       "nguon": [
         "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
       ],
-      "ghi_chu": "Toạ độ tại Khu tưởng niệm/di tích Trạng Trình Nguyễn Bỉnh Khiêm, xã Lý Học, huyện Vĩnh Bảo (theo OpenStreetMap).",
-      "ghi_chu_bien_tap": "Ghi chú toạ độ trước 2026-12-24: «Toạ độ tại Khu tưởng niệm/di tích Trạng Trình Nguyễn Bỉnh Khiêm, xã Lý Học, huyện Vĩnh Bảo (theo OpenStreetMap; Wikipedia không nêu toạ độ cụ thể).». Giữ nguyên toạ độ: nguồn là OpenStreetMap, không thuộc danh sách bác."
+      "ghi_chu": "Toạ độ tại Khu tưởng niệm/di tích Trạng Trình Nguyễn Bỉnh Khiêm, xã Lý Học, huyện Vĩnh Bảo.",
+      "ghi_chu_bien_tap": "Ghi chú toạ độ trước 2026-12-24: «Toạ độ tại Khu tưởng niệm/di tích Trạng Trình Nguyễn Bỉnh Khiêm, xã Lý Học, huyện Vĩnh Bảo (theo OpenStreetMap; Wikipedia không nêu toạ độ cụ thể).». Giữ nguyên toạ độ: nguồn là OpenStreetMap, không thuộc danh sách bác. [Chuyển từ ghi_chu: «(theo OpenStreetMap)»]"
     },
     {
       "id": "den-tran-thuong",
@@ -2985,8 +2994,8 @@
         "Cục Di sản văn hoá — Danh mục Di tích quốc gia đặc biệt — https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752",
         "Cục Di sản văn hoá — hồ sơ di tích quốc gia đặc biệt — https://dsvh.gov.vn/di-tich-kien-truc-nghe-thuat-thap-binh-son-1294"
       ],
-      "ghi_chu": "Toạ độ đại diện trung tâm xã Tam Sơn, huyện Sông Lô cũ (tháp tại thôn Bình Sơn) — nguồn OSM/Photon.",
-      "ghi_chu_bien_tap": "Mô tả cũ ghi «tháp đời Trần»; hồ sơ di tích của Cục Di sản văn hoá xếp niên đại «khoảng từ thế kỷ XIV tới XVI» — khoảng này trải cả Trần lẫn Mạc, nên bỏ quy về một triều đại."
+      "ghi_chu": "Toạ độ đại diện trung tâm xã Tam Sơn, huyện Sông Lô cũ (tháp tại thôn Bình Sơn).",
+      "ghi_chu_bien_tap": "Mô tả cũ ghi «tháp đời Trần»; hồ sơ di tích của Cục Di sản văn hoá xếp niên đại «khoảng từ thế kỷ XIV tới XVI» — khoảng này trải cả Trần lẫn Mạc, nên bỏ quy về một triều đại. [Chuyển từ ghi_chu: «— nguồn OSM/Photon»]"
     },
     {
       "id": "thap-cham-duong-long",
@@ -3424,19 +3433,21 @@
         "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752",
         "https://www.openstreetmap.org/"
       ],
-      "ghi_chu": "Toạ độ tại Đền Bia (OSM); cụm ba di tích cùng nằm trong huyện Cẩm Giàng (Hải Dương cũ)",
+      "ghi_chu": "Toạ độ tại Đền Bia; cụm ba di tích cùng nằm trong huyện Cẩm Giàng (Hải Dương cũ)",
       "diem_thanh_phan": [
         {
           "ten": "Chùa Giám",
           "dia_diem": "huyện Cẩm Giàng, tỉnh Hải Dương (đã sáp nhập vào TP Hải Phòng từ 2025)",
           "ten_khac": "Chùa Giám",
-          "mo_ta": "Chùa Giám là một trong ba di tích (cùng Đền Xưa, Đền Bia) hợp thành cụm di tích thờ Đại danh y Tuệ Tĩnh tại huyện Cẩm Giàng. GHI CHÚ: input ghi xã 'Cẩm Giang' — tên huyện chính thức là 'Cẩm Giàng', có thể input thiếu dấu.",
+          "mo_ta": "Chùa Giám là một trong ba di tích (cùng Đền Xưa, Đền Bia) hợp thành cụm di tích thờ Đại danh y Tuệ Tĩnh tại huyện Cẩm Giàng.",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752",
             "Cục Di sản văn hoá — https://dsvh.gov.vn/thu-tuong-chinh-phu-ky-quyet-dinh-xep-hang-di-tich-quoc-gia-dac-biet-nam-2017-1487"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «GHI CHÚ: input ghi xã 'Cẩm Giang' — tên huyện chính thức là 'Cẩm Giàng', có thể input thiếu dấu.»]"
         }
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «(OSM)»]"
     },
     {
       "id": "dia-diem-chien-thang-bien-gioi-nam-1950",
@@ -3809,7 +3820,8 @@
       "nguon": [
         "https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752"
       ],
-      "ghi_chu": "Toạ độ đại diện: Nghĩa trang liệt sĩ Quốc gia Trường Sơn (Quảng Trị). Đây là mục bổ sung 09 điểm di tích cho hạng mục Đường Trường Sơn - Đường Hồ Chí Minh gốc (đã xử lý riêng ở batch khác), di tích trải nhiều tỉnh nên dùng toạ độ đại diện."
+      "ghi_chu": "Toạ độ đại diện: Nghĩa trang liệt sĩ Quốc gia Trường Sơn (Quảng Trị). Đợt bổ sung 09 điểm di tích vào di tích Đường Trường Sơn - Đường Hồ Chí Minh, trải nhiều tỉnh.",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «(đã xử lý riêng ở batch khác), di tích trải nhiều tỉnh nên dùng toạ độ đại diện»]"
     },
     {
       "id": "go-dong-da",
@@ -4648,7 +4660,8 @@
       "nguon": [
         "https://xaydungchinhsach.chinhphu.vn/danh-sach-di-tich-quoc-gia-dac-biet-119260211160043009.htm"
       ],
-      "ghi_chu": "Toạ độ trung tâm xã Sơn Trung, Hương Sơn (mộ nằm ở chân núi Minh Từ thuộc xã này, chưa có toạ độ POI chính xác)"
+      "ghi_chu": "Toạ độ trung tâm xã Sơn Trung, Hương Sơn (mộ nằm ở chân núi Minh Từ thuộc xã này)",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «, chưa có toạ độ POI chính xác»]"
     },
     {
       "id": "quan-the-di-tich-dinh-den-chua-tien-luc",
@@ -4944,21 +4957,23 @@
         {
           "ten": "Mộ các liệt sĩ hy sinh ngày 07/11/1930 tại Diễn Châu",
           "dia_diem": "Xã Diễn Châu, tỉnh Nghệ An",
-          "mo_ta": "Nơi an táng các liệt sĩ hy sinh ngày 07/11/1930 trong phong trào Xô viết Nghệ Tĩnh tại Diễn Châu. ⚠️ Danh sách gốc gộp nhầm mục này với «Nơi giặc Pháp tàn sát cuộc đấu tranh ngày 12/9/1930» — đó là một địa điểm KHÁC ở Hưng Nguyên.",
+          "mo_ta": "Nơi an táng các liệt sĩ hy sinh ngày 07/11/1930 trong phong trào Xô viết Nghệ Tĩnh tại Diễn Châu. Nơi này khác với «Nơi giặc Pháp tàn sát cuộc đấu tranh ngày 12/9/1930» ở Hưng Nguyên.",
           "nam_hien_thi": "1930",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/them-04-di-tich-duoc-xep-hang-di-tich-quoc-gia-dac-biet-nam-2025-22272",
             "Báo điện tử Chính phủ — https://baochinhphu.vn/xep-hang-04-di-tich-quoc-gia-dac-biet-102250911134209282.htm"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «⚠️ Danh sách gốc gộp nhầm mục này với «Nơi giặc Pháp tàn sát cuộc đấu tranh ngày 12/9/1930» — đó là một địa điểm KHÁC ở Hưng Nguyên.»]"
         },
         {
           "ten": "Ngã ba Bến Thủy và Đình Trung",
           "dia_diem": "Phường Trường Vinh, tỉnh Nghệ An",
-          "mo_ta": "Ngã ba Bến Thủy là nơi diễn ra cuộc đấu tranh của công nhân và nông dân ngày 01/05/1930 — mốc mở đầu phong trào Xô viết Nghệ Tĩnh. Đình Trung là nơi từng đặt chính quyền Xô viết ở địa phương. ⚠️ Đây là HAI điểm chính thức riêng biệt trong cụm 9 điểm, danh sách gốc gộp thành một dòng — cân nhắc tách khi nạp.",
+          "mo_ta": "Ngã ba Bến Thủy là nơi diễn ra cuộc đấu tranh của công nhân và nông dân ngày 01/05/1930 — mốc mở đầu phong trào Xô viết Nghệ Tĩnh. Đình Trung là nơi từng đặt chính quyền Xô viết ở địa phương. Đây là hai điểm riêng trong cụm 9 điểm di tích.",
           "nam_hien_thi": "1930",
           "nguon": [
             "Cục Di sản văn hoá — https://dsvh.gov.vn/them-04-di-tich-duoc-xep-hang-di-tich-quoc-gia-dac-biet-nam-2025-22272"
-          ]
+          ],
+          "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «⚠️ Đây là HAI điểm chính thức riêng biệt trong cụm 9 điểm, danh sách gốc gộp thành một dòng — cân nhắc tách khi nạp.»]"
         },
         {
           "ten": "Nơi giặc Pháp tàn sát cuộc đấu tranh ngày 12/09/1930 (Thái Lão, Hưng Nguyên)",
@@ -5049,7 +5064,8 @@
         "https://www.vietnamplus.vn/quan-the-di-tich-dinh-chua-tu-chi-tho-ha-di-tich-quoc-gia-dac-biet-post1094059.vnp",
         "Cổng TTĐT Chính phủ — Danh sách Di tích quốc gia đặc biệt (cập nhật 11/2/2026) — https://xaydungchinhsach.chinhphu.vn/danh-sach-di-tich-quoc-gia-dac-biet-119260211160043009.htm"
       ],
-      "ghi_chu": "Đã xác minh độc lập qua nhiều nguồn báo chí chính thống (Nhân Dân, TTXVN/VietnamPlus, VNA...) cùng dẫn Quyết định số 266/QĐ-TTg ngày 11/02/2026 do Phó Thủ tướng Mai Văn Chính ký"
+      "ghi_chu": "Xếp hạng theo Quyết định số 266/QĐ-TTg ngày 11/02/2026 do Phó Thủ tướng Mai Văn Chính ký",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Đã xác minh độc lập qua nhiều nguồn báo chí chính thống (Nhân Dân, TTXVN/VietnamPlus, VNA...) cùng dẫn Quyết định số 266/QĐ-TTg ngày 11/02/2026 do Phó Thủ tướng Mai Văn Chính ký»]"
     },
     {
       "id": "quan-the-di-tich-dinh-chua-tu-chi-tho-ha",
@@ -5070,7 +5086,8 @@
         "https://www.vietnamplus.vn/quan-the-di-tich-dinh-chua-tu-chi-tho-ha-di-tich-quoc-gia-dac-biet-post1094059.vnp",
         "Cổng TTĐT Chính phủ — Danh sách Di tích quốc gia đặc biệt (cập nhật 11/2/2026) — https://xaydungchinhsach.chinhphu.vn/danh-sach-di-tich-quoc-gia-dac-biet-119260211160043009.htm"
       ],
-      "ghi_chu": "Đã xác minh độc lập qua nhiều nguồn báo chí chính thống (Nhân Dân, TTXVN/VietnamPlus, VNA...) cùng dẫn Quyết định số 266/QĐ-TTg ngày 11/02/2026 do Phó Thủ tướng Mai Văn Chính ký"
+      "ghi_chu": "Xếp hạng theo Quyết định số 266/QĐ-TTg ngày 11/02/2026 do Phó Thủ tướng Mai Văn Chính ký",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Đã xác minh độc lập qua nhiều nguồn báo chí chính thống (Nhân Dân, TTXVN/VietnamPlus, VNA...) cùng dẫn Quyết định số 266/QĐ-TTg ngày 11/02/2026 do Phó Thủ tướng Mai Văn Chính ký»]"
     },
     {
       "id": "nhung-dia-diem-khoi-nghia-yen-the",

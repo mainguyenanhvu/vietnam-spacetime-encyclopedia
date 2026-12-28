@@ -1,0 +1,209 @@
+{
+  "ghi_chu": "Sinh bởi scripts/build_tinh_trang.mjs — ĐỪNG sửa tay.",
+  "tong": {
+    "tep": 411,
+    "muc": 8546,
+    "nguon_muc": 7346,
+    "nguon_tep": 637,
+    "giai_thich": 563,
+    "nhap": 2597
+  },
+  "mien": [
+    {
+      "id": "overlays",
+      "ten": "Lớp phủ trên bản đồ",
+      "tep": 35,
+      "muc": 4218,
+      "nguon_muc": 4203,
+      "nguon_tep": 15,
+      "giai_thich": 0,
+      "nhap": 1728
+    },
+    {
+      "id": "literature",
+      "ten": "Thư viện tác phẩm",
+      "tep": 20,
+      "muc": 927,
+      "nguon_muc": 912,
+      "nguon_tep": 0,
+      "giai_thich": 15,
+      "nhap": 138
+    },
+    {
+      "id": "media",
+      "ten": "Bản đồ cổ, ảnh, thư mục bản đồ",
+      "tep": 6,
+      "muc": 865,
+      "nguon_muc": 698,
+      "nguon_tep": 17,
+      "giai_thich": 150,
+      "nhap": 0
+    },
+    {
+      "id": "figures",
+      "ten": "Nhân vật theo tỉnh và bổ sung",
+      "tep": 3,
+      "muc": 631,
+      "nguon_muc": 631,
+      "nguon_tep": 0,
+      "giai_thich": 0,
+      "nhap": 323
+    },
+    {
+      "id": "timeline",
+      "ten": "Dòng thời gian, niên hiệu, sự kiện",
+      "tep": 6,
+      "muc": 571,
+      "nguon_muc": 425,
+      "nguon_tep": 146,
+      "giai_thich": 0,
+      "nhap": 84
+    },
+    {
+      "id": "streets",
+      "ten": "Tên đường",
+      "tep": 1,
+      "muc": 459,
+      "nguon_muc": 0,
+      "nguon_tep": 459,
+      "giai_thich": 0,
+      "nhap": 0
+    },
+    {
+      "id": "battles",
+      "ten": "Sa đồ trận đánh",
+      "tep": 291,
+      "muc": 291,
+      "nguon_muc": 290,
+      "nguon_tep": 0,
+      "giai_thich": 1,
+      "nhap": 290
+    },
+    {
+      "id": "geo",
+      "ten": "Sông núi, đơn vị hành chính xưa",
+      "tep": 6,
+      "muc": 179,
+      "nguon_muc": 83,
+      "nguon_tep": 0,
+      "giai_thich": 96,
+      "nhap": 0
+    },
+    {
+      "id": "boundaries",
+      "ten": "Ranh giới hành chính",
+      "tep": 3,
+      "muc": 175,
+      "nguon_muc": 0,
+      "nguon_tep": 0,
+      "giai_thich": 175,
+      "nhap": 0
+    },
+    {
+      "id": "documentaries",
+      "ten": "Phim tài liệu",
+      "tep": 1,
+      "muc": 121,
+      "nguon_muc": 0,
+      "nguon_tep": 0,
+      "giai_thich": 121,
+      "nhap": 0
+    },
+    {
+      "id": "games",
+      "ten": "Trò chơi, bài học, truyện",
+      "tep": 2,
+      "muc": 36,
+      "nguon_muc": 36,
+      "nguon_tep": 0,
+      "giai_thich": 0,
+      "nhap": 0
+    },
+    {
+      "id": "provinces",
+      "ten": "Hồ sơ 34 tỉnh, thành phố",
+      "tep": 34,
+      "muc": 34,
+      "nguon_muc": 34,
+      "nguon_tep": 0,
+      "giai_thich": 0,
+      "nhap": 34
+    },
+    {
+      "id": "journey",
+      "ten": "Hành trình lịch sử, Nam tiến",
+      "tep": 2,
+      "muc": 34,
+      "nguon_muc": 34,
+      "nguon_tep": 0,
+      "giai_thich": 0,
+      "nhap": 0
+    },
+    {
+      "id": "story",
+      "ten": "Truyện thiếu nhi",
+      "tep": 1,
+      "muc": 5,
+      "nguon_muc": 0,
+      "nguon_tep": 0,
+      "giai_thich": 5,
+      "nhap": 0
+    }
+  ],
+  "tep_dan_xuat": [
+    {
+      "tep": "battles/_index.json",
+      "muc": 1,
+      "giai_thich": "Danh sách mã trận sinh từ các hồ sơ sa đồ; nguồn nằm ở từng hồ sơ."
+    },
+    {
+      "tep": "boundaries/vn-34-tinh-2025.geojson",
+      "muc": 39,
+      "giai_thich": "Hình học: LacaProvinceMap (github.com/lqtue/LacaProvinceMap); hai quần đảo: Free-GIS-Data (github.com/nguyenduy1133/Free-GIS-Data); danh sách sắp xếp: Nghị quyết 202/2025/QH15."
+    },
+    {
+      "tep": "boundaries/vn-63-tinh-truoc-2025.geojson",
+      "muc": 68,
+      "giai_thich": "Hình học: LacaProvinceMap (github.com/lqtue/LacaProvinceMap); hai quần đảo: Free-GIS-Data (github.com/nguyenduy1133/Free-GIS-Data)."
+    },
+    {
+      "tep": "boundaries/vn-phap-thuoc-1887-1945.geojson",
+      "muc": 68,
+      "giai_thich": "Dẫn xuất từ ranh giới 63 tỉnh, gắn nhãn Bắc Kỳ, Trung Kỳ, Nam Kỳ theo Hiệp ước Patenôtre 1884."
+    },
+    {
+      "tep": "documentaries/phim-tai-lieu.json",
+      "muc": 121,
+      "giai_thich": "Mỗi mục là một phim nhúng từ YouTube; kênh phát là nguồn của phim."
+    },
+    {
+      "tep": "games/bai-hoc.json",
+      "muc": 0,
+      "giai_thich": "Mỗi thẻ dẫn về một mục trong kho; nguồn nằm ở mục đó."
+    },
+    {
+      "tep": "geo/vung-don-vi-xua.geojson",
+      "muc": 96,
+      "giai_thich": "Sinh từ danh mục đơn vị hành chính xưa; nguồn nằm ở danh mục đó."
+    },
+    {
+      "tep": "literature/_chu-de.json",
+      "muc": 15,
+      "giai_thich": "Bảng phân loại của Thư viện, không chứa dữ kiện lịch sử."
+    },
+    {
+      "tep": "media/dia-danh.json",
+      "muc": 150,
+      "giai_thich": "Trích từ mục kiến trúc của hồ sơ 34 tỉnh; nguồn nằm ở hồ sơ tỉnh."
+    },
+    {
+      "tep": "story/chapters.json",
+      "muc": 5,
+      "giai_thich": "Truyện sáng tác cho thiếu nhi, có nhân vật hư cấu."
+    }
+  ],
+  "ban_do": {
+    "hien_anh": 89,
+    "cho_doc": 73
+  }
+}

@@ -1011,10 +1011,10 @@
       "nam_hien_thi": "Đầu năm 1648",
       "chi_huy": "Nguyễn Phúc Tần (Chúa Nguyễn); Trịnh Tráng (Chúa Trịnh)",
       "dia_diem": "Luỹ Trường Dục và sông Gianh, huyện Quảng Ninh, tỉnh Quảng Bình",
-      "ket_qua": "Quân Trịnh tiến hai đường thuỷ bộ đánh Lũy Trường Dục nhưng không hạ được, bị Nguyễn Phúc Tần phản công đánh bật về bờ bắc sông Gianh; một nguồn (cổng du lịch tỉnh) ghi quân Nguyễn bắt sống khoảng 3.000 quân Trịnh cùng 3 tướng — CHƯA đối chiếu được với Đại Nam Thực Lục.",
+      "ket_qua": "Quân Trịnh tiến hai đường thuỷ bộ đánh Lũy Trường Dục nhưng không hạ được, bị Nguyễn Phúc Tần phản công đánh bật về bờ bắc sông Gianh; một nguồn (cổng du lịch tỉnh) ghi quân Nguyễn bắt sống khoảng 3.000 quân Trịnh cùng 3 tướng.",
       "mo_ta": "Đầu 1648, chúa Trịnh mở nam chinh quy mô lớn theo hai đường thuỷ bộ hòng hạ hệ thống luỹ phòng thủ Đàng Trong. Nguyễn Phúc Tần trực tiếp chỉ huy phòng ngự tại Lũy Trường Dục, đánh bại cuộc công thành, buộc quân Trịnh rút qua sông Gianh — một trong bảy lần giao chiến lớn của chiến tranh Trịnh-Nguyễn (1627–1672).",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu_bien_tap": "Số liệu '3.000 quân Trịnh bị bắt, 3 tướng' lấy từ quangbinhtourism.vn (Trung tâm TTXTDL tỉnh — đơn vị sự nghiệp nhà nước), CHƯA đối chiếu chính sử — người soát kiểm tra lại trước khi công bố con số.",
+      "ghi_chu_bien_tap": "Số liệu '3.000 quân Trịnh bị bắt, 3 tướng' lấy từ quangbinhtourism.vn (Trung tâm TTXTDL tỉnh — đơn vị sự nghiệp nhà nước), CHƯA đối chiếu chính sử — người soát kiểm tra lại trước khi công bố con số. [Chuyển từ ket_qua: «— CHƯA đối chiếu được với Đại Nam Thực Lục»]",
       "nguon": [
         "Cổng TTĐT Bộ VHTTDL (scov.gov.vn) — Thời kỳ Trịnh - Nguyễn phân tranh (phần 1) — https://scov.gov.vn/dat-nuoc-con-nguoi/tom-tat-bien-nien-su-vn/thoi-ky-trinh-nguyen-phan-tranh-phan-1-.html",
         "Đại Nam Thực Lục — Tiền biên",
@@ -1624,9 +1624,10 @@
         "Đại Nam thực lục — Chính biên, kỷ Minh Mạng",
         "Lịch sử Việt Nam (Viện Sử học)"
       ],
-      "ghi_chu": "Số người bị xử tử tại thành Phiên An do chính sử Nguyễn chép lại (một số công trình hiện đại ghi khoảng 1.800 người); cần đối chiếu thêm, chưa đưa con số cụ thể vào phần kết quả để tránh sai lệch.",
+      "ghi_chu": "Số người bị xử tử tại thành Phiên An do chính sử Nguyễn chép lại (một số công trình hiện đại ghi khoảng 1.800 người).",
       "can_tra_them": "Cần tra số quyển Đại Nam thực lục tương ứng và số liệu người bị xử tử.",
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «; cần đối chiếu thêm, chưa đưa con số cụ thể vào phần kết quả để tránh sai lệch»]"
     },
     {
       "id": "van-trung-ngoc-mao-nong-van-van-tu-thieu-1835",
@@ -1802,9 +1803,10 @@
         "Đại Nam thực lục — Chính biên, kỷ Tự Đức",
         "Lịch sử Việt Nam (Viện Sử học)"
       ],
-      "ghi_chu": "Một số tài liệu ghi năm mất của Cao Bá Quát khác nhau (cuối 1854 hoặc 1855) — cần đối chiếu thêm.",
+      "ghi_chu": "Một số tài liệu ghi năm mất của Cao Bá Quát khác nhau (cuối 1854 hoặc 1855).",
       "can_tra_them": "Cần tra số quyển Đại Nam thực lục và toạ độ chính xác huyện Yên Sơn thời điểm đó.",
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «— cần đối chiếu thêm»]"
     },
     {
       "id": "nghia-quan-my-luong-danh-kim-bang-1855",
@@ -2225,21 +2227,25 @@
     {
       "id": "hung-linh-1885",
       "ten": "Khởi nghĩa Hùng Lĩnh 1885–1892",
-      "lon": 105.2,
-      "lat": 19.75,
+      "lon": 105.72211,
+      "lat": 20.0185,
       "loai": "can-dai",
       "nam": 1885,
       "nam_hien_thi": "1885–1892",
-      "dia_diem": "Căn cứ Trịnh Vạn, Thường Xuân, Thanh Hoá",
-      "mo_ta": "Hưởng ứng chiếu Cần Vương, Tống Duy Tân tổ chức nghĩa quân Hùng Lĩnh, đặt căn cứ ở Vĩnh Lộc; năm 1885 Cầm Bá Thước xây dựng căn cứ Trịnh Vạn (Thường Xuân, Thanh Hoá) chống Pháp và phối hợp chiến đấu với nghĩa quân Hùng Lĩnh. Nghĩa quân từng phục kích tiêu diệt nhiều toán lính Pháp đi càn (như trận An Bình, Yên Định năm 1886), cầm cự đến năm 1892 mới tan rã.",
+      "dia_diem": "Căn cứ Bồng Trung – Đa Bút, Vĩnh Lộc, Thanh Hoá (nay thuộc xã Biện Thượng)",
+      "mo_ta": "Hưởng ứng chiếu Cần Vương, từ tháng 7/1885 Tống Duy Tân tập hợp lực lượng, xây dựng căn cứ ở hai làng Bồng Trung và Đa Bút (Vĩnh Lộc, Thanh Hoá), phía trước là sông Mã, phía sau là núi Hùng Lĩnh. Ngày 26/3/1886, nghĩa quân phục kích một toán quân Pháp đi càn ở làng An Bình (Yên Định). Từ năm 1889, nghĩa quân chuyển qua các căn cứ Vận Động (Nông Cống) và Vạn Lại (Thọ Xuân), sau đó rút về Thường Xuân, nơi Cầm Bá Thước đặt căn cứ. Khởi nghĩa tan rã sau khi Tống Duy Tân bị bắt ngày 5/10/1892.",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "reviewed",
       "nguon": [
         "Sự kiện & Nhân chứng — Báo QĐND (sknc.qdnd.vn) — Thủ lĩnh nghĩa quân Hùng Lĩnh — http://sknc.qdnd.vn/chuyen-xua-nay/thu-linh-nghia-quan-hung-linh-503006",
         "Sự kiện & Nhân chứng — Báo QĐND (sknc.qdnd.vn) — Thủ lĩnh Phong trào Cần Vương ở Thanh Hóa — https://sknc.qdnd.vn/chuyen-xua-nay/thu-linh-phong-trao-can-vuong-o-thanh-hoa-503714",
-        "Thông tấn xã Việt Nam (nvsk.vnanet.vn) — Khởi nghĩa Hùng Lĩnh (1885-1892) — https://nvsk.vnanet.vn/khoi-nghia-hung-linh-1885-1892-1-34965.vna"
+        "Thông tấn xã Việt Nam (nvsk.vnanet.vn) — Khởi nghĩa Hùng Lĩnh (1885-1892) — https://nvsk.vnanet.vn/khoi-nghia-hung-linh-1885-1892-1-34965.vna",
+        "Báo Điện tử Chính phủ — Danh sách 166 xã, phường mới của tỉnh Thanh Hoá — https://xaydungchinhsach.chinhphu.vn/sap-xep-dvhc-danh-sach-166-xa-phuong-moi-cua-tinh-thanh-hoa-1192506230841529.htm"
       ],
-      "ghi_chu_bien_tap": "Toạ độ tách khỏi chùm trùng khít 2026-08-05: Căn cứ Trịnh Vạn (nay xã Vạn Xuân) và Hội thề Lũng Nhai (làng Lũng Nhai/Lũng Mi, nay xã Ngọc Phụng) là hai xã khác nhau, cùng thuộc huyện Thường Xuân nhưng cách nhau đáng kể — Ngọc Phụng liền kề thị trấn huyện (gần toạ độ cũ), Vạn Xuân ở sâu hơn về phía tây/tây nam. Toạ độ mới là ước lượng theo vị trí xã, KHÔNG có nguồn khảo sát GPS cụ thể — cần soát lại."
+      "ghi_chu_bien_tap": "Toạ độ tách khỏi chùm trùng khít 2026-08-05: Căn cứ Trịnh Vạn (nay xã Vạn Xuân) và Hội thề Lũng Nhai (làng Lũng Nhai/Lũng Mi, nay xã Ngọc Phụng) là hai xã khác nhau, cùng thuộc huyện Thường Xuân nhưng cách nhau đáng kể — Ngọc Phụng liền kề thị trấn huyện (gần toạ độ cũ), Vạn Xuân ở sâu hơn về phía tây/tây nam. Toạ độ mới là ước lượng theo vị trí xã, KHÔNG có nguồn khảo sát GPS cụ thể — cần soát lại. [2026-12-28: căn cứ chính theo TTXVN và QĐND là Bồng Trung – Đa Bút (Vĩnh Lộc); Trịnh Vạn là căn cứ của Cầm Bá Thước. Toạ độ trước 105.2/19.75 là ước lượng của Trịnh Vạn. Làng Bồng Trung, Đa Bút thuộc xã Minh Tân, nhập vào xã Biện Thượng năm 2025.]",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "15382",
+      "don_vi_neo": "Xã Biện Thượng, Thanh Hoá"
     },
     {
       "id": "huong-khe-1885",
@@ -3648,12 +3654,13 @@
       "nam_hien_thi": "31/1/1968",
       "dia_diem": "Toà Đại sứ Mỹ, số 4 đường Thống Nhất (nay Lê Duẩn), Sài Gòn",
       "ket_qua": "11 chiến sĩ biệt động chia 4 tổ đánh chiếm và giữ tầng 1 tòa đại sứ hơn 6 giờ, đẩy lùi nhiều đợt phản kích; 10 chiến sĩ hy sinh, 1 bị thương, địch phải dùng trực thăng và xe tăng mới giành lại được toà nhà; sự kiện gây chấn động dư luận Mỹ ngay tại nơi được coi là an toàn nhất của họ ở Sài Gòn.",
-      "mo_ta": "Đêm 30 rạng 31/1/1968 (Tết Mậu Thân), một tổ biệt động Sài Gòn – Gia Định chỉ 11 người, chia 4 tổ, bất ngờ đánh sập tường bao, tiêu diệt lính gác rồi đánh chiếm tầng 1, tiến lên tầng 3 tòa Đại sứ Mỹ, giữ mục tiêu hơn 6 giờ liền chống lại các đợt phản kích. Đây là một trong những mục tiêu biểu tượng nhất bị tiến công trong đợt 1 Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 tại Sài Gòn – Gia Định (đã có mục chung trong hệ thống dữ liệu), cùng với Dinh Độc Lập, Bộ Tổng tham mưu, Đài phát thanh — mục này tách riêng theo góc nhìn một mũi biệt động cụ thể.",
+      "mo_ta": "Đêm 30 rạng 31/1/1968 (Tết Mậu Thân), một tổ biệt động Sài Gòn – Gia Định chỉ 11 người, chia 4 tổ, bất ngờ đánh sập tường bao, tiêu diệt lính gác rồi đánh chiếm tầng 1, tiến lên tầng 3 tòa Đại sứ Mỹ, giữ mục tiêu hơn 6 giờ liền chống lại các đợt phản kích. Đây là một trong những mục tiêu biểu tượng nhất bị tiến công trong đợt 1 Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 tại Sài Gòn – Gia Định, cùng với Dinh Độc Lập, Bộ Tổng tham mưu, Đài phát thanh.",
       "do_tin_cay_toa_do": "cao",
       "nguon": [
         "Biệt động thành và 6 giờ đánh chiếm Đại sứ quán Mỹ tết Mậu Thân 1968 — Báo Công an Nhân dân — https://cand.com.vn/Truyen-thong/Biet-dong-thanh-va-6-gio-danh-chiem-Dai-su-quan-My-tet-Mau-Than-1968-i325034/"
       ],
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «(đã có mục chung trong hệ thống dữ liệu)»] [Chuyển từ mo_ta: «— mục này tách riêng theo góc nhìn một mũi biệt động cụ thể»]"
     },
     {
       "id": "duong-9-khe-sanh-1968",
@@ -3717,9 +3724,9 @@
       "nam_hien_thi": "28/6/1968 – 1975",
       "dia_diem": "Khu vực Savannakhet – Salavan – Champasak – Sekong (Trung, Hạ Lào)",
       "ket_qua": "Từ 1968 đến 1975, Sư đoàn 968 phối hợp lực lượng Pathet Lào liên tục tiến công các đơn vị biệt kích Thái Lan (do Mỹ xây dựng) và quân đội Hoàng gia Lào tại khu vực Trung, Hạ Lào, góp phần giải phóng các vùng chiến lược và bảo vệ phía tây tuyến đường Hồ Chí Minh.",
-      "mo_ta": "Thành lập ngày 28/6/1968 theo Quyết định số 98/TM-QĐ của Bộ Tổng Tham mưu, Sư đoàn 968 mang nhiệm vụ đặc biệt: phối hợp chiến đấu với lực lượng vũ trang Lào anh em, bảo vệ tuyến đường Hồ Chí Minh chiến lược (đã có các mục liên quan trong hệ thống dữ liệu: đường ống xăng dầu Trường Sơn, trọng điểm ATP). Từ 1968-1971 đơn vị mang nhiều phiên hiệu khác nhau tuỳ giai đoạn (Đoàn chuyên gia quân sự 968, Mặt trận X, Z, Y) khi hoạt động tại Savannakhet, Salavan, Champasak, Sekong, đối đầu chủ yếu với biệt kích Thái Lan và quân đội Hoàng gia Lào, phối hợp cùng Pathet Lào giải phóng các vùng chiến lược Trung, Hạ Lào.",
+      "mo_ta": "Thành lập ngày 28/6/1968 theo Quyết định số 98/TM-QĐ của Bộ Tổng Tham mưu, Sư đoàn 968 mang nhiệm vụ đặc biệt: phối hợp chiến đấu với lực lượng vũ trang Lào anh em, bảo vệ tuyến đường Hồ Chí Minh chiến lược. Từ 1968-1971 đơn vị mang nhiều phiên hiệu khác nhau tuỳ giai đoạn (Đoàn chuyên gia quân sự 968, Mặt trận X, Z, Y) khi hoạt động tại Savannakhet, Salavan, Champasak, Sekong, đối đầu chủ yếu với biệt kích Thái Lan và quân đội Hoàng gia Lào, phối hợp cùng Pathet Lào giải phóng các vùng chiến lược Trung, Hạ Lào.",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu_bien_tap": "Đây là mục về một ĐƠN VỊ và PHẠM VI HOẠT ĐỘNG kéo dài nhiều năm trên nhiều mặt trận ở Lào, không phải một trận đánh cụ thể có ngày tháng xác định — tương tự cách xử lý mục 'Quân tình nguyện Việt Nam tại Campuchia 1979-1989' đã có ở vòng 6. Toạ độ chỉ là điểm đại diện khu vực Trung Lào (Savannakhet), KHÔNG phải vị trí một trận đánh cụ thể.",
+      "ghi_chu_bien_tap": "Đây là mục về một ĐƠN VỊ và PHẠM VI HOẠT ĐỘNG kéo dài nhiều năm trên nhiều mặt trận ở Lào, không phải một trận đánh cụ thể có ngày tháng xác định — tương tự cách xử lý mục 'Quân tình nguyện Việt Nam tại Campuchia 1979-1989' đã có ở vòng 6. Toạ độ chỉ là điểm đại diện khu vực Trung Lào (Savannakhet), KHÔNG phải vị trí một trận đánh cụ thể. [Chuyển từ mo_ta: «(đã có các mục liên quan trong hệ thống dữ liệu: đường ống xăng dầu Trường Sơn, trọng điểm ATP)»]",
       "nguon": [
         "Ngày 28-6-1968: Ngày truyền thống Sư đoàn 968 — Báo Quân đội nhân dân — https://www.qdnd.vn/tu-lieu-ho-so/ngay-nay-nam-xua/ngay-28-6-1968-ngay-truyen-thong-su-doan-968-697744",
         "Sư đoàn 968: Kỷ niệm 55 năm Ngày truyền thống — Cổng TTĐT tỉnh Quảng Trị — https://www.quangtri.gov.vn/chi-tiet-tin/-/view-article/1/13848241113627/1687959136279"
@@ -3737,13 +3744,14 @@
       "chi_huy": "Trung uý Nguyễn Phan Vinh (thuyền trưởng)",
       "dia_diem": "Vịnh Hòn Hèo, Ninh Vân (nay Ninh Hòa, Khánh Hòa)",
       "ket_qua": "14/21 cán bộ, chiến sĩ tàu 235 hy sinh tại vùng biển Ninh Vân và rừng Hòn Hèo; toàn bộ 14 tấn vũ khí đã được thả trước khi tàu bị đánh chìm để giữ bí mật tuyến vận chuyển; tháng 8/1970 thuyền trưởng Nguyễn Phan Vinh được truy tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân; năm 2011 di tích tàu 235 tại Hòn Hèo được công nhận di tích lịch sử - văn hoá quốc gia.",
-      "mo_ta": "Đêm 29/2 rạng 1/3/1968, trong dịp Tết Mậu Thân, tàu 235 (Đoàn 125 Hải quân) chở 14 tấn vũ khí bí mật cập bến Hòn Hèo (Khánh Hòa) thì bị lực lượng địch gồm 7 tàu chiến, hàng chục trực thăng và 2 tiểu đoàn biệt kích Mỹ - Sài Gòn phát hiện, bao vây. Thuyền trưởng Nguyễn Phan Vinh chỉ huy cho tàu áp sát bãi Ninh Phước để thả vũ khí (đóng gói trong túi nylon), sau đó nhanh chóng chuyển hướng sang bãi Ninh Vân để đánh lạc hướng địch khỏi vị trí giấu hàng, tìm cơ hội thoát vòng vây. Trong trận chiến không cân sức, phần lớn thủy thủ đoàn hy sinh; tàu 235 là một trong 4 con tàu (cùng 165, 56, 54) nhận nhiệm vụ đặc biệt vận chuyển vũ khí đợt Tết Mậu Thân 1968 — mục này khác với các bến K15 Đồ Sơn, Vàm Lũng, Lộc An... đã có trong lớp di-tich-cach-mang (đó là các BẾN nhận hàng, còn đây là TRẬN ĐÁNH của một con tàu cụ thể trên biển).",
+      "mo_ta": "Đêm 29/2 rạng 1/3/1968, trong dịp Tết Mậu Thân, tàu 235 (Đoàn 125 Hải quân) chở 14 tấn vũ khí bí mật cập bến Hòn Hèo (Khánh Hòa) thì bị lực lượng địch gồm 7 tàu chiến, hàng chục trực thăng và 2 tiểu đoàn biệt kích Mỹ - Sài Gòn phát hiện, bao vây. Thuyền trưởng Nguyễn Phan Vinh chỉ huy cho tàu áp sát bãi Ninh Phước để thả vũ khí (đóng gói trong túi nylon), sau đó nhanh chóng chuyển hướng sang bãi Ninh Vân để đánh lạc hướng địch khỏi vị trí giấu hàng, tìm cơ hội thoát vòng vây. Trong trận chiến không cân sức, phần lớn thủy thủ đoàn hy sinh; tàu 235 là một trong 4 con tàu (cùng 165, 56, 54) nhận nhiệm vụ đặc biệt vận chuyển vũ khí đợt Tết Mậu Thân 1968.",
       "do_tin_cay_toa_do": "cao",
       "nguon": [
         "Tàu 235 \"không số\" là di tích quốc gia — Báo Tuổi Trẻ — https://tuoitre.vn/tau-235-khong-so-la-di-tich-quoc-gia-605702.htm",
         "Vùng biển Ninh Vân - nơi \"con tàu không số 235\" phát nổ vang trời — Báo Pháp luật TP.HCM — https://plo.vn/vung-bien-ninh-van-noi-con-tau-khong-so-235-phat-no-vang-troi-post653772.html"
       ],
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «— mục này khác với các bến K15 Đồ Sơn, Vàm Lũng, Lộc An... đã có trong lớp di-tich-cach-mang (đó là các BẾN nhận hàng, còn đây là TRẬN ĐÁNH của một con tàu cụ thể trên biển)»]"
     },
     {
       "id": "tieu-doi-thep-truong-bon-1968",
@@ -3917,13 +3925,14 @@
       "chi_huy": "Lê Trọng Tấn (chỉ huy mặt trận Trị – Thiên)",
       "dia_diem": "Quảng Trị: Đông Hà – Ái Tử – thị xã Quảng Trị – Cửa Việt",
       "ket_qua": "Sau hơn một tháng tiến công, ngày 1/5/1972 quân ta giải phóng hoàn toàn thị xã và tỉnh Quảng Trị — tỉnh đầu tiên ở miền Nam được giải phóng hoàn toàn; loại khỏi vòng chiến hàng chục nghìn quân đội Sài Gòn, thu và phá hủy nhiều phương tiện chiến tranh.",
-      "mo_ta": "Đây là chiến dịch TIẾN CÔNG mở đầu cuộc tổng tiến công chiến lược năm 1972 trên chiến trường Trị – Thiên, KHÁC với mục '81 ngày đêm bảo vệ Thành cổ Quảng Trị' đã có trong hệ thống dữ liệu (đó là giai đoạn PHÒNG NGỰ sau đó, 28/6–16/9/1972, khi quân đội Sài Gòn phản kích tái chiếm). Ngày 30/3/1972, quân ta vượt sông Bến Hải, đồng loạt tiến công tuyến phòng thủ Đường 9 – Quảng Trị của địch. Sau khi đập tan cụm cứ điểm Dốc Miếu – Cồn Tiên (1/4/1972), các mũi tiến công tiếp tục đánh chiếm Đông Hà, Ái Tử, cuối cùng giải phóng hoàn toàn thị xã Quảng Trị ngày 1/5/1972.",
+      "mo_ta": "Đây là chiến dịch tiến công mở đầu cuộc tổng tiến công chiến lược năm 1972 trên chiến trường Trị – Thiên, diễn ra trước giai đoạn phòng ngự 81 ngày đêm bảo vệ Thành cổ Quảng Trị (28/6–16/9/1972), khi quân đội Sài Gòn phản kích tái chiếm. Ngày 30/3/1972, quân ta vượt sông Bến Hải, đồng loạt tiến công tuyến phòng thủ Đường 9 – Quảng Trị của địch. Sau khi đập tan cụm cứ điểm Dốc Miếu – Cồn Tiên (1/4/1972), các mũi tiến công tiếp tục đánh chiếm Đông Hà, Ái Tử, cuối cùng giải phóng hoàn toàn thị xã Quảng Trị ngày 1/5/1972.",
       "do_tin_cay_toa_do": "cao",
       "nguon": [
         "Chiến thắng Quảng Trị năm 1972: Bản anh hùng ca bất tử — https://baochinhphu.vn/chien-thang-quang-tri-nam-1972-ban-anh-hung-ca-bat-tu-102220429095851943.htm",
         "Cuộc tiến công chiến lược năm 1972 — https://special.nhandan.vn/cuoc-tien-cong-chien-luoc-nam-1972/index.html"
       ],
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «Đây là chiến dịch TIẾN CÔNG mở đầu cuộc tổng tiến công chiến lược năm 1972 trên chiến trường Trị – Thiên, KHÁC với mục '81 ngày đêm bảo vệ Thành cổ Quảng Trị' đã có trong hệ thống dữ liệu (đó là giai đoạn PHÒNG NGỰ sau đó, 28/6–16/9/1972, khi quân đội Sài Gòn phản kích tái chiếm).»]"
     },
     {
       "id": "chien-dich-tien-cong-tong-hop-khu-8-1972",
@@ -3935,7 +3944,7 @@
       "nam_hien_thi": "10/6 – 10/9/1972",
       "dia_diem": "Mỹ Tho, Kiến Tường, Kiến Phong, Gò Công, Kiến Hòa (Khu 8, đồng bằng Nam Bộ)",
       "ket_qua": "Qua 93 ngày (10/6–10/9/1972), lực lượng vũ trang và nhân dân Khu 8 phá thế kìm kẹp, giải phóng thêm nhiều xã, thôn với đông dân cư, làm chậm và phá một phần lớn kế hoạch 'bình định' của chính quyền Sài Gòn trên địa bàn đồng bằng sông Cửu Long.",
-      "mo_ta": "Sau khi chiến dịch Nguyễn Huệ 1972 (đã có mục chung trong hệ thống dữ liệu) mở màn ở Đông Nam Bộ và Tây Nguyên, lực lượng vũ trang Khu 8 (các tỉnh Mỹ Tho, Kiến Tường, Kiến Phong, Gò Công, Kiến Hòa) đồng thời mở chiến dịch tiến công tổng hợp — kết hợp quân sự, chính trị, binh vận — nhằm chống phá chương trình 'bình định' của chính quyền Sài Gòn tại đồng bằng sông Cửu Long. Đây là một hướng phối hợp ít được biết đến hơn so với các mặt trận chính ở Đông Nam Bộ và Trị - Thiên trong cùng năm 1972, nhưng có ý nghĩa quan trọng trong việc mở rộng và giữ vững vùng giải phóng ở đồng bằng.",
+      "mo_ta": "Sau khi chiến dịch Nguyễn Huệ 1972 mở màn ở Đông Nam Bộ và Tây Nguyên, lực lượng vũ trang Khu 8 (các tỉnh Mỹ Tho, Kiến Tường, Kiến Phong, Gò Công, Kiến Hòa) đồng thời mở chiến dịch tiến công tổng hợp — kết hợp quân sự, chính trị, binh vận — nhằm chống phá chương trình 'bình định' của chính quyền Sài Gòn tại đồng bằng sông Cửu Long. Đây là một hướng phối hợp ít được biết đến hơn so với các mặt trận chính ở Đông Nam Bộ và Trị - Thiên trong cùng năm 1972, nhưng có ý nghĩa quan trọng trong việc mở rộng và giữ vững vùng giải phóng ở đồng bằng.",
       "do_tin_cay_toa_do": "trung",
       "nguon": [
         "Thắng lợi của chiến dịch tiến công tổng hợp chống phá bình định ở khu 8, đồng bằng Nam Bộ — Báo Quân đội nhân dân — https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/thang-loi-cua-chien-dich-tien-cong-tong-hop-chong-pha-binh-dinh-o-khu-8-dong-bang-nam-bo-261591"
@@ -4039,9 +4048,9 @@
       "chi_huy": "Nguyễn Văn Phiệt (Tiểu đoàn trưởng Tiểu đoàn 57, Trung đoàn tên lửa 261)",
       "dia_diem": "Trận địa tên lửa khu vực ngoại thành Hà Nội",
       "ket_qua": "Từ 5h09 đến 5h19 sáng 21/12/1972 (chỉ 10 phút), Tiểu đoàn 57 đối đầu 2 tốp B-52, bắn 2 quả đạn hạ 2 chiếc B-52 (đều rơi tại chỗ). Trong toàn chiến dịch 12 ngày đêm, lực lượng tên lửa bắn rơi 29/34 chiếc B-52 (16 chiếc rơi tại chỗ); riêng Tiểu đoàn 57 hạ tổng cộng 4 chiếc B-52 (2 rơi tại chỗ).",
-      "mo_ta": "Trong Chiến dịch phòng không 12 ngày đêm bảo vệ Hà Nội – Hải Phòng (tên gọi 'Điện Biên Phủ trên không') cuối tháng 12/1972, Tiểu đoàn tên lửa 57 (Trung đoàn 261) dưới sự chỉ huy của Tiểu đoàn trưởng Nguyễn Văn Phiệt lập chiến công đặc biệt xuất sắc: chỉ trong 10 phút rạng sáng 21/12/1972, đơn vị bắn hạ liền 2 máy bay B-52 bằng 2 quả đạn. Đây là mục con tách riêng từ chiến dịch đã có, tương tự cách xử lý với Tiểu đoàn 77 (vòng 8) — mỗi tiểu đoàn tên lửa trong 12 ngày đêm đều có câu chuyện chiến đấu riêng biệt, khác thời điểm, khác trận địa.",
+      "mo_ta": "Trong Chiến dịch phòng không 12 ngày đêm bảo vệ Hà Nội – Hải Phòng (tên gọi 'Điện Biên Phủ trên không') cuối tháng 12/1972, Tiểu đoàn tên lửa 57 (Trung đoàn 261) dưới sự chỉ huy của Tiểu đoàn trưởng Nguyễn Văn Phiệt lập chiến công đặc biệt xuất sắc: chỉ trong 10 phút rạng sáng 21/12/1972, đơn vị bắn hạ liền 2 máy bay B-52 bằng 2 quả đạn.",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu_bien_tap": "Toạ độ chỉ là ước lượng khu vực ngoại thành Hà Nội nói chung — trận địa tên lửa cơ động, không xác định được vị trí chính xác của Tiểu đoàn 57 đêm 21/12/1972 qua các nguồn đã tra.",
+      "ghi_chu_bien_tap": "Toạ độ chỉ là ước lượng khu vực ngoại thành Hà Nội nói chung — trận địa tên lửa cơ động, không xác định được vị trí chính xác của Tiểu đoàn 57 đêm 21/12/1972 qua các nguồn đã tra. [Chuyển từ mo_ta: «Đây là mục con tách riêng từ chiến dịch đã có, tương tự cách xử lý với Tiểu đoàn 77 (vòng 8) — mỗi tiểu đoàn tên lửa trong 12 ngày đêm đều có câu chuyện chiến đấu riêng biệt, khác thời điểm, khác trận địa.»]",
       "nguon": [
         "Những vị tướng trực tiếp đối đầu B-52 - Bài 1: Trung tướng Nguyễn Văn Phiệt — Báo Quân đội nhân dân — https://media.qdnd.vn/long-form/nhung-vi-tuong-truc-tiep-doi-dau-b-52-bai-1-trung-tuong-nguyen-van-phiet-vi-tuong-pha-man-nhieu-ha-hai-b-52-trong-10-phut-56066"
       ],
@@ -4094,7 +4103,7 @@
       "chi_huy": "Trần Văn Trà (Tư lệnh Miền B2)",
       "dia_diem": "Lộc Ninh và An Lộc, Bình Long (nay Bình Phước)",
       "ket_qua": "Lộc Ninh được giải phóng hoàn toàn ngày 7/4/1972 — huyện đầu tiên ở Đông Nam Bộ giải phóng trong chiến dịch; An Lộc bị bao vây, cắt đường 13 gần 3 tháng, quân đội Sài Gòn giữ được thị xã nhờ chi viện hỏa lực và không vận tối đa của Mỹ, hai bên đều chịu tổn thất lớn.",
-      "mo_ta": "Trong khuôn khổ chiến dịch Nguyễn Huệ 1972 (đã có trong hệ thống dữ liệu ở tầm chiến dịch), hướng Đông Nam Bộ lấy Lộc Ninh – Bình Long – Chơn Thành – Bến Cát làm hướng chủ yếu, với hai trận then chốt là Lộc Ninh và An Lộc – Bình Long. Ngày 7/4/1972, Trung đoàn 52 quân đội Sài Gòn rút khỏi Lộc Ninh, bị Sư đoàn 7 truy kích đến cửa ngõ An Lộc. Từ giữa tháng 4 đến cuối tháng 7/1972, An Lộc trở thành 'chảo lửa' với các đợt tiến công của Sư đoàn 5 có xe tăng T-54 yểm trợ, nhưng quân đội Sài Gòn cầm cự được nhờ pháo đài bay B-52 và trực thăng vũ trang Mỹ.",
+      "mo_ta": "Trong khuôn khổ chiến dịch Nguyễn Huệ 1972, hướng Đông Nam Bộ lấy Lộc Ninh – Bình Long – Chơn Thành – Bến Cát làm hướng chủ yếu, với hai trận then chốt là Lộc Ninh và An Lộc – Bình Long. Ngày 7/4/1972, Trung đoàn 52 quân đội Sài Gòn rút khỏi Lộc Ninh, bị Sư đoàn 7 truy kích đến cửa ngõ An Lộc. Từ giữa tháng 4 đến cuối tháng 7/1972, An Lộc trở thành 'chảo lửa' với các đợt tiến công của Sư đoàn 5 có xe tăng T-54 yểm trợ, nhưng quân đội Sài Gòn cầm cự được nhờ pháo đài bay B-52 và trực thăng vũ trang Mỹ.",
       "do_tin_cay_toa_do": "cao",
       "nguon": [
         "Hiểu thêm về chiến dịch tiến công Nguyễn Huệ và việc giải phóng Lộc Ninh xuân hè 1972 — https://baochinhphu.vn/tam-voc-cua-chien-dich-nguyen-hue-giai-phong-loc-ninh-xuan-he-1972-102220411083946004.htm"
@@ -4111,13 +4120,14 @@
       "nam_hien_thi": "cuối 1973 – đầu 1974",
       "dia_diem": "TP Vị Thanh và huyện Long Mỹ (Hậu Giang)",
       "ket_qua": "Lực lượng vũ trang Quân khu 9 cùng quân dân Cần Thơ, Sóc Trăng, Rạch Giá đánh bại 75 lượt tiểu đoàn địch tiến công lấn chiếm Chương Thiện - Long Mỹ - Vị Thanh sau Hiệp định Paris, giải phóng thêm nhiều vùng quan trọng; năm 1997 được công nhận di tích lịch sử cấp quốc gia, năm 2013 được xếp hạng di tích quốc gia đặc biệt.",
-      "mo_ta": "Sau Hiệp định Paris (1/1973), chính quyền Sài Gòn phát động kế hoạch lấn chiếm 'tràn ngập lãnh thổ', liên tục đưa quân đánh chiếm vùng giải phóng nhằm phá hoại hiệp định và thực hiện chiến lược 'Việt Nam hóa chiến tranh'. Tại địa bàn Chương Thiện (nay TP Vị Thanh và huyện Long Mỹ, Hậu Giang), lực lượng vũ trang Quân khu 9 cùng quân dân các tỉnh Cần Thơ, Sóc Trăng, Rạch Giá kiên cường đánh bại liên tiếp 75 lượt tiểu đoàn địch trong cuối năm 1973, làm thất bại một trong những nỗ lực lấn chiếm quy mô lớn nhất của đối phương ở đồng bằng sông Cửu Long, tạo đà cho Tổng tiến công và nổi dậy mùa Xuân 1975. Đây là mục riêng cho Quân khu 9 theo đúng dư địa đã nêu, khác với chiến dịch Khu 8 (1972) đã có trong hệ thống dữ liệu.",
+      "mo_ta": "Sau Hiệp định Paris (1/1973), chính quyền Sài Gòn phát động kế hoạch lấn chiếm 'tràn ngập lãnh thổ', liên tục đưa quân đánh chiếm vùng giải phóng nhằm phá hoại hiệp định và thực hiện chiến lược 'Việt Nam hóa chiến tranh'. Tại địa bàn Chương Thiện (nay TP Vị Thanh và huyện Long Mỹ, Hậu Giang), lực lượng vũ trang Quân khu 9 cùng quân dân các tỉnh Cần Thơ, Sóc Trăng, Rạch Giá kiên cường đánh bại liên tiếp 75 lượt tiểu đoàn địch trong cuối năm 1973, làm thất bại một trong những nỗ lực lấn chiếm quy mô lớn nhất của đối phương ở đồng bằng sông Cửu Long, tạo đà cho Tổng tiến công và nổi dậy mùa Xuân 1975.",
       "do_tin_cay_toa_do": "cao",
       "nguon": [
         "Di tích lịch sử Chiến thắng Chương Thiện (thành phố Vị Thanh và huyện Long Mỹ, tỉnh Hậu Giang) — Cục Di sản Văn hoá — https://dsvh.gov.vn/di-tich-lich-su-chien-thang-chuong-thien-thanh-pho-vi-thanh-va-huyen-long-my-tinh-hau-giang-2976",
         "Di tích lịch sử địa điểm chiến thắng Chương Thiện — Cổng TTĐT tỉnh Hậu Giang — https://haugiang.gov.vn/en/chi-tiet1/-/tin-tuc/Di-tich-lich-su-ia-iem-chien-thang-Chuong-Thien32558"
       ],
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «Đây là mục riêng cho Quân khu 9 theo đúng dư địa đã nêu, khác với chiến dịch Khu 8 (1972) đã có trong hệ thống dữ liệu.»]"
     },
     {
       "id": "dac-cong-rung-sac-kho-xang-nha-be-1973",
@@ -4129,7 +4139,7 @@
       "nam_hien_thi": "2 – 3/12/1973",
       "dia_diem": "Kho xăng Shell, Nhà Bè (nay TP Hồ Chí Minh)",
       "ket_qua": "0h35 ngày 3/12/1973 kho xăng Nhà Bè bốc cháy dữ dội, cháy liên tục 12 ngày đêm; phá hủy khoảng 250 triệu lít xăng dầu, 12 bồn khí butan, 1 tàu chở dầu Hà Lan 12.000 tấn, cơ sở lọc và pha chế dầu nhớt, tổng thiệt hại ước tính khoảng 20 triệu USD — một trong những trận đánh kinh tế lớn nhất của đặc công Việt Nam trong kháng chiến chống Mỹ.",
-      "mo_ta": "Từ tháng 10/1972, theo chỉ đạo của Bộ Chỉ huy Miền, kho xăng Nhà Bè trở thành mục tiêu số 1 của đặc công Rừng Sác. Sau 14 lần trinh sát, Đoàn 10 đặc công Rừng Sác (đã có mục chung trong hệ thống dữ liệu) giao nhiệm vụ đánh kho cho một tổ 8 chiến sĩ Đội 5. Đêm 2/12/1973, 8 chiến sĩ buộc dây liên kết nhau, thả trôi lặng lẽ theo dòng nước, vượt qua nhiều lớp rào chắn để tiếp cận và gài thuốc nổ vào kho Shell. Đây là một trong những chiến công tiêu biểu nhất của lối đánh đặc công nước Việt Nam, gây thiệt hại nặng cho hệ thống hậu cần xăng dầu của Mỹ – Sài Gòn tại Sài Gòn.",
+      "mo_ta": "Từ tháng 10/1972, theo chỉ đạo của Bộ Chỉ huy Miền, kho xăng Nhà Bè trở thành mục tiêu số 1 của đặc công Rừng Sác. Sau 14 lần trinh sát, Đoàn 10 đặc công Rừng Sác giao nhiệm vụ đánh kho cho một tổ 8 chiến sĩ Đội 5. Đêm 2/12/1973, 8 chiến sĩ buộc dây liên kết nhau, thả trôi lặng lẽ theo dòng nước, vượt qua nhiều lớp rào chắn để tiếp cận và gài thuốc nổ vào kho Shell. Đây là một trong những chiến công tiêu biểu nhất của lối đánh đặc công nước Việt Nam, gây thiệt hại nặng cho hệ thống hậu cần xăng dầu của Mỹ – Sài Gòn tại Sài Gòn.",
       "do_tin_cay_toa_do": "cao",
       "nguon": [
         "Chiến sĩ đặc công phá kho xăng Nhà Bè — Báo Quảng Ninh — https://baoquangninh.vn/chien-si-dac-cong-pha-kho-xang-nha-be-2480667.html",
@@ -4502,13 +4512,14 @@
       "nam_hien_thi": "23/12/1978 – 26/9/1989",
       "dia_diem": "Toàn lãnh thổ Campuchia (trọng điểm Phnom Penh và biên giới Tây, Tây Bắc)",
       "ket_qua": "Từ 23/12/1978 đến 17/1/1979, quân tình nguyện Việt Nam cùng lực lượng cách mạng Campuchia tiêu diệt và làm tan rã 18 sư đoàn Khmer Đỏ, giải phóng hơn 4 triệu dân; trong 10 năm (1979–1989) tiếp tục giúp bạn truy quét tàn quân Pol Pot, xây dựng chính quyền cách mạng; ngày 26/9/1989 toàn bộ quân tình nguyện Việt Nam rút hết về nước, hoàn thành nghĩa vụ quốc tế.",
-      "mo_ta": "Sau khi ký Hiệp ước hoà bình, hữu nghị và hợp tác Việt Nam – Campuchia (2/1979), quân tình nguyện Việt Nam đồng thời thực hiện 3 nhiệm vụ tại Campuchia trong 10 năm: giúp lực lượng vũ trang cách mạng Campuchia xây dựng lực lượng và phối hợp truy quét tàn quân Pol Pot ở biên giới Tây, Tây Bắc và nội địa; giúp bạn xây dựng, củng cố hệ thống chính quyền cách mạng; cử hàng nghìn cán bộ, chuyên gia giúp khôi phục kinh tế – xã hội. Được nhân dân Campuchia gọi là 'Đội quân nhà Phật', quân tình nguyện Việt Nam hoàn thành sứ mệnh và rút quân hoàn toàn ngày 26/9/1989 — mục này khác với mục 'Chiến đấu bảo vệ biên giới Tây Nam' đã có: đây là giai đoạn SANG GIÚP Campuchia sau khi biên giới đã được giải phóng, không phải giai đoạn phòng ngự trên đất Việt Nam.",
+      "mo_ta": "Sau khi ký Hiệp ước hoà bình, hữu nghị và hợp tác Việt Nam – Campuchia (2/1979), quân tình nguyện Việt Nam đồng thời thực hiện 3 nhiệm vụ tại Campuchia trong 10 năm: giúp lực lượng vũ trang cách mạng Campuchia xây dựng lực lượng và phối hợp truy quét tàn quân Pol Pot ở biên giới Tây, Tây Bắc và nội địa; giúp bạn xây dựng, củng cố hệ thống chính quyền cách mạng; cử hàng nghìn cán bộ, chuyên gia giúp khôi phục kinh tế – xã hội. Được nhân dân Campuchia gọi là 'Đội quân nhà Phật', quân tình nguyện Việt Nam hoàn thành sứ mệnh và rút quân hoàn toàn ngày 26/9/1989.",
       "do_tin_cay_toa_do": "thap",
       "nguon": [
         "Quân tình nguyện hoàn thành sứ mệnh tại Campuchia — Báo Quân đội nhân dân — https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/hoan-thanh-su-menh-hoi-sinh-quoc-gia-dan-toc-campuchia-doi-quan-nha-phat-rut-ve-nuoc-802564",
         "Quân đội nhân dân Việt Nam thực hiện nhiệm vụ quốc tế ở Campuchia (1979-1989) – Vang danh \"Đội quân nhà Phật\" — Báo Nhân Dân — https://special.nhandan.vn/vang-danh-doi-quan-nha-Phat-/index.html"
       ],
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «— mục này khác với mục 'Chiến đấu bảo vệ biên giới Tây Nam' đã có: đây là giai đoạn SANG GIÚP Campuchia sau khi biên giới đã được giải phóng, không phải giai đoạn phòng ngự trên đất Việt Nam»]"
     },
     {
       "id": "tran-po-hen-1979",
@@ -4538,9 +4549,9 @@
       "chi_huy": "Thiếu tướng Hoàng Đan (Tư lệnh mặt trận Lạng Sơn)",
       "dia_diem": "Bình độ 400, Cao Lộc (Lạng Sơn)",
       "ket_qua": "Rạng sáng 10/5/1981, Tiểu đoàn đặc công (Trung đoàn 198) bí mật tiến công, đến 11h30 chiếm cả ba mỏm địa hình; ngày 11/5 địch phản công bằng hai sư đoàn, giao tranh giằng co suốt 7 ngày đêm; đến 16/5/1981 Trung Quốc buộc phải rút quân. Trung đoàn Bộ binh 52 (Sư đoàn 337) chịu tổn thất hơn 100 cán bộ, chiến sĩ hy sinh, trên 70 người chưa tìm được hài cốt.",
-      "mo_ta": "Bình độ 400 (còn gọi Cao điểm 400) tại Cao Lộc là một trong những điểm nóng của giai đoạn chiến đấu bảo vệ biên giới phía Bắc kéo dài sau năm 1979, khi Trung Quốc tiếp tục lấn chiếm các vị trí biên giới bằng các cuộc tiến công quy mô cấp trung đoàn - sư đoàn. Tháng 5/1981, Trung đoàn Bộ binh 52 (Sư đoàn 337), Trung đoàn Đặc công 198, Tiểu đoàn Trinh sát 31, Tiểu đoàn Đặc công 20 (Quân khu 1) cùng dân quân tự vệ huyện Cao Lộc chiến đấu giành giật quyết liệt với địch trên điểm cao này trong 7 ngày đêm liên tục, dưới sự chỉ huy trực tiếp của Thiếu tướng Hoàng Đan. Đây là mục đầu tiên trong hệ thống dữ liệu về giai đoạn 1980–1989 ngoài mặt trận Vị Xuyên đã có (Vị Xuyên 1984–89, MB84, điểm cao 685/772/1509).",
+      "mo_ta": "Bình độ 400 (còn gọi Cao điểm 400) tại Cao Lộc là một trong những điểm nóng của giai đoạn chiến đấu bảo vệ biên giới phía Bắc kéo dài sau năm 1979, khi Trung Quốc tiếp tục lấn chiếm các vị trí biên giới bằng các cuộc tiến công quy mô cấp trung đoàn - sư đoàn. Tháng 5/1981, Trung đoàn Bộ binh 52 (Sư đoàn 337), Trung đoàn Đặc công 198, Tiểu đoàn Trinh sát 31, Tiểu đoàn Đặc công 20 (Quân khu 1) cùng dân quân tự vệ huyện Cao Lộc chiến đấu giành giật quyết liệt với địch trên điểm cao này trong 7 ngày đêm liên tục, dưới sự chỉ huy trực tiếp của Thiếu tướng Hoàng Đan.",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu_bien_tap": "Chỉ có MỘT nguồn trực tiếp xác nhận (baoquankhu4.com.vn — báo Quân khu 4, đã WebFetch đọc nguyên văn tiếng Việt, không dịch). QUAN TRỌNG: team-lead ban đầu nêu mốc thời gian giả định '5/1984' cho 'Cao điểm 400' — qua tra cứu trực tiếp, mốc CHÍNH XÁC theo nguồn là THÁNG 5/1981 (10–16/5/1981), không phải 1984; đã sửa theo nguồn, KHÔNG theo giả định ban đầu trong tin nhắn giao việc. Toạ độ chỉ neo theo khu vực huyện Cao Lộc nói chung — KHÔNG có toạ độ chính xác của bình độ 400 (vị trí quân sự sát biên giới, không công bố công khai toạ độ chi tiết), do đó do_tin_cay_toa_do = thap.",
+      "ghi_chu_bien_tap": "Chỉ có MỘT nguồn trực tiếp xác nhận (baoquankhu4.com.vn — báo Quân khu 4, đã WebFetch đọc nguyên văn tiếng Việt, không dịch). QUAN TRỌNG: team-lead ban đầu nêu mốc thời gian giả định '5/1984' cho 'Cao điểm 400' — qua tra cứu trực tiếp, mốc CHÍNH XÁC theo nguồn là THÁNG 5/1981 (10–16/5/1981), không phải 1984; đã sửa theo nguồn, KHÔNG theo giả định ban đầu trong tin nhắn giao việc. Toạ độ chỉ neo theo khu vực huyện Cao Lộc nói chung — KHÔNG có toạ độ chính xác của bình độ 400 (vị trí quân sự sát biên giới, không công bố công khai toạ độ chi tiết), do đó do_tin_cay_toa_do = thap. [Chuyển từ mo_ta: «Đây là mục đầu tiên trong hệ thống dữ liệu về giai đoạn 1980–1989 ngoài mặt trận Vị Xuyên đã có (Vị Xuyên 1984–89, MB84, điểm cao 685/772/1509).»]",
       "nguon": [
         "Muôn tấm lòng hướng về bình độ 400 — Báo Quân khu 4 — http://baoquankhu4.com.vn/chinh-tri/muon-tam-long-huong-ve-binh-do-400.html"
       ],
@@ -4890,15 +4901,16 @@
       "loai_xung_dot": "ngoai-xam",
       "nam": 863,
       "nam_hien_thi": "862–866 (Nam Chiếu hạ phủ thành đầu 863; Cao Biền khôi phục, xây thành Đại La cuối 866)",
-      "chi_huy": "Nam Chiếu: tướng không rõ tên trong nguồn đã tra; nhà Đường: Thái Tập (tử trận 863), sau đó Cao Biền (866, khôi phục thắng lợi)",
+      "chi_huy": "Nam Chiếu: không rõ tên tướng chỉ huy; nhà Đường: Thái Tập (tử trận 863), sau đó Cao Biền (866, khôi phục thắng lợi)",
       "dia_diem": "Phủ thành Tống Bình – Đại La (nay Hà Nội)",
       "ket_qua": "Tháng Giêng năm Quý Mùi (863), quân Nam Chiếu từ Vân Nam đem 5 vạn quân hạ phủ thành, giết hại hơn 15 vạn người Giao Châu; Đô hộ Thái Tập tự tử, nhà Đường mất quyền kiểm soát Giao Châu hơn 3 năm. Mùa thu 864, nhà Đường sai Cao Biền đem quân sang đánh dẹp Nam Chiếu; đến tháng 4 năm 866 Cao Biền hạ được thành, giết tướng Nam Chiếu Đoàn Tù Thiên, khôi phục quyền kiểm soát rồi cho đắp lại thành Đại La bên bờ sông Tô Lịch — chu vi hơn 1.982 trượng, cao hơn 2 trượng, trong thành dân làm nhà hơn 40 vạn nóc.",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu": "Chiến tranh giữa Nam Chiếu (Vân Nam) và nhà Đường tranh giành quyền kiểm soát Giao Châu, người Việt Giao Châu chịu thiệt hại nặng (hơn 15 vạn người chết) — KHÔNG phải khởi nghĩa của người Việt chống đô hộ, nên gán ngoại xâm chứ không để trống.",
+      "ghi_chu": "Chiến tranh giữa Nam Chiếu (Vân Nam) và nhà Đường tranh giành quyền kiểm soát Giao Châu, người Việt Giao Châu chịu thiệt hại nặng (hơn 15 vạn người chết).",
       "nguon": [
         "scov.gov.vn — Việt Nam sử lược (Trần Trọng Kim), Bắc thuộc thời đại – Chương V + VI — https://scov.gov.vn/dat-nuoc-con-nguoi/viet-nam-su-luoc/bac-thuoc-thoi-dai-chuong-v-vi.html"
       ],
-      "trang_thai": "reviewed"
+      "trang_thai": "reviewed",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «— KHÔNG phải khởi nghĩa của người Việt chống đô hộ, nên gán ngoại xâm chứ không để trống»] [Chuyển từ chi_huy: «tướng không rõ tên trong nguồn đã tra»]"
     },
     {
       "id": "chien-dich-an-khe-1953",
@@ -4978,12 +4990,12 @@
         "hai-phong"
       ],
       "ket_qua": "Nguyễn Hữu Cầu (1712–1751), xuất thân gia đình nông dân nghèo huyện Thanh Hà (Hải Dương, nay thuộc thành phố Hải Phòng), giỏi văn võ và bơi lội nên được gọi là 'quận He'. Ông gia nhập khởi nghĩa Nguyễn Cừ, được Nguyễn Cừ gả con gái; sau khi Nguyễn Cừ bị bắt, ông thay lãnh đạo nghĩa quân, lập căn cứ tại Đồ Sơn với lực lượng lên tới hàng vạn người, nhiều lần đánh bại quân Trịnh tới đàn áp. Một lần bị vây bốn phía, ông dùng kế 'hỏa ngưu trận' — theo sách Binh thư yếu lược, buộc mũi lao nhọn vào sừng và sườn trâu, đốt lửa sau đuôi cho đàn trâu điên cuồng lao vào phá vỡ đội hình quân Trịnh — rồi tung quân chủ lực phản công thắng lợi. Năm 1751, Nguyễn Hữu Cầu thất bại trước quân Trịnh, bị bắt và hành hình.",
-      "ghi_chu": "Diễn biến mở rộng khởi nghĩa (lan ra Kinh Bắc, uy hiếp Thăng Long, kéo xuống Sơn Nam – Thanh Hóa – Nghệ An; năm hành hình 1751 tại Thăng Long cùng đợt với Nguyễn Danh Phương) là kiến thức phổ thông trong sử liệu Việt Nam nhưng KHÔNG được nêu trong nguồn hdnd.haiduong.gov.vn đã xác minh trực tiếp — cố ý bỏ để không gán chi tiết chưa kiểm chứng qua nguồn này.",
       "do_tin_cay_toa_do": "thap",
       "nguon": [
         "Cổng TTĐT HĐND tỉnh Hải Dương (hdnd.haiduong.gov.vn) — Vị tướng người Hải Dương dùng 'trâu lửa' phá vòng vây, đánh bại đội quân chúa Trịnh — https://hdnd.haiduong.gov.vn/danh-nhan/vi-tuong-nguoi-hai-duong-dung-trau-lua-pha-vong-vay-danh-bai-doi-quan-chua-trinh-n1654.html"
       ],
-      "trang_thai": "draft"
+      "trang_thai": "draft",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Diễn biến mở rộng khởi nghĩa (lan ra Kinh Bắc, uy hiếp Thăng Long, kéo xuống Sơn Nam – Thanh Hóa – Nghệ An; năm hành hình 1751 tại Thăng Long cùng đợt với Nguyễn Danh Phương) là kiến thức phổ thông trong sử liệu Việt Nam nhưng KHÔNG được nêu trong nguồn hdnd.haiduong.gov.vn đã xác minh trực tiếp — cố ý bỏ để không gán chi tiết chưa kiểm chứng qua nguồn này.»]"
     },
     {
       "id": "khoi-nghia-nguyen-danh-phuong-1740",
@@ -5000,12 +5012,13 @@
         "phu-tho"
       ],
       "ket_qua": "Nguyễn Danh Phương (Quận Hẻo), quê Vĩnh Phúc cũ, tập hợp nghĩa quân khởi binh tại núi Tam Đảo năm 1740. Ông xây đồn Úc Kỳ (Phú Bình, Thái Nguyên) trên đồi thấp, có suối bao quanh phía bắc và sông sâu phía đông nam, trở thành một thành lũy kiên cố; đặt đại bản doanh tại núi Độc Tôn (Phổ Yên, Thái Nguyên). Năm 1750, triều đình Lê – Trịnh cử tướng Nguyễn Phan theo lệnh chúa Trịnh Doanh đem quân công phá; đồn Úc Kỳ thất thủ, Nguyễn Danh Phương bị bắt, cuộc khởi nghĩa kéo dài 10 năm tan rã. Phế tích đồn Úc Kỳ hiện vẫn còn ở Phú Bình.",
-      "ghi_chu": "Một số nguồn khác ghi thời điểm bị bắt/hành hình là đầu năm 1751 (cùng đợt với Nguyễn Hữu Cầu) và đặt núi Độc Tôn/đại đồn Ngọc Bội ở địa bàn Tam Dương – Bình Xuyên (Vĩnh Phúc cũ) — không trùng khớp hoàn toàn với nguồn baothainguyen.vn đã xác minh trực tiếp (đặt Độc Tôn ở Phổ Yên, Thái Nguyên; kết thúc năm 1750). Giữ theo nguồn đã kiểm chứng, nêu rõ có dị biệt giữa các nguồn thay vì chọn ngầm bản gọn hơn.",
+      "ghi_chu": "Một số nguồn khác ghi thời điểm bị bắt/hành hình là đầu năm 1751 (cùng đợt với Nguyễn Hữu Cầu) và đặt núi Độc Tôn/đại đồn Ngọc Bội ở địa bàn Tam Dương – Bình Xuyên (Vĩnh Phúc cũ); Báo Thái Nguyên đặt núi Độc Tôn ở Phổ Yên (Thái Nguyên) và ghi khởi nghĩa kết thúc năm 1750.",
       "do_tin_cay_toa_do": "thap",
       "nguon": [
         "Báo Thái Nguyên điện tử (baothainguyen.vn) — Đồn Úc Kỳ và cuộc khởi nghĩa của Nguyễn Danh Phương — https://www.baothainguyen.vn/dat-va-nguoi-thai-nguyen/cac-mien-que/200906/don-uc-ky-va-cuoc-khoi-nghia-cua-nguyen-danh-phuong-367448B/"
       ],
-      "trang_thai": "draft"
+      "trang_thai": "draft",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «— không trùng khớp hoàn toàn với nguồn baothainguyen.vn đã xác minh trực tiếp (đặt Độc Tôn ở Phổ Yên, Thái Nguyên; kết thúc năm 1750)»] [Chuyển từ ghi_chu: «Giữ theo nguồn đã kiểm chứng, nêu rõ có dị biệt giữa các nguồn thay vì chọn ngầm bản gọn hơn.»]"
     },
     {
       "id": "tran-thanh-tuyen-quang-1884-1885",
@@ -5022,11 +5035,12 @@
       ],
       "ket_qua": "Ngày 31/5/1884, quân Pháp chiếm thành Tuyên Quang rồi để lại một tiểu đoàn nhỏ dưới quyền Dominé đồn trú, rút phần lớn lực lượng về Hưng Hóa. Quân ta dưới quyền Hoàng Thủ Trung nhanh chóng tập hợp lực lượng — có lúc lên tới khoảng 15.000 người — bao vây chặt thành trong khoảng 10 tháng. Ngày 3/3/1885, Pháp cử đoàn quân tiếp viện do Giovanninelli chỉ huy tới giải vây, xảy ra trận đánh viện ác liệt tại Hòa Mục kéo dài nhiều tuần; Pháp giải vây được nhưng tổn thất nặng, khoảng một nửa lực lượng đồn trú trong thành bị tiêu diệt cùng gần trăm quân tiếp viện thương vong.",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu": "Nguồn đã tra (baotuyenquang.com.vn) không nêu rõ vai trò quân Cờ Đen/Lưu Vĩnh Phúc hay quân Thanh trong trận này dù một số tư liệu khác có nhắc — giữ đúng theo nội dung đã tra được, không suy diễn thêm.",
+      "ghi_chu": "Báo Tuyên Quang không nêu rõ vai trò của quân Cờ Đen (Lưu Vĩnh Phúc) và quân Thanh trong trận này; một số tư liệu khác có nhắc đến.",
       "nguon": [
         "Báo Tuyên Quang điện tử (baotuyenquang.com.vn) — Tuyên Quang thời kỳ Pháp thuộc (1884 – 1945) — https://baotuyenquang.com.vn/tuyen-quang-thoi-ky-phap-thuoc-1884-%E2%80%93-1945!-196193.html"
       ],
-      "trang_thai": "draft"
+      "trang_thai": "draft",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Nguồn đã tra (baotuyenquang.com.vn) không nêu rõ vai trò quân Cờ Đen/Lưu Vĩnh Phúc hay quân Thanh trong trận này dù một số tư liệu khác có nhắc — giữ đúng theo nội dung đã tra được, không suy diễn thêm.»]"
     },
     {
       "id": "bao-ve-bien-gioi-quang-ninh-1979",
@@ -5043,12 +5057,13 @@
       ],
       "ket_qua": "Rạng sáng 17/2/1979, quân xâm lược tiến công đồng loạt vào các hướng Pò Hèn – Thán Phún (Móng Cái), Đồng Văn, Hoành Mô (Bình Liêu), Quảng Đức (Hải Hà). Dù lực lượng chênh lệch — phía ta chủ yếu chỉ có lực lượng công an vũ trang và dân quân địa phương — quân dân Quảng Ninh đã đánh lui toàn bộ các đợt tiến công. Ngày 20/4/1979, tỉnh tổ chức hội nghị mừng công; cùng thời gian này Bộ Chính trị quyết định thành lập Đặc khu Quảng Ninh với cấp chỉ huy tương đương Quân khu.",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu": "Trận đánh riêng tại đồn Pò Hèn (Móng Cái) đã có mục riêng «tran-po-hen-1979»; mục này bao quát các hướng Hoành Mô, Quảng Đức, Đồng Văn còn lại trong cùng chiến dịch bảo vệ biên giới Quảng Ninh, tránh trùng lặp nội dung.",
+      "ghi_chu": "Trận đánh tại đồn Pò Hèn (Móng Cái) thuộc cùng chiến dịch và được trình bày ở mục Pò Hèn.",
       "nguon": [
         "Báo Quảng Ninh điện tử (baoquangninh.vn) — Quân và dân Quảng Ninh chiến đấu bảo vệ biên giới — https://baoquangninh.vn/quan-va-dan-quang-ninh-chien-dau-bao-ve-bien-gioi-2422940.html",
         "Cổng TTĐT thành phố Uông Bí (uongbi.gov.vn) — Quân và dân Quảng Ninh chiến đấu bảo vệ biên giới — https://uongbi.gov.vn/quan-va-dan-quang-ninh-chien-dau-bao-ve-bien-gioi-p13n35470.html"
       ],
-      "trang_thai": "draft"
+      "trang_thai": "draft",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Trận đánh riêng tại đồn Pò Hèn (Móng Cái) đã có mục riêng «tran-po-hen-1979»; mục này bao quát các hướng Hoành Mô, Quảng Đức, Đồng Văn còn lại trong cùng chiến dịch bảo vệ biên giới Quảng Ninh, tránh trùng lặp nội dung.»]"
     },
     {
       "id": "tran-cao-diem-doc-tra-my-1971",
@@ -5150,12 +5165,13 @@
       ],
       "ket_qua": "Từ 25/9/1977, quân Khmer Đỏ tập trung 9 sư đoàn chủ lực cùng lực lượng địa phương mở cuộc tiến công lớn vào các tỉnh An Giang, Kiên Giang, Long An, Đồng Tháp. Đỉnh điểm ngày 13/12/1978, trong đợt tổng tiến công quy mô lớn dùng khoảng 10 sư đoàn (50.000–60.000 quân) trên toàn tuyến biên giới Tây Nam, Khmer Đỏ đưa 2 sư đoàn đánh vào Hồng Ngự. Quân dân ta chống trả quyết liệt, chặn đứng và tiêu hao lực lượng địch, không để các mũi tiến công phát triển sâu vào nội địa, góp phần vào thắng lợi chung của cuộc chiến tranh bảo vệ biên giới Tây Nam kết thúc đầu năm 1979.",
       "do_tin_cay_toa_do": "thap",
-      "ghi_chu": "Cố ý giữ mức tổng quát: nguồn đã tra mô tả sự kiện trong khung cảnh toàn tuyến biên giới Tây Nam, không nêu chi tiết đơn vị/thương vong cụ thể riêng tại Hồng Ngự.",
+      "ghi_chu": "Nguồn mô tả sự kiện trong khung cảnh toàn tuyến biên giới Tây Nam, không nêu chi tiết đơn vị/thương vong cụ thể riêng tại Hồng Ngự.",
       "nguon": [
         "Bảo tàng Lịch sử Quân sự Việt Nam (baotanglichsu.vn) — Cuộc chiến đấu bảo vệ Tổ quốc trên biên giới Tây Nam của nhân dân Việt Nam (30/4/1977 – 7/1/1979) — https://baotanglichsu.vn/vi/Articles/3097/16234/cuoc-chien-djau-bao-ve-to-quoc-tren-bien-gioi-tay-nam-cua-nhan-dan-viet-nam-tu-ngay-30-4-1977-djen-7-1-1979.html",
         "Báo Đồng Tháp (baodongthap.vn) — Kỳ 1: Chiến thắng chiến tranh bảo vệ biên giới Tây Nam Tổ quốc là hành động tự vệ chính đáng — https://www.baodongthap.vn/chinh-tri/ky-1-chien-thang-chien-tranh-bao-ve-bien-gioi-tay-nam-to-quoc-la-hanh-dong-tu-ve-chinh-dang-cua-nha-119434.aspx"
       ],
-      "trang_thai": "draft"
+      "trang_thai": "draft",
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Cố ý giữ mức tổng quát: nguồn đã tra mô tả»]"
     },
     {
       "id": "chien-dich-giai-phong-an-lao-1964",
@@ -5441,8 +5457,8 @@
     {
       "id": "nga-ba-dong-loc-1968",
       "ten": "Ngã ba Đồng Lộc",
-      "lon": 105.7333,
-      "lat": 18.4667,
+      "lon": 105.7395,
+      "lat": 18.4022,
       "loai": "khang-my",
       "nam": 1968,
       "nam_hien_thi": "24/7/1968",
@@ -5452,13 +5468,13 @@
       "lien_quan_tinh": [
         "ha-tinh"
       ],
-      "do_tin_cay_toa_do": "thap",
+      "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
       "nguon": [
         "Ngày 24-7-1968: 10 nữ thanh niên xung phong hy sinh ở Ngã ba Đồng Lộc — Báo Quân đội nhân dân — https://www.qdnd.vn/tu-lieu-ho-so/ngay-nay-nam-xua/ngay-24-7-1968-10-nu-thanh-nien-xung-phong-hy-sinh-o-nga-ba-dong-loc-699576",
         "Ngã ba Đồng Lộc - bản hùng ca bất tử của chủ nghĩa anh hùng cách mạng Việt Nam — Cổng TTĐT UBND xã An Lộc, Đồng Nai — https://anloc.dongnai.gov.vn/vi/news/van-hoa-xa-hoi/nga-ba-dong-loc-ban-hung-ca-bat-tu-cua-chu-nghia-anh-hung-cach-mang-viet-nam-1047.html"
       ],
-      "ghi_chu_bien_tap": "Toạ độ ước lượng theo vị trí hành chính xã Đồng Lộc, huyện Can Lộc trên bản đồ chung — chưa tra ra toạ độ số thập phân từ một nguồn đã mở, cần chủ dự án hoặc agent sau xác minh trước khi nâng do_tin_cay_toa_do."
+      "ghi_chu_bien_tap": "2026-12-28: toạ độ lấy từ nút «Ngã ba Đồng Lộc» của OpenStreetMap (node 12245503530). Toạ độ trước 105.7333/18.4667 là ước lượng, lệch khoảng 7,2 km về phía bắc."
     },
     {
       "id": "duong-ho-chi-minh-tren-bien-1961-1975",

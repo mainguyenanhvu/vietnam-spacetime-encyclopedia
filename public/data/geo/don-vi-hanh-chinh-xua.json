@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "ĐƠN VỊ HÀNH CHÍNH QUA CÁC THỜI KỲ — quận · châu · phủ · lộ · trấn · thừa tuyên · tỉnh. Mỗi mục là MỘT ĐIỂM đặt tại LỴ SỞ (nơi đặt trị sở) của đơn vị đó, KHÔNG phải một vùng. Đây là quyết định sử liệu chứ không phải giới hạn kỹ thuật: chính sử và địa chí ghi rõ TÊN đơn vị, lỵ sở và vùng tương ứng ngày nay, nhưng KHÔNG ghi đường biên — vẽ vùng là bịa ra một độ chính xác không tồn tại (cùng nguyên tắc đã áp cho đường biên 1887, xem docs/ranh-gioi-1887-1895-phan-quyet.md). Trường `ky_id` nối mục với thời kỳ trên thanh thời gian; kéo thanh trượt thì lớp này đổi theo. Trường `do_tin_cay` nói rõ vì sao điểm đứng ở đó: `cao` = lỵ sở đã định vị bằng khảo cổ hoặc di tích còn tại chỗ · `trung` = neo về nơi cùng tên ngày nay · `thap` = chỉ biết vùng, chưa tra được lỵ sở. CHƯA TRA ĐƯỢC (để trống, KHÔNG bịa): tên 12 châu của An Nam đô hộ phủ (612), tên 10 đạo của Đại Cồ Việt (968) — chính sử chép số lượng mà không chép đủ danh sách.",
+  "ghi_chu": "ĐƠN VỊ HÀNH CHÍNH QUA CÁC THỜI KỲ — quận · châu · phủ · lộ · trấn · thừa tuyên · tỉnh. Mỗi mục là MỘT ĐIỂM đặt tại LỴ SỞ (nơi đặt trị sở) của đơn vị đó, KHÔNG phải một vùng. Đây là quyết định sử liệu chứ không phải giới hạn kỹ thuật: chính sử và địa chí ghi rõ TÊN đơn vị, lỵ sở và vùng tương ứng ngày nay, nhưng KHÔNG ghi đường biên — vẽ vùng là bịa ra một độ chính xác không tồn tại (cùng nguyên tắc đã áp cho đường biên 1887, xem docs/ranh-gioi-1887-1895-phan-quyet.md). Trường `ky_id` nối mục với thời kỳ trên thanh thời gian; kéo thanh trượt thì lớp này đổi theo. Trường `do_tin_cay` nói rõ vì sao điểm đứng ở đó: `cao` = lỵ sở đã định vị bằng khảo cổ hoặc di tích còn tại chỗ · `trung` = neo về nơi cùng tên ngày nay · `thap` = chỉ biết vùng, chưa tra được lỵ sở. Chưa xác định được từ nguồn chính thống: tên 10 đạo của Đại Cồ Việt (968).",
   "ngay_cap_nhat": "2026-08-25",
   "sources": [
     "Báo Nhân Dân — Thời kỳ chống các tập đoàn phong kiến Bắc thuộc (https://nhandan.vn/thoi-ky-chong-cac-tap-doan-phong-kien-bac-thuoc-post522065.html)",
@@ -57,7 +57,7 @@
       "lat": 19.84,
       "lon": 105.74,
       "nay_la": "Vùng Thanh Hoá và Nghệ – Tĩnh ngày nay.",
-      "ghi_chu": "Tư Phố là trị sở SỚM NHẤT và LÂU NHẤT của đất Thanh Hoá — khoảng 520 năm, từ thời Hán đến đầu thời Tiền Tống. Cửu Chân là quận lớn và quan trọng nhất khi nhà Hán lập bộ Giao Chỉ. ⚠️ Toạ độ neo về vùng Thiệu Dương – hữu ngạn sông Mã theo mô tả của nguồn; vị trí chính xác của thành Tư Phố CHƯA được xác định bằng khảo cổ.",
+      "ghi_chu": "Tư Phố là trị sở SỚM NHẤT và LÂU NHẤT của đất Thanh Hoá — khoảng 520 năm, từ thời Hán đến đầu thời Tiền Tống. Cửu Chân là quận lớn và quan trọng nhất khi nhà Hán lập bộ Giao Chỉ. Điểm đánh dấu neo về vùng Thiệu Dương – hữu ngạn sông Mã theo mô tả của nguồn; vị trí chính xác của thành Tư Phố chưa được xác định bằng khảo cổ.",
       "do_tin_cay": "trung",
       "nguon": [
         "Sở TT&TT Thanh Hoá — Nơi đặt quận trị, trấn lỵ, tỉnh lỵ Thanh Hoá (https://stttt.thanhhoa.gov.vn/NewsDetail.aspx?Id=5381)",
@@ -84,7 +84,7 @@
       "lat": 17.468,
       "lon": 106.622,
       "nay_la": "Từ đèo Ngang trở vào nam, đến khoảng Quảng Nam – Đà Nẵng ngày nay.",
-      "ghi_chu": "⚠️ Điểm đặt tạm ở Quảng Bình: nguồn cho biết đất Quảng Bình thuộc hai huyện Tây Quyển và Tỷ Ảnh của quận Nhật Nam, và ranh giới với Cửu Chân là dãy Hoành Sơn — nhưng CHƯA tra được vị trí chính xác của trị sở Tây Quyển. Huyện cực nam của quận là Tượng Lâm, năm 192 tách ra lập nước Lâm Ấp.",
+      "ghi_chu": "Điểm đánh dấu đặt tạm ở Quảng Bình: nguồn cho biết đất Quảng Bình thuộc hai huyện Tây Quyển và Tỷ Ảnh của quận Nhật Nam, và ranh giới với Cửu Chân là dãy Hoành Sơn — nhưng vị trí chính xác của trị sở Tây Quyển chưa xác định được. Huyện cực nam của quận là Tượng Lâm, năm 192 tách ra lập nước Lâm Ấp.",
       "do_tin_cay": "thap",
       "nguon": [
         "Báo Nhân Dân — Thời kỳ chống các tập đoàn phong kiến Bắc thuộc (https://nhandan.vn/thoi-ky-chong-cac-tap-doan-phong-kien-bac-thuoc-post522065.html)",
@@ -108,19 +108,21 @@
       "ten": "An Nam đô hộ phủ → Tĩnh Hải quân",
       "cap": "phủ",
       "ky_id": "tinh-hai-quan",
-      "thoi_ky": "612 – 938",
+      "thoi_ky": "679 – 938",
       "ly_so": "Tống Bình → thành Đại La",
       "lat": 21.0333,
       "lon": 105.84,
       "nay_la": "Trung tâm Hà Nội ngày nay.",
-      "ghi_chu": "Nhà Tuỳ đặt Tống Bình làm trị sở; nhà Đường lập An Nam đô hộ phủ, cai quản 12 châu. Năm lập phủ có hai cách ghi: Báo Nhân Dân ghi năm 612; Bảo tàng Lịch sử Quốc gia và Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội ghi năm 679. Năm 866 Cao Biền đắp thành Đại La và nhà Đường lập TĨNH HẢI QUÂN ở Giao Châu. Tên đầy đủ của 12 châu chưa xác định được từ nguồn chính thống.",
-      "ghi_chu_bien_tap": "2026-12-24 — NĂM LẬP PHỦ VÊNH GIỮA NGUỒN NHÀ NƯỚC, ĐỪNG SỬA thành một con số: nhandan.vn ghi 612, baotanglichsu.vn và hoangthanhthanglong.vn ghi 679 (đã mở cả ba trang). thoi_ky giữ «612 – 938» theo nguồn dẫn đầu tiên; ghi_chu nêu cả hai. ⚠️ Tên đủ 12 châu CHƯA tra được từ nguồn nhà nước — chính sử chép số lượng mà không chép đủ danh sách, nên để trống thay vì bịa. ⚠️ Ánh xạ 2026-08-25 — TRA THÊM VẪN KHÔNG ĐƯỢC: archives.org.vn + nhandan.vn chỉ liệt kê TÊN 12 châu (Giao, Lục, Phong, Ái, Hoan, Trường, Phúc Lộc, Thang, Chi, Vũ Nga, Diễn, Vũ An), không nguồn hợp lệ nào gắn châu với tỉnh nay; phép gán «Ái Châu = Thanh Hoá» chỉ có trên Wikipedia/voer.edu.vn (nguồn cấm). bachkhoatoanthu.vass.gov.vn chưa kết nối được — mối duy nhất còn lại. [Đối chiếu 2026-12-24: bài nhandan.vn post522065 trong nguon chỉ nêu số 12 châu, không liệt kê tên. Cùng bài chép cả «Năm 618 … nhà Đường thành lập» lẫn «Năm 612, nhà Đường đặt An Nam đô hộ phủ» — năm 612 trong ghi_chu cần đối chiếu nguồn khác.]",
+      "ghi_chu": "Nhà Tuỳ đặt Tống Bình làm trị sở. Năm 679, nhà Đường đổi Giao Châu thành An Nam đô hộ phủ, cai quản 12 châu: Giao, Lục, Phong, Ái, Hoan, Trường, Phúc Lộc, Thang, Chi, Vũ Nga, Diễn và Vũ An. Một bài của Báo Nhân Dân ghi năm lập phủ là 612, trước khi nhà Đường thành lập (618). Năm 866, Cao Biền đắp thành Đại La và nhà Đường lập Tĩnh Hải quân ở Giao Châu.",
+      "ghi_chu_bien_tap": "2026-12-28: năm lập phủ là 679 theo Bảo tàng Lịch sử Quốc gia, Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội và GS Phan Huy Lê (Khoa Lịch sử, ĐHQGHN). Năm 612 của bài nhandan.vn post522065 mâu thuẫn với chính bài đó (nhà Đường thành lập năm 618; «từ năm 679 gọi là đô hộ»). Tên 12 châu lấy từ hoangthanhthanglong.vn. Chưa có nguồn hợp lệ gắn từng châu với tỉnh nay nên không tô bản đồ.",
       "do_tin_cay": "cao",
       "nguon": [
         "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội — Tống Bình thăng trầm trước thời Thăng Long (https://hoangthanhthanglong.vn/tong-binh-thang-tram-truoc-thoi-thang-long/)",
         "Báo Nhân Dân — Thời kỳ chống các tập đoàn phong kiến Bắc thuộc (https://nhandan.vn/thoi-ky-chong-cac-tap-doan-phong-kien-bac-thuoc-post522065.html)",
         "Bảo tàng Lịch sử Quốc gia — Từ thành Đại La đến Thăng Long thời Nguyễn (https://baotanglichsu.vn/vi/Articles/3096/11295/tu-thanh-djai-la-djen-thang-long-thoi-nguyen.html)",
-        "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội — Hà Nội thời kỳ tiền Thăng Long, kỳ 1 (https://hoangthanhthanglong.vn/nguoc-dong-lich-su-ha-noi-thoi-ky-tien-thang-long-ky-1-vai-net-ve-vung-dat-ha-noi-thoi-ky-tien-thang-long)"
+        "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội — Hà Nội thời kỳ tiền Thăng Long, kỳ 1 (https://hoangthanhthanglong.vn/nguoc-dong-lich-su-ha-noi-thoi-ky-tien-thang-long-ky-1-vai-net-ve-vung-dat-ha-noi-thoi-ky-tien-thang-long)",
+        "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội — Quá trình tìm chọn kinh đô muôn đời của đất nước — https://hoangthanhthanglong.vn/qua-trinh-tim-chon-kinh-do-muon-doi-cua-dat-nuoc",
+        "Khoa Lịch sử, Trường ĐHKHXH&NV, ĐHQGHN — Phan Huy Lê: Khảo cứu lại cuộc khởi nghĩa Mai Thúc Loan — https://his.ussh.vnu.edu.vn/vi/news/nghien-cuu-trao-doi/khao-cuu-lai-cuoc-khoi-nghia-mai-thuc-loan-gs-vs-phan-huy-le-5743.html"
       ]
     },
     {
@@ -133,12 +135,13 @@
       "lat": 20.2536,
       "lon": 105.9106,
       "nay_la": "Cố đô Hoa Lư, Ninh Bình — Di tích Quốc gia đặc biệt.",
-      "ghi_chu": "Năm 968 Đinh Bộ Lĩnh lên ngôi Hoàng đế, đặt quốc hiệu Đại Cồ Việt, đóng đô ở Hoa Lư — kinh đô đầu tiên của nhà nước phong kiến tập quyền. Kinh thành rộng khoảng 300 ha, nằm giữa vòng cung núi đá. ⚠️ Tên đủ 10 ĐẠO mà Đinh Tiên Hoàng chia CHƯA tra được từ nguồn nhà nước — để trống thay vì bịa.",
+      "ghi_chu": "Năm 968 Đinh Bộ Lĩnh lên ngôi Hoàng đế, đặt quốc hiệu Đại Cồ Việt, đóng đô ở Hoa Lư — kinh đô đầu tiên của nhà nước phong kiến tập quyền. Kinh thành rộng khoảng 300 ha, nằm giữa vòng cung núi đá. Tên của 10 đạo do Đinh Tiên Hoàng chia chưa xác định được từ nguồn chính thống.",
       "do_tin_cay": "cao",
       "nguon": [
         "Cổng TTĐT tỉnh Ninh Bình — Nhà nước Đại Cồ Việt thời Đinh (968–980)",
         "Báo Ninh Bình — Cố đô Hoa Lư, kinh đô đầu tiên của Nhà nước phong kiến tập quyền (https://baoninhbinh.org.vn/co-do-hoa-lu-kinh-do-dau-tien-cua-nha-nuoc-phong-kien-tap/d20200402063640559.htm)"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Tên đủ 10 ĐẠO mà Đinh Tiên Hoàng chia CHƯA tra được từ nguồn nhà nước — để trống thay vì bịa.»]"
     },
     {
       "id": "dcv-nam-gioi-hoanh-son",
@@ -163,11 +166,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 20.42,
       "lon": 106.168,
       "nay_la": "Neo về Nam Định ngày nay — vùng nam đồng bằng sông Hồng.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. ⚠️ Ánh xạ: tên cũ 1466 là thừa tuyên THIÊN TRƯỜNG, đổi Sơn Nam năm 1469. Phần nam Hà Nội nay có thể thuộc Sơn Nam nhưng chưa có nguồn hợp lệ xác nhận riêng — không tô.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Tên cũ 1466 là thừa tuyên THIÊN TRƯỜNG, đổi Sơn Nam năm 1469.",
       "do_tin_cay": "thap",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -184,7 +187,8 @@
         "Trang TTĐT Báo cáo viên (Ban Tuyên giáo TW) — «…phủ Lỵ Nhân thuộc trấn Sơn Nam Thượng» (Lỵ Nhân = vùng Hà Nam nay) — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html",
         "Trang TTĐT Báo cáo viên (Ban Tuyên giáo TW) — «Thời Lê sơ (1428-1527): Thái Bình thuộc trấn Sơn Nam» — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-binh-que-lua-dat-nghe-chi-hai-5-tan/199042.html",
         "TTXVN/VietnamPlus — «Năm 1466 … Hưng Yên thuộc Thừa tuyên Thiên Trường. Năm 1469, … Thiên Trường đổi thành Sơn Nam.» — https://www.vietnamplus.vn/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa-post1022221.vnp"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: tên»] [Chuyển từ ghi_chu: «Phần nam Hà Nội nay có thể thuộc Sơn Nam nhưng chưa có nguồn hợp lệ xác nhận riêng — không tô.»]"
     },
     {
       "id": "tt-kinh-bac",
@@ -192,11 +196,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 21.186,
       "lon": 106.076,
       "nay_la": "Neo về Bắc Ninh ngày nay — xứ Kinh Bắc.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. ⚠️ Ánh xạ: tên cũ 1466 là thừa tuyên BẮC GIANG, đổi Kinh Bắc 1469; xứ Kinh Bắc 1490 có 4 phủ, 16 huyện.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Tên cũ 1466 là thừa tuyên BẮC GIANG, đổi Kinh Bắc 1469; xứ Kinh Bắc 1490 có 4 phủ, 16 huyện.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -217,15 +221,16 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Xã La Phẩm, huyện Tiên Phong, phủ Quảng Oai (nay thuộc vùng Tản Hồng, Ba Vì, Hà Nội)",
       "lat": 21.138,
       "lon": 105.507,
       "nay_la": "Neo về thị xã Sơn Tây, Hà Nội ngày nay — xứ Đoài.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Bản đồ mới tô phần thuộc tỉnh Phú Thọ (địa giới trước năm 2025), là phần đã có nguồn; phạm vi các phần còn lại của thừa tuyên chưa xác định được từ nguồn chính thống.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Năm 1469, trấn sở đóng tại xã La Phẩm; điểm đánh dấu trên bản đồ đặt tại thị xã Sơn Tây, không phải tại trấn sở đó. Bản đồ mới tô phần thuộc tỉnh Phú Thọ (địa giới trước năm 2025), là phần đã có nguồn; phạm vi các phần còn lại của thừa tuyên chưa xác định được từ nguồn chính thống.",
       "ghi_chu_bien_tap": "⚠️ Ánh xạ: vùng lõi Sơn Tây (tây Hà Nội nay, Vĩnh Phúc) ai cũng «biết» nhưng CHƯA có nguồn hợp lệ nào phát biểu — mọi lần truy vết đều dẫn về Wikipedia (cấm). Chỉ tô phần Phú Thọ có nguồn; tô thêm khi tra được cổng Vĩnh Phúc/Hà Nội.",
       "do_tin_cay": "trung",
       "nguon": [
-        "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
+        "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)",
+        "Cổng TTĐT thành phố Hà Nội — Thị xã Sơn Tây — https://hanoi.gov.vn/thong-tin-ve-cac-don-vi-hanh-chinh-xa-phuong/thi-xa-son-tay-42807973.htm"
       ],
       "tinh_nay": [
         "Phú Thọ"
@@ -241,11 +246,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 20.94,
       "lon": 106.33,
       "nay_la": "Neo về Hải Dương ngày nay — xứ Đông.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. ⚠️ Ánh xạ: tên cũ 1466 là thừa tuyên NAM SÁCH, đổi Hải Dương 1469. Tuyên bố vươn tới Yên Tử (Quảng Ninh nay) không tái xác nhận được qua fetch trực tiếp — không tô Quảng Ninh.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Tên cũ 1466 là thừa tuyên NAM SÁCH, đổi Hải Dương 1469.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -258,7 +263,8 @@
       "nguon_anh_xa": [
         "Báo Hải Phòng (04/04/2025) — «Năm 1469, cả nước định bản đồ, Nam Sách thừa tuyên đổi thành thừa tuyên Hải Dương, gồm 4 phủ, 18 huyện.» — https://baohaiphong.vn/nhung-lan-thay-doi-dia-gioi-hai-duong-tu-the-ky-15-den-nay-408311.html",
         "Báo Dân Việt — «Thời phong kiến (trước năm 1887), Hải Dương là một miền đất rộng lớn … phía Đông kéo đến vùng biển An Dương (nay thuộc TP.Hải Phòng).» — https://danviet.vn/ngay-xua-dia-gioi-tinh-hai-duong-keo-dai-ra-tan-bien-nay-chinh-la-mot-so-huyen-cua-tphai-phong-20250317102130824-d1216011.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Tuyên bố vươn tới Yên Tử (Quảng Ninh nay) không tái xác nhận được qua fetch trực tiếp — không tô Quảng Ninh.»]"
     },
     {
       "id": "tt-yen-bang",
@@ -266,7 +272,7 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 21.006,
       "lon": 107.29,
       "nay_la": "Neo về Quảng Ninh ngày nay — vùng đông bắc ven biển.",
@@ -289,7 +295,7 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 21.853,
       "lon": 106.761,
       "nay_la": "Neo về Lạng Sơn ngày nay — vùng biên giới đông bắc.",
@@ -313,11 +319,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 21.594,
       "lon": 105.848,
       "nay_la": "Neo về Thái Nguyên ngày nay — vùng Việt Bắc.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Sau đổi thành Thái Nguyên. ⚠️ Ánh xạ: tên cũ 1466 Thái Nguyên thừa tuyên → Ninh Sóc 1469 → xứ Thái Nguyên 1483. Phần Bảo Lâm/Bảo Lạc của Cao Bằng nay khi đó thuộc thừa tuyên Tuyên Quang (đất chia sẻ, xem mục đó).",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Sau đổi thành Thái Nguyên. Tên cũ 1466 Thái Nguyên thừa tuyên → Ninh Sóc 1469 → xứ Thái Nguyên 1483. Phần Bảo Lâm/Bảo Lạc của Cao Bằng nay khi đó thuộc thừa tuyên Tuyên Quang.",
       "do_tin_cay": "thap",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -340,11 +346,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 21.818,
       "lon": 105.214,
       "nay_la": "Neo về Tuyên Quang ngày nay — vùng thượng du phía bắc.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. ⚠️ Ánh xạ: Hà Giang tách khỏi Tuyên Quang lập tỉnh riêng năm 1900.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Hà Giang tách khỏi Tuyên Quang lập tỉnh riêng năm 1900.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -365,11 +371,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 21.35,
       "lon": 105.28,
       "nay_la": "Neo về Hưng Hoá (Tam Nông, Phú Thọ) ngày nay — vùng tây bắc.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. ⚠️ Ánh xạ: Điện Biên nay nằm trong địa bàn Lai Châu cũ (tách 2004) nhưng nguồn không nêu tên nên không tô. Hoà Bình chỉ có trong tựa bài nguồn, không có trong đoạn trích — không tô.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471.",
       "do_tin_cay": "thap",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -383,7 +389,8 @@
       "nguon_anh_xa": [
         "Báo Dân Việt — «Hưng Hoá là một tỉnh với 3 phủ, 5 huyện, 16 châu có địa vực khá rộng bao gồm phần lớn đất đai các tỉnh Phú Thọ, Yên Bái, Tuyên Quang, Lai Châu và Sơn La ngày nay» (mô tả tỉnh Hưng Hoá 1831 — hậu duệ trực tiếp cùng tên của thừa tuyên Hưng Hoá) — https://danviet.vn/mot-tinh-xua-co-dien-tich-rong-lon-gom-hoa-binh-son-la-yen-bai-lai-chau-tien-than-cua-tinh-phu-tho-ngay-nay-20250328111720554.htm",
         "Phần Phú Thọ: chỉ 2 huyện Thanh Xuyên, Yên Lập thuộc Hưng Hoá — «phần lớn tỉnh Phú Thọ ngày nay thuộc tỉnh Sơn Tây» (baocaovien.vn bài Phú Thọ) nên Phú Thọ tô cho Sơn Tây; phần Tuyên Quang tô cho thừa tuyên Tuyên Quang — đất chia sẻ, không tô chồng"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: Điện Biên nay nằm trong địa bàn Lai Châu cũ (tách 2004) nhưng nguồn không nêu tên nên không tô. Hoà Bình chỉ có trong tựa bài nguồn, không có trong đoạn trích — không tô.»]"
     },
     {
       "id": "tt-thanh-hoa",
@@ -391,11 +398,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 19.807,
       "lon": 105.776,
       "nay_la": "Neo về Thanh Hoá ngày nay.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Còn viết là Thanh Hoa. ⚠️ Ánh xạ: khop «một phần» vì đơn vị còn gồm Hủa Phăn (Sầm Nưa) nay thuộc Lào — ngoài phạm vi tô của bộ 63 tỉnh.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Còn viết là Thanh Hoa. Thừa tuyên còn gồm vùng Hủa Phăn (Sầm Nưa), nay thuộc Lào; bản đồ không tô phần này.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -407,7 +414,8 @@
       "khop": "mot-phan",
       "nguon_anh_xa": [
         "TTXVN/VietnamPlus — «đặt tên là thừa tuyên Thanh Hoá, gồm phần đất tỉnh Thanh Hoá ngày nay và tỉnh Ninh Bình (thời kỳ đó là phủ Trường Yên, trực thuộc) và tỉnh Hủa Phăn (Sầm Nưa) của Lào» — https://www.vietnamplus.vn/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son-post1022422.vnp"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: khop «một phần» vì đơn vị còn gồm Hủa Phăn (Sầm Nưa) nay thuộc Lào — ngoài phạm vi tô của bộ 63 tỉnh.»]"
     },
     {
       "id": "tt-nghe-an",
@@ -415,7 +423,7 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 18.679,
       "lon": 105.681,
       "nay_la": "Neo về Vinh (Nghệ An) ngày nay — gồm cả đất Hà Tĩnh.",
@@ -439,11 +447,11 @@
       "cap": "thừa tuyên",
       "ky_id": "dai-viet-1490",
       "thoi_ky": "1469 – 1490 (Hồng Đức)",
-      "ly_so": "Chưa tra được lỵ sở",
+      "ly_so": "Chưa xác định được từ nguồn chính thống",
       "lat": 16.463,
       "lon": 107.59,
       "nay_la": "Neo về Huế ngày nay — đất Thuận Châu và Hoá Châu.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Gốc là hai châu Ô và Lý do Chế Mân dâng làm sính lễ năm 1306, nhà Trần đổi thành Thuận Châu và Hoá Châu. ⚠️ Ánh xạ: khop «một phần» — nguồn chép vùng kéo dài tới bắc sông Thu Bồn và có thể gồm phần Quảng Bình (phủ Tân Bình), nhưng phần Quảng Bình chưa fetch xác nhận được nguồn nào (quangbinh.gov.vn lỗi 500) nên không tô; phần bắc Quảng Nam đã tô cho thừa tuyên Quảng Nam.",
+      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Gốc là hai châu Ô và Lý do Chế Mân dâng làm sính lễ năm 1306, nhà Trần đổi thành Thuận Châu và Hoá Châu. Nguồn chép vùng này kéo dài tới bắc sông Thu Bồn và có thể gồm phần Quảng Bình (phủ Tân Bình).",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)",
@@ -457,7 +465,8 @@
       "nguon_anh_xa": [
         "Cục Văn thư và Lưu trữ nhà nước (archives.org.vn), bài «Thuận Hoá - Phú Xuân - Huế trong dòng lịch sử» — «Năm 1466, vua Lê Thánh Tông cải cách hành chính đặt 13 thừa tuyên trong cả nước, châu Thuận và châu Hoá đổi làm Thừa tuyên Thuận Hoá»; «Đây là vùng đất kéo dài từ Quảng Trị đến phía bắc sông Thu Bồn (Quảng Nam) ngày nay.» — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/thuan-hoa-phu-xuan-hue-trong-dong-lich-su.htm",
         "Tạp chí Cửa Việt — «Châu Thuận cải đặt thành hai huyện: Hải Lăng … và Vũ Xương … thuộc phủ Triệu Phong nằm trong thừa tuyên Thuận Hoá» — https://tapchicuaviet.vn/nguoi-dat-que-huong/dia-ly-hanh-chinh-dong-ha-qua-cac-thoi-ky-lich-su-2038.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: khop «một phần» — nguồn chép vùng kéo dài tới bắc sông Thu Bồn và có thể gồm phần Quảng Bình (phủ Tân Bình), nhưng phần Quảng Bình chưa fetch xác nhận được nguồn nào (quangbinh.gov.vn lỗi 500) nên không tô; phần bắc Quảng Nam đã tô cho thừa tuyên Quảng Nam.»]"
     },
     {
       "id": "tt-quang-nam",
@@ -469,7 +478,7 @@
       "lat": 15.573,
       "lon": 108.474,
       "nay_la": "Gồm 3 phủ Thăng Hoa, Tư Nghĩa, Hoài Nhơn — nay là vùng Quảng Nam, Quảng Ngãi và Bình Định.",
-      "ghi_chu": "THỪA TUYÊN THỨ 13, lập tháng 6 năm 1471 sau chiến thắng Trà Bàn — mốc đưa cương vực Đại Việt xuống tới khoảng đèo Cù Mông. Đây cũng là lần đầu danh xưng «Quảng Nam» xuất hiện. ⚠️ Toạ độ neo về vùng phủ Thăng Hoa (Quảng Nam) ngày nay — nguồn không nêu vị trí lỵ sở thừa tuyên.",
+      "ghi_chu": "THỪA TUYÊN THỨ 13, lập tháng 6 năm 1471 sau chiến thắng Trà Bàn — mốc đưa cương vực Đại Việt xuống tới khoảng đèo Cù Mông. Đây cũng là lần đầu danh xưng «Quảng Nam» xuất hiện. Điểm đánh dấu neo về vùng phủ Thăng Hoa (Quảng Nam) ngày nay — nguồn không nêu vị trí lỵ sở thừa tuyên.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)",
@@ -495,7 +504,7 @@
       "lat": 22.666,
       "lon": 106.258,
       "nay_la": "Neo về Cao Bằng ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -511,7 +520,7 @@
       "lat": 21.853,
       "lon": 106.761,
       "nay_la": "Neo về Lạng Sơn ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -527,7 +536,7 @@
       "lat": 21.35,
       "lon": 105.28,
       "nay_la": "Neo về Hưng Hoá ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -554,7 +563,7 @@
       "lat": 21.594,
       "lon": 105.848,
       "nay_la": "Neo về Thái Nguyên ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -578,8 +587,8 @@
       "lat": 21.818,
       "lon": 105.214,
       "nay_la": "Neo về Tuyên Quang ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Bản đồ chưa tô phạm vi tỉnh này vì địa giới thời kỳ đó chưa được xác định chắc chắn.",
-      "ghi_chu_bien_tap": "⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ 2026-08-25: Báo Tuyên Quang («700 năm danh xưng», bài 209498) chép tường minh phương án RỘNG — trùng địa giới Tuyên Quang + Hà Giang + huyện Yên Bình, Lục Yên (Yên Bái) + Bảo Lâm, Bảo Lạc (Cao Bằng) nay; cổng tuyenquang.gov.vn lại chép phương án HẸP (phủ Yên Bình, ranh giới «phía đông giáp Cao Bằng»). Hai nguồn nhà nước vênh nhau, và phương án rộng tô sẽ chồng lên Hưng Hoá 1831 (Yên Bái) — CHƯA TÔ, chờ Đại Nam nhất thống chí. [Đối chiếu 2026-12-24: Báo Tuyên Quang bài 209498 và tuyenquang.dcs.vn (tin «Tên gọi và địa giới hành chính cấp tỉnh của Tuyên Quang qua các thời kỳ lịch sử») cùng chép phương án RỘNG; congan.tuyenquang.gov.vn (đăng lại Cổng TTĐT tỉnh) liệt kê phủ Yên Bình và phủ Yên Ninh gồm cả đất Hà Giang, Bảo Lạc. Chưa thấy trang nào chép phương án HẸP — cần kiểm lại nhận định «hai nguồn vênh nhau».]",
+      "ghi_chu": "Tháng 10 âm lịch năm Tân Mão (1831), Minh Mệnh đổi các trấn từ Quảng Trị trở ra bắc thành 18 tỉnh, trong đó có Tuyên Quang; các trấn còn lại đổi thành tỉnh năm 1832, cả nước có 30 tỉnh và 1 phủ Thừa Thiên. Mốc 1834 trong một số tài liệu là năm chia cả nước thành ba kỳ, không phải năm lập tỉnh. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Bản đồ chưa tô phạm vi tỉnh này vì địa giới thời kỳ đó chưa được xác định chắc chắn.",
+      "ghi_chu_bien_tap": "⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ 2026-08-25: Báo Tuyên Quang («700 năm danh xưng», bài 209498) chép tường minh phương án RỘNG — trùng địa giới Tuyên Quang + Hà Giang + huyện Yên Bình, Lục Yên (Yên Bái) + Bảo Lâm, Bảo Lạc (Cao Bằng) nay; cổng tuyenquang.gov.vn lại chép phương án HẸP (phủ Yên Bình, ranh giới «phía đông giáp Cao Bằng»). Hai nguồn nhà nước vênh nhau, và phương án rộng tô sẽ chồng lên Hưng Hoá 1831 (Yên Bái) — CHƯA TÔ, chờ Đại Nam nhất thống chí. [Đối chiếu 2026-12-24: Báo Tuyên Quang bài 209498 và tuyenquang.dcs.vn (tin «Tên gọi và địa giới hành chính cấp tỉnh của Tuyên Quang qua các thời kỳ lịch sử») cùng chép phương án RỘNG; congan.tuyenquang.gov.vn (đăng lại Cổng TTĐT tỉnh) liệt kê phủ Yên Bình và phủ Yên Ninh gồm cả đất Hà Giang, Bảo Lạc. Chưa thấy trang nào chép phương án HẸP — cần kiểm lại nhận định «hai nguồn vênh nhau».] 2026-12-28: hai mốc 1831–1832 và 1834 là hai việc khác nhau (đổi trấn thành tỉnh; chia ba kỳ), không mâu thuẫn.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -595,7 +604,7 @@
       "lat": 21.138,
       "lon": 105.507,
       "nay_la": "Neo về Sơn Tây ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -611,7 +620,7 @@
       "lat": 20.94,
       "lon": 106.8,
       "nay_la": "Neo về Quảng Yên ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -634,7 +643,7 @@
       "lat": 21.186,
       "lon": 106.076,
       "nay_la": "Neo về Bắc Ninh ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -659,7 +668,7 @@
       "lat": 20.94,
       "lon": 106.33,
       "nay_la": "Neo về Hải Dương ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -684,7 +693,7 @@
       "lat": 20.646,
       "lon": 106.051,
       "nay_la": "Neo về Hưng Yên ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ: tỉnh Hưng Yên 1831 rộng hơn vùng tô — còn gồm phủ Tiên Hưng (3 huyện Hưng Nhân, Thần Khê, Duyên Hà) nay thuộc Thái Bình, cắt sang năm 1890/1894.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Tỉnh Hưng Yên năm 1831 rộng hơn vùng tô trên bản đồ, còn gồm phủ Tiên Hưng (3 huyện Hưng Nhân, Thần Khê, Duyên Hà) nay thuộc Thái Bình, cắt sang năm 1890/1894.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -708,7 +717,7 @@
       "lat": 21.028,
       "lon": 105.852,
       "nay_la": "Neo về Hà Nội ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ: phủ Lý Nhân (vùng Hà Nam nay) thuộc tỉnh Hà Nội 1831, tách thành tỉnh riêng năm 1890. Phần TÂY Hà Nội ngày nay (Sơn Tây, Ba Vì, Từ Liêm cũ…) năm 1831 lại thuộc tỉnh Sơn Tây — vùng tô rộng hơn phạm vi thật một chút ở phía tây.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Phủ Lý Nhân (vùng Hà Nam nay) thuộc tỉnh Hà Nội 1831, tách thành tỉnh riêng năm 1890. Phần TÂY Hà Nội ngày nay (Sơn Tây, Ba Vì, Từ Liêm cũ…) năm 1831 lại thuộc tỉnh Sơn Tây; vùng tô trên bản đồ rộng hơn phạm vi thật ở phía tây.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -732,7 +741,7 @@
       "lat": 20.42,
       "lon": 106.168,
       "nay_la": "Neo về Nam Định ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ: nguồn ghi năm 1832 cho việc đổi trấn→tỉnh Nam Định — muộn hơn đợt chung 1831 một năm, chép đúng theo nguồn.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Nguồn ghi trấn Nam Định đổi thành tỉnh năm 1832.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -745,7 +754,8 @@
       "nguon_anh_xa": [
         "Trang TTĐT Báo cáo viên (Ban Tuyên giáo TW) — «Lịch sử tỉnh Nam Định và bốn lần sáp nhập, chia tách»: «Năm Minh Mạng thứ 13 (1832) đổi trấn Nam Định thành tỉnh Nam Định, với 4 phủ, 18 huyện, bao gồm phần đất tỉnh Thái Bình hiện nay» — https://baocaovien.vn/tin-tuc/lich-su-tinh-nam-dinh-va-bon-lan-sap-nhap-chia-tach/198610.html",
         "Thái Bình nay còn nhận thêm 3 huyện phủ Tiên Hưng từ tỉnh Hưng Yên 1831 (1890/1894) — hai đơn vị xưa chia nhau đất Thái Bình, tô cho Nam Định là phần lớn hơn"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: nguồn ghi năm 1832 cho việc đổi trấn→tỉnh Nam Định — muộn hơn đợt chung 1831 một năm, chép đúng theo nguồn.»]"
     },
     {
       "id": "tinh-1831-ninh-binh",
@@ -757,7 +767,7 @@
       "lat": 20.254,
       "lon": 105.975,
       "nay_la": "Neo về Ninh Bình ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ: tỉnh Ninh Bình 1831 còn gồm huyện Yên Lạc — nay là huyện Lạc Sơn tỉnh Hoà Bình.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Tỉnh Ninh Bình 1831 còn gồm huyện Yên Lạc — nay là huyện Lạc Sơn tỉnh Hoà Bình.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -781,7 +791,7 @@
       "lat": 19.807,
       "lon": 105.776,
       "nay_la": "Neo về Thanh Hoá ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -805,7 +815,7 @@
       "lat": 18.679,
       "lon": 105.681,
       "nay_la": "Neo về Nghệ An ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -829,7 +839,7 @@
       "lat": 18.343,
       "lon": 105.906,
       "nay_la": "Neo về Hà Tĩnh ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -852,7 +862,7 @@
       "lat": 17.468,
       "lon": 106.622,
       "nay_la": "Neo về Quảng Bình ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -875,7 +885,7 @@
       "lat": 16.75,
       "lon": 107.19,
       "nay_la": "Neo về Quảng Trị ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -899,7 +909,7 @@
       "lat": 15.879,
       "lon": 108.335,
       "nay_la": "Neo về Quảng Nam ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -924,7 +934,7 @@
       "lat": 15.121,
       "lon": 108.792,
       "nay_la": "Neo về Quảng Ngãi ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -948,7 +958,7 @@
       "lat": 13.782,
       "lon": 109.219,
       "nay_la": "Neo về Bình Định ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -971,7 +981,7 @@
       "lat": 13.089,
       "lon": 109.093,
       "nay_la": "Neo về Phú Yên ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -995,7 +1005,7 @@
       "lat": 12.239,
       "lon": 109.196,
       "nay_la": "Neo về Khánh Hoà ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ: hai nguồn nhà nước lệch năm lập tỉnh (1831 theo TTXVN, 1832 theo cổng tỉnh) — giữ cả hai, không chọn hộ.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Năm lập tỉnh có hai cách ghi: 1831 theo Thông tấn xã Việt Nam, 1832 theo cổng thông tin của tỉnh.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1008,7 +1018,8 @@
         "Cổng TTĐT tỉnh Khánh Hoà — «năm 1832, vua Minh Mạng thực hiện cải cách hành chính, thành lập tỉnh Khánh Hoà với địa giới gồm hai phủ: Diên Khánh và Ninh Hoà.» — https://khanhhoa.gov.vn/vi/gioi-thieu/lich-su-hinh-thanh",
         "Cổng TTĐT tỉnh Khánh Hoà — «Năm 1888, phủ Ninh Thuận thuộc tỉnh Khánh Hoà. Năm 1901, phủ Ninh Thuận tách khỏi… lập thành tỉnh Phan Rang.» — Ninh Thuận chỉ nhập 1888–1901, NGOÀI thời Minh Mệnh — https://khanhhoa.gov.vn/vi/gioi-thieu/lich-su-hinh-thanh",
         "TTXVN/VietnamPlus — «Đến năm 1831 (năm Minh Mạng thứ 12), trấn Bình Hoà được đổi tên thành tỉnh Khánh Hoà… gồm 2 phủ, 4 huyện» — https://www.vietnamplus.vn/lich-su-tinh-khanh-hoa-hinh-thanh-chia-tach-va-sap-nhap-qua-tung-thoi-ky-post1021015.vnp"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: hai nguồn nhà nước lệch năm lập tỉnh (1831 theo TTXVN, 1832 theo cổng tỉnh) — giữ cả hai, không chọn hộ.»]"
     },
     {
       "id": "tinh-1831-binh-thuan",
@@ -1020,7 +1031,7 @@
       "lat": 10.933,
       "lon": 108.1,
       "nay_la": "Neo về Bình Thuận ngày nay — Trung Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1045,7 +1056,7 @@
       "lat": 10.776,
       "lon": 106.7,
       "nay_la": "Neo về Phiên An ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1836 đổi thành Gia Định; sau người Pháp gọi là Sài Gòn. Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1836 đổi thành Gia Định; sau người Pháp gọi là Sài Gòn. Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1070,7 +1081,7 @@
       "lat": 10.945,
       "lon": 106.824,
       "nay_la": "Neo về Biên Hoà ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1097,7 +1108,7 @@
       "lat": 10.386,
       "lon": 105.435,
       "nay_la": "Neo về An Giang ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1126,7 +1137,7 @@
       "lat": 10.253,
       "lon": 105.972,
       "nay_la": "Neo về Vĩnh Long ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1152,7 +1163,7 @@
       "lat": 10.36,
       "lon": 106.36,
       "nay_la": "Neo về Định Tường ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1177,7 +1188,7 @@
       "lat": 10.383,
       "lon": 104.487,
       "nay_la": "Neo về Hà Tiên ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. ⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1226,11 +1237,12 @@
       "lat": 21.3,
       "lon": 105.4,
       "nay_la": "Vùng Việt Trì, Phú Thọ ngày nay.",
-      "ghi_chu": "Kinh đô nước Văn Lang thời Hùng Vương. ⚠️ KHÔNG có bản đồ đương thời và cũng KHÔNG có danh sách «15 bộ» định vị được — dự án chỉ đánh dấu kinh đô, không vẽ vùng.",
+      "ghi_chu": "Kinh đô nước Văn Lang thời Hùng Vương. Không có bản đồ đương thời và chưa định vị được «15 bộ», nên bản đồ chỉ đánh dấu vị trí ước lượng của kinh đô.",
       "do_tin_cay": "trung",
       "nguon": [
         "Sở VHTTDL Phú Thọ — «Dấu tích Kinh đô Văn Lang thời đại Hùng Vương trên địa bàn thành phố Việt Trì»"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ KHÔNG có bản đồ đương thời và cũng KHÔNG có danh sách «15 bộ» định vị được — dự án chỉ đánh dấu kinh đô, không vẽ vùng.»]"
     },
     {
       "id": "kinh-do-co-loa",
@@ -1260,12 +1272,13 @@
       "lat": 21.0833,
       "lon": 105.7,
       "nay_la": "Vùng Hà Nội – Bắc Ninh ngày nay.",
-      "ghi_chu": "⚠️ VỊ TRÍ CÒN TRANH CÃI, GIỮ NGUYÊN CHỖ VÊNH: giới nghiên cứu chưa thống nhất kinh đô Vạn Xuân là Long Biên hay Ô Diên (Hạ Mỗ, Đan Phượng). Điểm này đặt ở khoảng giữa hai giả thuyết, KHÔNG phải khẳng định vị trí.",
+      "ghi_chu": "Vị trí còn tranh cãi: giới nghiên cứu chưa thống nhất kinh đô Vạn Xuân là Long Biên hay Ô Diên (Hạ Mỗ, Đan Phượng). Điểm đánh dấu đặt ở khoảng giữa hai địa điểm này.",
       "do_tin_cay": "thap",
       "nguon": [
         "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội — «Lý Nam Đế đặt tên nước là Vạn Xuân» (hoangthanhthanglong.vn)",
         "Báo Hànộimới — Dấu tích thời Lý Nam Đế ở Hà Nội (https://hanoimoi.vn/dau-tich-thoi-ly-nam-de-o-ha-noi-112829.html)"
-      ]
+      ],
+      "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ VỊ TRÍ CÒN TRANH CÃI, GIỮ NGUYÊN CHỖ VÊNH: giới nghiên cứu»] [Chuyển từ ghi_chu: «Điểm này đặt ở khoảng giữa hai giả thuyết, KHÔNG phải khẳng định vị trí.»]"
     },
     {
       "id": "lang-kinh-duong-vuong",
