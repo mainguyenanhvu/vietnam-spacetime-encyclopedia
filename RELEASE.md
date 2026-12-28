@@ -8,9 +8,19 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-29 — Mục Cải cách ruộng đất ở miền Bắc (1953–1956)
+
+- **Chủ dự án duyệt đăng với điều kiện kiểm tra kỹ về pháp luật.** Mục `su-kien-cai-cach-ruong-dat-1953-1956` nằm trong `timeline/moc-lich-su.json`, tầng T4.
+- **Đối chiếu pháp luật:** khoản 1 Điều 7 Luật An ninh mạng số 116/2025/QH15 và khoản 4 Điều 8 Luật Báo chí số 126/2025/QH15 (cấm xuyên tạc lịch sử, phủ nhận thành tựu cách mạng). Đây là phép đối chiếu nội dung, không thay cho ý kiến luật sư.
+- **Đối chiếu nguồn:** từng câu so với Nghị quyết Trung ương 10 và 14, Cổng TTĐT Chính phủ, Lịch sử Quốc hội Việt Nam. Lượt kiểm độc lập xác nhận 14 trong 15 khẳng định; câu còn lại đã viết lại theo Nghị quyết Trung ương 10. Bản cuối nêu cả kết luận về thắng lợi, sai lầm và công tác sửa sai, mỗi kết luận gắn với cơ quan phát biểu.
+- **Giao diện:** khung giới thiệu mốc trên bản đồ có chiều cao tối đa và thanh cuộn, vì mục này dài hơn các mốc khác.
+- **Kiểm chứng:** `npm run validate` 28/28 · `npm run build` rc=0 · smoke 15 đạt, 0 không đạt · ảnh chụp mục ở «Dòng thời gian» và trên bản đồ, có Hoàng Sa và Trường Sa.
+
+---
+
 ## 2026-12-28 (đợt 2) — Phim sa bàn trên địa hình thật · truyện tranh có cử động · khung mới cho màn Bản đồ
 
-⏳ **Trên nhánh `feat/mo-rong-noi-dung-dot4`, chưa đăng.**
+✅ **Đã đăng trên trang công khai 2026-12-29**: `main` = `1ebaa25`; lượt `deploy.yml` 52343798429 đạt. Chrome thật 1536×730 trên trang công khai: màn Bản đồ có Hoàng Sa, Trường Sa và bảng «Toàn cảnh thời kỳ»; kho phim 290 thẻ có ảnh địa hình; truyện Tấm Cám mở được.
 
 **Chủ dự án yêu cầu 2026-12-28:** phim sa bàn đẹp hơn, sát vùng đất thật, có sử liệu và nguồn; nhân vật truyện tranh cử động nhiều hơn; giao diện bản đồ hiện đại hơn, dùng OpenUI.
 
