@@ -1,0 +1,344 @@
+/* Màn «Phim sa bàn»: kho phim và phòng chiếu. */
+.ph-dem {
+  margin: 0 0 0.7rem;
+  color: var(--chu-mem);
+}
+.ph-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.1rem;
+}
+.ph-the {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--bong-1);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.ph-the:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bong-2);
+}
+.ph-hinh {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(#b9bdae, #7d8255);
+}
+.ph-hinh canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ph-hinh i {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(22, 17, 11, 0.72);
+}
+.ph-hinh i::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 0.25rem;
+  margin: auto;
+  width: 0;
+  height: 0;
+  border: 0.6rem solid transparent;
+  border-left: 0.95rem solid #fff;
+  border-right: 0;
+}
+.ph-hinh em {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.15rem 0.55rem;
+  border-left: 3px solid #c8452f;
+  background: #17120b;
+  color: #f7ecd2;
+  font: 600 0.82rem/1.4 var(--font);
+}
+.ph-chu {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem 0.95rem;
+}
+.ph-chu b {
+  font: 700 1.08rem/1.3 var(--font-hien-thi);
+}
+.ph-chu small {
+  color: var(--chu-mem);
+  font-size: 0.85rem;
+}
+
+.ph-phong {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 0.8rem 1.2rem;
+  padding: 0.8rem 1.1rem 1.2rem;
+}
+.ph-tren {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.ph-tren h2 {
+  flex: 1;
+  margin: 0;
+  font: 700 1.35rem/1.25 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.ph-tren span {
+  display: flex;
+  gap: 0.5rem;
+}
+.ph-san {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ph-man {
+  position: relative;
+  align-self: center;
+  width: min(100%, calc((100vh - 13.5rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1d1710;
+}
+.ph-man-doc {
+  width: min(100%, calc((100vh - 13.5rem) * 9 / 16));
+  aspect-ratio: 9 / 16;
+}
+.ph-c {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.ph-c:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: -3px;
+}
+.ph-nho {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.8rem;
+  width: min(22%, 11rem);
+  border: 2px solid rgba(247, 236, 210, 0.85);
+  border-radius: 6px;
+  cursor: crosshair;
+}
+.ph-man-doc .ph-nho {
+  display: none;
+}
+.ph-dk {
+  padding-top: 0.55rem;
+}
+.ph-tua {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--brand);
+}
+.ph-hang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.6rem;
+}
+.ph-tron {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid var(--vien);
+  border-radius: 50%;
+  background: var(--mat);
+  color: var(--brand-chu);
+  cursor: pointer;
+}
+.ph-chinh {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+.ph-gio {
+  min-width: 6.2rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--chu-mem);
+}
+.ph-nhom {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.ph-tat {
+  min-height: 2.2rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background: var(--mat);
+  color: var(--chu);
+  font: 600 0.84rem/1.2 var(--font);
+  cursor: pointer;
+}
+.ph-tat:hover {
+  background: var(--lop-brand-nhe);
+}
+.ph-tat[aria-pressed="true"] {
+  background: var(--lop-brand-vua);
+  border-color: var(--brand-chu);
+  color: var(--brand-chu);
+}
+.ph-bao {
+  min-height: 1.3rem;
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--chu-mem);
+}
+.ph-ben {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100vh - 6rem);
+}
+.ph-ben h3 {
+  margin: 0.4rem 0;
+}
+.ph-chu-giai {
+  margin: 0;
+  font-weight: 600;
+}
+.ph-chu-giai i {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin: 0 0.3rem 0 0.2rem;
+  border-radius: 3px;
+  vertical-align: -0.1rem;
+}
+.ph-chu-giai i + i {
+  margin-left: 0.8rem;
+}
+.ph-canh {
+  position: relative;
+  flex: 1;
+  min-height: 9rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.ph-canh button {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+}
+.ph-canh button b {
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+.ph-canh small {
+  color: var(--chu-mem);
+  font-variant-numeric: tabular-nums;
+}
+.ph-canh button:hover {
+  background: var(--lop-brand-nhe);
+}
+.ph-canh button[aria-current] {
+  border-left-color: var(--brand-chu);
+  background: var(--lop-brand-vua);
+  color: var(--brand-chu);
+}
+.ph-canh button[aria-current] small {
+  color: inherit;
+}
+.ph-canh details {
+  padding: 0 0.7rem 0.35rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--chu-mem);
+}
+.ph-canh summary {
+  cursor: pointer;
+}
+.ph-canh p {
+  margin: 0.3rem 0;
+  line-height: 1.55;
+  color: var(--chu);
+}
+.ph-ghi {
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--chu-mem);
+}
+.ph-san:fullscreen {
+  justify-content: center;
+  padding: 0.6rem;
+  background: var(--nen-app);
+}
+.ph-san:fullscreen .ph-man {
+  width: min(100%, calc((100vh - 8.5rem) * 16 / 9));
+}
+.ph-san:fullscreen .ph-man-doc {
+  width: min(100%, calc((100vh - 8.5rem) * 9 / 16));
+}
+@media (max-width: 960px) {
+  .ph-phong {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.6rem;
+  }
+  .ph-tren {
+    flex-wrap: wrap;
+  }
+  .ph-tren h2 {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .ph-tren span {
+    margin-left: auto;
+  }
+  .ph-ben {
+    max-height: none;
+  }
+  .ph-canh {
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-the {
+    transition: none;
+  }
+}
+.ph-tren .draft-badge {
+  display: inline-block;
+  margin: 0 0 0 0.5rem;
+  font-family: var(--font);
+  font-weight: 500;
+  vertical-align: middle;
+}

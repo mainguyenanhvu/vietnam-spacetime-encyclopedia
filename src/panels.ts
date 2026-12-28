@@ -90,6 +90,34 @@ export function datNhanPanel(id: PanelId, nhan: string): void {
  * @param id     id panel, phải nằm trong {@link PANEL_IDS}.
  * @param onHide Dọn tài nguyên (dispose WebGL, clearInterval, gỡ class…).
  */
+const CO_PANEL = ["vua", "rong", "toan"] as const;
+const TEN_CO = { vua: "Vừa", rong: "Rộng", toan: "Toàn màn hình" };
+/** Panel đọc chữ: đổi được bề rộng. Các panel trò chơi và sa đồ tự lo khung của mình. */
+const PANEL_DOC: PanelId[] = ["province-panel", "library-panel", "quocgia-panel"];
+
+/** Nút đổi cỡ đứng ngoài panel vì nhiều module ghi đè toàn bộ innerHTML của panel. */
+function capNhatNutCo(): void {
+  const id = PANEL_DOC.find((p) => el(p)?.hidden === false);
+  let nut = document.getElementById("co-panel");
+  if (!id) return nut?.remove();
+  if (!nut) {
+    nut = document.createElement("div");
+    nut.id = "co-panel";
+    nut.setAttribute("role", "group");
+    nut.setAttribute("aria-label", "Bề rộng bảng nội dung");
+    nut.innerHTML = CO_PANEL.map((c) => `<button type="button" data-co-panel="${c}">${TEN_CO[c]}</button>`).join("");
+    nut.addEventListener("click", (e) => {
+      const c = (e.target as HTMLElement).dataset.coPanel;
+      if (!c) return;
+      document.documentElement.dataset.coPanel = c;
+      capNhatNutCo();
+    });
+    document.body.append(nut);
+  }
+  const dang = document.documentElement.dataset.coPanel ?? "vua";
+  for (const b of nut.querySelectorAll<HTMLElement>("button")) b.setAttribute("aria-pressed", String(b.dataset.coPanel === dang));
+}
+
 export function registerPanel(id: PanelId, onHide?: () => void): void {
   if (onHide) cleanups.set(id, onHide);
   if (observed.has(id)) return;
@@ -99,6 +127,7 @@ export function registerPanel(id: PanelId, onHide?: () => void): void {
   new MutationObserver(() => {
     if (node.hidden) cleanups.get(id)?.();
     else moPanel(id, node);
+    capNhatNutCo();
   }).observe(node, { attributes: true, attributeFilter: ["hidden"] });
 }
 

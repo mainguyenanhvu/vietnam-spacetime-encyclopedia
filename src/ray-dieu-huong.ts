@@ -1,4 +1,4 @@
-// Ray điều hướng: mười khu vực của trang luôn hiện tên. Trước 2026-12-25 bảy khu
+// Ray điều hướng: mười ba khu vực của trang luôn hiện tên. Trước 2026-12-25 bảy khu
 // vực nằm sau menu «Khám phá», người mới không biết là có.
 import { svgNet, type TenNet } from "./bieu-tuong";
 import { moManHinh, dongManHinh, manDangMo } from "./man-hinh";
@@ -20,12 +20,15 @@ const bam = (id: string) => (): void => document.getElementById(id)?.click();
 const MUC: Muc[] = [
   { id: "trang-dau", ten: "Trang đầu", hinh: "nha", dau: "#td-lop", mo: bam("trang-dau-btn") },
   { id: "ban-do", ten: "Bản đồ", hinh: "ban-do", dau: "", mo: () => undefined },
+  { id: "hoi", ten: "Hỏi sử liệu", hinh: "tim-kiem", dau: ".mh-hoi", mo: () => moManHinh("hoi") },
   { id: "nhan-vat", ten: "Nhân vật", hinh: "nguoi", dau: ".mh-nhan-vat", mo: () => moManHinh("nhan-vat") },
-  { id: "hoc", ten: "Học sử", hinh: "mu-hoc", dau: ".mh-hoc", mo: () => moManHinh("hoc") },
+  { id: "hoc", ten: "Học sử", hinh: "mu-hoc", dau: ".mh-hoc, .mh-thi", mo: () => moManHinh("hoc") },
   { id: "truyen", ten: "Truyện tranh", hinh: "truyen", dau: ".mh-truyen", mo: () => moManHinh("truyen") },
-  { id: "mo-hinh", ten: "Mô hình 3D", hinh: "khoi", dau: ".mh-mo-hinh", mo: () => moManHinh("mo-hinh") },
+  { id: "mo-hinh", ten: "Mô hình 3D", hinh: "khoi", dau: ".mh-mo-hinh, .mh-bao-tang", mo: () => moManHinh("mo-hinh") },
+  { id: "ban-do-xua", ten: "Bản đồ xưa", hinh: "anh", dau: ".mh-ban-do-xua", mo: () => moManHinh("ban-do-xua") },
   { id: "thoi-gian", ten: "Dòng thời gian", hinh: "thoi-gian", dau: ".dtg-lop", mo: bam("dtg-btn") },
   { id: "sa-do", ten: "Sa đồ trận", hinh: "kiem", dau: "#battle-panel:not([hidden])", mo: bam("battle-btn") },
+  { id: "phim", ten: "Phim sa bàn", hinh: "phim", dau: ".mh-phim", mo: () => moManHinh("phim") },
   { id: "hanh-trinh", ten: "Hành trình", hinh: "duong-di", dau: "#journey-panel:not([hidden])", mo: bam("journey-btn") },
   { id: "thu-vien", ten: "Thư viện", hinh: "sach", dau: "#library-panel:not([hidden])", mo: bam("library-btn") },
 ];

@@ -557,6 +557,86 @@ const TRANG_THAI = [
     },
   },
   {
+    ten: "màn kho phim",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "phim"`);
+      await sleep(4000);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`document.querySelectorAll(".ph-the").length > 40`);
+    },
+  },
+  {
+    ten: "màn xem phim",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "phim/bach-dang-938"`);
+      await sleep(4000);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".ph-c")`);
+    },
+  },
+  {
+    ten: "màn hỏi sử liệu",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "hoi/B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng"`);
+      await sleep(4000);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`document.querySelectorAll(".oui-the").length > 3`);
+    },
+  },
+  {
+    ten: "màn thi thử",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "thi"`);
+      await sleep(4000);
+      await cdp.evaluate(`document.querySelector('[data-tt=vao]').click(); document.querySelector('[data-pa]').click()`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".tt-luoi")`);
+    },
+  },
+  {
+    ten: "màn kết quả thi",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "thi"`);
+      await sleep(4000);
+      await cdp.evaluate(`document.querySelector('[data-tt=vao]').click(); document.querySelector('[data-pa]').click(); document.querySelector('[data-tt=nop]').click()`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".tt-kq")`);
+    },
+  },
+  {
+    ten: "màn bảo tàng",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "bao-tang"`);
+      await sleep(4000);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector(".bt-c")`);
+    },
+  },
+  {
+    ten: "màn tiểu sử",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "bac-ho"`);
+      await sleep(4000);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector("#mh-lop .nv-nguon")`);
+    },
+  },
+  {
+    ten: "màn có gì mới",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "co-gi-moi"`);
+      await sleep(4000);
+      await cdp.evaluate(`0`);
+      await sleep(900);
+      return cdp.evaluate(`!!document.querySelector("#mh-lop h2")`);
+    },
+  },
+  {
     ten: "popup lớp phủ",
     lam: async (cdp) => {
       await cdp.evaluate(`(() => { const c = document.querySelector('#layer-control input[name=overlay]');

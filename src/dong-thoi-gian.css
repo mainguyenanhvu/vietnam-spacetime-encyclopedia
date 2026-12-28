@@ -101,35 +101,42 @@
   font-size: 0.95em;
 }
 
-/* Dải mật độ theo thế kỷ. Đồ hoạ thuần: bố cục theo THỨ TỰ nên trục không còn
-   tỉ lệ với thời gian, dải này trả lại hình dạng thật của kho — cột cao nhất
-   42 mốc (thế kỷ XX), 27/50 thế kỷ trống trơn.
-   `aria-hidden` và không bấm được là CỐ Ý: bộ điều khiển tương đương là ô
-   «Thời kỳ» ngay bên dưới, đi được bằng bàn phím và trình đọc màn hình. */
-.dtg-matdo {
+/* Dải chip thế kỷ: nằm ngoài vùng cuộn nên luôn thấy khi đọc. */
+.dtg-dai-tk {
+  position: relative;
   display: flex;
-  align-items: flex-end;
-  gap: var(--s-2);
+  gap: 0.25rem;
   margin-top: var(--s-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
-.dtg-matdo-nhan {
-  color: var(--chu-nhat);
-  font-size: var(--co-2xs);
+.dtg-tk {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-rows: 16px auto;
+  align-items: end;
+  justify-items: center;
+  min-height: 44px;
+  padding: 0.15rem 0.5rem 0.3rem;
+  border: 1px solid transparent;
+  border-radius: var(--bo-nho);
+  background: transparent;
+  color: var(--chu-mem);
+  font: 600 var(--co-2xs) / 1.3 var(--font);
   white-space: nowrap;
+  cursor: pointer;
 }
-.dtg-matdo-cot {
-  display: flex;
-  align-items: flex-end;
-  gap: 1px;
-  flex: 1;
-  height: 26px;
-  min-width: 0;
-  padding-bottom: 1px;
-  border-bottom: 1px solid var(--vien-ro);
+.dtg-tk:hover {
+  background: var(--lop-hover);
+  color: var(--chu);
+}
+.dtg-tk[aria-current] {
+  border-color: var(--brand-dam);
+  color: var(--chu);
 }
 .dtg-cot {
-  flex: 1;
-  min-width: 2px;
+  width: 1.4rem;
+  min-height: 2px;
   height: var(--cao, 0%);
   border-radius: 1px 1px 0 0;
   background: var(--nhan-sang);
@@ -227,7 +234,7 @@
 .dtg-chip-loc:hover .dtg-chip-dem {
   color: var(--brand-sau);
 }
-.dtg-doan-bat[aria-pressed="true"] {
+.dtg-nut-phu[aria-pressed="true"] {
   background: var(--mat-3);
   border-color: var(--nhan);
   font-weight: var(--dam-vua);
@@ -684,11 +691,6 @@
     flex: 1 1 40%;
     padding: 0 0.5rem;
   }
-  /* Dải mật độ là thứ đầu tiên bỏ đi khi hẹp: nó là đồ hoạ phụ, còn bộ lọc và
-     danh sách thì không. */
-  .dtg-matdo {
-    display: none;
-  }
 }
 
 /* ── Tôn trọng người tắt hiệu ứng ──────────────────────────────────────── */
@@ -705,4 +707,43 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Xem ba cột: mỗi hàng là một thế kỷ. */
+.dtg-ba-dau,
+.dtg-ba-hang {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 1rem;
+}
+.dtg-ba-dau {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 0.6rem 0.2rem;
+  background: var(--mat);
+  border-bottom: 2px solid var(--brand-dam);
+}
+.dtg-o3 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.dtg-o3-trong {
+  color: var(--chu-mem);
+  list-style: none;
+}
+@media (max-width: 860px) {
+  .dtg-ba-cot {
+    overflow-x: auto;
+  }
+  .dtg-ba-dau,
+  .dtg-ba-hang {
+    min-width: 46rem;
+  }
+}
+
+.dtg-nut-phu[aria-pressed="true"]:hover {
+  color: var(--chu);
 }

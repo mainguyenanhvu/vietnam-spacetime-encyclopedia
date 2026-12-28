@@ -11,7 +11,7 @@
 // chụp đối chiếu giữa hai lượt mới có nghĩa.
 
 export type Diem = [number, number];
-export type DiaHinhKieu = "nui" | "song" | "bien" | "duong" | "rung";
+export type DiaHinhKieu = "nui" | "song" | "bien" | "duong" | "rung" | "thanh";
 
 /** Phông nền — LUÔN hiện ở mọi bước, không nằm trong `hien`. */
 export interface DiaHinh {
@@ -58,7 +58,7 @@ export function bamChuoi(s: string): number {
 }
 
 /** mulberry32 — đủ đều cho việc rải cây, và lặp lại được. */
-function boSo(hat: number): () => number {
+export function boSo(hat: number): () => number {
   let a = hat >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -82,7 +82,7 @@ function diemCR(p0: Diem, p1: Diem, p2: Diem, p3: Diem, t: number): Diem {
  * với đường tại tham số `t` của đoạn thứ `i`; các điểm đã khai (t = 0 và 1)
  * không bao giờ bị lệch.
  */
-function layMau(
+export function layMau(
   pts: Diem[],
   buoc: number,
   lech?: (i: number, t: number, dai: number) => number,
@@ -318,7 +318,7 @@ export interface DonViTrenSaDo {
  *   · không thì phía có nhiều thuyền hơn và ít khối quân bộ hơn;
  *   · hai phía ngang nhau → phía gần mép khung hơn.
  */
-function bienTuDuong(pts: Diem[], donVi: DonViTrenSaDo[]): { d: string; bo: string } {
+export function bienTuDuong(pts: Diem[], donVi: DonViTrenSaDo[], le = 30): { d: string; bo: string } {
   const xs = pts.map((p) => p[0]);
   const ys = pts.map((p) => p[1]);
   const ngang = Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys);
@@ -340,10 +340,10 @@ function bienTuDuong(pts: Diem[], donVi: DonViTrenSaDo[]): { d: string; bo: stri
       diem[phia]++;
     } else if (u.bo) diem[phia]--;
   }
-  const L = -30;
-  const R = RONG + 30;
-  const T = -30;
-  const B = CAO + 30;
+  const L = -le;
+  const R = RONG + le;
+  const T = -le;
+  const B = CAO + le;
   if (thuyen[0] > 0 && thuyen[1] > 0)
     return { d: `M${L},${T} L${R},${T} L${R},${B} L${L},${B} Z`, bo: "" };
   const tb = mau.reduce((s, q) => s + cat(q), 0) / mau.length;
@@ -362,7 +362,7 @@ function bienTuDuong(pts: Diem[], donVi: DonViTrenSaDo[]): { d: string; bo: stri
   return { d: `${bo} ${goc} Z`, bo };
 }
 
-function dienTich(pts: Diem[]): number {
+export function dienTich(pts: Diem[]): number {
   let a = 0;
   for (let i = 0; i < pts.length; i++) {
     const q = pts[(i + 1) % pts.length];
@@ -427,6 +427,7 @@ export function veDiaHinh(
   const songLong: string[] = [];
   const songMat: string[] = [];
   const duong: string[] = [];
+  const tuong: string[] = [];
   const vat: Vat[] = [];
   const chu: string[] = [];
 
@@ -438,7 +439,10 @@ export function veDiaHinh(
   let soNuoc = 0;
   hop.forEach(({ dh, pts }, i) => {
     const giua = pts[Math.floor((pts.length - 1) / 2)];
-    if (dh.nhan) chu.push(nhan(giua[0], giua[1] - 22, dh.nhan));
+    if (dh.nhan && dh.kieu === "thanh")
+      // Nhãn đặt trên cạnh tường phía bắc, chừa phần trong thành cho khối quân.
+      chu.push(nhan(pts.reduce((s, p) => s + p[0], 0) / pts.length, Math.min(...pts.map((p) => p[1])) - 14, dh.nhan));
+    else if (dh.nhan) chu.push(nhan(giua[0], giua[1] - 22, dh.nhan));
     switch (dh.kieu) {
       case "bien": {
         soNuoc++;
@@ -482,6 +486,11 @@ export function veDiaHinh(
         duong.push(`<path class="sd-duong-vien" d="${d}"/><path class="sd-duong-net" d="${d}"/>`);
         break;
       }
+      case "thanh": {
+        const d = `M${pts.map((p) => `${r1(p[0])},${r1(p[1])}`).join(" L")} Z`;
+        tuong.push(`<path class="sd-tuong-nen" d="${d}"/><path class="sd-tuong-net" d="${d}"/>`);
+        break;
+      }
       case "nui": {
         const n = dungNui(pts, rnd);
         loang.push(`<path class="sd-nui-loang" d="${n.song}"/>`);
@@ -513,6 +522,7 @@ export function veDiaHinh(
     <g class="sd-dh-loang" filter="url(#sd-f-mem)">${loang.join("")}</g>
     <g class="sd-dh sd-dh-song">${songMep.join("")}${songLong.join("")}${songMat.join("")}</g>
     <g class="sd-dh sd-dh-duong">${duong.join("")}</g>
+    <g class="sd-dh sd-dh-thanh">${tuong.join("")}</g>
     <g class="sd-dh sd-dh-cao">${vat.map((v) => v.svg).join("")}</g>
   </g>`;
   return { nen, nhan: `<g class="sd-dh-nhan" aria-hidden="true">${chu.join("")}</g>` };

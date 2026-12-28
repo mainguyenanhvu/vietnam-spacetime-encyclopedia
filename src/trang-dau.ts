@@ -17,11 +17,12 @@ import { rec, str, num } from "./types/parse";
 import { hideAllPanels } from "./panels";
 import { moManHinh } from "./man-hinh";
 import { chimLac } from "./chim-lac";
+import { dungXuaNay, svgMatTrong } from "./xua-nay";
 import { svgChanDung } from "./chan-dung";
 import { htmlCanh } from "./truyen-canh";
 import { svgNet, type TenNet } from "./bieu-tuong";
 import { ghiCongAnh } from "./ghi-cong-anh";
-import { CHU_DE_KHO_BAN_DO, taiKhoBanDo, datTimKhoBanDo, type Tam } from "./kho-ban-do-xua";
+import { taiKhoBanDo, type Tam } from "./kho-ban-do-xua";
 
 const ID_LOP = "td-lop";
 const ID_NUT = "trang-dau-btn";
@@ -160,12 +161,15 @@ function htmlThoiKy(): string {
     .join("");
 }
 
-/** Bốn màn chính, đặt ngay dưới phần giới thiệu. */
+/** Năm màn chính, đặt ngay dưới phần giới thiệu. */
 function htmlManChinh(): string {
   const cd = (ma: string, vai: string, thoiKy: string, nu = false): string => `<span>${svgChanDung({ ma, vai, thoiKy, nu })}</span>`;
   const the = (man: string, con: string, lop: string, hinh: string, ten: string, mo: string): string =>
     `<li><button type="button" class="td-man ${lop}" data-man="${man}" data-con="${con}"><span class="td-man-hinh">${hinh}</span><b>${ten}</b><span>${mo}</span></button></li>`;
-  return `<ul class="td-luoi-man">
+  return `<button type="button" class="td-phim" data-man="phim" data-con="tot-dong-chuc-dong-1426">
+      <img src="${import.meta.env.BASE_URL}anh/phim-sa-ban.webp" alt="" width="1280" height="560" decoding="async">
+      <span><em>${svgNet("phim", 18)} Phim sa bàn</em><b>Tốt Động – Chúc Động, 1426</b><i>${duLieu ? so(duLieu.so_lieu.so_sa_do) : ""} trận đánh dựng thành phim ba chiều: đoàn quân hành tiến, phụ đề và tiếng trống trận.</i></span></button>
+  <ul class="td-luoi-man">
     ${the("nhan-vat", "", "td-man-nv", cd("ng", "tuong", "tran-ho") + cd("tr", "nu-tuong", "bac-thuoc", true) + cd("vu", "vua", "ly") + cd("ah", "anh-hung-llvt", "khang-chien"), "Nhân vật lịch sử", `${duLieu?.so_lieu.so_nhan_vat ? `${so(duLieu.so_lieu.so_nhan_vat)} vua, tướng, học giả, anh hùng, Mẹ Việt Nam Anh hùng` : "Vua, tướng, học giả, anh hùng, Mẹ Việt Nam Anh hùng"}, xếp theo thời kỳ.`)}
     ${the("hoc", "", "td-man-hoc", chimLac("vui"), "Học sử", "Bài ngắn khoảng ba phút: chọn đáp án, xếp mốc, ghép cặp, chỉ vị trí trên bản đồ. Có điểm và danh hiệu khoa bảng.")}
     ${the("truyen", "", "td-man-tr", htmlCanh("Đàn chim bay tới đảo, An Tiêm trồng dưa hấu, thuyền ghé đổi gạo", "dưa hấu", 2), "Truyện tranh", "Mai An Tiêm, Thánh Gióng, Tấm Cám, Thạch Sanh và nhiều truyện khác, mỗi đoạn một cảnh chuyển động.")}
@@ -229,7 +233,7 @@ function htmlBanDoXua(): string {
           ${dong("Tác giả", t.tacGia)}${dong("Nơi lưu giữ", t.noiLuuGiu)}${dong("Giấy phép ảnh", t.giayPhep)}
         </dl>
         <div class="td-hang-nut">
-          <button type="button" class="td-nut-chinh" data-bdx-mo>${svgNet("sach", 18)} Mở tờ này trong Thư viện</button>
+          <button type="button" class="td-nut-chinh" data-bdx-mo>${svgNet("anh", 18)} Mở trang của tờ này</button>
           <a class="td-nut-phu" href="${esc(t.trang)}" target="_blank" rel="noopener">Bản gốc trên Wikimedia Commons</a>
         </div>
       </div>
@@ -266,14 +270,15 @@ function htmlSoLieu(): string {
     ${o(s.so_moc, "mốc lịch sử")}
     ${o(s.so_sa_do, "sa đồ trận đánh")}
     ${o((s.so_ban_do_co_anh ?? 0) + (s.so_kho_ban_do ?? 0), "bản đồ xưa có ảnh")}
-  </dl>`;
+  </dl>
+  <p class="td-dan"><button type="button" class="td-nut-phu" data-man="du-lieu">${svgNet("hoi", 18)} Tình trạng dữ liệu và nguồn</button></p>`;
 }
 
 function lopHtml(): string {
   const dau = duLieu?.anh["dau-trang"];
   return `<div class="td-hop" role="dialog" aria-modal="true" aria-labelledby="td-tieu-de">
     <button type="button" class="td-dong" data-lam="dong" aria-label="Đóng trang mở đầu, vào bản đồ">×</button>
-    <header class="td-dau">
+    <header class="td-dau">${svgMatTrong()}
       <div class="td-dau-chu">
         <p class="td-nhan-nho">Bách khoa mở · mã nguồn mở</p>
         <h2 id="td-tieu-de" class="td-tieu-de">Bách khoa Việt Nam <span>Không gian &amp; Thời gian</span></h2>
@@ -314,7 +319,10 @@ function lopHtml(): string {
     </nav>
 
     <section class="td-phan" aria-labelledby="td-h-man">
-      <h3 id="td-h-man" class="td-h">Bắt đầu từ đây</h3>${htmlManChinh()}</section>
+      <h3 id="td-h-man" class="td-h">Bắt đầu từ đây</h3>${htmlManChinh()}
+      <p class="td-hang-nut">${[["hoi", "Hỏi sử liệu", "tim-kiem"], ["thi", "Thi thử", "mu-hoc"], ["bao-tang", "Bảo tàng 3D", "khoi"], ["bac-ho", "Cuộc đời Chủ tịch Hồ Chí Minh", "nguoi"], ["co-gi-moi", "Có gì mới", "thoi-gian"]].map(([m, t, h]) => `<button type="button" class="td-nut-phu" data-man="${m}">${svgNet(h as TenNet, 18)} ${t}</button>`).join("")}</p></section>
+
+    <section class="td-phan" id="td-xn" aria-labelledby="td-h-xn"></section>
 
     <section class="td-phan" aria-labelledby="td-h-ky">
       <h3 id="td-h-ky" class="td-h">Mười ba thời kỳ trên bản đồ</h3>
@@ -365,6 +373,11 @@ async function moTrangDau(): Promise<void> {
   document.body.appendChild(lop);
   document.documentElement.classList.add("td-khoa-cuon");
   noiSuKien(lop);
+  const xuaNay = (): void => {
+    const o = lop.querySelector<HTMLElement>("#td-xn");
+    if (o) void dungXuaNay(o);
+  };
+  xuaNay();
   lop.querySelector<HTMLElement>(".td-hang-nut .td-nut-chinh")?.focus({ preventScroll: true });
 
   // «Nam tiến» thêm nút sau khi bản đồ nạp xong, tức sau lượt dựng đầu của
@@ -400,6 +413,7 @@ async function moTrangDau(): Promise<void> {
     const dangTieuDiem = lop.contains(document.activeElement);
     const dangGo = lop.querySelector<HTMLInputElement>("#td-tim-o")?.value ?? "";
     lop.innerHTML = lopHtml();
+    xuaNay();
     const oTim = lop.querySelector<HTMLInputElement>("#td-tim-o");
     if (oTim && dangGo) {
       oTim.value = dangGo;
@@ -434,14 +448,8 @@ function noiSuKien(lop: HTMLElement): void {
     }
     if (t.closest("[data-bdx-mo]")) {
       const tam = toTrenDai()[bdxChon];
-      if (tam) datTimKhoBanDo(tam.ten);
       dongTrangDau();
-      document.getElementById("library-btn")?.click();
-      // Dải tab của Thư viện cao hơn một màn hình; không cuộn thì người đọc chỉ thấy tab.
-      choRoiLam(`#library-panel [data-chu-de="${CHU_DE_KHO_BAN_DO}"]`, (n) => {
-        n.click();
-        document.getElementById("kbd-than")?.scrollIntoView({ block: "start" });
-      });
+      moManHinh("ban-do-xua", tam?.id ?? "");
       return;
     }
     const ky = t.closest<HTMLElement>("[data-ky]");

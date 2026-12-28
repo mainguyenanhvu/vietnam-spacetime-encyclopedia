@@ -281,3 +281,19 @@
   font-size: 0.8125rem;
   line-height: 1.4;
 }
+
+.bdtt-ten-nuoc {
+  fill: #5b1a10;
+  font-family: var(--font-hien-thi) !important;
+  font-weight: 700 !important;
+}
+
+/* Màn hình hẹp: thông báo mở rộng nằm sát mép dưới, dưới nhãn hai quần đảo. */
+@media (max-width: 640px) {
+  .bdtt-bao:has(details[open]) {
+    top: auto;
+    bottom: 0.75rem;
+    max-height: 6.5rem;
+    overflow-y: auto;
+  }
+}

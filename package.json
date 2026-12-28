@@ -11,18 +11,21 @@
     "dev": "vite",
     "build": "node scripts/build_sado_index.mjs && tsc && vite build",
     "preview": "vite preview",
-    "build:index": "node scripts/build_sado_index.mjs && node scripts/build_ban_do_co_overlay.mjs && node scripts/build_vung_don_vi_xua.mjs && node scripts/build_nhan_vat.mjs && node scripts/build_mo_hinh.mjs && node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs",
+    "build:index": "node scripts/build_sado_index.mjs && node scripts/build_ban_do_co_overlay.mjs && node scripts/build_vung_don_vi_xua.mjs && node scripts/build_nhan_vat.mjs && node scripts/build_mo_hinh.mjs && node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs && node scripts/build_tinh_trang.mjs && node scripts/build_trang_dau.mjs",
     "validate": "node scripts/run_validators.mjs",
     "smoke": "node --experimental-websocket scripts/smoke.mjs",
     "verify:chuquyen": "node --experimental-websocket scripts/verify_chu_quyen.mjs",
     "verify:tuongphan": "node --experimental-websocket scripts/verify_tuong_phan.mjs",
-    "verify:khunghinh": "node --experimental-websocket scripts/verify_khung_hinh.mjs"
+    "verify:khunghinh": "node --experimental-websocket scripts/verify_khung_hinh.mjs",
+    "phim": "node --experimental-websocket scripts/xuat_phim.mjs"
   },
   "dependencies": {
     "@fontsource-variable/playfair-display": "5.3.1",
     "@fontsource/be-vietnam-pro": "5.3.1",
+    "@openuidev/lang-core": "1.4.2",
     "maplibre-gl": "^4.7.1",
-    "three": "0.185.1"
+    "three": "0.185.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/three": "0.185.1",

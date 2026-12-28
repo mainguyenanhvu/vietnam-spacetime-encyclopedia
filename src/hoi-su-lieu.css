@@ -1,0 +1,171 @@
+/* Màn «Hỏi sử liệu» và các thành phần OpenUI. */
+.hsl-dau {
+  max-width: 50rem;
+  margin: clamp(1rem, 9vh, 5rem) auto 1.6rem;
+  text-align: center;
+  transition: margin 0.25s;
+}
+.hsl-co .hsl-dau {
+  margin-top: 0.4rem;
+}
+.hsl-dau h2 {
+  margin: 0;
+  font: 700 clamp(2rem, 4vw, 3rem)/1.15 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.hsl-dau p {
+  margin: 0.5rem 0 1.1rem;
+  color: var(--chu-mem);
+}
+.hsl-hoi {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.5rem 0.45rem 1.2rem;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background: var(--mat);
+  box-shadow: var(--bong-2);
+}
+.hsl-hoi input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--chu);
+  font-size: 1.08rem;
+}
+.hsl-goi,
+.oui-nhom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+.hsl .nv-ky {
+  min-height: 2.4rem;
+}
+.hsl-ma {
+  display: none;
+  margin-top: 1.6rem;
+  color: var(--chu-mem);
+}
+.hsl-co .hsl-ma {
+  display: block;
+}
+.hsl-ma summary {
+  cursor: pointer;
+}
+.hsl-ma pre {
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.9rem;
+  border: 1px solid var(--vien);
+  border-radius: 10px;
+  background: var(--mat);
+  color: var(--chu);
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.oui-trang h3 {
+  margin: 0 0 0.8rem;
+  font: 700 1.6rem/1.25 var(--font-hien-thi);
+}
+.oui-hang-so {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.2rem;
+}
+.oui-so b {
+  display: block;
+  font: 700 2rem/1.1 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.oui-so span {
+  color: var(--chu-mem);
+}
+.oui-nhom {
+  justify-content: flex-start;
+}
+.oui-truc {
+  position: relative;
+  height: 3rem;
+  margin: 1.1rem 0.6rem 0.4rem;
+  border-bottom: 2px solid var(--vien);
+}
+.oui-truc i {
+  position: absolute;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0.65;
+}
+.oui-truc span {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0;
+  font-weight: 600;
+}
+.oui-truc span:last-child {
+  left: auto;
+  right: 0;
+}
+.oui-ds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.oui-ds li {
+  display: flex;
+}
+.oui-the {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.95rem 1.05rem 1rem;
+  border: 1px solid var(--vien);
+  border-radius: 16px;
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+}
+.oui-the:hover {
+  box-shadow: var(--bong-2);
+}
+.oui-the em {
+  font: 700 0.8rem/1.3 var(--font);
+  color: var(--brand-chu);
+}
+.oui-the b {
+  font: 700 1.12rem/1.3 var(--font-hien-thi);
+}
+.oui-the small,
+.oui-the span {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.oui-the small {
+  color: var(--chu-mem);
+}
+.oui-the i {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font: 600 0.88rem/1.3 var(--font);
+  color: var(--brand-chu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -31,7 +31,7 @@ const KEEP = process.argv.includes("--keep");
 const CHI_DU_PHONG = process.argv.includes("--du-phong");
 // `--panel`: chỉ chạy S10 (vị trí mọi panel). Chạy riêng cho nhanh khi sửa CSS panel.
 const CHI_PANEL = process.argv.includes("--panel");
-// `--man`: chỉ chạy S11 và S12 (các màn trên ray điều hướng).
+// `--man`: chỉ chạy S11, S12 và S13 (các màn trên ray điều hướng).
 const CHI_MAN = process.argv.includes("--man");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
 // Chrome ở /usr/bin/google-chrome. Không có nó thì cổng smoke chỉ chạy được
@@ -813,6 +813,81 @@ async function s12(cdp) {
     [...r.loi, `vẽ được ${r.ve}/${r.tong} mô hình, lâu nhất ${r.lau} ms (${r.lauNhat}) · điểm ảnh đổi khi tự xoay ${r.tuXoay}, khi bấm phím ${r.phim}`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
 }
 
+/**
+ * S13 — phim sa bàn, hỏi sử liệu, thi thử, bảo tàng, tiểu sử, thanh trượt xưa và
+ * nay: mỗi màn làm đúng thao tác chính và bản đồ Việt Nam có đủ hai quần đảo.
+ */
+async function s13(cdp) {
+  cdp.reset();
+  const r = await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const w = (ms) => new Promise((x) => setTimeout(x, ms));
+    const q = (s) => document.querySelector(s);
+    const loi = [];
+    const can = async (dieu, chu) => { if (!(await cho(dieu, 20000))) loi.push(chu); };
+    const mau = document.createElement("canvas");
+    mau.width = 96; mau.height = 54;
+    const x = mau.getContext("2d", { willReadFrequently: true });
+    const diem = (c) => { x.clearRect(0, 0, 96, 54); x.drawImage(c, 0, 0, 96, 54); return x.getImageData(0, 0, 96, 54).data; };
+    const soMau = (c) => { const d = diem(c), t = new Set(); for (let i = 0; i < d.length; i += 4) t.add((d[i] >> 3) * 1024 + (d[i + 1] >> 3) * 32 + (d[i + 2] >> 3)); return t.size; };
+    const khac = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) > 16) n++; return n; };
+
+    location.hash = "#phim/bach-dang-938";
+    await can(() => q(".ph-c") && soMau(q(".ph-c")) >= 20, "phim Bạch Đằng 938 không vẽ");
+    if (q(".ph-c")) {
+      const gio = q(".ph-gio").textContent, truoc = diem(q(".ph-c"));
+      await can(() => q(".ph-gio").textContent !== gio && khac(truoc, diem(q(".ph-c"))) > 60, "phim không chạy");
+      if (document.querySelectorAll(".ph-canh > li").length < 3) loi.push("phim thiếu danh sách cảnh");
+    }
+
+    location.hash = "#hoi/" + encodeURIComponent("Bạch Đằng");
+    await can(() => document.querySelectorAll(".oui-the").length >= 4, "hỏi «Bạch Đằng» không ra mục nào");
+    const the = [...document.querySelectorAll(".oui-the b")].map((b) => b.textContent);
+    if (!/Bạch Đằng/.test(the[0] ?? "") || the.filter((t) => /Bạch Đằng/.test(t)).length < 4) loi.push("mục mang tên «Bạch Đằng» không đứng đầu: " + the.join(" | "));
+
+    location.hash = "#thi";
+    await can(() => q("[data-tt=vao]"), "màn thi không hiện");
+    q("[data-tt=vao]")?.click();
+    await can(() => q("[data-pa]"), "đề thi không hiện");
+    const soCau = document.querySelectorAll(".tt-luoi [data-cau]").length;
+    const khoThi = (await (await fetch("data/games/bai-hoc.json")).json()).chuong.flatMap((c) => c.bai).flatMap((b) => b.the);
+    let mong = 0;
+    for (let i = 0; i < soCau; i++) {
+      q(".tt-luoi [data-cau='" + i + "']").click();
+      const cau = q(".tt-lam main h2").textContent, pa = q("[data-pa='0'] span").textContent;
+      if (khoThi.some((t) => t.cau.replace("___", "……") === cau && (t.kieu === "dung-sai" ? (t.dung ? "Đúng" : "Sai") : t.dap_an) === pa)) mong++;
+      q("[data-pa='0']").click();
+    }
+    q("[data-tt=nop]")?.click();
+    await can(() => q(".tt-kq b"), "nộp bài không ra kết quả");
+    const lai = [...document.querySelectorAll(".tt-lai > li")];
+    const dung = lai.filter((l) => /\\(đúng\\)/.test(l.textContent)).length;
+    if (lai.length !== soCau || dung !== mong || !(q(".tt-kq")?.textContent ?? "").includes("Đúng " + mong + " trên " + soCau)) loi.push("điểm không khớp đáp án của kho: chấm " + dung + ", kho " + mong + "/" + soCau + " · " + q(".tt-kq")?.textContent);
+
+    location.hash = "#bao-tang";
+    await can(() => q(".bt-c") && soMau(q(".bt-c")) >= 20, "bảo tàng không vẽ");
+    if (q(".bt-c")) {
+      await w(1500);
+      const truoc = diem(q(".bt-c"));
+      document.querySelectorAll(".bt-phong [data-phong]")[2]?.click();
+      await can(() => khac(truoc, diem(q(".bt-c"))) > 200, "nút phòng của bảo tàng không đưa đi đâu");
+    }
+
+    location.hash = "#bac-ho";
+    await can(() => /Cuộc đời Chủ tịch Hồ Chí Minh/.test(q("#mh-lop h2, #mh-lop h1")?.textContent ?? ""), "màn tiểu sử không hiện");
+    if (!document.querySelector("#mh-lop .nv-nguon a")) loi.push("tiểu sử không có nguồn");
+
+    q('[data-ray="trang-dau"]').click();
+    await can(() => q(".xn svg, .xn img"), "thanh trượt xưa và nay không hiện");
+    const chu = q(".xn")?.textContent ?? "";
+    if (!/Hoàng Sa/.test(chu) || !/Trường Sa/.test(chu)) loi.push("thanh trượt xưa và nay thiếu nhãn quần đảo");
+    return { loi, soCau, dung, the: the.length };
+  })()`);
+  const nem = cdp.consoleMsgs.filter((s) => /\[uncaught\]/.test(s));
+  record("S13", "Phim, hỏi sử liệu, thi thử, bảo tàng, tiểu sử, xưa và nay: làm được thao tác chính", r.loi.length === 0 && nem.length === 0,
+    [...r.loi, `đề ${r.soCau} câu, đúng ${r.dung} · hỏi ra ${r.the} mục`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
+}
+
 /** S9 — nền bản đồ không tải được: giao diện vẫn dựng xong, nhãn chủ quyền vẫn có. */
 async function s9(cdp) {
   const r = await cdp.evaluate(`(async () => {
@@ -1199,6 +1274,7 @@ async function main() {
       await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
       await s11(cdp);
       await s12(cdp);
+      await s13(cdp);
       await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
     }
 

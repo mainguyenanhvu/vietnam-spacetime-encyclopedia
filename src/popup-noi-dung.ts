@@ -19,6 +19,7 @@
 //     người đọc: sách in nghiêng tên tác phẩm, không vẽ hai mũi tên. `nhamNhay`
 //     đổi «X» thành chữ nghiêng ngay lúc dựng HTML — dữ liệu không suy suyển
 //     một byte, và bỏ lớp CSS này ra thì dấu « » quay lại nguyên vẹn.
+import { boEmojiDau, svgNet, type TenNet } from "./bieu-tuong";
 import { esc } from "./util/html";
 import { escKho } from "./tu-kho-tre-em";
 
@@ -44,6 +45,20 @@ export const escVan = (s: string): string => nhamNhay(esc(s));
 
 /** `escKho` + typo. Dùng cho khối chữ dài trẻ em phải đọc. */
 export const escVanKho = (s: string): string => nhamNhay(escKho(s));
+
+/** Biểu tượng khai trong cấu hình lớp → nét vẽ cùng bộ; ký hiệu ngoài bảng thì bỏ. */
+const NET_HANG: Record<string, TenNet> = {
+  "📍": "ghim",
+  "🗺️": "ban-do",
+  "🏛️": "nha",
+  "🕰️": "thoi-gian",
+  "⚔️": "kiem",
+  "🎨": "bang-mau",
+};
+const netHang = (icon = ""): string => {
+  const ten = NET_HANG[icon];
+  return ten ? `<span class="pu-icon" aria-hidden="true">${svgNet(ten, 14)}</span>` : "";
+};
 
 /** Một dòng sự kiện dạng nhãn – giá trị trong bảng thông tin của popup. */
 export interface HangPopup {
@@ -92,14 +107,14 @@ export function dungPopup(r: RuotPopup): string {
       ? `<dl class="pu-hang">${hang
           .map(
             (h) =>
-              `<div><dt>${h.icon ? `<span class="pu-icon" aria-hidden="true">${h.icon}</span>` : ""}${escVan(
+              `<div><dt>${netHang(h.icon)}${escVan(
                 h.nhan,
               )}</dt><dd>${escVanKho(h.gia_tri)}</dd></div>`,
           )
           .join("")}</dl>`
       : "") +
     (r.than ? `<p class="pu-than">${r.than}</p>` : "") +
-    (r.canh_bao ? `<p class="pu-canh-bao">${escVan(r.canh_bao)}</p>` : "") +
+    (r.canh_bao ? `<p class="pu-canh-bao">${svgNet("canh-bao", 14)} ${escVan(boEmojiDau(r.canh_bao))}</p>` : "") +
     (r.them ?? "") +
     (r.anh_chu ? `<p class="pu-anh-chu">${escVan(r.anh_chu)}</p>` : "") +
     (r.nguon

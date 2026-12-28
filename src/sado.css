@@ -1894,3 +1894,21 @@ aside#battle-panel #battle-close:hover {
 :is(.khong-webgl, .chuyen-dong-nhe) .sd-layer.sd-dong-on .sd-arrow-dong {
   animation: none;
 }
+
+.sd-tuong-nen,
+.sd-tuong-net {
+  fill: none;
+  stroke-linejoin: miter;
+}
+.sd-tuong-nen {
+  stroke: #6b4a2b;
+  stroke-width: 7;
+}
+.sd-tuong-net {
+  stroke: #d9bd8b;
+  stroke-width: 4;
+  stroke-dasharray: 5 3;
+}
+.sd-nhan-khuat {
+  visibility: hidden;
+}

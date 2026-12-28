@@ -11,6 +11,7 @@
 // Hoàng Sa / Trường Sa luôn nằm trên cùng. Bẫy `beforeId` ghi ở PLAN mục 5 đã
 // vấp thật một lần ở đây, chi tiết trong doc của `truocLopNhan`.
 
+import { batSoSanh } from "./so-sanh-ban-do";
 import type { Map as MlMap } from "maplibre-gl";
 import { moPopup } from "./popup";
 import { FONT_LABEL, textFont } from "./map-fonts";
@@ -245,6 +246,7 @@ function capNhatNeo(): void {
 
 function dungHang(t: TamGeoref): string {
   return `<label><input type="checkbox" data-bdc="${esc(t.id)}"/> ${escVan(t.ten)} — ${escVan(t.nam_hien_thi)} (xấp xỉ)</label>
+    <span class="bdc-ss">So sánh với bản đồ nay: <button type="button" data-ss="man" data-ss-id="${esc(t.id)}">Kéo màn</button> <button type="button" data-ss="kinh" data-ss-id="${esc(t.id)}">Kính lúp</button></span>
     <label class="taberd-op bdc-op" data-bdc-op-cua="${esc(t.id)}" hidden>Độ mờ <input type="range" data-bdc-op="${esc(t.id)}" min="0" max="1" step="0.05" value="${DO_MO_MAC_DINH}"/></label>`;
 }
 
@@ -256,7 +258,7 @@ function dungKhu(khu: HTMLElement): void {
   }
   const conLai = kho.tongSoTam - kho.tam.length;
   khu.innerHTML = `${kho.tam.map(dungHang).join("")}
-    <label><input type="checkbox" data-bdc-neo checked/> ⚓ Điểm neo địa danh của tấm đang bật</label>
+    <label><input type="checkbox" data-bdc-neo checked/> Điểm neo địa danh của tấm đang bật</label>
     <p class="muted bdc-ghi-chu">Ảnh phủ căn XẤP XỈ theo lưới toạ độ trên tờ — để đối chiếu, không phải trắc địa.${
       conLai > 0
         ? ` ${conLai} tấm chưa căn được lưới nằm ở lớp phủ «Bản đồ cổ» và Thư viện.`
@@ -279,6 +281,12 @@ function dungKhu(khu: HTMLElement): void {
       neoBat = el.checked;
       capNhatNeo();
     }
+  });
+  khu.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLElement>("[data-ss]");
+    const t = kho?.tam.find((x) => x.id === b?.dataset["ssId"]);
+    if (!b || !t || !mapRef) return;
+    batSoSanh(mapRef, t.anh, t.goc, `${t.ten} (${t.nam_hien_thi})`, b.dataset["ss"] === "kinh" ? "kinh" : "man");
   });
   khu.addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement;

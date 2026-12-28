@@ -56,8 +56,8 @@ export function initLienKetTrangThai(map: maplibregl.Map): void {
   const ghi = (): void => {
     window.clearTimeout(hen);
     hen = window.setTimeout(() => {
-      // Bản đồ nạp xong phía sau một màn lớn vẫn bắn moveend; lúc đó địa chỉ thuộc về màn ấy.
-      if (manDangMo()) return;
+      // Bản đồ nạp xong phía sau một màn lớn hoặc một sa đồ vẫn bắn moveend; lúc đó địa chỉ thuộc về màn ấy.
+      if (manDangMo() || location.hash.startsWith("#sa-do/")) return;
       const c = map.getCenter();
       const phan = new URLSearchParams();
       if (chon) phan.set("tk", chon.value);

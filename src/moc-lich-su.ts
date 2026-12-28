@@ -144,7 +144,7 @@ function nienHieuTaiNam(nam: number): NienHieu[] {
   return NH.filter((x) => nam >= x.tu_nam && nam <= x.den_nam);
 }
 
-/** Dòng "🏛️ triều đại · vua · niên hiệu" của riêng mốc, KHÔNG phải của bản đồ. */
+/** Dòng "triều đại · vua · niên hiệu" của riêng mốc, KHÔNG phải của bản đồ. */
 function dongTrieuDai(nam: number): string {
   const lat = nienHieuTaiNam(nam);
   if (!lat.length) return "";
@@ -164,9 +164,9 @@ function dongTrieuDai(nam: number): string {
   });
   const songSong =
     theoTrieu.size > 1
-      ? `<br/><span class="moc-song-song">⚠️ ${theoTrieu.size} triều song song trong năm này — chính sử chép cả hai, dự án không chọn một bên.</span>`
+      ? `<br/><span class="moc-song-song">${theoTrieu.size} triều song song trong năm này — chính sử chép cả hai, dự án không chọn một bên.</span>`
       : "";
-  return `<p class="moc-trieu">🏛️ ${phan.join(" &nbsp;·&nbsp; ")}${songSong}</p>`;
+  return `<p class="moc-trieu">${phan.join(" &nbsp;·&nbsp; ")}${songSong}</p>`;
 }
 
 /** Khoảng cách tối thiểu giữa hai vạch, tính bằng px. */
@@ -259,7 +259,7 @@ function mocTrongKy(ky: number): number[] {
 function dongBanDo(): string {
   const ten = tenKy[kyHienTai];
   if (!ten) return "";
-  return `<p class="moc-ban-do">🗺️ Bản đồ đang hiện: ${escVan(ten)}</p>`;
+  return `<p class="moc-ban-do">Bản đồ đang hiện: ${escVan(ten)}</p>`;
 }
 
 function veNote(hien: boolean): void {
@@ -311,7 +311,7 @@ function veNote(hien: boolean): void {
     ${
       // `ghi_chu` là chỗ ghi hai nguồn chính thống vênh nhau. Đây là nội dung
       // phải HIỆN RA cho người đọc, không phải ghi chú nội bộ (quy tắc #4).
-      m.ghi_chu ? `<p class="moc-venh">⚠️ ${escVan(m.ghi_chu)}</p>` : ""
+      m.ghi_chu ? `<p class="moc-venh">${escVan(m.ghi_chu)}</p>` : ""
     }
     ${m.nguon ? `<p class="moc-nguon">${escVan(m.nguon)}</p>` : ""}
     ${dongBanDo()}`;

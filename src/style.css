@@ -2873,3 +2873,74 @@ input[type="range"] {
   padding-left: 0.6rem;
   border-left: 2px solid var(--vien-nhan);
 }
+
+/* ── Đổi bề rộng bảng nội dung: Vừa · Rộng · Toàn màn hình ── */
+#co-panel {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  bottom: calc(var(--ray-duoi) + var(--thanh-duoi-h) + 1.4rem);
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--vien-ro);
+  border-radius: 999px;
+  background: var(--mat);
+  box-shadow: var(--bong-2);
+}
+#co-panel button {
+  min-height: 2.2rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--chu);
+  cursor: pointer;
+}
+#co-panel button[aria-pressed="true"] {
+  background: var(--lop-brand-vua);
+  color: var(--brand-chu);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  #co-panel {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  :root[data-co-panel="rong"] #province-panel {
+    width: min(720px, 60vw);
+  }
+  :root[data-co-panel="rong"] :is(#library-panel, #quocgia-panel) {
+    width: min(960px, 88vw);
+  }
+  :root[data-co-panel="toan"] :is(#province-panel, #library-panel, #quocgia-panel) {
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    max-width: none;
+    transform: none;
+    z-index: 21;
+  }
+  :root[data-co-panel="toan"] :is(#province-panel, #library-panel, #quocgia-panel) > * {
+    max-width: 78rem;
+    margin-inline: auto;
+  }
+}
+
+/* Màn hình hẹp: nút đóng đi theo khi cuộn trong panel dài. */
+@media (max-width: 760px) {
+  :is(#panel-close, #library-close, #game-close, #quiz-close, #story-close, #olympia-close, #namtien-close, #battle-close, #journey-close, #quocgia-close) {
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 5;
+    border: 1px solid var(--vien-ro);
+    background: var(--mat);
+  }
+}
+
+html:not(.co-giong-viet) .can-giong {
+  display: none;
+}

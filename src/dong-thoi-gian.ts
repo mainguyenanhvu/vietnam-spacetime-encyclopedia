@@ -23,7 +23,7 @@
 //
 // Cái giá của C: trục không còn tỉ lệ với thời gian. Trả lại bằng hai thứ:
 //  · giữa hai mốc cách nhau ≥ 50 năm (16 chỗ) chèn một vạch ghi rõ số năm trống;
-//  · dải mật độ theo thế kỷ ở đầu trang cho thấy đúng hình dạng lệch của kho.
+//  · dải chip thế kỷ ở đầu trang mang cột mật độ, cho thấy hình dạng lệch của kho.
 //
 // ── Triều đại: đọc từ nien-hieu.json, KHÔNG đọc từ nấc thanh trượt ─────────
 // Thanh trượt có 13 nấc, kho có 201 mốc, nên 83 mốc rơi chung nấc «Đại Việt» và
@@ -43,6 +43,7 @@
 // trên `document.body`, đúng tiền lệ của `doc-sach.ts` và phần «cầm tay chỉ
 // việc» trong `huong-dan.ts`.
 
+import { docTo, ngungDoc } from "./doc-to";
 import "./dong-thoi-gian.css";
 import { svgNet } from "./bieu-tuong";
 import { ghiCongAnh } from "./ghi-cong-anh";
@@ -403,7 +404,8 @@ function htmlLoc(): string {
       ${
         TG.length
           ? `<button type="button" class="dtg-nut-phu dtg-tg-bat" aria-pressed="${hienTheGioi}"
-               title="Chèn ${TG.length} sự kiện ở Trung Quốc, châu Á, phương Tây và thế giới vào đúng vị trí năm">${svgNet("the-gioi", 14)} Thế giới cùng thời</button>`
+               title="Chèn ${TG.length} sự kiện ở Trung Quốc, châu Á, phương Tây và thế giới vào đúng vị trí năm">${svgNet("the-gioi", 14)} Thế giới cùng thời</button>
+             <button type="button" class="dtg-nut-phu dtg-ba-bat" aria-pressed="${baCot}">Xem ba cột</button>`
           : ""
       }
       <button type="button" class="dtg-nut-phu dtg-doan-bat" aria-pressed="${anNam}"
@@ -414,37 +416,48 @@ function htmlLoc(): string {
   </div>`;
 }
 
+/** Thế kỷ của một năm: 938 → 10, 179 TCN → −2. Không có thế kỷ 0. */
+const theKy = (nam: number): number => (nam > 0 ? Math.ceil(nam / 100) : Math.floor(nam / 100) || -1);
+
+const nhanTheKy = (k: number): string => (k < 0 ? `TK ${-k} TCN` : `TK ${k}`);
+
 /**
- * Dải mật độ theo thế kỷ.
- *
- * Đây là lời khai thẳng cho cái giá của bố cục theo thứ tự: trục không còn tỉ
- * lệ với thời gian, nên hình dạng thật của kho phải hiện ra ở đâu đó. Cột cao
- * nhất 42 mốc (thế kỷ XX), thấp nhất 1, và 27/50 thế kỷ trống trơn.
- *
- * `aria-hidden` và KHÔNG bấm được: nó là đồ hoạ, không phải bộ điều khiển. Muốn
- * nhảy tới một quãng thời gian thì dùng ô «Thời kỳ» ngay bên trên — bàn phím và
- * trình đọc màn hình đi đường đó, không phải đi qua 50 cột 6px.
+ * Dải chip thế kỷ, luôn nằm trên danh sách: bấm thì cuộn tới mốc đầu tiên của
+ * thế kỷ đó, cuộn danh sách thì chip của thế kỷ đang đọc sáng lên. Cột trong
+ * chip là mật độ mốc, vì bố cục theo thứ tự không còn tỉ lệ với thời gian.
+ * Chỉ gồm thế kỷ còn mốc sau bộ lọc.
  */
-function htmlMatDo(): string {
-  if (!DS.length) return "";
-  const dau = Math.floor(DS[0].nam / 100) * 100;
-  const cuoi = Math.floor(DS[DS.length - 1].nam / 100) * 100;
+function htmlTheKy(): string {
   const dem = new Map<number, number>();
-  for (const m of DS) {
-    const c = Math.floor(m.nam / 100) * 100;
-    dem.set(c, (dem.get(c) ?? 0) + 1);
+  for (const i of locMoc()) dem.set(theKy(DS[i].nam), (dem.get(theKy(DS[i].nam)) ?? 0) + 1);
+  const dinh = Math.max(1, ...dem.values());
+  return [...dem.entries()]
+    .map(
+      ([k, n]) =>
+        `<button type="button" class="dtg-tk" data-tk="${k}" title="${n} mốc"><span class="dtg-cot" style="--cao:${Math.round((n / dinh) * 100)}%" aria-hidden="true"></span>${nhanTheKy(k)}</button>`,
+    )
+    .join("");
+}
+
+/** Đánh dấu chip của thế kỷ đang ở đầu khung đọc. */
+function capNhatTheKy(lop: HTMLElement, than: HTMLElement): void {
+  const dai = lop.querySelector<HTMLElement>(".dtg-dai-tk");
+  if (!dai) return;
+  const dinh = than.getBoundingClientRect().top + 60;
+  let dau: HTMLElement | null = null;
+  for (const li of than.querySelectorAll<HTMLElement>(".dtg-muc")) {
+    if (li.getBoundingClientRect().bottom < dinh) continue;
+    dau = li;
+    break;
   }
-  const dinh = Math.max(...dem.values());
-  const cot: string[] = [];
-  for (let c = dau; c <= cuoi; c += 100) {
-    const n = dem.get(c) ?? 0;
-    cot.push(`<span class="dtg-cot" style="--cao:${Math.round((n / dinh) * 100)}%"></span>`);
-  }
-  return `<div class="dtg-matdo" aria-hidden="true">
-    <span class="dtg-matdo-nhan">${esc(nhanNam(dau))}</span>
-    <span class="dtg-matdo-cot">${cot.join("")}</span>
-    <span class="dtg-matdo-nhan">${esc(nhanNam(cuoi))}</span>
-  </div>`;
+  const k = dau ? String(theKy(DS[Number(dau.dataset.i)].nam)) : "";
+  const cu = dai.querySelector<HTMLElement>("[aria-current]");
+  if (cu?.dataset.tk === k) return;
+  cu?.removeAttribute("aria-current");
+  const moi = dai.querySelector<HTMLElement>(`[data-tk="${k}"]`);
+  if (!moi) return;
+  moi.setAttribute("aria-current", "true");
+  dai.scrollTo({ left: moi.offsetLeft - (dai.clientWidth - moi.offsetWidth) / 2 });
 }
 
 function htmlNguon(nguon: string[]): string {
@@ -476,6 +489,7 @@ function htmlNut(i: number): string {
     nut.push(
       `<button type="button" class="dtg-nut" data-lam="bando" tabindex="-1">${svgNet("ban-do", 14)} Xem trên bản đồ</button>`,
     );
+  nut.push(`<button type="button" class="dtg-nut dtg-doc can-giong" aria-pressed="false" tabindex="-1">Đọc to</button>`);
   return nut.length ? `<div class="dtg-hang-nut">${nut.join("")}</div>` : "";
 }
 
@@ -554,6 +568,27 @@ function dsTheGioi(): TheGioi[] {
 
 /** Vạch «khoảng trống thời gian» giữa hai mốc cách nhau xa. */
 const NGUONG_TRONG = 50;
+let baCot = false;
+
+/** Cách xem ba cột: Việt Nam, Trung Quốc và châu Á, phương Tây và thế giới, xếp theo thế kỷ. */
+function htmlBaCot(): string {
+  const ds = locMoc();
+  const hang = new Map<number, [string[], string[], string[]]>();
+  const o = (nam: number): [string[], string[], string[]] => {
+    const k = theKy(nam);
+    const h = hang.get(k) ?? [[], [], []];
+    hang.set(k, h);
+    return h;
+  };
+  for (const i of ds) o(DS[i].nam)[0].push(htmlThe(i));
+  const tg = loc.ky < 0 ? TG : TG.filter((x) => kyChuaNam(x.nam) === loc.ky);
+  for (const x of tg) o(x.nam)[x.khu_vuc === "trung-quoc" || x.khu_vuc === "chau-a" ? 1 : 2].push(`<li class="dtg-tg">${htmlTheGioi(x)}</li>`);
+  const cot = (c: string[], ten: string): string => `<ol class="dtg-ds dtg-o3" aria-label="${ten}">${c.join("") || `<li class="dtg-o3-trong">${ds.length < DS.length ? "Không có mốc khớp bộ lọc" : "Kho chưa có mốc"}</li>`}</ol>`;
+  return `<div class="dtg-ba-dau" aria-hidden="true"><b>Việt Nam</b><b>Trung Quốc và châu Á</b><b>Phương Tây và thế giới</b></div>${[...hang]
+    .sort((a, b) => a[0] - b[0])
+    .map(([k, h]) => `<section class="dtg-nhom"><h3 class="dtg-nhom-dau"><span class="dtg-nhom-ten">${nhanTheKy(k)}</span></h3><div class="dtg-ba-hang">${cot(h[0], "Việt Nam")}${cot(h[1], "Trung Quốc và châu Á")}${cot(h[2], "Phương Tây và thế giới")}</div></section>`)
+    .join("")}`;
+}
 
 function htmlThan(): string {
   const ds = locMoc();
@@ -632,8 +667,9 @@ function veThan(lop: HTMLElement): void {
   const dem = lop.querySelector<HTMLElement>(".dtg-dem");
   if (!than) return;
   const t0 = performance.now();
-  than.innerHTML = htmlThan();
-  than.classList.toggle("dtg-hai-cot", than.querySelector(".dtg-tg") !== null);
+  than.innerHTML = baCot ? htmlBaCot() : htmlThan();
+  than.classList.toggle("dtg-ba-cot", baCot);
+  than.classList.toggle("dtg-hai-cot", !baCot && than.querySelector(".dtg-tg") !== null);
   // Mọi nút trong thẻ ra khỏi thứ tự Tab. Đánh dấu sẵn trong chuỗi HTML không
   // đủ: chế độ trẻ em chèn thêm nút chú giải từ khó (`escKho` → `.tk-tu`) mà
   // module này không dựng, nên phải quét lại DOM sau khi ghi.
@@ -645,6 +681,10 @@ function veThan(lop: HTMLElement): void {
   // Con số đo được để lại ngay trên DOM: kiểm hiệu năng bằng thước, không bằng
   // cảm nhận, và không phải mở console giữa lúc đang xem.
   than.dataset.dungMs = ms.toFixed(1);
+  than.scrollTop = 0;
+  const dai = lop.querySelector<HTMLElement>(".dtg-dai-tk");
+  if (dai) dai.innerHTML = htmlTheKy();
+  capNhatTheKy(lop, than);
 }
 
 function veLoc(lop: HTMLElement): void {
@@ -723,6 +763,7 @@ function lamHanhDong(lam: string, i: number, saDo: string): void {
 export function dongDongThoiGian(): void {
   const lop = document.getElementById(ID_LOP);
   if (!lop) return;
+  ngungDoc();
   for (const f of donDep) f();
   donDep = [];
   lop.remove();
@@ -750,8 +791,8 @@ function lopHtml(): string {
         <button type="button" class="dtg-dong" aria-label="Đóng dòng thời gian">×</button>
       </div>
       <p class="dtg-phim">Cuộn để đọc · <kbd>↑</kbd> <kbd>↓</kbd> chuyển mốc · <kbd>Home</kbd> <kbd>End</kbd> đầu–cuối · <kbd>Esc</kbd> đóng</p>
-      ${htmlMatDo()}
       ${htmlLoc()}
+      <div class="dtg-dai-tk" role="group" aria-label="Tới thế kỷ"></div>
     </header>
     <div class="dtg-than" tabindex="0" role="region"
          aria-label="Danh sách mốc lịch sử theo thứ tự thời gian"></div>
@@ -824,11 +865,36 @@ function noiSuKien(lop: HTMLElement, hop: HTMLElement, than: HTMLElement): void 
       return;
     }
 
+    const tk = t.closest<HTMLElement>(".dtg-tk");
+    if (tk) {
+      const li = [...than.querySelectorAll<HTMLElement>(".dtg-muc")].find(
+        (x) => theKy(DS[Number(x.dataset.i)].nam) === Number(tk.dataset.tk),
+      );
+      // Cuộn tức thì: dải dài tới 201 thẻ, cuộn mượt đi qua hàng chục màn hình.
+      li?.scrollIntoView({ block: "start" });
+      return;
+    }
+
     if (t.closest(".dtg-tg-bat")) {
       hienTheGioi = !hienTheGioi;
       veLoc(lop);
       veThan(lop);
       lop.querySelector<HTMLElement>(".dtg-tg-bat")?.focus();
+      return;
+    }
+
+    const nutDoc = t.closest<HTMLElement>(".dtg-doc");
+    if (nutDoc) {
+      const the = nutDoc.closest(".dtg-muc");
+      docTo(nutDoc, [".dtg-ten", ".dtg-mo-ta"].map((s) => the?.querySelector(s)?.textContent ?? "").join(". "));
+      return;
+    }
+
+    if (t.closest(".dtg-ba-bat")) {
+      baCot = !baCot;
+      veLoc(lop);
+      veThan(lop);
+      lop.querySelector<HTMLElement>(".dtg-ba-bat")?.focus();
       return;
     }
 
@@ -875,6 +941,16 @@ function noiSuKien(lop: HTMLElement, hop: HTMLElement, than: HTMLElement): void 
   };
   lop.addEventListener("click", khiBam);
   donDep.push(() => lop.removeEventListener("click", khiBam));
+
+  let choKhung = 0;
+  const khiCuon = (): void => {
+    choKhung ||= requestAnimationFrame(() => {
+      choKhung = 0;
+      capNhatTheKy(lop, than);
+    });
+  };
+  than.addEventListener("scroll", khiCuon, { passive: true });
+  donDep.push(() => cancelAnimationFrame(choKhung));
 
   const khiDoi = (e: Event): void => {
     const o = e.target as HTMLElement;

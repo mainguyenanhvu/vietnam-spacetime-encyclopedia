@@ -22,6 +22,10 @@ import {
 import { registerPanel, showOnly, hidePanel } from "./panels";
 import { giamChuyenDongNeuMayCham } from "./do-khung-hinh";
 import { esc, sourcesHtml } from "./util/html";
+import { svgNet } from "./bieu-tuong";
+import { chepLienKet } from "./chep-lien-ket";
+import { canKhung } from "./sado-khung";
+import { moManHinh } from "./man-hinh";
 
 type TideDir = "len" | "xuong";
 type XungDot = "ngoai-xam" | "noi-chien";
@@ -195,7 +199,10 @@ export function nenBanDoSvg(mm: BanDoNho, tinhLienQuan: string[], tenDayDu = fal
   const dao = mm.dao
     .map((dv) => {
       const nhan = dv.ten.startsWith("Quần đảo")
-        ? `<text class="sd-mm-nhan-dao" x="${tenDayDu ? mm.w - 6 : dv.x}" y="${dv.y + 16}" text-anchor="${tenDayDu ? "end" : "middle"}">${esc(tenDayDu ? dv.ten : dv.ten.replace("Quần đảo ", "QĐ. "))}</text>`
+        ? ((x: number): string =>
+            `<text class="sd-mm-nhan-dao" x="${x}" y="${dv.y + 16}" text-anchor="${tenDayDu ? "end" : "middle"}">${esc(tenDayDu ? dv.ten : dv.ten.replace("Quần đảo ", "QĐ. "))}<tspan x="${x}" dy="19">(Việt Nam)</tspan></text>`)(
+            tenDayDu ? mm.w - 6 : dv.x,
+          )
         : "";
       return `<path class="sd-mm-dao" d="${dv.d}"/><circle class="sd-mm-dao-cham" cx="${dv.x}" cy="${dv.y}" r="3.5"/>${nhan}`;
     })
@@ -1358,18 +1365,24 @@ function giamChuyenDong(): boolean {
   return !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Các điểm đại diện của một phần tử — nuôi camera và phép dò giao chiến. */
-function diemPhanTu(p: PhanTu): Diem[] {
-  if (p.kieu === "mui-ten") {
-    const tu = diemDon(p.tu);
-    const den = diemDon(p.den);
-    return [tu, den].filter((d): d is Diem => d !== null);
-  }
-  return [[so(p.x), so(p.y)]];
+/** Hộp bao của một nhóm trong hệ toạ độ của cha, tính cả phép dời ngang của nhãn. */
+function hopNhom(g: SVGGElement): DOMRect | null {
+  const r = g.getBBox();
+  if (!r.width && !r.height) return null;
+  const m = g.transform.baseVal.consolidate()?.matrix;
+  return new DOMRect(r.x + (m?.e ?? 0), r.y + (m?.f ?? 0), r.width, r.height);
+}
+
+function hopDangHien(cam: SVGGElement, step: BattleStep): DOMRect[] {
+  const hien = new Set(step.hien as string[]);
+  return [...cam.querySelectorAll<SVGGElement>(".sd-layer")]
+    .filter((g) => hien.has(g.dataset["key"] ?? ""))
+    .map(hopNhom)
+    .filter((r): r is DOMRect => r !== null);
 }
 
 /**
- * Camera «như phim tài liệu»: mỗi bước thu phóng vào cụm phần tử đang hiện.
+ * Camera: mỗi bước thu phóng vào cụm phần tử đang hiện.
  * Chỉ là transform CSS trên <g class="sd-cam"> — toạ độ dữ liệu và thuật toán
  * xếp nhãn (getBBox đo hệ toạ độ CỤC BỘ) không hề biết đến nó. Killswitch
  * giảm-chuyển-động vô hiệu transition → nhảy thẳng, không bay lượn.
@@ -1377,23 +1390,24 @@ function diemPhanTu(p: PhanTu): Diem[] {
 function capNhatCamera(content: HTMLElement, step: BattleStep): void {
   const cam = content.querySelector<SVGGElement>(".sd-cam");
   if (!cam) return;
+  for (const g of cam.querySelectorAll(".sd-nhan-khuat")) g.classList.remove("sd-nhan-khuat");
   const b = currentBattle;
   if (!b || !camTheoBuoc) {
     cam.style.transform = "";
     return;
   }
-  const pts: Diem[] = [];
-  for (const p of b.phan_tu ?? [])
-    if ((step.hien as string[]).includes(p.id)) pts.push(...diemPhanTu(p));
-  if (pts.length < 2) {
+  // Hộp bao ĐO ĐƯỢC của khối, mũi tên và nhãn đang hiện (nhãn đã xếp xong).
+  // Trước 2026-12-26 camera đoán bằng tâm khối cộng 90 đơn vị, nên nhãn dài bị cắt.
+  const hop = hopDangHien(cam, step);
+  if (hop.length < 2) {
     cam.style.transform = "";
     return;
   }
-  const DEM = 90; // đệm quanh cụm — chừa chỗ cho nhãn và đầu mũi tên
-  const x0 = Math.min(...pts.map((d) => d[0])) - DEM;
-  const x1 = Math.max(...pts.map((d) => d[0])) + DEM;
-  const y0 = Math.min(...pts.map((d) => d[1])) - DEM;
-  const y1 = Math.max(...pts.map((d) => d[1])) + DEM;
+  const DEM = 34;
+  const x0 = Math.min(...hop.map((r) => r.x)) - DEM;
+  const x1 = Math.max(...hop.map((r) => r.x + r.width)) + DEM;
+  const y0 = Math.min(...hop.map((r) => r.y)) - DEM;
+  const y1 = Math.max(...hop.map((r) => r.y + r.height)) + DEM;
   // Sàn kích thước khung + trần hệ số: zoom quá sâu vào 2 phần tử sát nhau
   // thì mất hết ngữ cảnh địa hình, chữ phóng to thô.
   // Trần 1,5 đo bằng mắt trên ĐBP: 1,75 zoom sát tới mức nửa khung là đất
@@ -1411,6 +1425,12 @@ function capNhatCamera(content: HTMLElement, step: BattleStep): void {
   const cx = Math.min(Math.max((x0 + x1) / 2, nuaW), TQ_RONG - nuaW);
   const cy = Math.min(Math.max((y0 + y1) / 2, nuaH), TQ_CAO - nuaH);
   cam.style.transform = `translate(${r1(TQ_RONG / 2 - k * cx)}px, ${r1(TQ_CAO / 2 - k * cy)}px) scale(${k.toFixed(3)})`;
+  // Nhãn địa hình nằm vắt qua mép khung nhìn thì ẩn cả nhãn: chữ bị cắt đôi không đọc được.
+  for (const g of cam.querySelectorAll<SVGGElement>(".sd-dh-nhan .sd-nhan-g")) {
+    const r = hopNhom(g);
+    if (r && (r.x < cx - nuaW || r.x + r.width > cx + nuaW || r.y < cy - nuaH || r.y + r.height > cy + nuaH))
+      g.classList.add("sd-nhan-khuat");
+  }
 }
 
 /**
@@ -1486,6 +1506,9 @@ function xepLaiNhan(content: HTMLElement): void {
   if (!svg) return;
   try {
     veNenNhan(svg);
+    // Camera đo hộp bao của nhãn, nên chạy sau khi nhãn đã xếp.
+    const step = currentBattle?.buoc[stepIdx];
+    if (step) capNhatCamera(content, step);
   } catch {
     /* nhãn giữ nguyên quầng chữ như cũ — vẫn đọc được */
   }
@@ -1526,9 +1549,6 @@ function applyStep(content: HTMLElement): void {
   });
   hienTruoc = new Set(step.hien as string[]);
 
-  // Camera + chớp giao chiến + rung khung — cả ba chỉ có trên sa đồ tổng quát
-  // (Bạch Đằng vẽ tay không có .sd-cam/.sd-fx thì các hàm tự thoát).
-  capNhatCamera(content, step);
   if (capNhatVaCham(content, step) > 0) {
     const wrap = content.querySelector<HTMLElement>(".sd-stage-wrap");
     if (wrap && !yenTinh) {
@@ -1564,9 +1584,9 @@ function applyStep(content: HTMLElement): void {
   if (meta) {
     const phan: string[] = [];
     if (step.thoi_gian?.trim())
-      phan.push(`<span class="sd-bm-thoi">🕘 ${esc(step.thoi_gian.trim())}</span>`);
+      phan.push(`<span class="sd-bm-thoi">${svgNet("thoi-gian", 15)} ${esc(step.thoi_gian.trim())}</span>`);
     if (step.dia_danh?.trim())
-      phan.push(`<span class="sd-bm-dia">📍 ${esc(step.dia_danh.trim())}</span>`);
+      phan.push(`<span class="sd-bm-dia">${svgNet("ghim", 15)} ${esc(step.dia_danh.trim())}</span>`);
     meta.innerHTML = phan.join("");
     meta.hidden = phan.length === 0;
   }
@@ -1578,7 +1598,7 @@ function applyStep(content: HTMLElement): void {
   set(
     "battle-step-nguon",
     nguonBuoc.length
-      ? `<details class="sources sd-buoc-nguon"><summary>📚 Nguồn của bước này</summary><ul>${nguonBuoc
+      ? `<details class="sources sd-buoc-nguon"><summary>Nguồn của bước này</summary><ul>${nguonBuoc
           .map((s) => `<li>${esc(s)}</li>`)
           .join("")}</ul></details>`
       : "",
@@ -1596,8 +1616,8 @@ function applyStep(content: HTMLElement): void {
         const dung = nut.dataset["dung"] === "1";
         nut.classList.add(dung ? "sd-doan-dung" : "sd-doan-sai");
         loi.textContent = dung
-          ? "✅ Đúng. Bấm «Bước sau ▶» để xem diễn biến."
-          : `❌ Chưa phải — đó là diễn biến ở bước ${nut.dataset["buoc"] ?? "?"}. Thử lại.`;
+          ? "Đúng. Bấm «Bước sau ▶» để xem diễn biến."
+          : `Chưa đúng: đó là diễn biến ở bước ${nut.dataset["buoc"] ?? "?"}. Thử lại.`;
         loi.hidden = false;
         if (dung)
           oDoan
@@ -1668,6 +1688,7 @@ function renderFullDetail(content: HTMLElement): void {
   const b = currentBattle;
   if (!b) return;
   stepIdx = 0;
+  ghiDiaChiTran(b.id);
   dungTuPhat(); // hẹn giờ của trận trước (nếu còn) không được chạy sang trận này
   hienTruoc = new Set();
 
@@ -1715,7 +1736,9 @@ function renderFullDetail(content: HTMLElement): void {
         <h2 class="sd-title">${esc(b.ten)} ${draftBadge}</h2>
         <p class="sd-head-tom muted">${tom}</p>
       </div>
-      <button type="button" class="sd-nav sd-toan" id="battle-toan" aria-pressed="false">⛶ Toàn màn hình</button>
+      <button type="button" class="sd-nav sd-toan" id="battle-phim">Xem phim</button>
+      <button type="button" class="sd-nav sd-toan" id="battle-chep">Chép liên kết</button>
+      <button type="button" class="sd-nav sd-toan" id="battle-toan" aria-pressed="false">Toàn màn hình</button>
     </header>
 
     <div class="sd-san">
@@ -1728,7 +1751,7 @@ function renderFullDetail(content: HTMLElement): void {
           <span id="battle-step-count" class="sd-step-count"></span>
           <button id="battle-next" type="button" class="sd-nav">Bước sau ▶</button>
           ${b.buoc.length > 1 ? `<button id="battle-play" type="button" class="sd-nav sd-play" aria-pressed="false" title="Tự chuyển bước 5 giây một lần">▶ Phát</button>` : ""}
-          <button id="battle-cam" type="button" class="sd-nav sd-cam-nut" aria-pressed="true" title="Tự thu phóng vào khu vực diễn biến của bước đang xem">🎬 Thu phóng</button>
+          <button id="battle-cam" type="button" class="sd-nav sd-cam-nut" aria-pressed="true" title="Tự thu phóng vào khu vực diễn biến của bước đang xem">Thu phóng</button>
           ${coThuyTrieu ? `<span id="battle-tide" class="tide-indicator"></span>` : ""}
         </div>
       </div>
@@ -1793,7 +1816,12 @@ function renderFullDetail(content: HTMLElement): void {
     khung?.classList.remove(LOP_PHU_TRANG);
     dungTuPhat();
     currentBattle = null;
+    boDiaChiTran();
     renderIndex(content);
+  });
+  document.getElementById("battle-phim")?.addEventListener("click", () => moManHinh("phim", b.id));
+  document.getElementById("battle-chep")?.addEventListener("click", (e) => {
+    void chepLienKet(e.currentTarget as HTMLElement, `${DIA_CHI_TRAN}${encodeURIComponent(b.id)}`);
   });
   document.getElementById("battle-prev")?.addEventListener("click", () => {
     dungTuPhat();
@@ -1843,17 +1871,8 @@ function renderFullDetail(content: HTMLElement): void {
 
   // Nền chữ + gỡ nhãn chồng nhau. Phải chạy SAU khi trình duyệt dựng xong
   // font, vì bề rộng chữ chỉ đo được lúc đó — `requestAnimationFrame` là mốc
-  // sớm nhất chắc chắn đã có bố cục. Bọc try/catch: getBBox() ném nếu phần tử
-  // chưa dựng, và một nhãn xấu không được phép làm chết cả sa đồ.
-  requestAnimationFrame(() => {
-    const svg = content.querySelector<SVGSVGElement>(".sd-svg-tq");
-    if (!svg) return;
-    try {
-      veNenNhan(svg);
-    } catch {
-      /* nhãn giữ nguyên quầng chữ như cũ — vẫn đọc được */
-    }
-  });
+  // sớm nhất chắc chắn đã có bố cục.
+  requestAnimationFrame(() => xepLaiNhan(content));
 }
 
 // ── Điều hướng Màn A ↔ Màn B ──────────────────────────────────────────────
@@ -1864,7 +1883,7 @@ async function openDetail(content: HTMLElement, id: string): Promise<void> {
     try {
       const res = await fetch(battleDetailUrl(id));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      currentBattle = (await res.json()) as Battle;
+      currentBattle = canKhung((await res.json()) as Battle);
       arrowsAnimated = new Set();
       renderFullDetail(content);
     } catch {
@@ -1903,13 +1922,40 @@ async function loadIndexIfNeeded(): Promise<boolean> {
   }
 }
 
+/** `#sa-do/<id>`: địa chỉ riêng của một trận, gửi được cho người khác. */
+const DIA_CHI_TRAN = "sa-do/";
+let hashTruocTran = "";
+
+function ghiDiaChiTran(id: string): void {
+  if (!location.hash.startsWith(`#${DIA_CHI_TRAN}`)) hashTruocTran = location.hash;
+  history.replaceState(null, "", `#${DIA_CHI_TRAN}${encodeURIComponent(id)}`);
+}
+
+function boDiaChiTran(): void {
+  if (!location.hash.startsWith(`#${DIA_CHI_TRAN}`)) return;
+  history.replaceState(null, "", hashTruocTran || "#ban-do");
+}
+
+function moTranTheoDiaChi(): void {
+  if (!location.hash.startsWith(`#${DIA_CHI_TRAN}`)) return;
+  let id = "";
+  try {
+    id = decodeURIComponent(location.hash.slice(DIA_CHI_TRAN.length + 1));
+  } catch {
+    /* địa chỉ hỏng: mở danh sách trận */
+  }
+  if (id === currentBattle?.id && !document.getElementById("battle-panel")?.hidden) return;
+  document.querySelector<HTMLElement>("#td-lop [data-lam=dong]")?.click();
+  void (id ? openDetailById(id) : openIndex());
+}
+
 const LOP_PHU_TRANG = "sd-phu-trang";
 
 function dongBoNutToan(khung: HTMLElement): void {
   const dangToan = document.fullscreenElement === khung || khung.classList.contains(LOP_PHU_TRANG);
   const nut = document.getElementById("battle-toan");
   if (nut) {
-    nut.textContent = dangToan ? "⛶ Thoát toàn màn hình" : "⛶ Toàn màn hình";
+    nut.textContent = dangToan ? "Thoát toàn màn hình" : "Toàn màn hình";
     nut.setAttribute("aria-pressed", String(dangToan));
   }
   // Khung vẽ đổi cỡ: bề rộng chữ tính theo đơn vị khung không đổi, nhưng
@@ -1976,7 +2022,10 @@ export function initBattle(): void {
     dungTuPhat();
     if (document.fullscreenElement === aside) void document.exitFullscreen();
     aside.classList.remove(LOP_PHU_TRANG);
+    boDiaChiTran();
   });
+  window.addEventListener("hashchange", moTranTheoDiaChi);
+  moTranTheoDiaChi();
 
   btn.addEventListener("click", () => void openIndex());
   document.getElementById("battle-close")?.addEventListener("click", () => hidePanel("battle-panel"));

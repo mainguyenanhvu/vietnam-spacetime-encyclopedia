@@ -1,0 +1,61 @@
+/* Màn «Tình trạng dữ liệu». Bảng dùng chung `.tbd-bang` của to-ban-do.css. */
+.tt-trang h2 {
+  margin: 0;
+  font: 700 clamp(1.7rem, 3.4vw, 2.6rem)/1.15 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.tt-trang h3 {
+  margin: 1.8rem 0 0.6rem;
+  font: 700 1.25rem/1.25 var(--font-hien-thi);
+}
+.tt-trang p {
+  max-width: 48rem;
+}
+.tt-o {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+}
+.tt-o div {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-vua);
+  background: var(--mat);
+}
+.tt-o dt {
+  font: 700 1.7rem/1.2 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.tt-o dd {
+  margin: 0.2rem 0 0;
+  color: var(--chu-mem);
+}
+.tt-thanh {
+  display: inline-block;
+  width: 7rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 1rem;
+  background: var(--mat-3);
+  overflow: hidden;
+}
+.tt-thanh i {
+  display: block;
+  height: 100%;
+  background: var(--brand-dam);
+}
+.tt-ds {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.tt-ds li {
+  display: grid;
+  gap: 0.15rem;
+}
+.tt-ds code {
+  overflow-wrap: anywhere;
+  color: var(--chu-mem);
+}

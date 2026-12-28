@@ -83,7 +83,7 @@ export function initTimeline(): void {
   panel.hidden = true;
   panel.innerHTML = `
     <button id="timeline-close" aria-label="Đóng">×</button>
-    <h2 class="tl-title">🕰️ Dòng thời gian 4000 năm</h2>
+    <h2 class="tl-title">Dòng thời gian 4000 năm</h2>
     <p class="tl-note">Từ khoảng năm 2879 TCN đến nay. Quần đảo Hoàng Sa và quần đảo Trường Sa thuộc chủ quyền Việt Nam. Nội dung là bản nháp, chưa qua thẩm định.</p>
     <div class="tl-filters" id="timeline-filters"></div>
     <div id="timeline-body"><p class="muted">Đang tải…</p></div>`;

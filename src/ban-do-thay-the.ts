@@ -49,6 +49,8 @@ export interface ThoiKyThayThe {
   /** null: hình ranh giới chỉ để định vị, không bấm được. */
   bam: ((f: GeoJSON.Feature) => void) | null;
   chuThich: string;
+  /** Tên nước của thời kỳ chưa có ranh giới số hoá. */
+  tenNuoc: { ten: string; lon: number; lat: number } | null;
   them: { tep: string; ids: string[] } | null;
 }
 
@@ -501,6 +503,7 @@ export async function veThoiKy(tk: ThoiKyThayThe): Promise<void> {
   bamTinh = tk.bam;
   tt.gKy.replaceChildren(...tinhDangVe.map((f, i) => veTinh(f, i, tk)));
   datNhanChuQuyen();
+  if (tk.tenNuoc) tt.gNhan.prepend(nhanChu([tk.tenNuoc.ten], tk.tenNuoc.lon, tk.tenNuoc.lat, "bdtt-ten-nuoc", 24));
   for (const f of them?.features ?? []) {
     const id = (f.properties as Record<string, unknown> | null)?.id;
     if (typeof id === "string" && tk.them?.ids.includes(id)) veThem(f);

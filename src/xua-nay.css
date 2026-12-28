@@ -1,0 +1,103 @@
+/* «Xưa và nay» và mặt trống ở trang mở đầu. */
+.xn {
+  position: relative;
+  width: min(100%, 34rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  background: #e4ecec;
+}
+.xn svg {
+  display: block;
+  width: 100%;
+}
+.xn-nay path {
+  fill: #b23a2a;
+  stroke: #fff3d6;
+  stroke-width: 0.7;
+}
+.xn-xua {
+  /* Hộp tham chiếu là khung nhìn SVG, nên vạch cắt trùng với vạch kéo. */
+  clip-path: view-box inset(0 calc(100% - var(--vt)) 0 0);
+}
+.xn-dao circle {
+  fill: #8f1d14;
+}
+.xn-dao text {
+  font: 700 11px/1 var(--font);
+  fill: #7c1d14;
+  paint-order: stroke;
+  stroke: #fffaec;
+  stroke-width: 3px;
+}
+.xn input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.xn > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--vt);
+  width: 4px;
+  margin-left: -2px;
+  background: #fffaec;
+  box-shadow: 0 0 0 1px #17120b;
+  pointer-events: none;
+}
+.xn > i::after {
+  content: "‹ ›";
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: #8f1d14;
+  color: #fff;
+  font: 700 18px/38px var(--font);
+  text-align: center;
+}
+.xn input:focus-visible + i {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.xn > b {
+  position: absolute;
+  top: 0.8rem;
+  padding: 0.25rem 0.8rem;
+  background: #17120b;
+  color: #f7ecd2;
+  pointer-events: none;
+}
+.xn-t {
+  left: 0.8rem;
+}
+.xn-p {
+  right: 0.8rem;
+}
+.td-trong {
+  position: absolute;
+  z-index: 0;
+  top: -9rem;
+  left: -13rem;
+  width: 40rem;
+  color: var(--brand-chu);
+  opacity: 0.1;
+  pointer-events: none;
+}
+.td-dau > * {
+  position: relative;
+  z-index: 1;
+}
+.td-dau > .td-trong {
+  position: absolute;
+  z-index: 0;
+}

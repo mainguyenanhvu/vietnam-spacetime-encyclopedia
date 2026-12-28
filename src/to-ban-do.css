@@ -1,0 +1,248 @@
+/* Màn «Bản đồ xưa». Khung, ô tìm, chip dùng chung lớp `nv-*` của màn Nhân vật. */
+.tbd-truc {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.8rem 0 0.4rem;
+  padding-bottom: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tbd-tn {
+  flex: 1 0 3.2rem;
+  display: grid;
+  grid-template-rows: 2.4rem auto auto;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.3rem 0.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--bo-nho);
+  background: transparent;
+  color: var(--chu);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.tbd-tn small {
+  color: var(--chu-mem);
+}
+.tbd-tn:hover {
+  background: var(--lop-brand-nhe);
+}
+.tbd-tn[aria-pressed="true"] {
+  border-color: var(--brand-dam);
+  background: var(--mat);
+}
+.tbd-cot {
+  align-self: end;
+  width: 70%;
+  min-height: 3px;
+  height: var(--cao, 0%);
+  border-radius: 2px 2px 0 0;
+  background: var(--brand-dam);
+}
+.tbd-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.tbd-the {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-lon);
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--bong-1);
+}
+.tbd-the:hover {
+  box-shadow: var(--bong-2);
+}
+.tbd-anh {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--mat-3);
+}
+.tbd-khong-anh {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  background: var(--mat-3);
+  color: var(--chu-mem);
+  font-size: 0.85rem;
+}
+.tbd-chu {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.7rem 0.85rem 0.9rem;
+}
+.tbd-chu b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  line-height: 1.35;
+}
+.tbd-chu small {
+  color: var(--chu-mem);
+}
+.tbd-cuon {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+.tbd-bang {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  background: var(--mat);
+  font-size: 0.9rem;
+}
+.tbd-bang th,
+.tbd-bang td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--vien);
+  text-align: left;
+  vertical-align: top;
+}
+.tbd-lk {
+  min-height: 1.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-chu);
+  font-size: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tbd-xem {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem 2rem;
+}
+.tbd-tren {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.tbd-tren span {
+  display: flex;
+  gap: 0.5rem;
+}
+.tbd-to {
+  margin: 0;
+}
+.tbd-lon {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-vua);
+  background: var(--mat-3);
+}
+.tbd-lon.tbd-khong-anh {
+  display: grid;
+  min-height: 16rem;
+}
+.tbd-to figcaption {
+  margin-top: 0.4rem;
+  color: var(--chu-mem);
+  font-size: 0.82rem;
+}
+.tbd-loi h2 {
+  margin: 0 0 0.6rem;
+  font: 700 1.5rem/1.25 var(--font-hien-thi);
+  overflow-wrap: anywhere;
+}
+.tbd-loi dl {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+}
+.tbd-loi dl div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.tbd-loi dt {
+  color: var(--chu-mem);
+}
+.tbd-loi dd {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .tbd-xem {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Khung soi: phóng to một tờ, hoặc hai tờ đặt cạnh nhau. */
+.tbd-soi {
+  display: grid;
+  gap: 0.5rem;
+}
+.tbd-o::before {
+  content: "Đang tải ảnh…";
+  position: absolute;
+  inset: 45% 0 auto;
+  text-align: center;
+  color: var(--chu-mem);
+}
+.tbd-hai {
+  grid-template-columns: 1fr 1fr;
+}
+.tbd-o {
+  position: relative;
+  height: min(68vh, 46rem);
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  background: var(--mat-3);
+  cursor: grab;
+  touch-action: none;
+}
+.tbd-o img {
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.tbd-o > span {
+  max-width: calc(100% - 1.2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: absolute;
+  left: 0.6rem;
+  top: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  background: #17120b;
+  color: #f7ecd2;
+  font-weight: 600;
+}
+.tbd-dk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0;
+}
+.tbd-dk select {
+  max-width: min(20rem, 60vw);
+  min-height: 2.4rem;
+}
+@media (max-width: 760px) {
+  .tbd-hai {
+    grid-template-columns: 1fr;
+  }
+  .tbd-o {
+    height: 46vh;
+  }
+}

@@ -67,7 +67,7 @@ function veKho(): void {
   if (!goc || !d) return;
   dongKhung();
   goc.innerHTML = `<div class="mh-trong"><header class="nv-dau"><div><h2>Mô hình 3D</h2>
-      <p>${d.muc.length} mô hình dựng khối. Chọn một mô hình để xoay, phóng to và đọc lời giới thiệu.</p></div>
+      <p>${d.muc.length} mô hình dựng khối. Chọn một mô hình để xoay, phóng to và đọc lời giới thiệu.</p><button type="button" class="nv-nut nv-nut-chinh" data-man="bao-tang">Đi dạo trong bảo tàng 3D</button></div>
       <label class="nv-tim">${svgNet("tim-kiem", 20)}<input type="search" id="m3-o" value="${esc(loc.chu)}" placeholder="Ví dụ: Khuê Văn Các, trống đồng" aria-label="Tìm mô hình"></label></header>
     <div class="nv-truc tr-loai" role="group" aria-label="Nhóm mô hình">${[{ id: "", ten: "Tất cả" }, ...d.nhom].map((n) => `<button type="button" class="nv-ky" data-nhom="${n.id}" aria-pressed="${n.id === loc.nhom}">${esc(n.ten)} <small>${n.id ? d!.muc.filter((m) => m.nhom === n.id).length : d!.muc.length}</small></button>`).join("")}</div>
     <div class="m3-luoi" id="m3-ds"></div></div>`;

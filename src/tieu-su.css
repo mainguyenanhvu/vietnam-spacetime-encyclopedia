@@ -1,0 +1,122 @@
+/* Màn «Cuộc đời Chủ tịch Hồ Chí Minh» và «Có gì mới». */
+.ts {
+  max-width: 60rem;
+}
+.ts-dau {
+  margin: 1rem 0 2rem;
+}
+.ts-dau p {
+  margin: 0;
+  font: 600 1.2rem/1.3 var(--font-hien-thi);
+  color: var(--chu-mem);
+}
+.ts-dau h2 {
+  margin: 0.2rem 0 0;
+  font: 700 clamp(2rem, 4.5vw, 3.2rem)/1.15 var(--font-hien-thi);
+  color: var(--brand-chu);
+}
+.ts h3 {
+  margin: 2rem 0 0.8rem;
+  font: 700 1.5rem/1.3 var(--font-hien-thi);
+}
+.ts h3 small {
+  margin-left: 0.4rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--chu-mem);
+}
+.ts-ds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ts-ds li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 2.4rem;
+  padding-bottom: 1.8rem;
+}
+.ts-ds li::before {
+  content: "";
+  position: absolute;
+  left: calc(10.2rem - 1px);
+  top: 0.5rem;
+  bottom: -0.5rem;
+  width: 2px;
+  background: var(--vien);
+}
+.ts-ds li::after {
+  content: "";
+  position: absolute;
+  left: calc(10.2rem - 7px);
+  top: 0.45rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.ts-ds li:last-child::before {
+  bottom: 1.8rem;
+}
+.ts-ds time {
+  font: 700 1.1rem/1.5 var(--font-hien-thi);
+  text-align: right;
+  color: var(--brand-chu);
+}
+.ts-ds h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.ts-ds p {
+  margin: 0.35rem 0;
+  line-height: 1.6;
+}
+.ts-noi {
+  font-size: 0.92rem;
+  color: var(--chu-mem);
+}
+.ts-moi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ts-moi li {
+  display: flex;
+}
+.ts-moi button {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--vien);
+  border-radius: 16px;
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.ts-moi b {
+  font: 700 1.15rem/1.3 var(--font-hien-thi);
+}
+@media (max-width: 640px) {
+  .ts-ds li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding-left: 1.6rem;
+  }
+  .ts-ds li::before {
+    left: 6px;
+  }
+  .ts-ds li::after {
+    left: 0;
+  }
+  .ts-ds time {
+    text-align: left;
+  }
+}

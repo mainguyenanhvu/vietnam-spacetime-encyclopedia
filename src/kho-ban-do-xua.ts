@@ -14,7 +14,7 @@ export const TEN_TAB_KHO_BAN_DO = "Kho ảnh bản đồ xưa";
 const PHAM_VI = ["toan-quoc", "bac-ky", "trung-ky", "nam-ky", "do-thi", "ven-bien", "dong-duong"] as const;
 type PhamVi = (typeof PHAM_VI)[number];
 
-const NHAN_PHAM_VI: Record<PhamVi, string> = {
+export const NHAN_PHAM_VI: Record<PhamVi, string> = {
   "toan-quoc": "Toàn quốc",
   "bac-ky": "Bắc Kỳ",
   "trung-ky": "Trung Kỳ",
@@ -82,12 +82,6 @@ let phamViChon: PhamVi | "" = "";
 export async function taiKhoBanDo(): Promise<readonly Tam[]> {
   cache ??= await fetchJson("data/media/kho-ban-do-xua.json", parseKho);
   return cache?.items ?? [];
-}
-
-/** Trang mở đầu dẫn người đọc tới một tờ cụ thể bằng cách điền sẵn ô tìm của tab. */
-export function datTimKhoBanDo(tu: string): void {
-  tuKhoa = tu;
-  phamViChon = "";
 }
 
 /** Khung tĩnh của tab; `noiKhoBanDo` đổ dữ liệu vào sau khi tải xong. */

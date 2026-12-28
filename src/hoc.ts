@@ -17,7 +17,7 @@ import { napDanhBa, hinhNguoi } from "./nhan-vat";
 import { chimLac } from "./chim-lac";
 import { dangKyManHinh, dongManHinh, ghiDiaChi, moManHinh } from "./man-hinh";
 
-interface The {
+export interface The {
   kieu: string;
   cau: string;
   tu: string[];
@@ -56,7 +56,7 @@ const docThe = (x: unknown, ma: string): The => {
     lon: num(o.lon) ?? 0, lat: num(o.lat) ?? 0, tenDiem: str(o.ten_diem), ma,
   };
 };
-const docBaiHoc = (raw: unknown): Chuong[] =>
+export const docBaiHoc = (raw: unknown): Chuong[] =>
   arr(rec(raw).chuong, (c) => {
     const o = rec(c);
     return {
@@ -104,6 +104,12 @@ function ghiTT(t: TienTrinh): void {
   } catch {
     // Bộ nhớ bị chặn: vẫn học được, chỉ không lưu.
   }
+}
+/** Cộng điểm kinh nghiệm từ màn khác (thi thử). */
+export function congDiem(diem: number): void {
+  const t = docTT();
+  t.xp += diem;
+  ghiTT(t);
 }
 /** Chuỗi còn hiệu lực khi đã học hôm nay hoặc hôm qua. */
 const chuoiHienTai = (t: TienTrinh): number => (t.ngayCuoi === todayStr() || t.ngayCuoi === addDays(-1) ? t.chuoi : 0);
@@ -190,6 +196,8 @@ function veLoTrinh(): void {
         <p>${dh.ke ? `Còn ${dh.con} bài nữa đạt danh hiệu ${dh.ke}.` : "Bạn đã học hết lộ trình."}</p></section>
       <section class="hs-the${den ? "" : " hs-on-trong"}"><h3>Ôn tập</h3><p>${den ? `${den} câu đến hạn ôn hôm nay.` : "Chưa có câu nào đến hạn. Câu đã trả lời sẽ quay lại sau 1 ngày, 3 ngày rồi thưa dần."}</p>
         <button type="button" class="hs-bam" data-lam="on"${den ? "" : " disabled"}>Ôn các câu đến hạn</button></section>
+      <section class="hs-the"><h3>Thi thử</h3><p>Đề 10, 20 hoặc 40 câu, có đồng hồ đếm ngược, chấm thang điểm 10.</p>
+        <button type="button" class="hs-bam" data-man="thi">Chọn đề thi</button></section>
       <section class="hs-the"><h3>Trò chơi khác</h3><div class="hs-tro">
         <button type="button" data-nut="quiz-btn">${svgNet("hoi", 20)} Địa giới 34 tỉnh, thành</button>
         <button type="button" data-nut="olympia-btn">${svgNet("dinh", 20)} Leo núi</button>
@@ -467,6 +475,8 @@ function noi(g: HTMLElement): void {
     if (viec) return lam(viec);
     const bai = timBai(t.closest<HTMLElement>("[data-bai]")?.dataset.bai ?? "");
     if (bai) return batDau(bai, bai.the);
+    const man = t.closest<HTMLElement>("[data-man]")?.dataset.man;
+    if (man) return moManHinh(man);
     const hoSo = t.closest<HTMLElement>("[data-ho-so]")?.dataset.hoSo;
     if (hoSo) return moManHinh("nhan-vat", hoSo);
     const nut = t.closest<HTMLElement>("[data-nut]")?.dataset.nut;

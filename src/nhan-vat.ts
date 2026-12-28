@@ -176,7 +176,7 @@ function veKhung(d: DanhBa): void {
 }
 
 const URL_CUOI = /https?:\/\/\S+$/;
-const htmlNguon = (n: string): string => {
+export const htmlNguon = (n: string): string => {
   const u = n.match(URL_CUOI)?.[0];
   const chu = n.replace(URL_CUOI, "").replace(/\s*—\s*$/, "");
   return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(chu || u)}</a>` : esc(n)}</li>`;

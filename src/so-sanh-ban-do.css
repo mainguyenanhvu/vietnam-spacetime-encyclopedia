@@ -1,0 +1,108 @@
+/* So sánh bản đồ xưa với bản đồ nay. Lớp phủ không nhận chuột để bản đồ vẫn kéo được. */
+.ssb {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ssb-lop {
+  position: absolute;
+  inset: 0;
+}
+.ssb-lop img {
+  position: absolute;
+  max-width: none;
+}
+.ssb-kinh .ssb-lop {
+  filter: drop-shadow(0 0 1px #17120b);
+}
+.ssb-dao {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.1rem 0.45rem;
+  background: rgba(255, 250, 236, 0.92);
+  color: #7c1d14;
+  font: 700 0.8rem/1.4 var(--font);
+  text-align: center;
+  white-space: nowrap;
+}
+.ssb-keo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  margin-left: -22px;
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.ssb-keo::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 20px;
+  width: 4px;
+  background: #fffaec;
+  box-shadow: 0 0 0 1px #17120b;
+}
+.ssb-keo i {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border: 2px solid #fffaec;
+  border-radius: 50%;
+  background: #8f1d14;
+}
+.ssb-keo i::after {
+  content: "‹ ›";
+  display: block;
+  color: #fff;
+  font: 700 18px/34px var(--font);
+  text-align: center;
+}
+.ssb-nhan {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  transform: translateX(-50%);
+  background: #17120b;
+  color: #f7ecd2;
+  font-size: 0.9rem;
+  pointer-events: auto;
+}
+.ssb-nhan button {
+  flex: none;
+  min-height: 2.2rem;
+  padding: 0 0.8rem;
+  border: 1px solid #c9b27c;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.bdc-ss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0 0.2rem 1.6rem;
+  font-size: 0.85rem;
+}
+.bdc-ss button {
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  cursor: pointer;
+}

@@ -270,7 +270,7 @@ function banDoSvg(mm: BanDoNho, soChang: number): string {
   const dao = mm.dao
     .map((dv) => {
       const nhan = dv.ten.startsWith("Quần đảo")
-        ? `<text class="jn-bd-nhan-dao" x="${Math.min(dv.x + 16, mm.w - 92)}" y="${dv.y + 26}" text-anchor="middle">${esc(dv.ten)}</text>`
+        ? `<text class="jn-bd-nhan-dao" x="${Math.min(dv.x + 16, mm.w - 92)}" y="${dv.y + 26}" text-anchor="middle">${esc(dv.ten)}<tspan x="${Math.min(dv.x + 16, mm.w - 92)}" dy="20">(Việt Nam)</tspan></text>`
         : "";
       return `<path class="jn-bd-dao" d="${dv.d}"/><circle class="jn-bd-dao-cham" cx="${dv.x}" cy="${dv.y}" r="3.5"/>${nhan}`;
     })
@@ -386,7 +386,10 @@ function capNhatAnh(): void {
   img.addEventListener("load", () => {
     // Ảnh ngang đủ lớn thì phủ kín khung; chân dung, tranh nhỏ thì đặt giữa
     // trên nền mờ của chính nó, không phóng quá cỡ gốc.
-    const phu = img.naturalWidth >= 600 && img.naturalWidth / img.naturalHeight >= 1.2;
+    const tl = img.naturalWidth / img.naturalHeight;
+    const khung = lop.clientWidth / Math.max(lop.clientHeight, 1);
+    // Phủ kín mà mất hơn 1/7 ảnh thì chữ in sẵn ở mép ảnh bị cắt.
+    const phu = img.naturalWidth >= 600 && tl >= 1.2 && Math.min(tl, khung) / Math.max(tl, khung) > 6 / 7;
     lop.classList.add(phu ? "jn-lop-phu" : "jn-lop-vua");
     nen.style.backgroundImage = `url(${JSON.stringify(img.currentSrc || img.src)})`;
     lop.classList.add("jn-lop-hien");

@@ -62,6 +62,13 @@ import { initNhanVat } from "./nhan-vat";
 import { initHoc } from "./hoc";
 import { initTruyen } from "./truyen";
 import { initMoHinh } from "./mo-hinh";
+import { initToBanDo } from "./to-ban-do";
+import { initPhimSaBan } from "./phim-sa-ban";
+import { initHoiSuLieu } from "./hoi-su-lieu";
+import { initThiThu } from "./thi-thu";
+import { initBaoTang } from "./bao-tang";
+import { initTieuSu } from "./tieu-su";
+import { initTinhTrang } from "./tinh-trang";
 import {
   taoBanDoGia,
   khoiDongBanDoThayThe,
@@ -821,7 +828,7 @@ function initCuongVuc(): void {
         moPopup(
           map,
           e.lngLat,
-          `<strong>${esc(p.ten)}</strong><br/><span style="color:var(--chu-nhat)">${esc(p.nien_dai)}</span><br/>🏛️ Kinh đô: ${esc(p.kinh_do)}<br/><span style="color:var(--chu-mem);font-size:0.8rem">${esc(p.ghi_chu)}</span><br/><span style="color:var(--luu-chu);font-size:0.72rem">⚠️ Phỏng dựng học thuật có nguồn — KHÔNG phải bản đồ chủ quyền</span><br/><span style="color:var(--chu-nhat);font-size:0.72rem">Nguồn: ${esc(nguon)}</span>`,
+          `<strong>${esc(p.ten)}</strong><br/><span style="color:var(--chu-nhat)">${esc(p.nien_dai)}</span><br/>Kinh đô: ${esc(p.kinh_do)}<br/><span style="color:var(--chu-mem);font-size:0.8rem">${esc(p.ghi_chu)}</span><br/><span style="color:var(--luu-chu);font-size:0.72rem">⚠️ Phỏng dựng học thuật có nguồn — KHÔNG phải bản đồ chủ quyền</span><br/><span style="color:var(--chu-nhat);font-size:0.72rem">Nguồn: ${esc(nguon)}</span>`,
         );
       });
       // Popup cho điểm huyền sử (Xích Quỷ) — nhấn rõ KHÔNG phải sử thật.
@@ -839,7 +846,7 @@ function initCuongVuc(): void {
         moPopup(
           map,
           e.lngLat,
-          `<strong>${esc(p.ten)}</strong><br/><span style="color:var(--chu-nhat)">${esc(p.nien_dai)}</span><br/>🏛️ ${esc(p.kinh_do)}<br/><span style="color:var(--chu-mem);font-size:0.8rem">${esc(p.ghi_chu)}</span><br/><span style="color:var(--luu-chu);font-size:0.72rem">⚠️ Huyền sử / biểu tượng — KHÔNG phải sử thật, KHÔNG phải bản đồ chủ quyền</span><br/><span style="color:var(--chu-nhat);font-size:0.72rem">Nguồn: ${esc(nguon)}</span>`,
+          `<strong>${esc(p.ten)}</strong><br/><span style="color:var(--chu-nhat)">${esc(p.nien_dai)}</span><br/>${esc(p.kinh_do)}<br/><span style="color:var(--chu-mem);font-size:0.8rem">${esc(p.ghi_chu)}</span><br/><span style="color:var(--luu-chu);font-size:0.72rem">⚠️ Huyền sử / biểu tượng — KHÔNG phải sử thật, KHÔNG phải bản đồ chủ quyền</span><br/><span style="color:var(--chu-nhat);font-size:0.72rem">Nguồn: ${esc(nguon)}</span>`,
         );
       });
       for (const lyr of ["cuong-vuc-fill", "cuong-vuc-diem"]) {
@@ -1419,7 +1426,7 @@ function renderNamTienPanel(): void {
   const m = namTienMoc[Math.max(0, namTienStep)];
   const playing = namTienTimer !== null;
   c.innerHTML = `
-    <h2>🧭 Nam tiến — mở cõi về phương Nam</h2>
+    <h2>Nam tiến — mở cõi về phương Nam</h2>
     <p class="namtien-year">${esc(m.nam)} · <strong>${esc(m.ten)}</strong></p>
     <p>${escVanKho(m.mo_ta)}</p>
     <div class="namtien-controls">
@@ -1430,7 +1437,7 @@ function renderNamTienPanel(): void {
     </div>
     <input type="range" name="namtien-range" min="0" max="${namTienMax()}" value="${Math.max(0, namTienStep)}"/>
     <p class="muted namtien-src">Nguồn: ${m.nguon.map((s) => esc(s)).join(" · ")}</p>
-    <p class="muted">⚠️ Sơ đồ hoá ở mức tỉnh; tỉnh ghép gán theo mốc sáp nhập sớm nhất (phần cao nguyên trên thực tế muộn hơn).</p>`;
+    <p class="muted">Sơ đồ hoá ở mức tỉnh; tỉnh ghép gán theo mốc sáp nhập sớm nhất (phần cao nguyên trên thực tế muộn hơn).</p>`;
 }
 
 
@@ -1953,7 +1960,7 @@ async function buildModel3DPanel(host: HTMLElement): Promise<void> {
         if (def?.sketchfab) {
           const sf = def.sketchfab;
           const url = `https://sketchfab.com/models/${sf.uid}`;
-          realBox.innerHTML = `<button type="button" class="model3d-real-btn">🧊 Xem mô hình thật (Sketchfab)</button>`;
+          realBox.innerHTML = `<button type="button" class="model3d-real-btn">Xem mô hình thật (Sketchfab)</button>`;
           realBox.querySelector<HTMLButtonElement>(".model3d-real-btn")?.addEventListener("click", () => {
             handle?.dispose();
             handle = null;
@@ -2038,8 +2045,15 @@ initTruyen();
 initMoHinh({
   bayToi: (lon, lat) => map.flyTo({ center: [lon, lat], zoom: 12, essential: true }),
 });
+initToBanDo();
+initPhimSaBan();
+initHoiSuLieu();
+initThiThu();
+initBaoTang();
+initTieuSu();
+initTinhTrang();
 initRay();
-// SAU khi bốn màn đã đăng ký: địa chỉ `#nhan-vat/…` mở màn ngay lượt vào.
+// SAU khi các màn đã đăng ký: địa chỉ `#nhan-vat/…` mở màn ngay lượt vào.
 initManHinh();
 // Phải chạy SAU mọi init* — nó gom những nút đã có mặt.
 gomNutTopbar();
@@ -2186,6 +2200,7 @@ function veThoiKyThayThe(p: Period): void {
     chuThich: era
       ? ""
       : `${p.nhan}: thời kỳ này chưa có ranh giới số hoá. Hình nền là lãnh thổ Việt Nam ngày nay, dùng để định vị.`,
+    tenNuoc: p.kind === "ten" ? { ten: p.ten_nuoc, ...(p.id === "dai-nam-1838" ? { lon: 107.3, lat: 15.2 } : { lon: 105.4, lat: 20.9 }) } : null,
     them:
       p.kind === "cuongvuc"
         ? {
@@ -2608,7 +2623,7 @@ async function applyStreets(on: boolean): Promise<void> {
     const p = f.properties as Record<string, unknown>;
     const sai =
       Number(p.osm_sai_dau) === 1
-        ? `<br/><span style="color:var(--luu-chu);font-size:0.72rem">⚠ OSM gõ sai dấu — đã nối theo nguồn đã xác minh</span>`
+        ? `<br/><span style="color:var(--luu-chu);font-size:0.72rem">OSM gõ sai dấu — đã nối theo nguồn đã xác minh</span>`
         : "";
     moPopup(
       map,
@@ -2777,17 +2792,17 @@ function apTuVungTheoCheDo(): void {
 // đây lại là câu KHÔNG được phép hiểu sai. Nên viết hẳn hai bản, giữ nguyên hai
 // điều bắt buộc: đây là phỏng dựng, và nó KHÔNG phải bản đồ chủ quyền.
 const GHI_CHU_CUONG_VUC_NGUOI_LON =
-  "⚠️ Cương vực cổ là hình phỏng dựng gần đúng, không phải bản đồ chủ quyền. Từ Nam Việt đến Đại Nam, bản đồ chỉ ghi tên nước vì chưa có nguồn đủ chính xác để vẽ đường biên.";
+  "Cương vực cổ là hình phỏng dựng gần đúng, không phải bản đồ chủ quyền. Từ Nam Việt đến Đại Nam, bản đồ chỉ ghi tên nước vì chưa có nguồn đủ chính xác để vẽ đường biên.";
 const GHI_CHU_CUONG_VUC: Record<CheDo, string> = {
   "nguoi-lon": GHI_CHU_CUONG_VUC_NGUOI_LON,
   toi: GHI_CHU_CUONG_VUC_NGUOI_LON,
   "tre-em":
-    "⚠️ Hình nước ta thời xưa chỉ là bản vẽ phỏng đoán cho dễ hình dung, KHÔNG phải bản đồ biên giới chính thức. Từ Nam Việt đến Đại Nam mới có tên nước thôi — đường biên giới thật thế nào thì các nhà sử học vẫn đang tra cứu.",
+    "Hình nước ta thời xưa chỉ là bản vẽ phỏng đoán cho dễ hình dung, KHÔNG phải bản đồ biên giới chính thức. Từ Nam Việt đến Đại Nam mới có tên nước thôi — đường biên giới thật thế nào thì các nhà sử học vẫn đang tra cứu.",
 };
 
 function capNhatGhiChuCuongVuc(): void {
   const p = document.getElementById("lc-ghi-chu");
-  if (p) p.textContent = GHI_CHU_CUONG_VUC[cheDoHienTai()];
+  if (p) p.innerHTML = `${svgNet("canh-bao", 15)} ${esc(GHI_CHU_CUONG_VUC[cheDoHienTai()])}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -2867,23 +2882,23 @@ function profileHtml(p: ProvinceProfile): string {
       ? `<details class="profile-section"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`
       : "";
   return `
-    ${p.trang_thai === "draft" ? `<p class="draft-badge">📝 Bản nháp — đang kiểm chứng nguồn</p>` : ""}
+    ${p.trang_thai === "draft" ? `<p class="draft-badge">Bản nháp — đang kiểm chứng nguồn</p>` : ""}
     <p class="tong-quan">${escVanKho(p.tong_quan)}</p>
-    <p class="giai-nghia">💡 <em>${escVanKho(p.giai_nghia_ten)}</em></p>
+    <p class="giai-nghia"><em>${escVanKho(p.giai_nghia_ten)}</em></p>
     ${section(
-      "🕰️ Tên gọi qua các thời kỳ",
+      "Tên gọi qua các thời kỳ",
       `<table class="facts">${p.ten_thoi_ky
         .map((t) => `<tr><th>${esc(t.ten)}</th><td>${esc(t.thoi_ky)}</td></tr>`)
         .join("")}</table>`,
       true,
     )}
-    ${section("📜 Dấu mốc lịch sử", listKho(p.lich_su))}
+    ${section("Dấu mốc lịch sử", listKho(p.lich_su))}
     ${section(
-      "🏺 Di chỉ khảo cổ",
+      "Di chỉ khảo cổ",
       listKho(p.khao_co?.map((k) => `${k.ten} — ${k.mo_ta}`)),
     )}
     ${section(
-      "🎎 Văn hoá",
+      "Văn hoá",
       [
         vh.dac_san?.length ? `<p><b>Đặc sản:</b> ${esc(vh.dac_san.join(", "))}</p>` : "",
         vh.le_hoi?.length ? `<p><b>Lễ hội:</b> ${esc(vh.le_hoi.join(", "))}</p>` : "",
@@ -2893,16 +2908,16 @@ function profileHtml(p: ProvinceProfile): string {
       ].join(""),
     )}
     ${section(
-      "🌟 Danh nhân & anh hùng",
+      "Danh nhân & anh hùng",
       listKho(p.danh_nhan.map((d) => `${d.ten}: ${d.ghi_chu}`)),
     )}
     ${section(
-      "🐉 Truyền thuyết & giai thoại",
+      "Truyền thuyết & giai thoại",
       listKho(p.truyen_thuyet?.map((t) => `${t.ten} — ${t.tom_tat}`)),
     )}
-    ${p.bien_so_xe?.length ? `<p><b>🚗 Biển số xe:</b> ${esc(p.bien_so_xe.join(", "))}</p>` : ""}
-    ${p.sap_nhap_2025 ? `<p><b>🔀 Sắp xếp 2025:</b> ${esc(p.sap_nhap_2025)}</p>` : ""}
-    <details class="sources"><summary>📚 Nguồn hồ sơ</summary>${list(p.sources)}</details>`;
+    ${p.bien_so_xe?.length ? `<p><b>Biển số xe:</b> ${esc(p.bien_so_xe.join(", "))}</p>` : ""}
+    ${p.sap_nhap_2025 ? `<p><b>Sắp xếp 2025:</b> ${esc(p.sap_nhap_2025)}</p>` : ""}
+    <details class="sources"><summary>Nguồn hồ sơ</summary>${list(p.sources)}</details>`;
 }
 
 // --- Căn cứ pháp lý của lần hợp nhất tỉnh 2025 ------------------------------
@@ -2953,7 +2968,7 @@ async function napCanCuSapNhap(tenTinh: string): Promise<void> {
   // Tỉnh giữ nguyên tên và không nhập với ai thì không có gì để kể.
   const cu = sk.from.filter((x) => x !== sk.to);
   if (!cu.length) return;
-  slot.innerHTML = `<p class="can-cu-sapnhap">📜 Hợp nhất <strong>${esc(
+  slot.innerHTML = `<p class="can-cu-sapnhap">Hợp nhất <strong>${esc(
     sk.from.join(" + "),
   )}</strong> — ${esc(sk.phap_ly ?? "chưa rõ văn bản")}, hiệu lực ${esc(
     ngayVi(sk.date),
@@ -3026,7 +3041,7 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
         ? ""
         : `<div class="panel-actions"><button id="focus-btn" type="button" class="${
             focusMode ? "active" : ""
-          }">${focusMode ? "🗺️ Về bản đồ đầy đủ" : "🔍 Chỉ xem tỉnh này"}</button></div>`
+          }">${focusMode ? "Về bản đồ đầy đủ" : "Chỉ xem tỉnh này"}</button></div>`
     }
     <table class="facts">${rows
       .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`)
@@ -3041,10 +3056,10 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
     ${
       isIsland
         ? ""
-        : `<details class="profile-section" id="model3d-section"><summary>🧊 Khám phá mô hình 3D</summary><div id="model3d-panel"><p class="muted">Mở mục này để tải trình xem 3D…</p></div></details>`
+        : `<details class="profile-section" id="model3d-section"><summary>Khám phá mô hình 3D</summary><div id="model3d-panel"><p class="muted">Mở mục này để tải trình xem 3D…</p></div></details>`
     }
     <details class="sources">
-      <summary>📚 Nguồn dữ liệu bản đồ</summary>
+      <summary>Nguồn dữ liệu bản đồ</summary>
       <ul>${NGUON_DU_LIEU.map((s) => `<li>${s}</li>`).join("")}</ul>
     </details>`;
   // Bấm vào tỉnh mở hồ sơ, nhưng cú bấm đó rơi vào lớp era chứ không phải lớp
@@ -3064,11 +3079,11 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
     focusBtn.addEventListener("click", () => {
       if (focusMode) {
         exitFocus();
-        focusBtn.textContent = "🔍 Chỉ xem tỉnh này";
+        focusBtn.textContent = "Chỉ xem tỉnh này";
         focusBtn.classList.remove("active");
       } else {
         enterFocus(name, era, f);
-        focusBtn.textContent = "🗺️ Về bản đồ đầy đủ";
+        focusBtn.textContent = "Về bản đồ đầy đủ";
         focusBtn.classList.add("active");
       }
     });
@@ -3097,7 +3112,7 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
       if (!slot) return;
       const imgs = media.filter((m) => m.slug === slug);
       const gallery = imgs.length
-        ? `<details class="profile-section" open><summary>🖼️ Hình ảnh (${imgs.length})</summary>
+        ? `<details class="profile-section" open><summary>Hình ảnh (${imgs.length})</summary>
             <div class="media-gallery">${imgs.map(mediaImgHtml).join("")}</div>
            </details>`
         : "";
@@ -3116,7 +3131,7 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
       if (!them) return;
       const figs = figures.filter((f) => f.lien_quan_tinh.includes(slug));
       const figuresSection = figs.length
-        ? `<details class="profile-section" open><summary>🗿 Nhân vật lịch sử — mô hình 3D (${figs.length})</summary>
+        ? `<details class="profile-section" open><summary>Nhân vật lịch sử — mô hình 3D (${figs.length})</summary>
             ${figs.map(figureCardHtml).join("")}
            </details>`
         : "";
@@ -3195,12 +3210,12 @@ const parseMediaImage = (raw: unknown): MediaImage => {
 };
 
 const MUC_LABEL: Record<string, string> = {
-  "dac-san": "🍜 Đặc sản",
-  "kien-truc": "🏛️ Kiến trúc",
-  "trang-phuc": "👘 Trang phục",
-  "danh-thang": "🏞️ Danh thắng",
-  "le-hoi": "🎏 Lễ hội",
-  "san-vat": "🧺 Sản vật",
+  "dac-san": "Đặc sản",
+  "kien-truc": "Kiến trúc",
+  "trang-phuc": "Trang phục",
+  "danh-thang": "Danh thắng",
+  "le-hoi": "Lễ hội",
+  "san-vat": "Sản vật",
 };
 
 const LICENSE_LABEL: Record<string, string> = {
@@ -3296,14 +3311,14 @@ async function mountFigureInto(host: HTMLElement, id: string): Promise<void> {
 
 function figureCardHtml(f: HistFigure): string {
   return `<details class="profile-section fig-card">
-    <summary>🗿 ${esc(f.ten)} <span class="muted">— ${esc(f.thoi_dai)}</span></summary>
+    <summary>${esc(f.ten)} <span class="muted">— ${esc(f.thoi_dai)}</span></summary>
     <p>${esc(f.cong_trang)}</p>
-    <p class="fig-disclaimer">⚠️ ${esc(f.nhan_hinh_dung)} <br/>Tham chiếu: ${esc(f.tuong_dai_tham_chieu)}.</p>
+    <p class="fig-disclaimer">${esc(f.nhan_hinh_dung)} <br/>Tham chiếu: ${esc(f.tuong_dai_tham_chieu)}.</p>
     <details class="fig3d" data-figure="${esc(f.id)}">
-      <summary>🧊 Xem mô hình 3D</summary>
+      <summary>Xem mô hình 3D</summary>
       <div class="fig3d-stage model3d-stage"><p class="muted">Đang tải mô hình…</p></div>
     </details>
-    <details class="sources"><summary>📚 Nguồn</summary>${list(f.nguon)}</details>
+    <details class="sources"><summary>Nguồn</summary>${list(f.nguon)}</details>
   </details>`;
 }
 

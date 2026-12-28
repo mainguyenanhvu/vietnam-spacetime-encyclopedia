@@ -1,0 +1,162 @@
+/* Màn «Thi thử». */
+.tt h3 {
+  margin: 1.4rem 0 0.6rem;
+}
+.tt-pham {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.tt .nv-ky {
+  min-height: 2.5rem;
+}
+.tt-co {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 15rem));
+  gap: 0.9rem;
+}
+.tt-the {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.1rem;
+  border: 2px solid var(--vien);
+  border-radius: 16px;
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+}
+.tt-the[aria-pressed="true"] {
+  border-color: var(--brand-chu);
+  background: var(--lop-brand-nhe);
+}
+.tt-the:disabled {
+  display: none;
+}
+.tt-the b {
+  font: 700 1.4rem/1.2 var(--font-hien-thi);
+}
+.tt-the small {
+  color: var(--chu-mem);
+}
+.tt-vao {
+  margin-top: 0.6rem;
+  min-height: 3rem;
+  padding-inline: 1.6rem;
+}
+.tt-lam {
+  max-width: 56rem;
+}
+.tt-dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+#tt-gio {
+  font: 700 1.8rem/1 var(--font-hien-thi);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+#tt-gio.tt-gap {
+  color: var(--brand-chu);
+}
+.tt-so {
+  margin: 2rem 0 0.2rem;
+  color: var(--chu-mem);
+}
+.tt-lam h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.tt-chon {
+  display: grid;
+  gap: 0.6rem;
+}
+.tt-chon button {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 3.2rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--vien);
+  border-radius: 14px;
+  background: var(--mat);
+  color: var(--chu);
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+}
+.tt-chon button[aria-checked="true"] {
+  border-color: var(--brand-chu);
+  background: var(--lop-brand-vua);
+  color: var(--brand-chu);
+}
+.tt-chon kbd {
+  flex: 0 0 2rem;
+  font: 700 1rem/2rem var(--font);
+  text-align: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.tt-di {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.1rem 0;
+}
+.tt-luoi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tt-luoi button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  cursor: pointer;
+}
+.tt-luoi .tt-da {
+  background: var(--lop-brand-vua);
+  color: var(--brand-chu);
+  font-weight: 700;
+}
+.tt-luoi [aria-current] {
+  outline: 2px solid var(--brand-chu);
+  outline-offset: 1px;
+}
+.tt-kq {
+  text-align: center;
+}
+.tt-kq p {
+  margin: 0.3rem 0;
+}
+.tt-kq > b {
+  display: block;
+  font: 700 5rem/1.05 var(--font-hien-thi);
+  font-variant-numeric: lining-nums;
+  color: var(--brand-chu);
+}
+.tt-lai {
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 1.4rem;
+}
+.tt-lai li {
+  padding: 0.2rem 0 0.2rem 0.9rem;
+  border-left: 4px solid var(--vien);
+}
+.tt-lai .tt-s {
+  border-left-color: #c8452f;
+}
+.tt-lai .tt-d {
+  border-left-color: #3f8f4f;
+}
+.tt-lai p {
+  margin: 0.25rem 0;
+}
+.tt-gt {
+  color: var(--chu-mem);
+}

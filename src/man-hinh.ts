@@ -1,5 +1,5 @@
 // Khung chung của các màn hình lớn: «Nhân vật», «Học sử», «Truyện tranh»,
-// «Mô hình 3D».
+// «Mô hình 3D», «Phim sa bàn», «Bản đồ xưa», «Tình trạng dữ liệu».
 //
 // Mỗi màn là một lớp phủ nằm cạnh ray điều hướng (ray-dieu-huong.ts), có địa chỉ
 // riêng trên thanh địa chỉ (`#nhan-vat/<id>`, `#hoc`, `#truyen/<id>`) để gửi cho
@@ -54,7 +54,8 @@ export function moManHinh(id: string, con = ""): void {
   if (!dang) {
     tieuDiem = document.activeElement as HTMLElement | null;
     const h = location.hash;
-    hashTruoc = so.has(h.slice(1).split("/")[0]) ? "#ban-do" : h;
+    // Panel sa đồ bị đóng ngay dưới đây: trả về địa chỉ của nó là chỉ vào panel đã ẩn.
+    hashTruoc = h.startsWith("#sa-do/") || so.has(h.slice(1).split("/")[0]) ? "#ban-do" : h;
   } else if (dang !== m) {
     dang.dong?.();
     lop()?.remove();
