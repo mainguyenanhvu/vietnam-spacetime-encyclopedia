@@ -10,6 +10,8 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ## 2026-12-28 — Phim sa bàn · Hỏi sử liệu · Thi thử · Bảo tàng 3D · bản đồ xưa so với nay
 
+✅ **Đã đăng trên trang công khai 2026-12-28**: `main` = `5a464f6`; lượt `deploy.yml` 52294276493 đạt ở `build` và `deploy`. Chrome thật 1536×730 trên trang công khai: kho phim 290 thẻ, phim Ngọc Hồi – Đống Đa chạy, `#hoi`, `#thi`, `#bao-tang`, `#bac-ho` và trang tờ bản đồ 1838 mở được.
+
 **Chủ dự án yêu cầu 2026-12-28:** phim sa đồ chiến dịch theo kiểu đoạn phim Facebook 1640003464115551; đủ tính năng của hoclichsu.com và maparchive.vn; dùng OpenUI; làm hết việc trong `PLAN.md`.
 
 | Việc | Trước | Sau |

@@ -196,7 +196,7 @@ Ca thật: mục «Đình, chùa **Hổ** Lao» (Đông Triều) khớp giả **
 ## PLAN_phim-sa-ban — 2026-12-28
 
 ```yaml
-status: done-on-branch     # trạng thái xuất bản ghi ở RELEASE.md
+status: done        # xuất bản 2026-12-28, main = 5a464f6; việc còn mở nằm ở khối «Còn mở sau đợt này»
 merge_base: 5b9ad69
 security_required: false
 test_tier: T2
