@@ -15,18 +15,36 @@
     {
       "kieu": "duong",
       "diem": [
-        [500, 50],
-        [500, 500],
-        [500, 950]
+        [
+          500,
+          50
+        ],
+        [
+          500,
+          500
+        ],
+        [
+          500,
+          950
+        ]
       ],
       "nhan": "Đường 13 — Bình Long xuống Chơn Thành"
     },
     {
       "kieu": "rung",
       "diem": [
-        [200, 300],
-        [350, 500],
-        [200, 700]
+        [
+          200,
+          300
+        ],
+        [
+          350,
+          500
+        ],
+        [
+          200,
+          700
+        ]
       ],
       "nhan": "Rừng cao su ven đường 13"
     }
@@ -82,8 +100,14 @@
       "id": "mui-phan-kich-dich",
       "kieu": "mui-ten",
       "ben": "dich",
-      "tu": [500, 800],
-      "den": [500, 550],
+      "tu": [
+        500,
+        800
+      ],
+      "den": [
+        500,
+        550
+      ],
       "nhan": "Các đợt tiến công phá chốt"
     }
   ],
@@ -92,40 +116,59 @@
       "id": 1,
       "tieu_de": "Nhiệm vụ chốt chặn đường 13",
       "mo_ta": "Trong Chiến dịch Nguyễn Huệ 1972, Sư đoàn 7 được giao chốt chặn đường 13 dài gần 20km từ nam Bình Long đến bắc Chơn Thành, lấy Tàu Ô làm điểm chốt trung tâm để cắt đường tiếp viện lên An Lộc.",
-      "hien": ["chot-tau-o", "an-loc-phia-bac", "chon-thanh-phia-nam"]
+      "hien": [
+        "chot-tau-o",
+        "an-loc-phia-bac",
+        "chon-thanh-phia-nam"
+      ]
     },
     {
       "id": 2,
       "tieu_de": "Địch dồn ba sư đoàn phá chốt",
-      "mo_ta": "Từ 16/5/1972, quân đội Sài Gòn huy động Sư đoàn 18, 21, 25, Lữ đoàn thiết giáp 15 và một lữ đoàn dù liên tục mở các đợt tiến công nhằm giải toả chốt Tàu Ô.",
-      "hien": ["chot-tau-o", "doan-tiep-vien-dich"]
+      "mo_ta": "Để giải toả đường 13, quân đội Sài Gòn huy động Sư đoàn 18, 21, 25, Lữ đoàn thiết giáp 15 và một lữ đoàn dù liên tục tiến công chốt Tàu Ô. Từ ngày 16/5/1972, chốt chặn đường 13 là nhiệm vụ trọng tâm của Sư đoàn 7 trong đợt 2 của chiến dịch.",
+      "hien": [
+        "chot-tau-o",
+        "doan-tiep-vien-dich"
+      ]
     },
     {
       "id": 3,
       "tieu_de": "Hơn 35.000 quả đạn pháo dội xuống trận địa",
       "mo_ta": "Địch sử dụng hơn 35.000 quả đạn pháo 105mm và 155mm bắn phá liên tục vào trận địa chốt.",
-      "hien": ["chot-tau-o", "phao-binh-dich-ban-pha"]
+      "hien": [
+        "chot-tau-o",
+        "phao-binh-dich-ban-pha"
+      ]
     },
     {
       "id": 4,
       "tieu_de": "Bám trụ đánh bật các đợt xung phong",
       "mo_ta": "Bộ đội ta bám trụ công sự, đánh bật nhiều đợt xung phong của địch có xe tăng, máy bay yểm trợ.",
-      "hien": ["bo-doi-ta-bam-tru", "mui-phan-kich-dich"]
+      "hien": [
+        "bo-doi-ta-bam-tru",
+        "mui-phan-kich-dich"
+      ]
     },
     {
       "id": 5,
-      "tieu_de": "Gần bốn tháng giữ chốt",
-      "mo_ta": "Cuộc chiến đấu chốt chặn kéo dài từ 16/5 đến 28/8/1972, đường 13 tiếp tục bị cắt đứt trong suốt thời gian này.",
-      "hien": ["chot-tau-o", "bo-doi-ta-bam-tru"]
+      "tieu_de": "150 ngày đêm giữ chốt",
+      "mo_ta": "Cuộc chiến đấu chốt chặn kéo dài từ 5/4 đến 28/8/1972, thường được gọi là «150 ngày đêm». Đường 13 bị cắt trong suốt thời gian này.",
+      "hien": [
+        "chot-tau-o",
+        "bo-doi-ta-bam-tru"
+      ]
     }
   ],
-  "ket_qua": "Chốt Tàu Ô đứng vững sau gần bốn tháng giao tranh liên tục (16/5 – 28/8/1972); đường 13 tiếp tục bị cắt, quân đội Sài Gòn không giải toả được tuyến chi viện đường bộ lên An Lộc.",
+  "ket_qua": "Chốt Tàu Ô đứng vững sau «150 ngày đêm» chiến đấu (5/4 – 28/8/1972); đường 13 tiếp tục bị cắt, quân đội Sài Gòn không giải toả được tuyến chi viện đường bộ lên An Lộc.",
   "y_nghia": "Chốt chặn Tàu Ô được xem là \"bức tường thép\" trên đường 13, góp phần cùng cuộc chiến đấu tại An Lộc làm nên thế trận chung của Chiến dịch Nguyễn Huệ 1972.",
   "trang_thai": "draft",
   "nguon": [
-    "Chiến thắng chốt chặn Tàu Ô trong chiến dịch Nguyễn Huệ năm 1972 — Cổng Thông tin điện tử tỉnh Bình Phước — https://binhphuoc.gov.vn/vi/stttt/thong-tin-doi-ngoai/chien-thang-chot-chan-tau-o-trong-chien-dich-nguyen-hue-nam-1972-1209.html"
+    "Chiến thắng chốt chặn Tàu Ô trong chiến dịch Nguyễn Huệ năm 1972 — Cổng Thông tin điện tử tỉnh Bình Phước — https://binhphuoc.gov.vn/vi/stttt/thong-tin-doi-ngoai/chien-thang-chot-chan-tau-o-trong-chien-dich-nguyen-hue-nam-1972-1209.html",
+    "Báo Quân đội nhân dân — Chiến đấu chốt chặn Tàu Ô — https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/chien-dau-chot-chan-tau-o-576185",
+    "Báo Quân khu 7 — 50 năm chiến thắng Chốt chặn Tàu Ô - Xóm Ruộng — https://www.baoquankhu7.vn/50-nam-chien-thang-chot-chan-tau-o-xom-ruong-chien-thang-cua-nghe-thuat-quan-su-viet-nam-478084201-0029782s34010gs",
+    "Báo Bình Phước — Khúc tráng ca trên đường 13 — https://baobinhphuoc.com.vn/longform/51/khuc-trang-ca-tren-duong-13"
   ],
-  "ghi_chu_bien_tap": "Nguồn binhphuoc.gov.vn (cổng tỉnh, gov.vn — tỉnh Bình Phước cũ, nay hợp nhất vào Đồng Nai theo NQ 202/2025/QH15) đã mở, xác nhận đơn vị Sư đoàn 7, phạm vi chốt gần 20km, lực lượng địch (Sư đoàn 18/21/25, Lữ đoàn thiết giáp 15, 1 lữ đoàn dù), hơn 35.000 quả đạn pháo, thời gian 16/5-28/8/1972. lien_quan_tinh dùng 'dong-nai' theo tên tỉnh hiện hành sau sáp nhập.",
+  "ghi_chu_bien_tap": "Nguồn binhphuoc.gov.vn (cổng tỉnh, gov.vn — tỉnh Bình Phước cũ, nay hợp nhất vào Đồng Nai theo NQ 202/2025/QH15) đã mở, xác nhận đơn vị Sư đoàn 7, phạm vi chốt gần 20km, lực lượng địch (Sư đoàn 18/21/25, Lữ đoàn thiết giáp 15, 1 lữ đoàn dù), hơn 35.000 quả đạn pháo, thời gian 16/5-28/8/1972 (mốc 16/5 là lúc bắt đầu đợt 2 của chiến dịch; toàn bộ thời gian chốt chặn tính từ 5/4/1972 theo qdnd.vn, baoquankhu7.vn). lien_quan_tinh dùng 'dong-nai' theo tên tỉnh hiện hành sau sáp nhập.",
   "trich_van_tich": [
     {
       "sach": "Lời tướng Cao Văn Viên (quân đội Sài Gòn), theo lời kể của Thiếu tướng Nguyễn Ngọc Doanh, bài «“Chốt cứng, chặn đứng” ở Tàu Ô»",
@@ -139,5 +182,6 @@
       "nguon_trich": "Báo Quân đội nhân dân — https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/chot-cung-chan-dung-o-tau-o-703953",
       "buoc": 4
     }
-  ]
+  ],
+  "ghi_chu_dich": "Các báo Quân đội nhân dân, Quân khu 7 và Bình Phước tính thời gian chốt chặn từ ngày 5/4 đến 28/8/1972. Ngày 16/5/1972 là mốc bắt đầu đợt 2 của Chiến dịch Nguyễn Huệ, khi Sư đoàn 7 lấy việc chốt chặn đường 13 làm nhiệm vụ trọng tâm."
 }

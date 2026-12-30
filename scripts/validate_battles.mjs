@@ -89,6 +89,7 @@ const moduleSrc = existsSync(MODULE) ? readFileSync(MODULE, "utf8") : null;
 // `_index.json` (sinh bởi build_sado_index.mjs) là hạ tầng, không phải hồ sơ
 // trận — soi nó bằng luật hồ sơ trận thì cổng đỏ vĩnh viễn.
 const files = readdirSync(DIR).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
+const maTran = new Set(files.map((f) => f.slice(0, -5)));
 
 for (const file of files) {
   const b = JSON.parse(readFileSync(join(DIR, file), "utf8"));
@@ -111,6 +112,11 @@ for (const file of files) {
       fail(w, `dia_hinh: sông «${dh.nhan ?? "không nhãn"}» có ${hopLe} điểm hợp lệ, cần ít nhất 2`);
   }
   const phanTuIds = new Set((b.phan_tu ?? []).map((p) => p.id));
+  // Mã hồ sơ lọt vào chữ hiển thị: người xem đọc thấy «xem tran-vam-nao-co-ho-1834».
+  const hien = [["ket_qua", b.ket_qua], ...(b.buoc ?? []).flatMap((s) => [["buoc.mo_ta", s.mo_ta], ["buoc.tieu_de", s.tieu_de]]), ...(b.phan_tu ?? []).flatMap((p) => [["phan_tu.nhan", p.nhan], ["phan_tu.quy_mo", p.quy_mo]])];
+  for (const [ten, chu] of hien)
+    for (const m of String(chu ?? "").match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) ?? [])
+      if (maTran.has(m)) fail(w, `${ten} chứa mã hồ sơ "${m}" thay cho tên trận`);
   if (!Array.isArray(b.buoc) || b.buoc.length === 0) fail(w, "thiếu buoc[]");
   else
     for (const s of b.buoc) {

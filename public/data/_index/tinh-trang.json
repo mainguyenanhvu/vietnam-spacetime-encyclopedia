@@ -1,23 +1,23 @@
 {
   "ghi_chu": "Sinh bởi scripts/build_tinh_trang.mjs — ĐỪNG sửa tay.",
   "tong": {
-    "tep": 412,
-    "muc": 8548,
-    "nguon_muc": 7348,
-    "nguon_tep": 637,
-    "giai_thich": 563,
-    "nhap": 2597
+    "tep": 417,
+    "muc": 8590,
+    "nguon_muc": 7351,
+    "nguon_tep": 675,
+    "giai_thich": 564,
+    "nhap": 2598
   },
   "mien": [
     {
       "id": "overlays",
       "ten": "Lớp phủ trên bản đồ",
       "tep": 35,
-      "muc": 4218,
-      "nguon_muc": 4203,
+      "muc": 4219,
+      "nguon_muc": 4204,
       "nguon_tep": 15,
       "giai_thich": 0,
-      "nhap": 1728
+      "nhap": 1729
     },
     {
       "id": "literature",
@@ -110,6 +110,16 @@
       "nhap": 0
     },
     {
+      "id": "pho-xua",
+      "ten": "Phố xưa: tờ bản đồ thành phố và địa điểm",
+      "tep": 4,
+      "muc": 40,
+      "nguon_muc": 2,
+      "nguon_tep": 38,
+      "giai_thich": 0,
+      "nhap": 0
+    },
+    {
       "id": "games",
       "ten": "Trò chơi, bài học, truyện",
       "tep": 2,
@@ -158,6 +168,16 @@
       "nguon_tep": 0,
       "giai_thich": 0,
       "nhap": 0
+    },
+    {
+      "id": "phim",
+      "ten": "Quân phục, khí tài trong phim sa bàn",
+      "tep": 1,
+      "muc": 1,
+      "nguon_muc": 0,
+      "nguon_tep": 0,
+      "giai_thich": 1,
+      "nhap": 0
     }
   ],
   "tep_dan_xuat": [
@@ -205,6 +225,11 @@
       "tep": "media/dia-danh.json",
       "muc": 150,
       "giai_thich": "Trích từ mục kiến trúc của hồ sơ 34 tỉnh; nguồn nằm ở hồ sơ tỉnh."
+    },
+    {
+      "tep": "phim/hinh.json",
+      "muc": 1,
+      "giai_thich": "Chọn quân phục, khí tài cho từng trận theo nguồn ghi ở docs/research/phim trong kho mã."
     },
     {
       "tep": "story/chapters.json",

@@ -15,19 +15,40 @@
     {
       "kieu": "duong",
       "diem": [
-        [100, 100],
-        [400, 400],
-        [700, 600],
-        [900, 900]
+        [
+          100,
+          100
+        ],
+        [
+          400,
+          400
+        ],
+        [
+          700,
+          600
+        ],
+        [
+          900,
+          900
+        ]
       ],
       "nhan": "Đường số 7 (tỉnh lộ 7B)"
     },
     {
       "kieu": "nui",
       "diem": [
-        [300, 300],
-        [400, 250],
-        [480, 350]
+        [
+          300,
+          300
+        ],
+        [
+          400,
+          250
+        ],
+        [
+          480,
+          350
+        ]
       ],
       "nhan": "Đèo Tu Na"
     }
@@ -83,8 +104,14 @@
       "id": "mui-truy-kich",
       "kieu": "mui-ten",
       "ben": "ta",
-      "tu": [600, 550],
-      "den": [850, 850],
+      "tu": [
+        600,
+        550
+      ],
+      "den": [
+        850,
+        850
+      ],
       "nhan": "Truy kích tàn quân"
     }
   ],
@@ -93,37 +120,53 @@
       "id": 1,
       "tieu_de": "\"Triệt thoái chiến lược\" khỏi Tây Nguyên",
       "mo_ta": "Sau khi Buôn Ma Thuột thất thủ ngày 14/3/1975, Tổng thống Việt Nam Cộng hoà Nguyễn Văn Thiệu ra lệnh rút toàn bộ Quân đoàn 2 khỏi Tây Nguyên về giữ đồng bằng ven biển.",
-      "hien": ["pleiku-dich-rut"]
+      "hien": [
+        "pleiku-dich-rut"
+      ]
     },
     {
       "id": 2,
       "tieu_de": "Chọn con đường nhỏ ít ai ngờ tới",
       "mo_ta": "Bộ Tư lệnh Quân đoàn 2 Sài Gòn chọn đường số 7 — con đường nhỏ, lâu ngày ít sử dụng — làm tuyến rút quân nhằm tạo bất ngờ.",
-      "hien": ["pleiku-dich-rut"]
+      "hien": [
+        "pleiku-dich-rut"
+      ]
     },
     {
       "id": 3,
       "tieu_de": "Phát hiện địch rút, quyết định chặn cắt",
       "mo_ta": "Sáng 16/3/1975, quân ta phát hiện dấu hiệu địch rút khỏi Pleiku; Bộ Tư lệnh chiến dịch Tây Nguyên quyết định cơ động Sư đoàn 320 chặn cắt đội hình địch trên đường số 7.",
-      "hien": ["pleiku-dich-rut", "su-doan-320-ta"]
+      "hien": [
+        "pleiku-dich-rut",
+        "su-doan-320-ta"
+      ]
     },
     {
       "id": 4,
       "tieu_de": "Chặn địch tại đèo Tu Na",
       "mo_ta": "Sáng 17/3/1975, Tiểu đoàn 9, Trung đoàn 64 có mặt tại chân đèo Tu Na để chặn địch.",
-      "hien": ["deo-tu-na-chan-dich"]
+      "hien": [
+        "deo-tu-na-chan-dich"
+      ]
     },
     {
       "id": 5,
       "tieu_de": "Vây, chia cắt và tiêu diệt tại Cheo Reo",
       "mo_ta": "Từ 18 đến 24/3/1975, Sư đoàn 320 vây, chia cắt và tiêu diệt lực lượng địch — hơn một vạn quân và hơn 1.000 xe cơ giới các loại — tập trung tại khu vực Cheo Reo.",
-      "hien": ["su-doan-320-ta", "cheo-reo-vay-diet", "xe-co-gioi-dich"]
+      "hien": [
+        "su-doan-320-ta",
+        "cheo-reo-vay-diet",
+        "xe-co-gioi-dich"
+      ]
     },
     {
       "id": 6,
       "tieu_de": "Truy kích đến Phú Túc, Củng Sơn",
       "mo_ta": "Quân ta tiếp tục đánh địch từ Phú Túc đến Củng Sơn, không cho tàn quân địch có cơ hội tập hợp lại.",
-      "hien": ["mui-truy-kich", "phu-tuc-cung-son"]
+      "hien": [
+        "mui-truy-kich",
+        "phu-tuc-cung-son"
+      ]
     }
   ],
   "ket_qua": "Sư đoàn 320 tiêu diệt, bắt và làm tan rã toàn bộ các lực lượng chủ lực và địa phương quân còn lại của quân đội Sài Gòn ở Tây Nguyên trên đường số 7.",
@@ -132,5 +175,25 @@
   "nguon": [
     "Tổ chức đánh địch rút chạy trên đường số 7 — Báo Nhân Dân điện tử — https://special.nhandan.vn/tochucdanhdichrutchaytrenduongso7/index.html"
   ],
-  "ghi_chu_bien_tap": "Nguồn special.nhandan.vn đã mở, xác nhận đơn vị Sư đoàn 320 (Tư lệnh Kim Tuấn, Chính uỷ Bùi Huy Bổng), mốc 16-24/3/1975, Tiểu đoàn 9/Trung đoàn 64 tại đèo Tu Na sáng 17/3, số liệu hơn 1 vạn quân/hơn 1.000 xe cơ giới, hướng truy kích Phú Túc — Củng Sơn. lien_quan_tinh dùng 'gia-lai' vì Cheo Reo (nay Ayun Pa) thuộc Gia Lai cũ, còn nguyên trong tỉnh Gia Lai sau khi hợp nhất thêm Bình Định theo NQ 202/2025/QH15."
+  "ghi_chu_bien_tap": "Nguồn special.nhandan.vn đã mở, xác nhận đơn vị Sư đoàn 320 (Tư lệnh Kim Tuấn, Chính uỷ Bùi Huy Bổng), mốc 16-24/3/1975, Tiểu đoàn 9/Trung đoàn 64 tại đèo Tu Na sáng 17/3, số liệu hơn 1 vạn quân/hơn 1.000 xe cơ giới, hướng truy kích Phú Túc — Củng Sơn. lien_quan_tinh dùng 'gia-lai' vì Cheo Reo (nay Ayun Pa) thuộc Gia Lai cũ, còn nguyên trong tỉnh Gia Lai sau khi hợp nhất thêm Bình Định theo NQ 202/2025/QH15.",
+  "trich_van_tich": [
+    {
+      "sach": "Bài «Tổ chức đánh địch rút chạy trên đường số 7», Báo Nhân Dân",
+      "doan": "Đường số 7 chạy dọc theo Sông Ba từ Phú Bổn về Phú Yên là con đường duy nhất khả dĩ sử dụng được, cho dù lúc này Đường số 7 đã bị hư hỏng nặng, có thể bị ta đánh chặn ở nhiều nơi nhưng chỉ huy Quân khu 2 - Quân đoàn 2 địch vẫn hy vọng vào lựa chọn duy nhất với sự bí mật, bất ngờ sẽ bảo toàn được lực lượng khi rút quân về đồng bằng.",
+      "nguon_trich": "Báo Nhân Dân — https://special.nhandan.vn/tochucdanhdichrutchaytrenduongso7/index.html",
+      "buoc": 2
+    },
+    {
+      "sach": "Bài «Tổ chức đánh địch rút chạy trên đường số 7», Báo Nhân Dân",
+      "doan": "Trung đoàn 9 sau khi đánh chiếm Kênh Săn, phát triển lên quận lỵ Phú Nhơn và ngã ba Mỹ Thạch, hình thành mũi tiến công từ phía Bắc theo Đường số 7 về Phú Thiện, dồn địch vào Cheo Reo.",
+      "nguon_trich": "Báo Nhân Dân — https://special.nhandan.vn/tochucdanhdichrutchaytrenduongso7/index.html",
+      "buoc": 4
+    },
+    {
+      "sach": "Bài «Tổ chức đánh địch rút chạy trên đường số 7», Báo Nhân Dân",
+      "doan": "Trung đoàn 64 (Tiểu đoàn 7 và 8) hiệp đồng với Tiểu đoàn 9 chốt chặn, khóa chặt địch ở thung lũng Cheo Reo.",
+      "nguon_trich": "Báo Nhân Dân — https://special.nhandan.vn/tochucdanhdichrutchaytrenduongso7/index.html",
+      "buoc": 5
+    }
+  ]
 }

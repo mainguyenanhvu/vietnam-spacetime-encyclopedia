@@ -28,6 +28,8 @@ export const TEN_MIEN = {
   boundaries: "Ranh giới hành chính",
   games: "Trò chơi, bài học, truyện",
   story: "Truyện thiếu nhi",
+  phim: "Quân phục, khí tài trong phim sa bàn",
+  "pho-xua": "Phố xưa: tờ bản đồ thành phố và địa điểm",
 };
 
 /** Tệp không mang trường nguồn: nói rõ nội dung lấy từ đâu. */
@@ -44,6 +46,8 @@ export const NGUON_CUA_TEP = {
   "geo/vung-don-vi-xua.geojson": "Sinh từ danh mục đơn vị hành chính xưa; nguồn nằm ở danh mục đó.",
   "literature/_chu-de.json": "Bảng phân loại của Thư viện, không chứa dữ kiện lịch sử.",
   "media/dia-danh.json": "Trích từ mục kiến trúc của hồ sơ 34 tỉnh; nguồn nằm ở hồ sơ tỉnh.",
+  "phim/hinh.json":
+    "Chọn quân phục, khí tài cho từng trận theo nguồn ghi ở docs/research/phim trong kho mã.",
   "story/chapters.json": "Truyện sáng tác cho thiếu nhi, có nhân vật hư cấu.",
 };
 

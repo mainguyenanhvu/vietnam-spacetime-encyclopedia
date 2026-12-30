@@ -38,6 +38,8 @@ export const DOMAIN_DEFAULT_WRAP = {
   boundaries: "features",
   journey: "items",
   story: "chapters",
+  phim: "record",
+  "pho-xua": "dia_diem",
 };
 
 // override theo từng file cụ thể (đường dẫn tính từ public/data/, luôn dùng '/').
@@ -52,6 +54,8 @@ export const WRAP_OVERRIDES = {
   "documentaries/phim-tai-lieu.json": "danh_nhan",
   "timeline/events.json": "events",
   "journey/nam-tien.json": "moc",
+  "pho-xua/nen-sai-gon.json": "record",
+  "pho-xua/nen-ha-noi.json": "record",
 };
 
 export function getWrap(relPath, mien) {
