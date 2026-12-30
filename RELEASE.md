@@ -20,7 +20,7 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 | Hình trong phim | hình lính và khối chung | trang phục, khí tài, công trình theo thời kỳ; danh sách nguồn ở `public/data/phim/hinh.json` |
 | Chữ trên phim và sa đồ | có cặp chữ đè nhau | cổng `npm run verify:nhanphim` đỏ khi có chữ đè nhau, chữ mất hoặc nhãn nhảy chỗ |
 | Trích sử liệu | 235 trận, 425 đoạn | 290 trận, 523 đoạn |
-| Nguồn vênh | 11 trận ghi theo một nguồn | đã đối chiếu 11 trận và trận Chày Vôi; 7 hồ sơ có dòng «Nguồn ghi khác nhau» |
+| Nguồn vênh | 11 trận ghi theo một nguồn | đã đối chiếu 11 trận, trận Chày Vôi và 3 trận sửa thêm (Vĩnh Linh, Tuyên Quang, Tiểu đoàn 59); 10 hồ sơ có dòng «Nguồn ghi khác nhau» |
 | Ôn tập | SM-2 | FSRS-6 (`ts-fsrs` 5.4.2), tiến độ cũ được chuyển sang |
 | Tâm trận trên bản đồ | 14 trận đặt lệch | dời theo điểm neo tra được, ghi mức tin cậy |
 
