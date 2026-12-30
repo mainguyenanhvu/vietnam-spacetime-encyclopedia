@@ -9,6 +9,7 @@
 //
 // Tự chứa: initBattle() tạo nút mở + panel, không đụng vào main.ts.
 
+import { viTriHop, xepNhan, type KhungXep, type O } from "./phim/nhan";
 import { napBanDoNho, chieuBanDoNho, type BanDoNho } from "./ban-do-nho";
 import {
   bamChuoi,
@@ -139,6 +140,8 @@ interface Battle {
   nguon: string[];
   lien_quan_tinh?: string[];
   trich_van_tich?: TrichVanTich[];
+  /** Chỗ các nguồn ghi khác nhau, viết cho người đọc. */
+  ghi_chu_dich?: string;
   // Nội chiến (Trịnh–Nguyễn, 1954–1975…) không dùng cặp màu "đúng/sai" —
   // xem token --sd-ta-*/--sd-doi-* trong sado.css. Vắng mặt = "ngoai-xam",
   // đúng với bach-dang-938.json hiện tại (chưa có trường này).
@@ -459,9 +462,9 @@ function renderBasicDetail(content: HTMLElement, item: BattleIndexItem): void {
       ? `<span class="draft-badge">Bản nháp — đang kiểm chứng nguồn</span>`
       : "";
   content.innerHTML = `<div class="sd-detail sd-detail-basic">
-    <button type="button" class="sd-back" id="sd-back">◀ Quay lại danh sách trận đánh</button>
+    <button type="button" class="sd-back" id="sd-back">Quay lại danh sách trận đánh</button>
     <header class="sd-head">
-      <h2 class="sd-title">⚔️ ${esc(item.ten)} ${draftBadge}</h2>
+      <h2 class="sd-title">${esc(item.ten)} ${draftBadge}</h2>
       <p class="sd-index-note muted">Trận này chưa có sa đồ diễn biến từng bước. Thông tin cơ bản của trận đánh ở bên dưới.</p>
       <div class="sd-meta-hang">
         <dl class="sd-meta">
@@ -473,7 +476,7 @@ function renderBasicDetail(content: HTMLElement, item: BattleIndexItem): void {
       </div>
     </header>
     ${item.mo_ta ? `<div class="sd-narrative"><p>${esc(item.mo_ta)}</p></div>` : ""}
-    ${item.ket_qua ? `<div class="sd-outcome"><p><b>🏁 Kết quả:</b> ${esc(item.ket_qua)}</p></div>` : ""}
+    ${item.ket_qua ? `<div class="sd-outcome"><p><b>Kết quả:</b> ${esc(item.ket_qua)}</p></div>` : ""}
     ${sourcesHtml(item.nguon)}
   </div>`;
 
@@ -497,7 +500,7 @@ function vanTichHtml(b: Battle): string {
     )
     .join("");
   return `<div class="sd-van-tich">
-    <h3 class="sd-vt-title">📜 Văn tịch chép</h3>
+    <h3 class="sd-vt-title">Văn tịch chép</h3>
     ${items}
   </div>`;
 }
@@ -629,199 +632,111 @@ function diemDon(p: Diem | undefined): Diem | null {
 
 const so = (v: number | undefined): number => (Number.isFinite(v) ? (v as number) : 0);
 
-/** Nhãn chữ có quầng --mat (kỹ thuật bản đồ chuẩn cho chữ đè nền đổi màu).
- *
- *  `quyMo` thành DÒNG THỨ HAI của cùng một `<text>`, không phải một nhãn rời:
- *  getBBox() khi đó trả hộp bao của cả hai dòng, nên `veNenNhan()` vẽ một tấm
- *  nền chung và đẩy cả cụm cùng lúc. Nhãn phụ rời sẽ bị đẩy đi nơi khác và
- *  không còn chú thích cho ai. */
-function nhanSvg(x: number, y: number, chu: string, phu = false, quyMo?: string): string {
-  // Bọc trong <g> để `veNenNhan()` chèn được tấm nền phía sau lúc chạy —
-  // bề rộng chữ chỉ đo được sau khi trình duyệt dựng font, không tính trước
-  // ở khâu sinh chuỗi được.
-  const dong2 = quyMo?.trim()
-    ? `<tspan class="sd-nhan-quy-mo" x="${r1(x)}" dy="19">${esc(quyMo.trim())}</tspan>`
-    : "";
-  return `<g class="sd-nhan-g"><text class="sd-nhan${phu ? " sd-nhan-phu" : ""}" x="${r1(x)}" y="${r1(y)}" text-anchor="middle">${esc(chu)}${dong2}</text></g>`;
+/** Ngắt chữ thành các dòng dài gần bằng nhau, không dòng nào quá `toi` ký tự nếu tránh được. */
+function ngatDong(chu: string, toi: number): string[] {
+  const tu = chu.split(/\s+/);
+  const muc = Math.max(toi * 0.6, chu.length / Math.ceil(chu.length / toi));
+  const ra: string[] = [];
+  let d = "";
+  for (const t of tu) {
+    if (d && (d.length + 1 + t.length > toi || d.length >= muc)) {
+      ra.push(d);
+      d = t;
+    } else d = d ? `${d} ${t}` : t;
+  }
+  if (d) ra.push(d);
+  return ra;
 }
 
-/**
- * Chèn tấm nền sau mỗi nhãn, và ĐẨY NHÃN CHỒNG NHAU ra khỏi nhau.
- *
- * Vì sao cần: trên trận Bạch Đằng 1288 đo được «Bãi cọc Yên Giang» và «Thuyền
- * địch mắc cọc, vỡ» đè lên nhau thành một mớ không đọc nổi. Quầng chữ quanh
- * glyph không cứu được ca này — hai dòng chữ chồng nhau thì quầng của dòng
- * này lại ăn vào glyph của dòng kia.
- *
- * Cách xử: đo hộp bao thật bằng getBBox(), vẽ nền bo góc, rồi quét từ trên
- * xuống dời nhãn nào còn chạm nhau sang chỗ trống GẦN NHẤT — chủ yếu theo
- * chiều dọc, cộng ba nấc lách ngang nhỏ (≤52 đơn vị) để nhãn vẫn nằm trên thứ
- * nó chú thích. Dời quá một dòng chữ thì vẽ vạch nối về chỗ gốc.
- */
-export function veNenNhan(svg: SVGSVGElement): void {
-  // Dọn kết quả lượt trước: bỏ tấm nền + vạch nối cũ và trả nhãn về đúng chỗ
-  // gốc. Không dọn thì mỗi lần đổi bước lại cộng dồn một lớp `dy` nữa.
-  for (const r of svg.querySelectorAll(".sd-nhan-nen, .sd-nhan-noi")) r.remove();
-  for (const t of svg.querySelectorAll("text.sd-nhan")) t.removeAttribute("dy");
-  // Dịch NGANG đặt trên <g>, không phải trên <text>: nhãn hai dòng có tspan
-  // khai `x` tuyệt đối, nên `dx` trên <text> chỉ dịch dòng một và tách đôi
-  // nhãn. Transform trên nhóm kéo cả chữ, tấm nền lẫn vạch nối đi cùng.
-  for (const g of svg.querySelectorAll(".sd-nhan-g")) g.removeAttribute("transform");
+/** Nhãn chữ của một điểm. Chỗ đặt do `veNenNhan()` tính lúc chạy, vì bề rộng chữ
+ *  chỉ đo được sau khi trình duyệt dựng phông. `tam`: chữ được nằm ngay trên điểm neo. */
+function nhanSvg(x: number, y: number, chu: string, phu = false, quyMo?: string, tam = true): string {
+  const dong = [
+    ...ngatDong(chu.trim(), 28).map((c) => [c, ""]),
+    ...(quyMo?.trim() ? ngatDong(quyMo.trim(), 36).map((c) => [c, "sd-nhan-quy-mo"]) : []),
+  ];
+  const chuSvg = dong
+    .map(([c, lop], i) => `<tspan${lop ? ` class="${lop}"` : ""} x="${r1(x)}" dy="${i ? (lop ? 19 : 22) : 0}">${esc(c)}</tspan>`)
+    .join("");
+  const day = quyMo?.trim() ? `${chu.trim()}: ${quyMo.trim()}` : chu.trim();
+  return `<g class="sd-nhan-g" data-neo="${r1(x)},${r1(y)}" data-chu="${esc(day)}"${tam ? ' data-tam="1"' : ""}><text class="sd-nhan${phu ? " sd-nhan-phu" : ""}" x="${r1(x)}" y="${r1(y)}" text-anchor="middle">${chuSvg}</text></g>`;
+}
 
-  const nhom = [...svg.querySelectorAll<SVGGElement>(".sd-nhan-g")];
-  const hop: { g: SVGGElement; t: SVGTextElement; b: DOMRect }[] = [];
-  for (const g of nhom) {
-    // CHỈ xếp nhãn ĐANG HIỆN. Giữ chỗ cho nhãn của lớp đang ẩn thì nhãn đang
-    // hiện bị đẩy văng khỏi khung — đo được 3–4 cặp chồng nhau vì lỗi này.
+const taoSvg = (the: string, thuoc: Record<string, string | number>): SVGElement => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", the);
+  for (const [k, v] of Object.entries(thuoc)) e.setAttribute(k, typeof v === "number" ? String(r1(v)) : v);
+  return e;
+};
+
+/**
+ * Xếp các nhãn đang hiện sao cho không nhãn nào đè lên nhãn khác (thuật toán chung với
+ * phim, xem phim/nhan.ts), rồi vẽ tấm nền và vạch dẫn. Nhãn hết chỗ thì thành số tròn;
+ * trả về chữ của các số đó để ghi ở chú giải dưới khung.
+ */
+export function veNenNhan(svg: SVGSVGElement): { so: number; chu: string }[] {
+  for (const r of svg.querySelectorAll(".sd-nhan-nen, .sd-nhan-noi, .sd-nhan-so")) r.remove();
+  const ds: { g: SVGGElement; t: SVGTextElement; b: DOMRect; x: number; y: number }[] = [];
+  const hopKhoi: O[] = [];
+  const khung: KhungXep = { W: TQ_RONG, H: TQ_CAO, duoi: TQ_CAO - 32, can: [], mem: hopKhoi, dem: 5 };
+  for (const g of svg.querySelectorAll<SVGGElement>(".sd-nhan-g")) {
+    g.removeAttribute("transform");
+    g.classList.remove("sd-nhan-thu");
     // Nhãn địa hình không nằm trong .sd-layer nào nên luôn được tính.
     if (g.closest(".sd-layer-hidden")) continue;
     const t = g.querySelector<SVGTextElement>("text");
-    if (!t) continue;
-    let b: DOMRect;
-    try {
-      b = t.getBBox();
-    } catch {
-      continue; // phần tử chưa dựng xong
-    }
-    if (!b.width) continue;
-    hop.push({ g, t, b });
+    const b = t?.getBBox();
+    const [x = 0, y = 0] = (g.dataset["neo"] ?? "").split(",").map(Number);
+    // Điểm neo sát hoặc ngoài mép khung vẫn cần nhãn: kéo vào trong.
+    if (t && b?.width) ds.push({ g, t, b, x: Math.max(8, Math.min(TQ_RONG - 8, x)), y: Math.max(8, Math.min(khung.duoi - 8, y)) });
   }
-  hop.sort((a, z) => a.b.y - z.b.y);
-
-  const daDat: DOMRect[] = [];
-  // Khối quân, thuyền, thành đang hiện và dòng ghi chú ở chân khung là VẬT CẢN:
-  // nhãn né chúng như né một nhãn khác. Trước 2026-12-25 thuật toán chỉ gỡ
-  // nhãn khỏi nhãn, nên tấm nền của nhãn này phủ lên khối quân bên cạnh, hoặc
-  // một con thuyền đè lên tên sông. Hộp thu vào 5 đơn vị: nhãn của chính khối
-  // đó đặt sát mép dưới khối, không thu thì nó bị đẩy đi mà không cần.
-  const THU = 5;
   for (const k of svg.querySelectorAll<SVGGElement>(".sd-khoi")) {
     if (k.closest(".sd-layer-hidden")) continue;
-    try {
-      const b = k.getBBox();
-      const m = k.transform.baseVal.consolidate()?.matrix;
-      if (b.width > THU * 2 && b.height > THU * 2)
-        daDat.push(
-          new DOMRect(b.x + (m?.e ?? 0) + THU, b.y + (m?.f ?? 0) + THU, b.width - THU * 2, b.height - THU * 2),
-        );
-    } catch {
-      /* khối chưa dựng xong: bỏ qua, nhãn vẫn xếp được */
-    }
+    const b = hopNhom(k);
+    if (b) hopKhoi.push({ x: b.x, y: b.y, w: b.width, h: b.height });
   }
-  const ghiChu = svg.querySelector<SVGTextElement>(".sd-note-tq");
-  if (ghiChu) {
-    try {
-      daDat.push(ghiChu.getBBox());
-    } catch {
-      /* như trên */
-    }
+  const [LE_X, LE_Y, SO] = [7, 3, 26];
+  const can = ds.map((d) => ({
+    w: d.b.width + LE_X * 2,
+    h: d.b.height + LE_Y * 2,
+    chan: Float32Array.of(d.x, d.y),
+    cao: 0,
+    tam: d.g.dataset["tam"] === "1",
+  }));
+  let kq = xepNhan(khung, can);
+  const thanhSo = new Set<number>();
+  // Nhãn hết chỗ thu lại thành số rồi xếp lại cả khung, cho tới khi mọi thứ có chỗ.
+  for (let lan = 0; lan < 4 && kq.some((k) => !k); lan++) {
+    kq.forEach((k, i) => {
+      if (k || thanhSo.has(i)) return;
+      thanhSo.add(i);
+      can[i] = { ...can[i], w: SO, h: SO, tam: true };
+    });
+    kq = xepNhan(khung, can);
   }
-  const DEM = 4; // đệm quanh chữ
-  // Đáy khung: đẩy quá mức này là nhãn rơi ra ngoài viewBox và mất hẳn — đã
-  // gặp đúng ca đó với «Ô Mã Nhi bị bắt sống» ở bước cuối trận Bạch Đằng.
-  const DAY = TQ_CAO - 26;
-  /** DIỆN TÍCH chồng lấn, không phải cờ đúng/sai: sa đồ dày tới mức không còn
-   *  chỗ trống nào thì vẫn phải chọn được chỗ ÍT ĐÈ NHẤT. Trả 0 đúng khi phép
-   *  thử va chạm cũ trả false, nên hành vi ở mật độ thấp không đổi. */
-  const deChong = (x: number, y: number, w: number, hgt: number): number => {
-    let s = 0;
-    for (const r of daDat) {
-      const ox = Math.min(x + w + DEM, r.x + r.width + DEM) - Math.max(x, r.x);
-      const oy = Math.min(y + hgt + DEM, r.y + r.height + DEM) - Math.max(y, r.y);
-      if (ox > 0 && oy > 0) s += ox * oy;
+  const chuSo: { so: number; chu: string }[] = [];
+  ds.forEach((d, i) => {
+    const { w, h } = can[i];
+    const [x, y] = viTriHop(khung, d.x, d.y, w, h, kq[i] ?? [-w / 2, -h / 2]);
+    // Vạch dẫn từ hộp chữ về điểm neo, vẽ trong hệ chưa dịch của nhóm.
+    const [mx, my] = [Math.max(x, Math.min(x + w, d.x)), Math.max(y, Math.min(y + h, d.y))];
+    const xa = Math.hypot(mx - d.x, my - d.y);
+    if (thanhSo.has(i)) {
+      d.g.classList.add("sd-nhan-thu");
+      const so = chuSo.length + 1;
+      chuSo.push({ so, chu: d.g.dataset["chu"] ?? "" });
+      if (xa > 14) d.g.append(taoSvg("line", { class: "sd-nhan-noi", x1: d.x, y1: d.y, x2: mx, y2: my }));
+      d.g.append(taoSvg("circle", { class: "sd-nhan-nen sd-nhan-so", cx: x + w / 2, cy: y + h / 2, r: SO / 2 }));
+      const chu = taoSvg("text", { class: "sd-nhan-so sd-nhan-so-chu", x: x + w / 2, y: y + h / 2 + 5.5, "text-anchor": "middle" });
+      chu.textContent = String(so);
+      d.g.append(chu);
+      return;
     }
-    return s;
-  };
-  // Biên chừa quanh khung vẽ khi kẹp nhãn vào trong.
-  const BIEN = 6;
-  for (const h of hop) {
-    const buoc = h.b.height + DEM * 2;
-    // Danh sách vị trí ứng viên duyệt theo KHOẢNG CÁCH tăng dần: đứng yên
-    // trước, rồi các chỗ gần nhất. Nhận vị trí ĐẦU TIÊN vừa không đè ai vừa
-    // còn nằm trong khung.
-    //
-    // Bản trước tôi viết kiểu «đẩy xuống, hết chỗ thì quay sang đẩy lên» rồi
-    // `break` mà KHÔNG kiểm lại vị trí vừa chọn — kết quả đo được là 0 cặp
-    // chồng nhau thành 3. Duyệt ứng viên thì không có nhánh nào thoát mà
-    // chưa kiểm.
-    //
-    // Ba thay đổi cho sa đồ dày, cả ba đều đo trên hồ sơ 24 phần tử:
-    //   · nấc NỬA dòng — gấp đôi số chỗ thử trong cùng một tầm, nên nhãn hay
-    //     tìm được khe sát bên cạnh thay vì phải nhảy hẳn một dòng;
-    //   · tầm đẩy dọc chặn ở 160 đơn vị (hơn ¼ chiều cao khung), tính theo
-    //     KHOẢNG CÁCH chứ không theo số nấc. Chặn theo nấc thì nhãn hai dòng
-    //     (có quy_mo) cao gấp đôi nên 6 nấc của nó thành 288 đơn vị — đo được
-    //     một nhãn văng 191 đơn vị khỏi khối quân nó chú thích, sạch mà sai;
-    //   · thêm ba nấc NGANG nhỏ (±26, ±52). Ghi chú cũ của hàm nói «chỉ đẩy
-    //     dọc» là đúng với đẩy ngang TỰ DO — nhưng một cú lách 26 đơn vị (hơn
-    //     một chữ) vẫn để nhãn nằm trên chính khối nó chú thích, mà mở thêm
-    //     gấp năm số chỗ trống. Xa hơn thì vạch nối ở cuối hàm gánh.
-    const nua = buoc / 2;
-    const dyUv = [0];
-    for (let k = 1; k <= 12 && k * nua <= 160; k++) dyUv.push(k * nua, -k * nua);
-    const ungVien: [number, number][] = [];
-    for (const uy of dyUv) for (const ux of [0, 26, -26, 52, -52]) ungVien.push([ux, uy]);
-    ungVien.sort((a, z) => Math.hypot(a[0], a[1]) - Math.hypot(z[0], z[1]));
-    let dy = 0;
-    let dx = 0;
-    let itNhat = Number.POSITIVE_INFINITY;
-    let totNhat: [number, number] | null = null;
-    for (const [ux, uy] of ungVien) {
-      const x = h.b.x + ux;
-      const y = h.b.y + uy;
-      if (y < 8 || y + h.b.height > DAY) continue;
-      if (x < BIEN || x + h.b.width > TQ_RONG - BIEN) continue;
-      const de = deChong(x, y, h.b.width, h.b.height);
-      if (de === 0) {
-        dx = ux;
-        dy = uy;
-        totNhat = null;
-        break;
-      }
-      if (de < itNhat) {
-        itNhat = de;
-        totNhat = [ux, uy];
-      }
-    }
-    if (totNhat !== null) [dx, dy] = totNhat;
-    // KẸP VÀO KHUNG, làm sau cùng. Không có bước này thì nhãn nào vốn đã nằm
-    // ngoài khung (nhãn địa hình đặt ở `giua[1] - 22` với đỉnh núi sát mép
-    // trên) sẽ không có ứng viên nào hợp lệ, giữ nguyên chỗ cũ và bị
-    // `overflow: hidden` của <svg> cắt mất — đo được 5 nhãn kiểu này trên
-    // bach-dang-1288 sau khi hồ sơ dày lên.
-    const yTho = h.b.y + dy;
-    dy += Math.min(Math.max(yTho, 8), Math.max(8, DAY - h.b.height)) - yTho;
-    const xTho = h.b.x + dx;
-    dx += Math.min(Math.max(xTho, BIEN), Math.max(BIEN, TQ_RONG - BIEN - h.b.width)) - xTho;
-    if (dy) h.t.setAttribute("dy", String(Math.round(dy * 10) / 10));
-    if (dx) h.g.setAttribute("transform", `translate(${Math.round(dx)},0)`);
-    const y = h.b.y + dy;
-    daDat.push(new DOMRect(h.b.x + dx, y, h.b.width, h.b.height));
-    // Nhãn bị đẩy xa thì nối lại bằng một vạch chấm về chỗ cũ. Không có vạch,
-    // người xem đọc nhãn như đang chú thích cho thứ nằm dưới chỗ MỚI của nó —
-    // sa đồ nói sai mà trông vẫn sạch sẽ. Ngưỡng 22 đơn vị ≈ một dòng chữ:
-    // dịch trong một dòng thì mắt vẫn ghép đúng, không cần vạch.
-    if (Math.abs(dy) >= 22 || Math.abs(dx) >= 14) {
-      // Toạ độ ghi trong hệ CỤC BỘ của <g>, mà <g> đã dịch ngang dx — nên đầu
-      // vạch trỏ về gốc phải trừ lại dx.
-      const gx = h.b.x + h.b.width / 2;
-      const noi = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      noi.setAttribute("class", "sd-nhan-noi");
-      noi.setAttribute("x1", String(Math.round(gx - dx)));
-      noi.setAttribute("y1", String(Math.round(h.b.y + h.b.height / 2)));
-      noi.setAttribute("x2", String(Math.round(gx)));
-      noi.setAttribute("y2", String(Math.round(y + h.b.height / 2)));
-      h.g.insertBefore(noi, h.t);
-    }
-    const nen = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    nen.setAttribute("class", "sd-nhan-nen");
-    nen.setAttribute("x", String(h.b.x - 6));
-    nen.setAttribute("y", String(y - 2));
-    nen.setAttribute("width", String(h.b.width + 12));
-    nen.setAttribute("height", String(h.b.height + 4));
-    nen.setAttribute("rx", "6");
-    h.g.insertBefore(nen, h.t);
-  }
+    const [dx, dy] = [x + LE_X - d.b.x, y + LE_Y - d.b.y];
+    d.g.setAttribute("transform", `translate(${r1(dx)},${r1(dy)})`);
+    if (xa > (can[i].tam ? 6 : 44)) d.g.insertBefore(taoSvg("line", { class: "sd-nhan-noi", x1: d.x - dx, y1: d.y - dy, x2: mx - dx, y2: my - dy }), d.t);
+    d.g.insertBefore(taoSvg("rect", { class: "sd-nhan-nen", x: x - dx, y: y - dy, width: w, height: h, rx: 6 }), d.t);
+  });
+  return chuSo;
 }
 
 interface BenMau {
@@ -955,7 +870,7 @@ function congSuSvg(): string {
   return coc;
 }
 
-function diaDanhSvg(): string {
+export function diaDanhSvg(): string {
   return `<path class="sd-dia-danh-pin" d="M0,-16 L13,0 L0,16 L-13,0 Z"/>
     <circle class="sd-dia-danh-tam" r="4"/>`;
 }
@@ -991,20 +906,14 @@ function muiTenSvg(p: PhanTu, m: BenMau): string {
     p.ben === "ta" ? "sd-tq-mui-ta" : p.ben === "dich" ? "sd-tq-mui-doi" : "sd-tq-mui-trung";
   const duoi = p.ben === "dich" ? ` marker-start="url(#sd-tq-duoi-doi)"` : "";
   const d = `M${r1(tu[0])},${r1(tu[1])} Q${r1(cx)},${r1(cy)} ${r1(den[0])},${r1(den[1])}`;
-  // Điểm giữa đường bậc hai = (P0 + 2C + P1)/4. Nhãn ĐẨY TIẾP 26 đơn vị theo
-  // pháp tuyến: đặt ngay trên điểm giữa thì với mũi tên ngắn, chữ phủ kín cả
-  // thân mũi tên và không còn thấy mũi tên đâu nữa.
-  const nx = (tu[0] + 2 * cx + den[0]) / 4 + nx0 * 26;
-  const ny = (tu[1] + 2 * cy + den[1]) / 4 + ny0 * 26;
   // Vạch hành quân: nét đứt sáng chạy DỌC THÂN mũi tên (CSS bật qua class
   // .sd-dong-on, applyStep giới hạn 3 mũi/bước vì dashoffset tốn paint).
-  const nh = nhanCua(p);
   // Thân nở dần về phía đầu mũi là một đa giác tô; nét sống ở giữa giữ nguyên
   // class .sd-arrow vì hiệu ứng vẽ dần đo chiều dài của chính nét đó.
   return `<path class="sd-arrow" d="${d}" fill="none" stroke="${m.chu}" stroke-width="3" stroke-linecap="round" marker-end="url(#${dau})"${duoi}/>
     <path class="sd-arrow-than" d="${thanMuiTen(tu, [cx, cy], den)}" fill="${m.chu}"/>
     <path class="sd-arrow-dong" d="${d}" fill="none" aria-hidden="true"/>
-    ${nh.chinh ? nhanSvg(nx, ny + 6, nh.chinh, false, nh.phu) : ""}`;
+`;
 }
 
 function phanTuSvg(p: PhanTu): string {
@@ -1027,23 +936,24 @@ function phanTuSvg(p: PhanTu): string {
         return "";
     }
   })();
-  const nhanDuoi: Record<PhanTuKieu, number> = {
-    quan: 40,
-    thanh: 58,
-    thuyen: 44,
-    co: 26,
-    "cong-su": 52,
-    "dia-danh": 36,
-    "mui-ten": 0,
-  };
-  const nh = nhanCua(p);
   const than =
-    p.kieu === "mui-ten"
-      ? muiTenSvg(p, m)
-      : `<g class="sd-khoi" transform="translate(${r1(so(p.x))},${r1(so(p.y))})">${noiDung}</g>${
-          nh.chinh ? nhanSvg(so(p.x), so(p.y) + nhanDuoi[p.kieu], nh.chinh, false, nh.phu) : ""
-        }`;
+    p.kieu === "mui-ten" ? muiTenSvg(p, m) : `<g class="sd-khoi" transform="translate(${r1(so(p.x))},${r1(so(p.y))})">${noiDung}</g>`;
   return `<g class="sd-layer" data-key="${esc(p.id)}">${than}</g>`;
+}
+
+/** Nhãn của phần tử, ở lớp riêng nằm trên mọi khối để không khối nào vẽ đè lên chữ. */
+function nhanPhanTuSvg(p: PhanTu): string {
+  const nh = nhanCua(p);
+  if (!nh.chinh) return "";
+  let [x, y] = [so(p.x), so(p.y)];
+  if (p.kieu === "mui-ten") {
+    const [tu, den] = [diemDon(p.tu), diemDon(p.den)];
+    if (!tu || !den) return "";
+    // Điểm giữa của thân mũi tên cong 14% (xem muiTenSvg).
+    x = (tu[0] + den[0]) / 2 - (den[1] - tu[1]) * 0.07;
+    y = (tu[1] + den[1]) / 2 + (den[0] - tu[0]) * 0.07;
+  }
+  return `<g class="sd-layer" data-key="${esc(p.id)}">${nhanSvg(x, y, nh.chinh, false, nh.phu, false)}</g>`;
 }
 
 /** Ngưỡng «sa đồ dày»: quá số này thì nhãn thu nhỏ một nấc.
@@ -1051,7 +961,7 @@ function phanTuSvg(p: PhanTu): string {
  *  (chi-lang-1427). Đặt ở 14 nên chỉ hồ sơ thật sự chật mới đổi cỡ chữ. */
 const TQ_NGUONG_DAY = 14;
 
-function buildTongQuatSvg(b: Battle): string {
+export function buildTongQuatSvg(b: Battle): string {
   const donVi = (b.phan_tu ?? [])
     .filter((p) => p.kieu !== "mui-ten")
     .map((p) => ({
@@ -1076,6 +986,7 @@ function buildTongQuatSvg(b: Battle): string {
     <g class="sd-cam">${diaHinh.nen}
     ${phanTu}
     ${diaHinh.nhan}
+    ${(b.phan_tu ?? []).map(nhanPhanTuSvg).join("")}
     <g class="sd-fx" aria-hidden="true"></g></g>
     <rect class="sd-nen-vien" x="0" y="0" width="${TQ_RONG}" height="${TQ_CAO}" aria-hidden="true"/>
     <rect class="sd-khung sd-khung-ngoai" x="4" y="4" width="${TQ_RONG - 8}" height="${TQ_CAO - 8}" rx="3" aria-hidden="true"/>
@@ -1189,8 +1100,9 @@ function chuGiaiHtml(b: Battle): string {
     })
     .join("");
   return `<div class="sd-legend sd-legend-ky-hieu">
-    <h3 class="sd-lg-title">🔎 Chú giải ký hiệu</h3>
+    <h3 class="sd-lg-title">Chú giải ký hiệu</h3>
     <ul class="sd-lg-ds">${muc}</ul>
+    <p class="muted sd-lg-hinh">Hình người, thuyền, khí tài, công trình trên sa đồ dựng giản lược theo tư liệu của trận; ký hiệu ở góc hình cho biết phe. Nguồn của từng hình ở mục «Hình dựng trong phim và căn cứ» của <a href="#phim/${encodeURIComponent(b.id)}">phim sa bàn trận này</a>.</p>
   </div>`;
 }
 
@@ -1251,7 +1163,7 @@ function lucLuongHtml(b: Battle): string {
   const doi = cotLucLuongHtml(hoaDau(benTen(b, "dich")), "sd-ll-doi", ll.doi_thu);
   if (!ta && !doi) return "";
   return `<section class="sd-luc-luong">
-    <h3 class="sd-ll-title">⚖️ Tương quan lực lượng</h3>
+    <h3 class="sd-ll-title">Tương quan lực lượng</h3>
     <div class="sd-ll-bang">${ta}${doi}</div>
     ${sourcesHtml(nguon, "sources sd-ll-nguon")}
   </section>`;
@@ -1269,7 +1181,7 @@ function tonThatHtml(b: Battle): string {
   // thì thành câu trang trí, và người đọc thôi để ý.
   const venh = [tt.ta, tt.doi_thu].some((v) => Array.isArray(v) && v.length > 1);
   return `<section class="sd-ton-that">
-    <h3 class="sd-tt-title">🕯️ Tổn thất</h3>
+    <h3 class="sd-tt-title">Tổn thất</h3>
     <div class="sd-tt-bang">
       ${ta ? `<div class="sd-tt-cot sd-tt-ta"><h4 class="sd-tt-ten">Quân ta</h4>${ta}</div>` : ""}
       ${doi ? `<div class="sd-tt-cot sd-tt-doi"><h4 class="sd-tt-ten">${esc(hoaDau(benTen(b, "dich")))}</h4>${doi}</div>` : ""}
@@ -1330,7 +1242,7 @@ function cauDoanHtml(cd: CauDoan): string {
     )
     .join("");
   return `<div class="sd-doan">
-    <p class="sd-doan-hoi">🤔 Đoán thử trước khi xem: ${esc(cd.hoi)}</p>
+    <p class="sd-doan-hoi">Đoán thử trước khi xem: ${esc(cd.hoi)}</p>
     <ul class="sd-doan-ds">${nut}</ul>
     <p class="sd-doan-loi" role="status" hidden></p>
   </div>`;
@@ -1477,7 +1389,7 @@ function dungTuPhat(): void {
   }
   const nut = document.getElementById("battle-play");
   if (nut) {
-    nut.textContent = "▶ Phát";
+    nut.textContent = "Phát";
     nut.setAttribute("aria-pressed", "false");
   }
 }
@@ -1486,7 +1398,7 @@ function dungTuPhat(): void {
 function batTuPhat(content: HTMLElement): void {
   const nut = document.getElementById("battle-play");
   if (!nut) return;
-  nut.textContent = "⏸ Dừng";
+  nut.textContent = "Dừng";
   nut.setAttribute("aria-pressed", "true");
   playTimer = window.setInterval(() => {
     const b = currentBattle;
@@ -1505,7 +1417,12 @@ function xepLaiNhan(content: HTMLElement): void {
   const svg = content.querySelector<SVGSVGElement>(".sd-svg-tq");
   if (!svg) return;
   try {
-    veNenNhan(svg);
+    const chuSo = veNenNhan(svg);
+    const o = content.querySelector<HTMLElement>("#battle-chu-so");
+    if (o) {
+      o.innerHTML = chuSo.map((c) => `<li><b>${c.so}</b> ${esc(c.chu)}</li>`).join("");
+      o.hidden = chuSo.length === 0;
+    }
     // Camera đo hộp bao của nhãn, nên chạy sau khi nhãn đã xếp.
     const step = currentBattle?.buoc[stepIdx];
     if (step) capNhatCamera(content, step);
@@ -1616,7 +1533,7 @@ function applyStep(content: HTMLElement): void {
         const dung = nut.dataset["dung"] === "1";
         nut.classList.add(dung ? "sd-doan-dung" : "sd-doan-sai");
         loi.textContent = dung
-          ? "Đúng. Bấm «Bước sau ▶» để xem diễn biến."
+          ? "Đúng. Bấm «Bước sau » để xem diễn biến."
           : `Chưa đúng: đó là diễn biến ở bước ${nut.dataset["buoc"] ?? "?"}. Thử lại.`;
         loi.hidden = false;
         if (dung)
@@ -1731,7 +1648,7 @@ function renderFullDetail(content: HTMLElement): void {
 
   content.innerHTML = `<div class="sd-detail sd-detail-day" id="sd-detail" data-xung-dot="${xungDot}">
     <header class="sd-head sd-head-gon">
-      <button type="button" class="sd-back" id="sd-back">◀ Danh sách trận đánh</button>
+      <button type="button" class="sd-back" id="sd-back">Danh sách trận đánh</button>
       <div class="sd-head-chu">
         <h2 class="sd-title">${esc(b.ten)} ${draftBadge}</h2>
         <p class="sd-head-tom muted">${tom}</p>
@@ -1745,12 +1662,13 @@ function renderFullDetail(content: HTMLElement): void {
       <div class="sd-san-trai">
         <div class="sd-stage-wrap">
           <div class="sd-svg-cuon">${buildTongQuatSvg(b)}</div>
+          <ul class="sd-chu-so" id="battle-chu-so" aria-label="Chữ của các số trên sa đồ" hidden></ul>
         </div>
         <div class="sd-controls">
-          <button id="battle-prev" type="button" class="sd-nav">◀ Bước trước</button>
+          <button id="battle-prev" type="button" class="sd-nav">Bước trước</button>
           <span id="battle-step-count" class="sd-step-count"></span>
-          <button id="battle-next" type="button" class="sd-nav">Bước sau ▶</button>
-          ${b.buoc.length > 1 ? `<button id="battle-play" type="button" class="sd-nav sd-play" aria-pressed="false" title="Tự chuyển bước 5 giây một lần">▶ Phát</button>` : ""}
+          <button id="battle-next" type="button" class="sd-nav">Bước sau </button>
+          ${b.buoc.length > 1 ? `<button id="battle-play" type="button" class="sd-nav sd-play" aria-pressed="false" title="Tự chuyển bước 5 giây một lần">Phát</button>` : ""}
           <button id="battle-cam" type="button" class="sd-nav sd-cam-nut" aria-pressed="true" title="Tự thu phóng vào khu vực diễn biến của bước đang xem">Thu phóng</button>
           ${coThuyTrieu ? `<span id="battle-tide" class="tide-indicator"></span>` : ""}
         </div>
@@ -1786,6 +1704,7 @@ function renderFullDetail(content: HTMLElement): void {
       <div class="sd-outcome">
         ${b.ket_qua ? `<p><b>Kết quả:</b> ${esc(b.ket_qua)}</p>` : ""}
         ${b.y_nghia ? `<p><b>Ý nghĩa:</b> ${esc(b.y_nghia)}</p>` : ""}
+        ${b.ghi_chu_dich ? `<p class="muted"><b>Nguồn ghi khác nhau:</b> ${esc(b.ghi_chu_dich)}</p>` : ""}
       </div>
       ${lucLuongHtml(b)}
       ${tonThatHtml(b)}
@@ -1873,6 +1792,14 @@ function renderFullDetail(content: HTMLElement): void {
   // font, vì bề rộng chữ chỉ đo được lúc đó — `requestAnimationFrame` là mốc
   // sớm nhất chắc chắn đã có bố cục.
   requestAnimationFrame(() => xepLaiNhan(content));
+
+  // Hình dựng tới sau: ký hiệu quy ước đứng thay cho tới lúc đó, hoặc khi tải hỏng.
+  const svg = content.querySelector<SVGSVGElement>(".sd-svg-tq");
+  if (svg)
+    void import("./phim/hinh-sa-do")
+      .then((m) => m.ganHinhSaDo(svg, b, b.id, diaDanhSvg()))
+      .then((co) => co && currentBattle === b && xepLaiNhan(content))
+      .catch((e: unknown) => console.warn("[sa-do] dùng ký hiệu quy ước:", e));
 }
 
 // ── Điều hướng Màn A ↔ Màn B ──────────────────────────────────────────────
@@ -1887,7 +1814,7 @@ async function openDetail(content: HTMLElement, id: string): Promise<void> {
       arrowsAnimated = new Set();
       renderFullDetail(content);
     } catch {
-      content.innerHTML = `<p class="muted">⚠️ Không tải được sa đồ chiến dịch — vui lòng kiểm tra kết nối và thử lại.</p><button type="button" class="sd-back" id="sd-back-err">◀ Quay lại danh sách trận đánh</button>`;
+      content.innerHTML = `<p class="muted">Không tải được sa đồ chiến dịch — vui lòng kiểm tra kết nối và thử lại.</p><button type="button" class="sd-back" id="sd-back-err">Quay lại danh sách trận đánh</button>`;
       document.getElementById("sd-back-err")?.addEventListener("click", () => renderIndex(content));
     }
     return;
@@ -1982,7 +1909,7 @@ async function openIndex(): Promise<void> {
   const ok = await loadIndexIfNeeded();
   if (ok) renderIndex(content);
   else
-    content.innerHTML = `<p class="muted">⚠️ Không tải được danh sách trận đánh — vui lòng kiểm tra kết nối và thử lại.</p>`;
+    content.innerHTML = `<p class="muted">Không tải được danh sách trận đánh — vui lòng kiểm tra kết nối và thử lại.</p>`;
 }
 
 /** Mở thẳng Màn B của một battle_id, bỏ qua Màn A — dùng bởi sự kiện
@@ -1995,7 +1922,7 @@ async function openDetailById(id: string): Promise<void> {
     content.innerHTML = `<p class="muted">Đang tải…</p>`;
     const ok = await loadIndexIfNeeded();
     if (!ok) {
-      content.innerHTML = `<p class="muted">⚠️ Không tải được dữ liệu — vui lòng kiểm tra kết nối và thử lại.</p>`;
+      content.innerHTML = `<p class="muted">Không tải được dữ liệu — vui lòng kiểm tra kết nối và thử lại.</p>`;
       return;
     }
   }

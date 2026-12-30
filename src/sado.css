@@ -1912,3 +1912,33 @@ aside#battle-panel #battle-close:hover {
 .sd-nhan-khuat {
   visibility: hidden;
 }
+
+/* Nhãn không còn chỗ trên khung: số tròn tại điểm neo, chữ ở danh sách dưới khung. */
+.sd-nhan-thu > text.sd-nhan {
+  display: none;
+}
+.sd-nhan-so-chu {
+  fill: var(--chu);
+  font-size: 16px;
+  font-weight: 700;
+}
+.sd-chu-so {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  list-style: none;
+  font-size: var(--co-sm);
+}
+.sd-chu-so[hidden] {
+  display: none;
+}
+.sd-chu-so b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}

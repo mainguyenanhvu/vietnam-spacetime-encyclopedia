@@ -11,8 +11,11 @@ import { esc } from "./util/html";
 import { arr, num, rec, str } from "./types/parse";
 import { TrongTran } from "./phim/am-thanh";
 import { BoVeSaBan, type MayQuay } from "./phim/bo-ve";
-import { MAU_PHE, boDiaChi, canhTai, doDon, dungPhim, ghiDiaHinh, mayLinh, mayTai, veKhung, type TuyChonVe } from "./phim/canh";
+import { MAU_PHE, boDiaChi, canhTai, doDon, dungPhim, ghiDiaHinh, mayLinh, mayTai, napPhong, veKhung, type TuyChonVe } from "./phim/canh";
 import { docTran, type KichBan, type TranPhim } from "./phim/kich-ban";
+import { moTaHinh, napHinhTran } from "./phim/hinh-dung";
+import { veMauHinh } from "./phim/mo-hinh-phim";
+import type { MauPhe } from "./phim/hinh-linh";
 import type { Nen } from "./phim/nen";
 import { napChiMucDiaHinh, napDiaHinhThat } from "./phim/dia-hinh-that";
 import { giongViet } from "./doc-to";
@@ -78,8 +81,8 @@ async function napMuc(): Promise<void> {
 }
 
 const napTran = async (id: string): Promise<TranPhim> => {
-  const [raw, that] = await Promise.all([napJson(`battles/${encodeURIComponent(id)}.json`), napDiaHinhThat(id)]);
-  return docTran(raw, that);
+  const [raw, that, hinh] = await Promise.all([napJson(`battles/${encodeURIComponent(id)}.json`), napDiaHinhThat(id), napHinhTran(id)]);
+  return docTran(raw, that, hinh);
 };
 
 // ── Kho phim ──
@@ -196,6 +199,8 @@ class Phong {
   private chay = false;
   private che: CheDo = "phim";
   private may: MayQuay | null = null;
+  /** Chỗ bản đồ nhỏ đè lên khung phim; phim ghi ra tệp không có bản đồ này. */
+  private oNho: TuyChonVe["oNho"] = null;
   private dayDu = false;
   private doc = false;
   private bat = { muiTen: true, nhan: true, phuDe: true, am: false, doc: false };
@@ -214,8 +219,7 @@ class Phong {
   async mo(): Promise<void> {
     const tran = await napTran(this.m.id);
     // Canvas không tự nạp phông: thiếu bước này chữ có dấu rơi về phông dự phòng.
-    await Promise.all(["700 20px 'Playfair Display Variable'", "italic 600 20px 'Playfair Display Variable'", "400 20px 'Be Vietnam Pro'", "600 20px 'Be Vietnam Pro'", "700 20px 'Be Vietnam Pro'"]
-      .map((f) => document.fonts.load(f, "Tiếng Việt đủ dấu: ố ễ ự ẩ").catch(() => [])));
+    await napPhong();
     if (!this.song) return;
     ({ kb: this.kb, nen: this.nen } = dungPhim(tran, this.dayDu, 1.6));
     this.khung(tran);
@@ -253,7 +257,8 @@ class Phong {
           const u = n.match(/https?:\/\/[^\s)]+/)?.[0];
           return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${escVan(boDiaChi(n) || u)}</a>` : escVan(n)}</li>`;
         }).join("")}</ul></details>
-        <details class="ph-nguon"><summary>Địa hình và phần minh hoạ</summary><p class="ph-ghi">${tran.that ? escVan(ghiDiaHinh(tran.that)) : `Nền dựng theo sa đồ. ${escVan(tran.ghiChu)}`} Ruộng, cây, nhà và số hình lính là minh hoạ, không theo tỉ lệ.</p>
+        <details class="ph-nguon" data-khoi="hinh" hidden><summary>Hình dựng trong phim và căn cứ</summary><ul class="ph-dung"></ul></details>
+        <details class="ph-nguon"><summary>Địa hình và phần minh hoạ</summary><p class="ph-ghi">${tran.that ? escVan(ghiDiaHinh(tran.that)) : `Nền dựng theo sa đồ. ${escVan(tran.ghiChu)}`} Ruộng, cây và số hình lính là minh hoạ, không theo tỉ lệ.</p>
         <p class="ph-ghi ph-nguon-nen"></p></details></aside></div>`;
     const lay = <T extends Element>(s: string): T => {
       const x = this.o.querySelector<T>(s);
@@ -265,6 +270,7 @@ class Phong {
         const o = this.o.querySelector(".ph-nguon-nen");
         if (o && ix?.nguon.length) o.textContent = `Nguồn của nền địa hình: ${ix.nguon.map(boDiaChi).join("; ")}.`;
       });
+    void this.dsHinh();
     this.c = lay<HTMLCanvasElement>(".ph-c");
     this.nho = lay<HTMLCanvasElement>(".ph-nho");
     this.dsCanh();
@@ -286,6 +292,48 @@ class Phong {
     if (!document.fullscreenEnabled) this.o.querySelector<HTMLButtonElement>("[data-lam=toan]")!.hidden = true;
   }
 
+  /** Từng hình quân, khí tài, công trình của phim: dáng đã dựng, mô tả theo tư liệu, mức chắc chắn. */
+  private async dsHinh(): Promise<void> {
+    const h = this.kb.tran.hinh;
+    const khoi = this.o.querySelector<HTMLDetailsElement>("[data-khoi=hinh]");
+    if (!h || !khoi) return;
+    const thay = new Map<string, { khoa: string; tp: string; phe: MauPhe }>();
+    const doan = this.kb.canh.flatMap((c) => c.doan);
+    for (const d of doan) {
+      if (d.mh && !thay.has(d.mh.khoa)) thay.set(d.mh.khoa, { khoa: d.mh.khoa, tp: d.mh.tp, phe: d.phe });
+    }
+    // Voi, thuyền, ngựa mang lính của phe: nêu cả trang phục của lính đó.
+    for (const d of doan) if (d.mh?.tp && !thay.has(d.mh.tp) && !["tang", "may-bay", "cao-xa", "phao"].includes(d.loai)) thay.set(d.mh.tp, { khoa: d.mh.tp, tp: "", phe: d.phe });
+    for (const t of this.kb.thanh) if (t.hinh && !thay.has(t.hinh.khoa)) thay.set(t.hinh.khoa, { khoa: t.hinh.khoa, tp: "", phe: "xanh" });
+    const MUC = { "co-nguon": "Có nguồn mô tả", "suy-tu-thoi-ky": "Suy từ thời kỳ", "chua-ro": "Chưa rõ, dựng theo loại gần nhất" };
+    const ds = (await Promise.all([...thay.values()].map(async (k) => ({ ...k, m: await moTaHinh(h, k.khoa) })))).filter((k) => k.m);
+    if (!this.song) return;
+    const lk = (n: string): string => {
+      const u = n.match(/https?:\/\/[^\s)]+/)?.[0];
+      return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${escVan(boDiaChi(n) || u)}</a>` : escVan(n);
+    };
+    const chiTiet = h.chi_tiet.map((c) => {
+      const u = c.match(/https?:\/\/[^\s),]+/)?.[0];
+      return `<li>${escVan(c.replace(/\s*—?\s*https?:\/\/[^\s),]+/g, ""))}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Mở nguồn</a>` : ""}</li>`;
+    });
+    const o = khoi.querySelector(".ph-dung");
+    if (!o) return;
+    o.innerHTML = ds.map((k, i) => `<li><canvas width="176" height="176" data-hinh-so="${i}" role="img" aria-label="Hình dựng: ${esc(k.m?.ten ?? "")}"></canvas><div><b>${escVan(k.m?.ten ?? "")}</b><small class="ph-muc" data-muc="${k.m?.muc}">${MUC[k.m?.muc ?? "chua-ro"]}</small><p>${escVan(k.m?.ta ?? "")}</p>${k.m?.nguon.length ? `<details><summary>Nguồn (${k.m.nguon.length})</summary><ul>${k.m.nguon.map((n) => `<li>${lk(n.ten)}${n.trich ? `: «${escVan(n.trich)}»` : ""}</li>`).join("")}</ul></details>` : ""}</div></li>`).join("");
+    if (chiTiet.length) o.insertAdjacentHTML("afterend", `<h4>Chi tiết của trận theo tư liệu</h4><ul>${chiTiet.join("")}</ul>`);
+    o.insertAdjacentHTML("beforebegin", `<p class="ph-ghi">Hình trong phim là khối giản lược. Màu đế, màu cờ hiệu chỉ phe, không phải màu quân phục; tỉ lệ người, xe, thuyền phóng lớn so với bản đồ.</p>`);
+    khoi.hidden = false;
+    const ve = (goc: number): void => ds.forEach((k, i) => {
+      const c = o.querySelector<HTMLCanvasElement>(`[data-hinh-so="${i}"]`);
+      if (c) veMauHinh(c, k.khoa, k.tp, k.phe, this.kb.tran.id, goc);
+    });
+    khoi.addEventListener("toggle", () => khoi.open && ve(2.5));
+    o.addEventListener("pointermove", (e) => {
+      const c = (e.target as Element).closest<HTMLCanvasElement>("canvas[data-hinh-so]");
+      const k = c && ds[Number(c.dataset.hinhSo)];
+      if (c && k) veMauHinh(c, k.khoa, k.tp, k.phe, this.kb.tran.id, 2.5 + ((e as PointerEvent).offsetX / c.clientWidth - 0.5) * 6.28);
+    });
+  }
+
   private dsCanh(): void {
     const o = this.o.querySelector(".ph-canh");
     if (!o) return;
@@ -305,6 +353,9 @@ class Phong {
     const w = Math.max(320, Math.min(this.doc ? 720 : 1600, Math.round(r.width * tl)));
     this.c.width = w;
     this.c.height = Math.round(this.doc ? (w * 16) / 9 : (w * 9) / 16);
+    const n = this.nho.getBoundingClientRect();
+    const k = w / (r.width || 1);
+    this.oNho = n.width ? { x: (n.left - r.left) * k, y: (n.top - r.top) * k, w: n.width * k, h: n.height * k } : null;
     this.ve();
   }
 
@@ -312,9 +363,13 @@ class Phong {
     return this.may ?? mayTai(this.kb, canhTai(this.kb, this.t), this.t);
   }
 
+  private mayDang(): MayQuay {
+    return this.che === "linh" ? mayLinh(this.kb, canhTai(this.kb, this.t), this.t) : this.mayRieng();
+  }
+
   private tuyChon(): TuyChonVe {
-    const mayRieng = this.che === "phim" ? null : this.che === "linh" ? mayLinh(this.kb, canhTai(this.kb, this.t), this.t) : this.mayRieng();
-    return { ...this.bat, the: true, mayRieng, banDo, viTri: this.m.viTri };
+    const mayRieng = this.che === "kham-pha" ? this.mayRieng() : null;
+    return { ...this.bat, the: true, mayRieng, linh: this.che === "linh", oNho: this.oNho, banDo, viTri: this.m.viTri };
   }
 
   ve(): void {
@@ -334,8 +389,17 @@ class Phong {
   private canhBeRong(ms: number): void {
     if (!this.chay) return;
     this.do.push(ms);
+    const giuaCua = (ds: number[]): number => [...ds].sort((a, b) => a - b)[ds.length >> 1];
+    // Chậm gấp đôi mức cho phép thì hạ ngay sau ba khung: chờ đủ mười hai khung ở máy
+    // yếu là nhiều giây hình đứng.
+    if (this.do.length >= 3 && this.nac > 0 && giuaCua(this.do) > 80) {
+      const cham = giuaCua(this.do);
+      this.do = [];
+      this.nac = Math.max(0, this.nac - (cham > 160 ? 2 : 1));
+      return;
+    }
     if (this.do.length < 12) return;
-    const giua = this.do.sort((a, b) => a - b)[6];
+    const giua = giuaCua(this.do);
     this.do = [];
     if (giua > 40 && this.nac > 0) this.nac--;
     else if (giua < 18 && this.nac < BE_RONG.length - 1) this.nac++;
@@ -358,7 +422,7 @@ class Phong {
       g.fill();
       g.stroke();
     }
-    const m = this.tuyChon().mayRieng ?? mayTai(this.kb, i, this.t);
+    const m = this.mayDang();
     g.save();
     g.translate(m.x * k, m.y * k);
     g.rotate(m.xoay);
@@ -466,7 +530,7 @@ class Phong {
   }
 
   private datChe(v: CheDo): void {
-    if (v === "kham-pha") this.may = { ...(this.tuyChon().mayRieng ?? this.mayRieng()) };
+    if (v === "kham-pha") this.may = { ...this.mayDang() };
     this.che = v;
     if (v !== "kham-pha") this.may = null;
     for (const b of this.o.querySelectorAll<HTMLElement>("[data-lam^='che:']")) b.setAttribute("aria-pressed", String(b.dataset.lam === `che:${v}`));
@@ -545,6 +609,7 @@ class Phong {
     const kieu = ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find((k) => MediaRecorder.isTypeSupported(k));
     if (!kieu) return this.bao("Trình duyệt này không ghi được video.");
     this.datChay(false);
+    this.oNho = null;
     this.c.width = this.doc ? 720 : 1280;
     this.c.height = this.doc ? 1280 : 720;
     if (this.bat.am) this.trong.bat();

@@ -90,10 +90,10 @@ try {
     const dai = await chay(`
       const C=await import('/src/phim/canh.ts'),K=await import('/src/phim/kich-ban.ts'),B=await import('/src/phim/bo-ve.ts'),M=await import('/src/ban-do-nho.ts');
       const lay=async d=>(await fetch('${new URL("data/", url).pathname}'+d)).json();
-      const T=await import('/src/phim/dia-hinh-that.ts');const tran=K.docTran(await lay('battles/${id}.json'),await T.napDiaHinhThat('${id}'));
+      const T=await import('/src/phim/dia-hinh-that.ts');const tran=K.docTran(await lay('battles/${id}.json'),await T.napDiaHinhThat('${id}'),await (await import('/src/phim/hinh-dung.ts')).napHinhTran('${id}'));
       const {kb,nen}=C.dungPhim(tran,${dayDu},1.6);
       const it=(await lay('overlays/chien-dich-tran-danh.json')).items.find(x=>x.id==='${id}');
-      await Promise.all(["700 20px 'Playfair Display Variable'","italic 600 20px 'Playfair Display Variable'","400 20px 'Be Vietnam Pro'","600 20px 'Be Vietnam Pro'","700 20px 'Be Vietnam Pro'"].map(f=>document.fonts.load(f,'Tiếng Việt đủ dấu: ố ễ ự ẩ')));
+      await C.napPhong();
       const c=document.createElement('canvas');c.width=${doc ? 720 : 1280};c.height=${doc ? 1280 : 720};
       const bv=new B.BoVeSaBan();bv.datCo(c.width,c.height);
       const tc={muiTen:true,nhan:true,phuDe:true,the:true,mayRieng:null,banDo:await M.napBanDoNho(),viTri:it&&it.lon!=null?M.chieuBanDoNho(it.lon,it.lat):null};

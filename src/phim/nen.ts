@@ -16,6 +16,7 @@ import {
 } from "../sado-dia-hinh";
 import type { DiaHinhThat } from "./dia-hinh-that";
 import { dungMatDat } from "./nen-that";
+import { CONG_TRINH } from "./hinh-cong-trinh";
 
 /** Phạm vi thế giới, đơn vị của khung sa đồ 1000×600 cộng lề để camera nhìn ra ngoài. */
 export const TG = { x: -240, y: -240, w: 1480, h: 1080 } as const;
@@ -46,6 +47,8 @@ export interface ThanhLuy {
   x: number;
   y: number;
   loai: "thanh" | "cong-su";
+  /** Có hình 3D: chỉ vẽ nền đất và hào; tường, nhà do bo-ve.ts dựng. */
+  hinh?: { khoa: string; k: number; xoay: number };
 }
 
 const RUONG = ["#9c9160", "#8f8b5e", "#84875a", "#878a7f", "#90917f", "#8a855a", "#988a5d", "#7c8355", "#85887c", "#958f64", "#8c8468"];
@@ -156,7 +159,7 @@ function veCongTrinh(g: CanvasRenderingContext2D, gg: CanvasRenderingContext2D, 
     }
   };
   for (const d of hop)
-    if (d.kieu === "thanh") {
+    if (d.kieu === "thanh" && !thanh.some((t) => t.hinh && (trongDaGiac([t.x, t.y], d.pts) || d.pts.some((p) => Math.hypot(p[0] - t.x, p[1] - t.y) < 30)))) {
       const ds = d.pts;
       g.fillStyle = "rgba(150,130,92,.5)";
       g.beginPath();
@@ -168,6 +171,31 @@ function veCongTrinh(g: CanvasRenderingContext2D, gg: CanvasRenderingContext2D, 
       }, 6, "#a99470");
     }
   for (const t of thanh) {
+    if (t.hinh) {
+      const c = CONG_TRINH[t.hinh.khoa];
+      if (!c.nen) continue;
+      const r = c.r * t.hinh.k;
+      const bon = /^thanh-(dat|da)$|^don-dat$/.test(t.hinh.khoa);
+      g.save();
+      g.translate(t.x, t.y);
+      g.rotate(t.hinh.xoay);
+      const o = new Path2D();
+      if (bon) o.roundRect(-r * 0.94, -r * 0.75, r * 1.88, r * 1.5, 4);
+      else o.ellipse(0, 0, r, r * (c.hao ? 1 : 0.82), 0, 0, 7);
+      if (c.hao) {
+        g.strokeStyle = "#8d7a52";
+        g.lineWidth = 9;
+        g.stroke(o);
+        g.strokeStyle = "#6f8b90";
+        g.lineWidth = 5.5;
+        g.stroke(o);
+      }
+      g.fillStyle = c.nen;
+      g.globalAlpha = c.hao ? 1 : 0.75;
+      g.fill(o);
+      g.restore();
+      continue;
+    }
     const r = t.loai === "thanh" ? 30 : 17;
     g.fillStyle = t.loai === "thanh" ? "#a48f66" : "#9a8458";
     g.fillRect(t.x - r, t.y - r * 0.8, r * 2, r * 1.6);
@@ -209,7 +237,7 @@ function dungNenThat(id: string, that: DiaHinhThat, hop: DiaHinhCo[], thanh: Tha
   const vat: VatNen[] = [];
   veDuong(g, hop);
   veCongTrinh(g, gg, hop, thanh, lang, vat, rnd);
-  const vuong = [...thanh.map((t) => ({ x: t.x, y: t.y, r: t.loai === "thanh" ? 42 : 26 })), ...lang.map((p) => ({ x: p[0], y: p[1] - 24, r: 40 }))];
+  const vuong = [...thanh.map((t) => ({ x: t.x, y: t.y, r: t.hinh ? (CONG_TRINH[t.hinh.khoa].r + 4) * t.hinh.k : t.loai === "thanh" ? 42 : 26 })), ...lang.map((p) => ({ x: p[0], y: p[1] - 24, r: 40 }))];
   const m = dungMatDat(id, that, w, h, ti, g.getImageData(0, 0, w, h).data, gg.getImageData(0, 0, w, h).data, (x, y) => vuong.some((v) => Math.hypot(v.x - x, v.y - y) < v.r));
   cPhu.width = cGo.width = 0;
   const [anhNho, gNho] = canvas(200, 120);
@@ -480,5 +508,5 @@ export function dungNen(
   gNho.drawImage(cMau, -TG.x * ti, -TG.y * ti, 1000 * ti, 600 * ti, 0, 0, 200, 120);
   for (const c of [cMau, cNuoc, cGo]) c.width = 0;
 
-  return { ti, w, h, mau, xa, cao, vat: vat.filter((q) => !laNuoc(q.x, q.y)), anhNho };
+  return { ti, w, h, mau, xa, cao, vat: vat.filter((q) => !laNuoc(q.x, q.y) && !thanh.some((c) => c.hinh && Math.hypot(q.x - c.x, q.y - c.y) < CONG_TRINH[c.hinh.khoa].r * c.hinh.k)), anhNho };
 }

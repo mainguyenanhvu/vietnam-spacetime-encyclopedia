@@ -364,3 +364,30 @@
 .ph-nguon a {
   color: var(--brand-chu);
 }
+
+.ph-dung > li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--vien);
+}
+.ph-nguon .ph-dung {
+  list-style: none;
+  padding: 0;
+  max-height: 24rem;
+}
+.ph-dung canvas {
+  width: 88px;
+  height: 88px;
+  background: #93a06f;
+  border-radius: 6px;
+  cursor: ew-resize;
+}
+.ph-dung p {
+  margin: 0.25rem 0;
+}
+.ph-muc {
+  display: block;
+  font-weight: 600;
+}

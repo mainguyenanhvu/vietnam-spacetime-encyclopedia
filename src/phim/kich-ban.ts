@@ -8,8 +8,11 @@ import { bamChuoi, diemHopLe, type DiaHinh, type Diem } from "../sado-dia-hinh";
 import { rec, str, num, arr, strs } from "../types/parse";
 import type { LoaiHinh, MauPhe } from "./hinh-linh";
 import type { MayQuay } from "./bo-ve";
-import { phepDoi, type DiaHinhThat } from "./dia-hinh-that";
+import { laNuocThat, phepDoi, type DiaHinhThat } from "./dia-hinh-that";
 import type { ThanhLuy, VatNen } from "./nen";
+import { khoaTheoLop, khoaVe, veDuoc, type HinhTran } from "./hinh-dung";
+import { CONG_TRINH } from "./hinh-cong-trinh";
+import { laCongTrinh, lopCua } from "./mo-hinh-phim";
 
 interface PhanTu {
   id: string;
@@ -45,6 +48,8 @@ export interface TranPhim {
   nhap: boolean;
   /** Địa hình thật quanh trận; null thì mặt đất vẽ theo sa đồ. */
   that: DiaHinhThat | null;
+  /** Khoá hình của các đội quân và công trình; null thì vẽ hình phẳng. */
+  hinh: HinhTran | null;
 }
 
 const HUONG: Record<string, [number, number, string]> = {
@@ -91,7 +96,7 @@ function datTheoDiaHinh<T extends { phan_tu: PhanTu[]; dia_hinh: DiaHinh[] }>(th
   };
 }
 
-export function docTran(raw: unknown, that: DiaHinhThat | null = null): TranPhim {
+export function docTran(raw: unknown, that: DiaHinhThat | null = null, hinh: HinhTran | null = null): TranPhim {
   const r = rec(raw);
   const diem = (v: unknown): Diem | undefined =>
     Array.isArray(v) && v.length > 1 && Number.isFinite(v[0]) && Number.isFinite(v[1]) ? [Number(v[0]), Number(v[1])] : undefined;
@@ -142,6 +147,7 @@ export function docTran(raw: unknown, that: DiaHinhThat | null = null): TranPhim
     noiChien: str(r.loai_xung_dot) === "noi-chien",
     nhap: str(r.trang_thai) === "draft",
     that,
+    hinh,
   };
 }
 
@@ -160,6 +166,10 @@ export interface Doan {
   /** Điểm giao chiến khi hai phe chạm nhau trong cảnh này. */
   danh?: Diem;
   hat: number;
+  /** Khoá hình 3D và trang phục của phe điều khiển. */
+  mh?: { khoa: string; tp: string };
+  /** Đi trước đầu đội hình bấy nhiêu đơn vị. */
+  truoc?: number;
 }
 
 export interface NhanPhim {
@@ -186,7 +196,7 @@ export interface CanhPhim {
   phuDe: PhuDe[];
   doan: Doan[];
   nhan: NhanPhim[];
-  co: { x: number; y: number; phe: MauPhe; cu: boolean }[];
+  co: { x: number; y: number; phe: MauPhe; cu: boolean; khoa?: string }[];
   may: [MayQuay, MayQuay];
   sung: boolean;
   trich?: { sach: string; doan: string; nguon: string };
@@ -278,9 +288,32 @@ function soHinh(p: PhanTu, loai: LoaiHinh): number {
   return Math.max(3, Math.round(bo * (he[loai] ?? 1)));
 }
 
+/** Lớp hình và khoá hình của một phần tử; khoá nêu trong tệp hình đứng trước suy đoán theo nhãn. */
+export function hinhCuaPt(tran: TranPhim, p: PhanTu): { loai: LoaiHinh; mh?: Doan["mh"] } {
+  const loai = loaiCua(p, tran.nam);
+  const hinh = tran.hinh;
+  if (!hinh) return { loai };
+  const tp = p.ben === "ta" ? hinh.ta : hinh.dich;
+  const rieng = hinh.pt[p.id]?.khoa;
+  const khoa = khoaVe(rieng && veDuoc(rieng) ? rieng : khoaTheoLop(loai, `${p.nhan} ${p.quy_mo}`.toLowerCase(), tran.nam, p.ben === "ta", tp), tran.nam);
+  return veDuoc(khoa) ? { loai: lopCua(khoa) ?? loai, mh: { khoa, tp } } : { loai };
+}
+
 export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
   const phe = (b: string): MauPhe => (b === "ta" ? "xanh" : tran.noiChien ? "vang" : "do");
+  const hinh = tran.hinh;
+  // Công trình trên bờ tránh sông trước, để nhãn và quân của nó theo chỗ mới.
+  const tinh = hinh ? datCongTrinh(tran, hinh) : null;
   const theoId = new Map(tran.phanTu.map((p) => [p.id, p]));
+  const quanCuaPt = (p: PhanTu): ReturnType<typeof hinhCuaPt> => hinhCuaPt(tran, p);
+  const soCua = (p: PhanTu, loai: LoaiHinh): number => (loai !== "giao" && loai !== "sung" && hinh?.pt[p.id]?.so) || soHinh(p, loai);
+  /** Đội đi kèm một phần tử, ví dụ ván phủ rơm trước đội voi. */
+  const kemTheo = (p: PhanTu, d: Doan): Doan[] => {
+    const k = hinh?.pt[p.id]?.kem;
+    if (!k || !d.mh) return [];
+    return [{ ...d, id: `${p.id}-kem`, loai: lopCua(k[0]) ?? d.loai, so: k[1], mh: { khoa: k[0], tp: d.mh.tp }, truoc: 26 }];
+  };
+  const coTa = hinh && ["co-do-sao-vang", "co-giai-phong"].includes(hinh.co) ? hinh.co : undefined;
   const canh: CanhPhim[] = [];
   const trich = chonTrich(tran);
   let gio = 0;
@@ -335,33 +368,40 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
           .filter((q) => q.ben === p.ben && (q.kieu === "quan" || q.kieu === "thuyen"))
           .map((q) => ({ q, d: Math.hypot(q.x - (p.tu?.[0] ?? 0), q.y - (p.tu?.[1] ?? 0)) }))
           .sort((a, c) => a.d - c.d)[0];
-        const tuNhan = loaiCua(p, tran.nam);
-        const loai = tuNhan === "giao" || tuNhan === "sung" ? (goc && goc.d < 200 ? loaiCua(goc.q, tran.nam) : tuNhan) : tuNhan;
-        doan.push({
+        const rieng = quanCuaPt(p);
+        const gan = goc && goc.d < 200 && (rieng.loai === "giao" || rieng.loai === "sung") && !hinh?.pt[p.id] ? quanCuaPt(goc.q) : rieng;
+        const loai = gan.loai;
+        const d: Doan = {
           id: p.id,
           loai,
           phe: phe(p.ben),
-          so: Math.max(3, Math.round(soHinh(goc && goc.d < 200 ? goc.q : p, loai) * 0.8)),
+          mh: gan.mh,
+          so: Math.max(3, Math.round(soCua(goc && goc.d < 200 ? goc.q : p, loai) * 0.8)),
           tu: p.tu,
           giua,
           den: p.den,
           rut: /rút|tháo|chạy|tan vỡ|vỡ trận|lui/i.test(p.nhan),
           cu,
           hat,
-        });
+        };
+        doan.push(d, ...kemTheo(p, d));
         khung.push(p.tu, p.den);
         if (chu) nhan.push({ chu, x: p.den[0], y: p.den[1], z: 20, phe: phe(p.ben) });
       } else {
         khung.push([p.x, p.y]);
-        if (p.kieu === "quan" || p.kieu === "thuyen") {
-          const loai = loaiCua(p, tran.nam);
-          doan.push({ id: p.id, loai, phe: phe(p.ben), so: soHinh(p, loai), den: [p.x, p.y], rut: false, cu, hat });
+        const khoaRieng = hinh?.pt[p.id]?.khoa ?? "";
+        // Công sự, địa danh mà tệp hình cho biết thực ra là quân, tàu, máy bay.
+        const laQuan = p.kieu === "quan" || p.kieu === "thuyen" || (p.kieu !== "co" && veDuoc(khoaRieng));
+        if (laQuan && khoaRieng !== "khong-ve") {
+          const { loai, mh } = quanCuaPt(p);
+          const d: Doan = { id: p.id, loai, phe: phe(p.ben), so: soCua(p, loai), den: [p.x, p.y], rut: false, cu, hat, mh };
+          doan.push(d, ...kemTheo(p, d));
           // Khối nêu cả quân lẫn voi, pháo, xe tăng: thêm bộ binh đứng sau hàng khí tài.
           if (/quân|lính|bộ binh/i.test(p.quy_mo) && ["voi", "phao", "tang", "ky"].includes(loai)) {
             const bo = tran.nam >= 1859 ? "sung" : "giao";
-            doan.push({ id: `${p.id}-bo`, loai: bo, phe: phe(p.ben), so: soHinh(p, bo), den: [p.x, p.y + 24], rut: false, cu, hat: hat ^ 5 });
+            doan.push({ id: `${p.id}-bo`, loai: bo, phe: phe(p.ben), so: soHinh(p, bo), den: [p.x, p.y + 24], rut: false, cu, hat: hat ^ 5, ...(hinh ? { mh: { khoa: p.ben === "ta" ? hinh.ta : hinh.dich, tp: "" } } : {}) });
           }
-        } else if (p.kieu === "co") co.push({ x: p.x, y: p.y, phe: phe(p.ben), cu });
+        } else if (p.kieu === "co") co.push({ x: p.x, y: p.y, phe: phe(p.ben), cu, ...(p.ben === "ta" && coTa ? { khoa: coTa } : {}) });
         if (chu) nhan.push({ chu, x: p.x, y: p.y, z: p.kieu === "co" ? 42 : p.kieu === "thanh" ? 26 : 18, phe: p.ben ? phe(p.ben) : "" });
       }
     }
@@ -394,18 +434,56 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
   them({ kieu: "ket", dai: Math.max(6, tran.ketQua.length / KY_TU_GIAY + 2.5), tieuDe: "Kết quả", phu: "", phuDe: [], doan: [], nhan: [], co: [], may: [cuoi, cuoi] });
 
   const co = (k: string): PhanTu[] => tran.phanTu.filter((p) => p.kieu === k);
-  const congTrinh = [...co("thanh"), ...co("cong-su")].map((p) => ({ p, hinh: hinhCongTrinh(p) }));
+  const congTrinh = [...co("thanh"), ...co("cong-su")].map((p) => {
+    const k = hinh?.pt[p.id]?.khoa;
+    return { p, hinh: k === "coc-go" || k === "bai-chong" ? ("coc" as const) : tinh ? ("" as const) : hinhCongTrinh(p) };
+  });
   return {
     tran,
     canh,
     dai: gio,
-    thanh: congTrinh.filter((c) => c.hinh === "thanh" || c.hinh === "cong-su").map((c) => ({ x: c.p.x, y: c.p.y, loai: c.hinh as "thanh" | "cong-su" })),
+    thanh: tinh ?? congTrinh.filter((c) => c.hinh === "thanh" || c.hinh === "cong-su").map((c) => ({ x: c.p.x, y: c.p.y, loai: c.hinh as "thanh" | "cong-su" })),
     trangTri: congTrinh.flatMap((c) => (c.hinh === "coc" || c.hinh === "nha" ? rai(c.p, c.hinh) : [])),
-    lang: co("dia-danh").filter((p) => /(?<!\p{L})(làng|thôn|xã|xóm|ấp|bản)(?!\p{L})/iu.test(p.nhan)).map((p): Diem => [p.x, p.y]),
+    lang: co("dia-danh").filter((p) => /(?<!\p{L})(làng|thôn|xã|xóm|ấp|bản)(?!\p{L})/iu.test(p.nhan) && !(hinh && laCongTrinh(hinh.pt[p.id]?.khoa ?? ""))).map((p): Diem => [p.x, p.y]),
     donVi: tran.phanTu
       .filter((p) => p.kieu !== "mui-ten")
       .map((p) => ({ x: p.x, y: p.y, thuyen: p.kieu === "thuyen", bo: p.kieu === "quan" || p.kieu === "thanh" || p.kieu === "cong-su" })),
   };
+}
+
+/** Chỗ gần nhất trong 60 đơn vị mà nền công trình bán kính `r` không chạm nước; không có thì giữ chỗ ít nước nhất. */
+function tranhNuoc(d: DiaHinhThat, x: number, y: number, r: number): Diem {
+  let tot: Diem = [x, y];
+  let it = Infinity;
+  for (let xa = 0; xa <= 60; xa += 6)
+    for (let a = 0; a < (xa ? 16 : 1); a++) {
+      const [u, v] = [x + Math.cos((a * Math.PI) / 8) * xa, y + Math.sin((a * Math.PI) / 8) * xa];
+      let nuoc = 0;
+      for (let k = 0; k < 24; k++) if (laNuocThat(d, u + Math.cos(k * 0.785) * r * (((k >> 3) + 1) / 3), v + Math.sin(k * 0.785) * r * (((k >> 3) + 1) / 3))) nuoc++;
+      if (nuoc < it) {
+        it = nuoc;
+        tot = [u, v];
+        if (!nuoc) return tot;
+      }
+    }
+  return tot;
+}
+
+/** Công trình có hình 3D; đặt gần nhau thì thu nhỏ để không chồng lên nhau. */
+function datCongTrinh(tran: TranPhim, hinh: HinhTran): ThanhLuy[] {
+  const ds = tran.phanTu.flatMap((p) => {
+    let khoa = hinh.pt[p.id]?.khoa ?? "";
+    if (p.kieu === "mui-ten" || p.kieu === "thuyen" || !laCongTrinh(khoa)) return [];
+    // Quả đồi đã có trong địa hình thật: chỉ dựng công sự trên đồi.
+    if (khoa === "nui-cu-diem" && tran.that) khoa = "cu-diem";
+    return [{ p, khoa, r: CONG_TRINH[khoa].r || 24 }];
+  });
+  const co = ds.map(({ p, r }, i) => Math.max(0.36, Math.min(0.82, ds.reduce((s, q, j) => (j === i ? s : Math.min(s, Math.hypot(q.p.x - p.x, q.p.y - p.y) / (q.r + r))), 1) * 0.96)));
+  return ds.map(({ p, khoa, r }, i) => {
+    const that = tran.that;
+    if (that && CONG_TRINH[khoa].r) [p.x, p.y] = tranhNuoc(that, p.x, p.y, r * co[i] * 0.85);
+    return { x: p.x, y: p.y, loai: p.kieu === "thanh" ? "thanh" : "cong-su", hinh: { khoa, k: co[i], xoay: hinh.pt[p.id]?.xoay ?? 0 } };
+  });
 }
 
 const TRICH_TOI_DA = 4;

@@ -94,6 +94,14 @@ export async function napDiaHinhThat(id: string): Promise<DiaHinhThat | null> {
   }
 }
 
+/** Điểm (đơn vị sa đồ) có nằm trên mặt nước của nền thật hay không. */
+export function laNuocThat(d: DiaHinhThat, x: number, y: number): boolean {
+  // Lớp phủ trải đúng khung thế giới 1480×1080 bắt đầu từ (−240, −240).
+  const i = Math.round(((x + 240) / 1480) * LOP_W);
+  const j = Math.round(((y + 240) / 1080) * LOP_H);
+  return i >= 0 && j >= 0 && i < LOP_W && j < LOP_H && d.lop[j * LOP_W + i] === LA_NUOC;
+}
+
 export interface Cap {
   tu: Diem;
   den: Diem;
