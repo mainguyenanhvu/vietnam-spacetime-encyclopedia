@@ -8,6 +8,28 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-30 — Phố xưa · phim và sa đồ dựng theo sử liệu · ôn tập theo đường quên
+
+**Chủ dự án yêu cầu 2026-12-30:** làm nốt việc trong `PLAN.md`; dựng hình và mô hình trong phim, sa đồ theo sử liệu, chú thích không chồng nhau; đọc bài của Saigoneer về Vietnam Map Archive và lấy phần phù hợp.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Phố xưa (`#pho-xua`) | chưa có | 16 tờ bản đồ Sài Gòn và Hà Nội (1799–1947) đặt lên đường phố ngày nay, 38 địa điểm có tiểu sử theo năm; tìm được từ ô tìm chung |
+| Hình trong phim | hình lính và khối chung | trang phục, khí tài, công trình theo thời kỳ; danh sách nguồn ở `public/data/phim/hinh.json` |
+| Chữ trên phim và sa đồ | có cặp chữ đè nhau | cổng `npm run verify:nhanphim` đỏ khi có chữ đè nhau, chữ mất hoặc nhãn nhảy chỗ |
+| Trích sử liệu | 235 trận, 425 đoạn | 290 trận, 523 đoạn |
+| Nguồn vênh | 11 trận ghi theo một nguồn | đã đối chiếu 11 trận và trận Chày Vôi; 7 hồ sơ có dòng «Nguồn ghi khác nhau» |
+| Ôn tập | SM-2 | FSRS-6 (`ts-fsrs` 5.4.2), tiến độ cũ được chuyển sang |
+| Tâm trận trên bản đồ | 14 trận đặt lệch | dời theo điểm neo tra được, ghi mức tin cậy |
+
+- **Sửa dữ liệu đáng chú ý:** trận Bông Lau 3/9/1949 mang kết quả của trận 30/10/1947; Tiểu đoàn 77 bắn rơi chiếc B-52 thứ hai rơi tại chỗ, lúc 4 giờ 39 phút ngày 19/12/1972; nghĩa quân Mỹ Lương không chiếm được Kim Bảng; ngày khởi nghĩa Chày Vôi đổi từ 8/9/1866 sang đêm 16 rạng sáng 17/9/1866 vì hồ sơ cũ ghép ngày âm với tháng dương.
+- **Tốc độ phim:** một khung địa hình từ khoảng 280 ms còn 35–45 ms. Vòng lặp cột nằm trong hàm gọi mỗi khung một lần không lên được bậc tối ưu cao nhất của V8; tách thành hàm riêng (`veCot`) thì lên được.
+- **Phép kiểm sửa cách đo:** smoke S2 chờ mô hình dựng xong thay cho mức chờ 420 ms và chặn sự kiện gỡ mô hình trên máy chậm; ngưỡng 20 mô hình trong 20 lượt giữ nguyên. `verify:tuongphan` không lấy bản đồ nằm sau màn làm nền của chữ.
+- **Tên thời kỳ dưới thanh trượt:** tên nào chạm tên khác thì ẩn; thời kỳ đang xem luôn hiện.
+- **Kiểm chứng:** `npm run validate` 29/29 · `npm run build` rc=0 · smoke 16 đạt, 0 hỏng · `verify:chuquyen` đạt · `verify:khunghinh` 18 lượt đạt · `verify:tuongphan` ba chế độ, 0 trượt · `verify:nhanphim`: lượt đầy đủ 290 phim, 112.407 khung hình, sau đó chạy lại 70 phim có dữ liệu thay đổi, 24.219 khung hình, đều không có chữ đè nhau.
+
+---
+
 ## 2026-12-29 — Mục Cải cách ruộng đất ở miền Bắc (1953–1956)
 
 - **Chủ dự án duyệt đăng với điều kiện kiểm tra kỹ về pháp luật.** Mục `su-kien-cai-cach-ruong-dat-1953-1956` nằm trong `timeline/moc-lich-su.json`, tầng T4.
