@@ -399,6 +399,67 @@
   border-color: var(--sai-chu);
 }
 
+.ot-nho {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--vien);
+  font-size: var(--co-sm);
+}
+.ot-nho h3 {
+  margin: 0 0 0.3rem;
+  font-size: var(--co-lg);
+}
+.ot-nho ul {
+  margin: 0.6rem 0;
+  padding: 0;
+  list-style: none;
+}
+.ot-nho li {
+  display: grid;
+  grid-template-columns: 1fr 5.5rem 2.8rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+.ot-nho small {
+  color: var(--chu-mem);
+}
+.ot-nho li i {
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--vien-ro);
+}
+.ot-nho li b {
+  display: block;
+  height: 100%;
+  background: var(--brand-chu);
+}
+.ot-nho li strong {
+  text-align: right;
+}
+.ot-bd {
+  margin: 0.8rem 0 0;
+}
+.ot-bd figcaption {
+  font-weight: 600;
+}
+.ot-bd text {
+  fill: var(--chu);
+  font: 11px var(--font);
+}
+.ot-bd circle {
+  fill: var(--brand-chu);
+}
+.ot-bd polyline {
+  fill: none;
+  stroke: var(--brand-chu);
+  stroke-width: 2;
+}
+.ot-luoi {
+  stroke: var(--vien-ro);
+}
+
 #quiz-feedback {
   margin-top: 0.75rem;
 }
@@ -1903,7 +1964,9 @@ input[type="range"] {
   background: var(--lop-brand-nhe);
 }
 .vn-search-icon {
-  flex: 0 0 auto;
+  flex: 0 0 1.75rem;
+  display: grid;
+  place-items: center;
   font-size: var(--co-lg);
 }
 .vn-search-name {

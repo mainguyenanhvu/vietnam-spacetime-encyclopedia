@@ -1,0 +1,35 @@
+{
+  "ghi_chu": "Tờ bản đồ thành phố dùng ở màn «Phố xưa». `kbx` là mục trong media/kho-ban-do-xua.json, `vma` là mã tờ trên maparchive.vn nơi lấy điểm khống chế. `khop` là phép đưa toạ độ ảnh VMA (cả hai chiều chia cho bề rộng ảnh) sang ảnh Commons khi hai bản quét cắt khác nhau, đo bằng khớp đặc trưng ảnh (SIFT) ngày 2026-12-30; vắng mặt nghĩa là hai bản quét trùng nhau (đã đo, lệch dưới 0,1% bề rộng). `qua` là tờ được nắn theo tờ khác cùng bộ, `khop` khi đó đưa ảnh của tờ này sang ảnh của tờ `qua`. `vien` là khung bản đồ trên tờ giấy, tính theo phần của từng chiều.",
+  "thanh_pho": {
+    "sai-gon": {
+      "ten": "Sài Gòn – Chợ Lớn",
+      "khung": [106.628, 10.738, 106.728, 10.806],
+      "tam": [106.6985, 10.777],
+      "to": [
+        { "kbx": "kbx-121773478", "vma": "603210b8-8b1f-4ed6-b421-d43b960c39db", "khop": [[1.0072, -0.0013, -0.0018], [0.001, 1.0114, -0.0026]] },
+        { "kbx": "kbx-120756587", "vma": "3926cf82-dc2b-437a-95b2-cdc119a9b318" },
+        { "kbx": "kbx-122290451", "vma": "5681d3f4-3887-499c-8be5-c814f8446a04" },
+        { "kbx": "kbx-118365301", "vma": "39f3a5c1-2574-4d29-9bd2-916fd02b7f9f", "khop": [[1.0853, -0.0106, -0.025], [0.005, 1.1111, -0.013]] },
+        { "kbx": "kbx-118337610", "vma": "0e02b9d9-9d40-4cca-8e41-8c8373d54d3b" },
+        { "kbx": "kbx-48706900", "vma": "20ec4f9a-16bd-4895-a593-40c6ed9c9555" },
+        { "kbx": "kbx-167500256", "vma": "6d0a206a-6886-4307-8249-56ca4c199545" },
+        { "kbx": "kbx-118431597", "vma": "1bce28f0-aa82-48eb-8e33-8f0b07182c2f", "vien": [[0.06, 0.086], [0.938, 0.086], [0.938, 0.927], [0.06, 0.927]] },
+        { "kbx": "kbx-138933262", "vma": "7924e4c1-26c7-410f-8a49-f37ad5f2ed4e" },
+        { "kbx": "kbx-122304098", "vma": "6989a04e-0f51-439e-9390-a6678aff374c" },
+        { "kbx": "kbx-121092142", "vma": "8c6d9cbe-fa1a-47b8-bd8a-4bf9d21be65b" }
+      ]
+    },
+    "ha-noi": {
+      "ten": "Hà Nội",
+      "khung": [105.795, 20.992, 105.88, 21.062],
+      "tam": [105.8475, 21.0325],
+      "to": [
+        { "kbx": "kbx-121753892", "vma": "9179d0ea-8e9e-4227-b82c-27671db5c525", "khop": [[1.0, 0.0039, 0.0026], [-0.0018, 1.0084, -0.0207]] },
+        { "vma": "b37a4367-634c-4392-b8d8-132de67adbed", "to": { "id": "ha-noi-1929", "ten": "Plan de la ville de Hanoï", "nam": 1929, "nam_hien_thi": "1929", "tac_gia": "Sở Địa dư Đông Dương", "noi_luu_giu": "Thư viện Quốc gia Pháp (BnF)", "trang_commons": "https://commons.wikimedia.org/wiki/File:Plan_de_la_ville_de_Hano%C3%AF_en_1936.jpg", "anh_giay_phep": "Public domain", "nguon": ["Thư viện Quốc gia Pháp (BnF) — Plan de la ville de Hanoï — https://gallica.bnf.fr/ark:/12148/btv1b53066612q"] }, "ghi_chu": "Tên tệp trên Wikimedia Commons ghi năm 1936; trên mặt giấy in «Edition de Décembre 1929»." },
+        { "kbx": "kbx-121097351", "qua": "ha-noi-1929", "khop": [[1.42781, -0.00389, -0.13636], [0.01195, 1.43851, -0.2376]], "sai_so_m": 19, "vien": [[0.02, 0.07], [0.97, 0.07], [0.97, 0.955], [0.02, 0.955]] },
+        { "kbx": "kbx-121800477", "vma": "646e2363-372c-4825-9851-d5a2086ef078" },
+        { "kbx": "kbx-121694191", "qua": "kbx-121800477", "khop": [[1.0616, 0.0054, -0.0251], [-0.0024, 1.0729, -0.0263]], "sai_so_m": 5, "vien": [[0.17, 0.085], [0.845, 0.085], [0.845, 0.885], [0.17, 0.885]] }
+      ]
+    }
+  }
+}

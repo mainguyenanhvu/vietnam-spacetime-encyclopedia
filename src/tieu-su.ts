@@ -23,6 +23,11 @@ const docMoc = (raw: unknown) =>
 
 /** Mỗi mục mới dẫn thẳng tới màn của nó. */
 const MOI: [string, [string, string, string, string][]][] = [
+  ["2026-12-30", [
+    ["pho-xua", "", "Phố xưa", "16 tờ bản đồ Sài Gòn và Hà Nội từ năm 1799 đến năm 1947 đặt đúng chỗ lên đường phố ngày nay; 38 địa điểm có tiểu sử theo năm."],
+    ["phim", "", "Phim và sa đồ trận", "Khí tài, công trình, trang phục trong phim dựng theo sử liệu, có danh sách nguồn; tên trên phim và sa đồ không còn đè nhau."],
+    ["hoc", "", "Ôn tập theo khả năng nhớ", "Mỗi câu quay lại khi khả năng nhớ giảm còn khoảng 90%; có bảng khả năng nhớ theo từng thời kỳ."],
+  ]],
   ["2026-12-28", [
     ["phim", "", "Phim sa bàn", "290 trận đánh dựng thành phim ba chiều có phụ đề và tiếng trống; tự di chuyển góc nhìn, tải video, xem khung dọc."],
     ["hoi", "", "Hỏi sử liệu", "Gõ câu hỏi về nhân vật, trận đánh, sự kiện; câu trả lời gồm trục thời gian và các thẻ mở được."],

@@ -161,7 +161,7 @@ function htmlThoiKy(): string {
     .join("");
 }
 
-/** Năm màn chính, đặt ngay dưới phần giới thiệu. */
+/** Các màn chính, đặt ngay dưới phần giới thiệu. */
 function htmlManChinh(): string {
   const cd = (ma: string, vai: string, thoiKy: string, nu = false): string => `<span>${svgChanDung({ ma, vai, thoiKy, nu })}</span>`;
   const the = (man: string, con: string, lop: string, hinh: string, ten: string, mo: string): string =>
@@ -174,6 +174,7 @@ function htmlManChinh(): string {
     ${the("hoc", "", "td-man-hoc", chimLac("vui"), "Học sử", "Bài ngắn khoảng ba phút: chọn đáp án, xếp mốc, ghép cặp, chỉ vị trí trên bản đồ. Có điểm và danh hiệu khoa bảng.")}
     ${the("truyen", "", "td-man-tr", htmlCanh("Đàn chim bay tới đảo, An Tiêm trồng dưa hấu, thuyền ghé đổi gạo", "dưa hấu", 2), "Truyện tranh", "Mai An Tiêm, Thánh Gióng, Tấm Cám, Thạch Sanh và nhiều truyện khác, mỗi đoạn một cảnh chuyển động.")}
     ${the("mo-hinh", "", "td-man-3d", `<img src="${import.meta.env.BASE_URL}anh/mo-hinh-3d.webp" alt="" width="640" height="360" loading="lazy" decoding="async">`, "Mô hình 3D", "Khuê Văn Các, Ngọ Môn, trống đồng, cọc Bạch Đằng, Thánh Gióng: xoay, phóng to và đọc lời giới thiệu.")}
+    ${the("pho-xua", "", "td-man-3d", `<img src="${import.meta.env.BASE_URL}anh/pho-xua.webp" alt="" width="640" height="360" loading="lazy" decoding="async">`, "Phố xưa", "Bản đồ Sài Gòn và Hà Nội từ năm 1799 đến năm 1947 đặt lên đường phố ngày nay, kèm tiểu sử 38 địa điểm.")}
   </ul>`;
 }
 

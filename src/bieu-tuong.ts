@@ -41,6 +41,7 @@ const NET = {
   nguoi: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4.2 3.6-6.5 7.5-6.5s6.9 2.3 7.5 6.5"/>',
   "mu-hoc": '<path d="m2.5 9.5 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500V16c1.500 1.600 3.400 2.300 5.500 2.300s4-.7 5.500-2.300v-4.500"/><path d="M21.500 9.500V15"/>',
   truyen: '<rect x="3.500" y="4" width="17" height="16" rx="2"/><path d="M3.500 12.500h17M12 4v8.500"/><path d="m6 18 3-3 2.500 2.500L15 14l3.500 4"/>',
+  pho: '<path d="M3 20V9l4-3 4 3v11"/><path d="M11 20V5h10v15"/><path d="M2 20h20"/><path d="M14.500 9h3M14.500 13h3M6 13h2"/>',
   phim: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.500h4M3 14.500h4M17 9.500h4M17 14.500h4"/><path d="m10.500 9.500 4 2.500-4 2.500z" fill="currentColor"/>',
   "canh-bao": '<path d="M12 4 2.500 20h19z"/><path d="M12 10v5M12 17.500v.01"/>',
   "the-gioi":

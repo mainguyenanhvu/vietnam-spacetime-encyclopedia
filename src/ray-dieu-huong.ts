@@ -1,4 +1,4 @@
-// Ray điều hướng: mười ba khu vực của trang luôn hiện tên. Trước 2026-12-25 bảy khu
+// Ray điều hướng: mười bốn khu vực của trang luôn hiện tên. Trước 2026-12-25 bảy khu
 // vực nằm sau menu «Khám phá», người mới không biết là có.
 import { svgNet, type TenNet } from "./bieu-tuong";
 import { moManHinh, dongManHinh, manDangMo } from "./man-hinh";
@@ -26,6 +26,7 @@ const MUC: Muc[] = [
   { id: "truyen", ten: "Truyện tranh", hinh: "truyen", dau: ".mh-truyen", mo: () => moManHinh("truyen") },
   { id: "mo-hinh", ten: "Mô hình 3D", hinh: "khoi", dau: ".mh-mo-hinh, .mh-bao-tang", mo: () => moManHinh("mo-hinh") },
   { id: "ban-do-xua", ten: "Bản đồ xưa", hinh: "anh", dau: ".mh-ban-do-xua", mo: () => moManHinh("ban-do-xua") },
+  { id: "pho-xua", ten: "Phố xưa", hinh: "pho", dau: ".mh-pho-xua", mo: () => moManHinh("pho-xua") },
   { id: "thoi-gian", ten: "Dòng thời gian", hinh: "thoi-gian", dau: ".dtg-lop", mo: bam("dtg-btn") },
   { id: "sa-do", ten: "Sa đồ trận", hinh: "kiem", dau: "#battle-panel:not([hidden])", mo: bam("battle-btn") },
   { id: "phim", ten: "Phim sa bàn", hinh: "phim", dau: ".mh-phim", mo: () => moManHinh("phim") },

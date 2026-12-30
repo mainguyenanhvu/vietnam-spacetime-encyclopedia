@@ -65,6 +65,7 @@ import { initTruyen } from "./truyen";
 import { initMoHinh } from "./mo-hinh";
 import { initToBanDo } from "./to-ban-do";
 import { initPhimSaBan } from "./phim-sa-ban";
+import { initPhoXua } from "./pho-xua";
 import { initHoiSuLieu } from "./hoi-su-lieu";
 import { initThiThu } from "./thi-thu";
 import { initBaoTang } from "./bao-tang";
@@ -2050,6 +2051,7 @@ initMoHinh({
 });
 initToBanDo();
 initPhimSaBan();
+initPhoXua();
 initHoiSuLieu();
 initThiThu();
 initBaoTang();

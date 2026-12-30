@@ -1,0 +1,421 @@
+/* Màn «Phố xưa»: bản đồ bên trái, tờ bản đồ và địa điểm bên phải. */
+.px {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 24rem;
+  grid-template-areas: "dau dau" "ban phu" "dk phu";
+  height: 100%;
+}
+.px-dau {
+  grid-area: dau;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--vien);
+  background: var(--mat);
+}
+.px-dau h2 {
+  margin: 0 0.6rem 0 0;
+  font: 700 1.35rem/1.3 var(--font-hien-thi);
+}
+.px-tp {
+  display: flex;
+  gap: 0.4rem;
+}
+.px .nv-nut {
+  min-height: 2.4rem;
+  padding: 0 0.95rem;
+  font-size: 0.86rem;
+}
+.px .nv-nut[aria-pressed="true"] {
+  background: var(--brand-dam);
+  border-color: var(--brand-dam);
+  color: var(--chu-tren-dac);
+}
+.px-bao {
+  margin: 0;
+  color: var(--chu-mem);
+  font-size: 0.86rem;
+}
+.px-ban {
+  grid-area: ban;
+  position: relative;
+  overflow: hidden;
+  min-height: 16rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.px-ban:active {
+  cursor: grabbing;
+}
+.mh .px-ban:focus-visible {
+  outline-offset: -3px;
+}
+.px-ban canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.px-moc {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.px-moc > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.px-cham {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  padding: 0;
+  border: 2px solid #fffdf7;
+  border-radius: 50%;
+  background: #8b1a1a;
+  color: #fffdf7;
+  font: 700 12px/1 var(--font);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.px-cham[hidden],
+.px-toi[hidden] {
+  display: none;
+}
+.px-cham.px-nhom {
+  background: #1f3a5f;
+}
+.px-cham.px-chua {
+  background: #6b5f57;
+}
+.px-cham[aria-pressed="true"] {
+  background: #14532d;
+  z-index: 2;
+}
+.px-nhan {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 253, 247, 0.94);
+  color: #2b2320;
+  font: 600 12.5px/1.4 var(--font);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.px-nhan.px-chon {
+  background: #14532d;
+  color: #fff;
+}
+.px-dang-phong .px-nhan {
+  opacity: 0;
+}
+.px-toi {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1d4ed8;
+  box-shadow: 0 0 0 5px rgba(29, 78, 216, 0.3);
+}
+.px-man {
+  position: absolute;
+  inset: 0 auto 0 -16px;
+  width: 32px;
+  cursor: ew-resize;
+}
+.px-man::before {
+  content: "";
+  position: absolute;
+  inset: 0 14px;
+  background: #fffdf7;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
+}
+.px-man span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 50%;
+  background: #fffdf7;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+}
+.px-man span::before {
+  content: "↔";
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #2b2320;
+}
+.px-phong {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  display: flex;
+  gap: 0.35rem;
+}
+.px-dinh-vi {
+  position: absolute;
+  right: 0.7rem;
+  top: 0.7rem;
+  width: 9.4rem;
+  margin: 0;
+  padding: 0.3rem;
+  border-radius: var(--bo-vua);
+  background: rgba(255, 253, 247, 0.93);
+  box-shadow: var(--bong-1);
+  pointer-events: none;
+}
+.px-dinh-vi:empty {
+  display: none;
+}
+.px-dinh-vi svg {
+  display: block;
+  width: 100%;
+}
+.px-dat path {
+  fill: #c9b88f;
+  stroke: #a8916a;
+}
+.px-dao {
+  fill: #8b1a1a;
+  stroke: #8b1a1a;
+}
+.px-dinh-vi text {
+  fill: #2b2320;
+  paint-order: stroke;
+  stroke: #fffdf7;
+  stroke-width: 14px;
+  stroke-linejoin: round;
+  font: 600 30px var(--font);
+}
+.px-day {
+  fill: #14532d;
+  stroke: #fff;
+  stroke-width: 4;
+}
+.px-ghi {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  background: rgba(255, 253, 247, 0.9);
+  color: #54483a;
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+.px-dk {
+  grid-area: dk;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem 0.7rem;
+  border-top: 1px solid var(--vien);
+  background: var(--mat);
+}
+.px-nam {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  padding: 3px;
+}
+.px-nam button {
+  flex: 1 0 auto;
+  min-width: 3.4rem;
+  min-height: 2.5rem;
+  border: 0;
+  border-bottom: 4px solid var(--vien-ro);
+  background: transparent;
+  color: var(--chu);
+  font: 600 0.92rem var(--font);
+  cursor: pointer;
+}
+.px-nam button:hover {
+  background: var(--lop-brand-nhe);
+}
+.px-nam button[aria-pressed="true"] {
+  border-color: var(--brand-chu);
+  color: var(--brand-chu);
+  background: var(--lop-brand-vua);
+}
+.px-so {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.px-so label {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+}
+.px-so label span {
+  flex: 0 0 auto;
+}
+.px-so input {
+  flex: 1;
+  min-width: 6rem;
+  accent-color: var(--brand);
+}
+.px-phu {
+  grid-area: phu;
+  overflow-y: auto;
+  padding: 1rem 1.1rem 2rem;
+  border-left: 1px solid var(--vien);
+  background: var(--mat);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.px-phu h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+}
+.px-phu p {
+  margin: 0.35rem 0;
+}
+.px-phu section + section {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--vien);
+}
+.px-phu dl {
+  margin: 0.4rem 0;
+}
+.px-phu dl div {
+  display: flex;
+  gap: 0.6rem;
+}
+.px-phu dt {
+  flex: 0 0 6rem;
+  color: var(--chu-mem);
+}
+.px-phu dd {
+  margin: 0;
+}
+.px-phu summary {
+  min-height: 2rem;
+  color: var(--brand-chu);
+  cursor: pointer;
+}
+.px-ds {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dd;
+}
+.px-ds button {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  width: 100%;
+  padding: 0.55rem 0.3rem;
+  border: 0;
+  border-bottom: 1px solid var(--vien);
+  background: transparent;
+  color: var(--chu);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  counter-increment: dd;
+}
+.px-ds button::before {
+  content: counter(dd);
+  grid-row: span 2;
+  color: var(--brand-chu);
+  font-weight: 700;
+}
+.px-ds button:hover {
+  background: var(--lop-brand-nhe);
+}
+.px-ds span {
+  color: var(--chu-mem);
+}
+.px-ts h3 {
+  margin-top: 0.9rem;
+  font: 700 1.35rem/1.35 var(--font-hien-thi);
+}
+.px-ten-xua,
+.px-phu figcaption {
+  color: var(--chu-mem);
+  font-size: 0.84rem;
+}
+.px-phu figcaption a {
+  color: inherit;
+}
+.px-phu figure {
+  margin: 0.8rem 0;
+}
+.px-phu img {
+  display: block;
+  width: 100%;
+  border-radius: var(--bo-nho);
+}
+.px-ts ol {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.px-ts ol > li {
+  position: relative;
+  padding: 0 0 1rem 1.3rem;
+  border-left: 2px solid var(--vien-ro);
+}
+.px-ts ol > li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.4rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand-chu);
+}
+.px-ts .px-sau::before {
+  background: var(--mat);
+  box-shadow: inset 0 0 0 2px var(--vien-ro);
+}
+.px-ts time {
+  display: block;
+  color: var(--brand-chu);
+  font-weight: 700;
+}
+.px-ts li > b {
+  display: block;
+}
+.px-ts li > small {
+  color: var(--chu-mem);
+  font-size: 0.82rem;
+}
+.px-luu-y {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--bo-nho);
+  background: var(--mat-2);
+}
+@media (max-width: 900px) {
+  .px {
+    grid-template: auto 56vh auto auto / minmax(0, 1fr);
+    grid-template-areas: "dau" "ban" "dk" "phu";
+    height: auto;
+  }
+  .px-phu {
+    overflow: visible;
+    border-left: 0;
+  }
+  .px-dinh-vi {
+    width: 7rem;
+  }
+}
+@media (max-width: 900px) {
+  .px-dinh-vi text {
+    font-size: 38px;
+  }
+}

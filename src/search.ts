@@ -43,9 +43,9 @@
  * ============================================================================
  */
 import { moManHinh } from "./man-hinh";
+import { boEmojiDau, svgLop, svgNet, type TenNet } from "./bieu-tuong";
 import { moPopup } from "./popup";
 import type { Map as MlMap } from "maplibre-gl";
-import { esc } from "./util/html";
 import { fetchJson } from "./util/fetch";
 import { str, num, rec, itemsOf } from "./types/parse";
 import { escVan } from "./popup-noi-dung";
@@ -91,7 +91,6 @@ interface SearchIndexItem {
   diaDiem: string;
   overlayId: string;
   overlayLabel: string;
-  overlayIcon: string;
   /** Màn hình và id mở ra khi chọn, thay cho việc bay tới toạ độ. */
   man?: string;
   manId?: string;
@@ -110,20 +109,27 @@ export function normalizeVi(s: string): string {
 }
 
 
+const NET_MAN: Record<string, TenNet> = { truyen: "truyen", "mo-hinh": "khoi", "nhan-vat": "nguoi", "pho-xua": "pho" };
+
+function bieuTuong(r: SearchIndexItem): string {
+  return r.man ? svgNet(NET_MAN[r.man] ?? "ghim", 16) : svgLop(r.overlayId, 16) || svgNet("ghim", 16);
+}
+
 let indexPromise: Promise<SearchIndexItem[]> | null = null;
 
 /** Nhân vật chưa có vị trí trên bản đồ, truyện kể, mô hình 3D: chọn thì mở màn tương ứng. */
 async function mucKhongToaDo(): Promise<SearchIndexItem[]> {
-  const [{ napDanhBa }, { napTenTruyen }, { napDanhMuc3D }] = await Promise.all([import("./nhan-vat"), import("./truyen"), import("./mo-hinh-kho")]);
-  const [d, truyen, d3] = await Promise.all([napDanhBa(), napTenTruyen(), napDanhMuc3D()]);
+  const [{ napDanhBa }, { napTenTruyen }, { napDanhMuc3D }, { napDiaDiemPhoXua }] = await Promise.all([import("./nhan-vat"), import("./truyen"), import("./mo-hinh-kho"), import("./pho-xua")]);
+  const [d, truyen, d3, pho] = await Promise.all([napDanhBa(), napTenTruyen(), napDanhMuc3D(), napDiaDiemPhoXua()]);
   const muc = (man: string, id: string, ten: string, nhan: string): SearchIndexItem => ({
     key: `${man}/${id}`, ten, norm: normalizeVi(ten), lon: 0, lat: 0, diaDiem: nhan,
-    overlayId: "", overlayLabel: nhan, overlayIcon: ({ truyen: "📖", "mo-hinh": "🧊" })[man] ?? "👤", man, manId: id,
+    overlayId: "", overlayLabel: nhan, man, manId: id,
   });
   return [
     ...(d?.nguoi ?? []).filter((n) => n.tep.startsWith("figures/")).map((n) => muc("nhan-vat", n.id, n.ten, d?.thoiKy[n.tk]?.ten ?? "Nhân vật")),
     ...truyen.map((t) => muc("truyen", t.id, t.ten, "Truyện tranh")),
     ...(d3?.muc ?? []).map((m) => muc("mo-hinh", m.id, m.ten, "Mô hình 3D")),
+    ...pho.map((p) => muc("pho-xua", p.id, p.ten, `Phố xưa · ${p.thanhPho}`)),
   ];
 }
 
@@ -145,10 +151,9 @@ function buildIndex(overlays: SearchOverlayConf[]): Promise<SearchIndexItem[]> {
           norm: normalizeVi(ten),
           lon: it.lon,
           lat: it.lat,
-          diaDiem: it.dia_diem || conf.label,
+          diaDiem: it.dia_diem || boEmojiDau(conf.label),
           overlayId: conf.id,
-          overlayLabel: conf.label,
-          overlayIcon: conf.icon,
+          overlayLabel: boEmojiDau(conf.label),
         });
       });
       return out;
@@ -244,7 +249,7 @@ export function initSearch(
       .map(
         (r, i) => `
         <li id="vn-search-opt-${i}" role="option" class="vn-search-opt${i === activeIdx ? " active" : ""}" aria-selected="${i === activeIdx}">
-          <span class="vn-search-icon">${esc(r.overlayIcon)}</span>
+          <span class="vn-search-icon">${bieuTuong(r)}</span>
           <span class="vn-search-name">${escVan(r.ten)}</span>
           <span class="vn-search-loc">${escVan(r.diaDiem)}</span>
         </li>`,
@@ -280,7 +285,7 @@ export function initSearch(
     moPopup(
       map,
       [item.lon, item.lat],
-      `<strong>${esc(item.overlayIcon)} ${escVan(item.ten)}</strong><br/>` +
+      `<strong>${escVan(item.ten)}</strong><br/>` +
         `<span style="font-size:0.82em;color:var(--chu-mem)">${escVan(item.diaDiem)}</span>`,
       { maxWidth: "280px" },
     );
