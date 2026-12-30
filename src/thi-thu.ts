@@ -4,10 +4,10 @@ import "./thi-thu.css";
 import { svgNet } from "./bieu-tuong";
 import { congDiem, docBaiHoc, type The } from "./hoc";
 import { dangKyManHinh, moManHinh } from "./man-hinh";
-import { shuffle } from "./quiz";
 import { num, rec } from "./types/parse";
 import { fetchJson } from "./util/fetch";
 import { esc } from "./util/html";
+import { shuffle } from "./util/tron";
 
 interface Cau {
   the: The;

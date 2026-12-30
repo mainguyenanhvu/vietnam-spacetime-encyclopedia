@@ -57,8 +57,7 @@ function speakerHtml(line: string): string {
   const m = line.match(/^(Lạc|Âu|Người kể):\s*(.*)$/);
   if (!m) return `<p class="story-line">${escVan(line)}</p>`;
   const cls = m[1] === "Lạc" ? "lac" : m[1] === "Âu" ? "au" : "nguoi-ke";
-  const icon = m[1] === "Lạc" ? "👦" : m[1] === "Âu" ? "👧" : "📖";
-  return `<p class="story-line story-${cls}"><b>${icon} ${escVan(m[1])}:</b> ${escVan(m[2])}</p>`;
+  return `<p class="story-line story-${cls}"><b>${escVan(m[1])}:</b> ${escVan(m[2])}</p>`;
 }
 
 function renderList(): void {
@@ -66,16 +65,16 @@ function renderList(): void {
   if (!content || !story) return;
   const got = gems();
   content.innerHTML = `
-    <h2>🐉 Hành trình Con Rồng Cháu Tiên</h2>
+    <h2>Hành trình Con Rồng Cháu Tiên</h2>
     <p class="story-line">${escVan(story.gioi_thieu)}</p>
     <div class="story-cast">${story.nhan_vat
-      .map((n) => `<span>${n.ten === "Lạc" ? "👦" : "👧"} <b>${escVan(n.ten)}</b> — ${escVan(n.mo_ta)}</span>`)
+      .map((n) => `<span><b>${escVan(n.ten)}</b> — ${escVan(n.mo_ta)}</span>`)
       .join("")}</div>
-    <p class="story-gems">💎 Ngọc đã thu thập: <b>${got.length}/${story.chapters.length}</b></p>
+    <p class="story-gems">Ngọc đã thu thập: <b>${got.length}/${story.chapters.length}</b></p>
     <div class="story-chapters">${story.chapters
       .map(
         (c) => `<button type="button" class="story-chapter" data-slug="${esc(c.slug)}">
-          ${got.includes(c.slug) ? "✅" : "⭕"} ${escVan(c.tieu_de)}</button>`,
+          ${got.includes(c.slug) ? "✓" : "○"} ${escVan(c.tieu_de)}</button>`,
       )
       .join("")}</div>`;
   content.querySelectorAll<HTMLButtonElement>(".story-chapter").forEach((btn) =>
@@ -92,7 +91,7 @@ function renderChapter(slug: string): void {
     <h2>${escVan(chapter.tieu_de)}</h2>
     ${chapter.loi_ke.map(speakerHtml).join("")}
     <div class="story-quiz">
-      <p><b>⭐ Thử thách:</b> ${escVan(chapter.thu_thach.cau_hoi)}</p>
+      <p><b>Thử thách:</b> ${escVan(chapter.thu_thach.cau_hoi)}</p>
       <div class="story-options">${shuffle(chapter.thu_thach.dap_an)
         .map((d) => `<button type="button" class="story-option" data-v="${esc(d)}">${escVan(d)}</button>`)
         .join("")}</div>
@@ -106,11 +105,11 @@ function renderChapter(slug: string): void {
       if (ok) {
         addGem(chapter.slug);
         if (fb)
-          fb.innerHTML = `<p class="story-win">🎉 Giỏi quá! Bạn nhận được <b>${escVan(chapter.ngoc)}</b>!</p>
+          fb.innerHTML = `<p class="story-win">Giỏi quá! Bạn nhận được <b>${escVan(chapter.ngoc)}</b>!</p>
             <button type="button" id="story-continue">Tiếp tục hành trình →</button>`;
         document.getElementById("story-continue")?.addEventListener("click", renderList);
       } else if (fb) {
-        fb.innerHTML = `<p class="story-retry">💪 Chưa đúng rồi — đọc lại câu chuyện phía trên và thử lần nữa nhé!</p>`;
+        fb.innerHTML = `<p class="story-retry">Chưa đúng rồi — đọc lại câu chuyện phía trên và thử lần nữa nhé!</p>`;
       }
     }),
   );
@@ -140,7 +139,7 @@ export function initStory(url: string): void {
       .catch(() => {
         const c = document.getElementById("story-content");
         if (c)
-          c.innerHTML = `<p>⚠️ Cổng thời gian đang bận — bạn kiểm tra mạng rồi thử lại nhé!</p>`;
+          c.innerHTML = `<p>Cổng thời gian đang bận — bạn kiểm tra mạng rồi thử lại nhé!</p>`;
       });
   });
   document.getElementById("story-close")?.addEventListener("click", () => {

@@ -17,6 +17,7 @@
     "verify:chuquyen": "node --experimental-websocket scripts/verify_chu_quyen.mjs",
     "verify:tuongphan": "node --experimental-websocket scripts/verify_tuong_phan.mjs",
     "verify:khunghinh": "node --experimental-websocket scripts/verify_khung_hinh.mjs",
+    "verify:nhanphim": "node --experimental-websocket scripts/verify_nhan_phim.mjs",
     "phim": "node --experimental-websocket scripts/xuat_phim.mjs"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "@openuidev/lang-core": "1.4.2",
     "maplibre-gl": "^4.7.1",
     "three": "0.185.1",
+    "ts-fsrs": "5.4.2",
     "zod": "4.6.7"
   },
   "devDependencies": {

@@ -97,11 +97,11 @@ function saveHighScore(score: number): number {
 
 
 function scoreBar(extra = ""): string {
-  return `<div class="ol-scorebar">🏆 Tổng điểm: <b>${totalScore}</b><span class="muted"> · Kỷ lục: ${loadHighScore()}</span>${extra}</div>`;
+  return `<div class="ol-scorebar">Tổng điểm: <b>${totalScore}</b><span class="muted"> · Kỷ lục: ${loadHighScore()}</span>${extra}</div>`;
 }
 
 function sourceNote(giai_thich: string, nguon: string): string {
-  return `<p class="ol-explain">💡 ${escVan(giai_thich)}</p><p class="ol-source">📚 Nguồn: ${escVan(nguon)}</p>`;
+  return `<p class="ol-explain">${escVan(giai_thich)}</p><p class="ol-source">Nguồn: ${escVan(nguon)}</p>`;
 }
 
 // ── Màn chào ────────────────────────────────────────────────────────────────
@@ -110,7 +110,7 @@ function renderIntro(): void {
   const c = content();
   if (!c) return;
   c.innerHTML = `
-    <h2>🏔️ Leo núi kiến thức <span class="muted">— theo thể thức Đường lên đỉnh Olympia</span></h2>
+    <h2>Leo núi kiến thức <span class="muted">— theo thể thức Đường lên đỉnh Olympia</span></h2>
     ${scoreBar()}
     <p class="muted">Bốn vòng thi kiến thức lịch sử – địa lý – văn hoá Việt Nam:</p>
     <ol class="ol-rules">
@@ -119,7 +119,7 @@ function renderIntro(): void {
       <li><b>Tăng tốc</b> — 4 câu khó dần, trả lời càng nhanh điểm càng cao.</li>
       <li><b>Về đích</b> — tự chọn gói điểm 20/30/40; đúng được trọn điểm, sai bị trừ nửa.</li>
     </ol>
-    <button id="ol-start" type="button">🚀 Bắt đầu leo núi</button>`;
+    <button id="ol-start" type="button">Bắt đầu leo núi</button>`;
   document.getElementById("ol-start")?.addEventListener("click", () => {
     totalScore = 0;
     startKhoiDong();
@@ -145,7 +145,7 @@ function renderKhoiDong(): void {
   const q = kdList[kdIndex];
   const options = shuffle(q.cac_lua_chon);
   c.innerHTML = `
-    <h2>🔔 Vòng 1 · Khởi động <span class="muted">câu ${kdIndex + 1}/${kdList.length}</span></h2>
+    <h2>Vòng 1 · Khởi động <span class="muted">câu ${kdIndex + 1}/${kdList.length}</span></h2>
     ${scoreBar()}
     <div class="ol-timer"><div id="ol-timer-fill" class="ol-timer-fill"></div><span id="ol-timer-text">${KHOI_DONG_SECONDS}s</span></div>
     <p class="ol-question">${escVan(q.cau_hoi)}</p>
@@ -188,10 +188,10 @@ function answerKhoiDong(value: string | null, q: MCQuestion): void {
   if (fb)
     fb.innerHTML = `<p class="ol-verdict">${
       ok
-        ? "✅ Chính xác! +10 điểm"
+        ? "Chính xác! +10 điểm"
         : value === null
-          ? `⏰ Hết giờ! Đáp án: <b>${escVan(q.dap_an)}</b>`
-          : `❌ Sai rồi. Đáp án: <b>${escVan(q.dap_an)}</b>`
+          ? `Hết giờ! Đáp án: <b>${escVan(q.dap_an)}</b>`
+          : `Sai rồi. Đáp án: <b>${escVan(q.dap_an)}</b>`
     }</p>${sourceNote(q.giai_thich, q.nguon)}
       <button id="ol-next" type="button">Câu tiếp theo →</button>`;
   document.getElementById("ol-next")?.addEventListener("click", () => {
@@ -229,13 +229,13 @@ function startVcnv(): void {
       .join("");
     const nextPoints = opened <= 1 ? 80 : opened === 2 ? 60 : opened === 3 ? 40 : 20;
     c.innerHTML = `
-      <h2>🧩 Vòng 2 · Vượt chướng ngại vật</h2>
+      <h2>Vòng 2 · Vượt chướng ngại vật</h2>
       ${scoreBar()}
       <p class="muted">Mở dần các hàng ngang gợi ý rồi đoán <b>TỪ KHOÁ</b>. Đoán đúng khi đã mở ${opened} hàng: <b>+${nextPoints}</b> điểm.</p>
       <ul class="ol-rows">${rows}</ul>
       ${
         opened < puzzle.hang_ngang.length
-          ? `<button id="ol-open" type="button">🔓 Mở hàng ngang ${opened + 1}</button>`
+          ? `<button id="ol-open" type="button">Mở hàng ngang ${opened + 1}</button>`
           : `<p class="muted">Đã mở hết gợi ý.</p>`
       }
       <form id="ol-kw-form" class="ol-kw-form">
@@ -275,12 +275,12 @@ function startVcnv(): void {
         const points = opened <= 1 ? 80 : opened === 2 ? 60 : opened === 3 ? 40 : 20;
         totalScore += points;
         if (fb)
-          fb.innerHTML = `<p class="ol-verdict">✅ Chính xác! Từ khoá: <b>${escVan(puzzle.tu_khoa)}</b> · +${points} điểm</p>
+          fb.innerHTML = `<p class="ol-verdict">Chính xác! Từ khoá: <b>${escVan(puzzle.tu_khoa)}</b> · +${points} điểm</p>
             ${sourceNote(puzzle.giai_thich, puzzle.nguon)}
             <button id="ol-next" type="button">Sang vòng Tăng tốc →</button>`;
         document.getElementById("ol-next")?.addEventListener("click", startTangToc);
       } else if (fb) {
-        fb.innerHTML = `<p class="ol-verdict">❌ Chưa đúng — mở thêm gợi ý rồi thử lại nhé.</p>`;
+        fb.innerHTML = `<p class="ol-verdict">Chưa đúng — mở thêm gợi ý rồi thử lại nhé.</p>`;
       }
     });
   };
@@ -319,7 +319,7 @@ function renderTangToc(): void {
   const q = ttList[ttIndex];
   const options = shuffle(q.cac_lua_chon);
   c.innerHTML = `
-    <h2>⚡ Vòng 3 · Tăng tốc <span class="muted">câu ${ttIndex + 1}/${ttList.length} · độ khó ${esc(String(q.do_kho ?? ttIndex + 1))}</span></h2>
+    <h2>Vòng 3 · Tăng tốc <span class="muted">câu ${ttIndex + 1}/${ttList.length} · độ khó ${esc(String(q.do_kho ?? ttIndex + 1))}</span></h2>
     ${scoreBar()}
     <div class="ol-timer"><div id="ol-timer-fill" class="ol-timer-fill"></div><span id="ol-timer-text">${TANG_TOC_SECONDS}s</span></div>
     <p class="muted">Trả lời càng nhanh, điểm càng cao (tối đa ${10 + TANG_TOC_SECONDS} điểm).</p>
@@ -364,10 +364,10 @@ function answerTangToc(value: string | null, q: MCQuestion, timeLeft: number): v
   if (fb)
     fb.innerHTML = `<p class="ol-verdict">${
       ok
-        ? `✅ Chính xác! +${points} điểm`
+        ? `Chính xác! +${points} điểm`
         : value === null
-          ? `⏰ Hết giờ! Đáp án: <b>${escVan(q.dap_an)}</b>`
-          : `❌ Sai. Đáp án: <b>${escVan(q.dap_an)}</b>`
+          ? `Hết giờ! Đáp án: <b>${escVan(q.dap_an)}</b>`
+          : `Sai. Đáp án: <b>${escVan(q.dap_an)}</b>`
     }</p>${sourceNote(q.giai_thich, q.nguon)}
       <button id="ol-next" type="button">Câu tiếp theo →</button>`;
   document.getElementById("ol-next")?.addEventListener("click", () => {
@@ -394,7 +394,7 @@ function renderVeDichStake(): void {
     return;
   }
   c.innerHTML = `
-    <h2>🏁 Vòng 4 · Về đích <span class="muted">câu ${vdIndex + 1}/${vdList.length}</span></h2>
+    <h2>Vòng 4 · Về đích <span class="muted">câu ${vdIndex + 1}/${vdList.length}</span></h2>
     ${scoreBar()}
     <p class="muted">Chọn gói điểm cho câu này. Đúng: cộng trọn điểm; sai: trừ nửa số điểm đã chọn.</p>
     <div class="ol-stakes">${VE_DICH_GOI.map(
@@ -414,7 +414,7 @@ function renderVeDichQuestion(): void {
   const q = vdList[vdIndex];
   const options = shuffle(q.cac_lua_chon);
   c.innerHTML = `
-    <h2>🏁 Vòng 4 · Về đích <span class="muted">câu ${vdIndex + 1}/${vdList.length} · gói ${vdStake} điểm</span></h2>
+    <h2>Vòng 4 · Về đích <span class="muted">câu ${vdIndex + 1}/${vdList.length} · gói ${vdStake} điểm</span></h2>
     ${scoreBar()}
     <p class="ol-question">${escVan(q.cau_hoi)}</p>
     <div class="ol-options">${options
@@ -440,7 +440,7 @@ function answerVeDich(value: string | null, q: MCQuestion): void {
   const fb = document.getElementById("ol-feedback");
   if (fb)
     fb.innerHTML = `<p class="ol-verdict">${
-      ok ? `✅ Chính xác! +${vdStake} điểm` : `❌ Sai. Đáp án: <b>${escVan(q.dap_an)}</b> · ${delta} điểm`
+      ok ? `Chính xác! +${vdStake} điểm` : `Sai. Đáp án: <b>${escVan(q.dap_an)}</b> · ${delta} điểm`
     }</p>${sourceNote(q.giai_thich, q.nguon)}
       <button id="ol-next" type="button">${vdIndex + 1 < vdList.length ? "Câu tiếp theo →" : "Xem kết quả →"}</button>`;
   document.getElementById("ol-next")?.addEventListener("click", () => {
@@ -457,13 +457,13 @@ function renderFinal(): void {
   const best = saveHighScore(totalScore);
   const isRecord = totalScore >= best && totalScore > 0;
   c.innerHTML = `
-    <h2>🎉 Hoàn thành phần thi!</h2>
+    <h2>Hoàn thành phần thi!</h2>
     <div class="ol-final">
       <p class="ol-final-score">Tổng điểm của bạn: <b>${totalScore}</b></p>
-      <p>${isRecord ? "🏆 Kỷ lục mới!" : `Kỷ lục hiện tại: <b>${best}</b>`}</p>
+      <p>${isRecord ? "Kỷ lục mới!" : `Kỷ lục hiện tại: <b>${best}</b>`}</p>
     </div>
     <p class="muted">Kiến thức trong trò chơi có trích dẫn nguồn ở mỗi câu — đọc lại để nhớ lâu hơn nhé!</p>
-    <button id="ol-again" type="button">🔁 Chơi lại</button>`;
+    <button id="ol-again" type="button">Chơi lại</button>`;
   document.getElementById("ol-again")?.addEventListener("click", renderIntro);
 }
 
@@ -518,7 +518,7 @@ export function initOlympia(): void {
       .catch(() => {
         const cc = content();
         if (cc)
-          cc.innerHTML = `<p class="muted">⚠️ Không tải được ngân hàng câu hỏi — vui lòng kiểm tra kết nối và thử lại.</p>`;
+          cc.innerHTML = `<p class="muted">Không tải được ngân hàng câu hỏi — vui lòng kiểm tra kết nối và thử lại.</p>`;
       });
   });
 

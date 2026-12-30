@@ -8,7 +8,8 @@ import { esc } from "./util/html";
 import { fetchJson } from "./util/fetch";
 import { arr, num, rec, str, strs } from "./types/parse";
 import { todayStr, addDays } from "./util/date";
-import { lichOnMoi, shuffle, type Review } from "./quiz";
+import { docKhoNho, ghiLanDau, hoiLai, htmlNho, lichOnMoi, phienOn, type MucOn, type Nho } from "./on-tap";
+import { shuffle } from "./util/tron";
 import { napBanDoNho, chieuBanDoNho } from "./ban-do-nho";
 import { nenBanDoSvg } from "./battle";
 import { svgChanDung } from "./chan-dung";
@@ -80,7 +81,7 @@ interface TienTrinh {
   xong: Record<string, number>;
   ngayCuoi: string;
   chuoi: number;
-  on: Record<string, Review>;
+  on: Record<string, Nho>;
 }
 function docTT(): TienTrinh {
   let o: Record<string, unknown> = {};
@@ -91,12 +92,7 @@ function docTT(): TienTrinh {
   }
   const xong: Record<string, number> = {};
   for (const [k, v] of Object.entries(rec(o.xong))) xong[k] = num(v) ?? 0;
-  const on: Record<string, Review> = {};
-  for (const [k, v] of Object.entries(rec(o.on))) {
-    const r = rec(v);
-    on[k] = { ef: num(r.ef) ?? 2.5, reps: num(r.reps) ?? 0, interval: num(r.interval) ?? 0, due: str(r.due) };
-  }
-  return { xp: num(o.xp) ?? 0, xong, ngayCuoi: str(o.ngayCuoi), chuoi: num(o.chuoi) ?? 0, on };
+  return { xp: num(o.xp) ?? 0, xong, ngayCuoi: str(o.ngayCuoi), chuoi: num(o.chuoi) ?? 0, on: docKhoNho(o.on) };
 }
 function ghiTT(t: TienTrinh): void {
   try {
@@ -110,6 +106,21 @@ export function congDiem(diem: number): void {
   const t = docTT();
   t.xp += diem;
   ghiTT(t);
+}
+/** Các câu đã học của mọi chương, kèm thời kỳ và trạng thái nhớ. */
+export function cauDaHoc(ds: Chuong[]): MucOn<The>[] {
+  const { on } = docTT();
+  return ds.flatMap((c) => c.bai.flatMap((b) => b.the).filter((t) => on[t.ma]).map((the) => ({ the, nhom: c.ten, nho: on[the.ma] })));
+}
+/** Ghi câu trả lời cho một câu của bài học, dùng chung cho màn này và «Câu đố». */
+export function ghiCauHoc(ma: string, nhom: string, dung: boolean): void {
+  const t = docTT();
+  const cu = t.on[ma];
+  // Làm lại bài trước hạn ôn mà đúng thì giữ lịch cũ: học ba lần trong một ngày
+  // không phải là ôn giãn cách. Trả lời sai thì luôn xếp lại từ đầu.
+  if (!dung || !cu || cu.due <= todayStr()) t.on[ma] = lichOnMoi(cu, dung);
+  ghiTT(t);
+  if (!cu) ghiLanDau(ma, nhom, dung);
 }
 /** Chuỗi còn hiệu lực khi đã học hôm nay hoặc hôm qua. */
 const chuoiHienTai = (t: TienTrinh): number => (t.ngayCuoi === todayStr() || t.ngayCuoi === addDays(-1) ? t.chuoi : 0);
@@ -194,8 +205,8 @@ function veLoTrinh(): void {
       <section class="hs-the"><small>Danh hiệu</small><h3>${dh.ten}</h3>
         <div class="hs-thanh" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${tatCa.length}" aria-valuenow="${soXong}"><i style="width:${(100 * soXong) / Math.max(1, tatCa.length)}%"></i></div>
         <p>${dh.ke ? `Còn ${dh.con} bài nữa đạt danh hiệu ${dh.ke}.` : "Bạn đã học hết lộ trình."}</p></section>
-      <section class="hs-the${den ? "" : " hs-on-trong"}"><h3>Ôn tập</h3><p>${den ? `${den} câu đến hạn ôn hôm nay.` : "Chưa có câu nào đến hạn. Câu đã trả lời sẽ quay lại sau 1 ngày, 3 ngày rồi thưa dần."}</p>
-        <button type="button" class="hs-bam" data-lam="on"${den ? "" : " disabled"}>Ôn các câu đến hạn</button></section>
+      <section class="hs-the${den ? "" : " hs-on-trong"}"><h3>Ôn tập</h3><p>${den ? `${den} câu đến hạn ôn hôm nay.` : "Chưa có câu nào đến hạn. Mỗi câu quay lại khi khả năng nhớ giảm còn khoảng 90%."}</p>
+        <button type="button" class="hs-bam" data-lam="on"${den ? "" : " disabled"}>Ôn các câu đến hạn</button>${htmlNho(cauDaHoc(chuong))}</section>
       <section class="hs-the"><h3>Thi thử</h3><p>Đề 10, 20 hoặc 40 câu, có đồng hồ đếm ngược, chấm thang điểm 10.</p>
         <button type="button" class="hs-bam" data-man="thi">Chọn đề thi</button></section>
       <section class="hs-the"><h3>Trò chơi khác</h3><div class="hs-tro">
@@ -380,18 +391,14 @@ function cham(): void {
     if (dung) b.classList.add("hs-dung");
     else if (b.getAttribute("aria-pressed") === "true") b.classList.add("hs-sai");
   }
-  const tt = docTT();
-  // Làm lại bài trước hạn ôn mà đúng thì giữ lịch cũ: học ba lần trong một ngày
-  // không phải là ôn giãn cách. Trả lời sai thì luôn xếp lại từ đầu.
-  const cu = tt.on[t.ma];
-  if (!l.sai.has(t.ma) && (!ok || !cu || cu.due <= todayStr())) tt.on[t.ma] = lichOnMoi(cu, ok);
-  ghiTT(tt);
+  if (!l.sai.has(t.ma)) ghiCauHoc(t.ma, chuong?.find((c) => c.bai.some((b) => b.the.includes(t)))?.ten ?? "", ok);
   l.hang.shift();
   l.lienTiep = ok ? l.lienTiep + 1 : 0;
   if (ok) l.xongThe++;
   else {
     l.sai.add(t.ma);
-    l.hang.push(t);
+    // Bài học: làm lại ở cuối bài. Lượt ôn: hỏi lại sau ba câu.
+    l.hang = l.bai ? [...l.hang, t] : hoiLai(l.hang, t);
     if (l.bai) l.tim--;
   }
   const them = t.kieu === "sap-xep" ? t.thuTu.map((x) => `${x.nam < 0 ? `${-x.nam} TCN` : x.nam}: ${x.ten}`).join(" → ") : "";
@@ -458,7 +465,7 @@ function lam(viec: string): void {
   else if (viec === "tiep") tiepTuc();
   else if (viec === "vao-the") veThe();
   else if (viec === "ve" || viec === "thoat") veLoTrinh();
-  else if (viec === "on") batDau(null, shuffle(theDenHan(docTT())).slice(0, 12));
+  else if (viec === "on") batDau(null, phienOn(cauDaHoc(chuong ?? []), 12).map((m) => m.the));
   else if (viec === "bo-qua" && luot) {
     luot.hang.shift();
     luot.tong--;

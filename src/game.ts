@@ -63,7 +63,7 @@ function bearingArrow(from: [number, number], to: [number, number]): string {
   const dLon = to[0] - from[0];
   const dLat = to[1] - from[1];
   const angle = (Math.atan2(dLon, dLat) * 180) / Math.PI; // 0 = Bắc
-  const arrows = ["⬆️", "↗️", "➡️", "↘️", "⬇️", "↙️", "⬅️", "↖️"];
+  const arrows = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"];
   return arrows[Math.round(((angle + 360) % 360) / 45) % 8];
 }
 
@@ -203,10 +203,10 @@ function guessRows(state: DayState, target: GameFeature): string {
       const f = features.find((x) => x.name === g);
       if (!f) return "";
       if (f.name === target.name)
-        return `<div class="dtx-row dtx-win">🟩 ${esc(f.name)} — chính xác!</div>`;
+        return `<div class="dtx-row dtx-win">${esc(f.name)} — chính xác!</div>`;
       const km = haversineKm(f.centroid, target.centroid);
       const arrow = bearingArrow(f.centroid, target.centroid);
-      return `<div class="dtx-row">⬛ ${esc(f.name)} · ${km} km ${arrow}</div>`;
+      return `<div class="dtx-row">${esc(f.name)} · ${km} km ${arrow}</div>`;
     })
     .join("");
 }
@@ -263,7 +263,7 @@ function render(): void {
   const remaining = MAX_GUESSES - state.guesses.length;
   const hint =
     !state.done && state.guesses.length >= 3 && target.mergedFrom !== target.name
-      ? `<p class="giai-nghia">💡 Gợi ý: tỉnh này hợp thành từ <b>${esc(target.mergedFrom)}</b>.</p>`
+      ? `<p class="giai-nghia">Gợi ý: tỉnh này hợp thành từ <b>${esc(target.mergedFrom)}</b>.</p>`
       : "";
 
   const options = features
@@ -275,9 +275,9 @@ function render(): void {
 
   const endBlock = state.done
     ? `<div class="dtx-end">
-        <p>${state.win ? "🎉 Tuyệt vời!" : "😢 Hết lượt!"} Đáp án hôm nay: <b>${esc(target.name)}</b>${target.mergedFrom !== target.name ? ` (hợp thành từ ${esc(target.mergedFrom)})` : ""}.</p>
-        <p>🔥 Chuỗi ngày thắng: <b>${stats.streak}</b> · Kỷ lục: <b>${stats.maxStreak}</b> · Thắng ${stats.wins}/${stats.played} ván</p>
-        <button id="dtx-share" type="button">📤 Chia sẻ kết quả</button>
+        <p>${state.win ? "Tuyệt vời!" : "Hết lượt!"} Đáp án hôm nay: <b>${esc(target.name)}</b>${target.mergedFrom !== target.name ? ` (hợp thành từ ${esc(target.mergedFrom)})` : ""}.</p>
+        <p>Chuỗi ngày thắng: <b>${stats.streak}</b> · Kỷ lục: <b>${stats.maxStreak}</b> · Thắng ${stats.wins}/${stats.played} ván</p>
+        <button id="dtx-share" type="button">Chia sẻ kết quả</button>
         <p class="muted">Nhấp vào tỉnh trên bản đồ để đọc hồ sơ bách khoa của đáp án nhé!</p>
       </div>`
     : `<form id="dtx-form">
@@ -286,14 +286,14 @@ function render(): void {
       </form>${hint}`;
 
   content.innerHTML = `
-    <h2>🎮 Đoán Tỉnh Xưa <span class="muted">— ${todayStr()}</span></h2>
+    <h2>Đoán Tỉnh Xưa <span class="muted">— ${todayStr()}</span></h2>
     <p class="muted">Đoán tỉnh/thành (bản đồ 34 tỉnh từ 1/7/2025) qua hình bóng. Sai sẽ được báo khoảng cách và hướng tới đáp án.</p>
     ${silhouetteSvg(target)}
     <div id="dtx-rows" aria-live="polite">${guessRows(state, target)}</div>
     ${endBlock}
     <div class="dtx-tools">
-      <button id="dtx-export" type="button">💾 Xuất tiến trình</button>
-      <label class="dtx-import-label">📂 Nhập tiến trình<input id="dtx-import" type="file" accept="application/json" hidden /></label>
+      <button id="dtx-export" type="button">Xuất tiến trình</button>
+      <label class="dtx-import-label">Nhập tiến trình<input id="dtx-import" type="file" accept="application/json" hidden /></label>
     </div>`;
 
   document.getElementById("dtx-form")?.addEventListener("submit", (e) => {
@@ -315,7 +315,7 @@ function render(): void {
   document.getElementById("dtx-share")?.addEventListener("click", () => {
     void navigator.clipboard.writeText(shareText(state, target)).then(() => {
       const btn = document.getElementById("dtx-share");
-      if (btn) btn.textContent = "✅ Đã sao chép!";
+      if (btn) btn.textContent = "Đã sao chép!";
     });
   });
   document.getElementById("dtx-export")?.addEventListener("click", exportProgress);
@@ -339,7 +339,7 @@ export function initGame(geojsonUrl: string): void {
       .catch(() => {
         const c = document.getElementById("game-content");
         if (c)
-          c.innerHTML = `<p class="muted">⚠️ Không tải được dữ liệu trò chơi — vui lòng kiểm tra kết nối và thử lại.</p>`;
+          c.innerHTML = `<p class="muted">Không tải được dữ liệu trò chơi — vui lòng kiểm tra kết nối và thử lại.</p>`;
       });
   });
   document.getElementById("game-close")?.addEventListener("click", () => {

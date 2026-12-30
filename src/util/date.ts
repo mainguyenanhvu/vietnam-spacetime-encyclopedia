@@ -6,17 +6,17 @@
 
 /** Ngày hôm nay theo giờ địa phương, định dạng `YYYY-MM-DD`. */
 export function todayStr(): string {
-  return ymd(new Date());
+  return ngayCua(new Date());
 }
 
 /** Ngày cách hôm nay `days` ngày (âm = quá khứ), định dạng `YYYY-MM-DD`. */
 export function addDays(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() + days);
-  return ymd(d);
+  return ngayCua(d);
 }
 
-function ymd(d: Date): string {
+export function ngayCua(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
     d.getDate(),
   ).padStart(2, "0")}`;
