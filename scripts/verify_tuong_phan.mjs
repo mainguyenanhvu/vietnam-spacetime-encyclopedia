@@ -216,7 +216,10 @@ const CAI_DAT = `(() => {
     }
     if (!ungVien) {
       const r = el.getBoundingClientRect();
-      const duoi = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      // Dừng ở tổ tiên có nền đặc: thứ nằm dưới nó (bản đồ sau màn) không phải nền của chữ.
+      const chong = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const dac = chong.findIndex((e) => e !== el && e.contains(el) && mau(getComputedStyle(e).backgroundColor)[3] >= 0.99);
+      const duoi = (dac < 0 ? chong : chong.slice(0, dac))
         .find((e) => e !== el && !e.contains(el) && !el.contains(e));
       const cha = duoi ?? el;
       const b = nen(cha);
@@ -625,6 +628,14 @@ const TRANG_THAI = [
       await cdp.evaluate(`0`);
       await sleep(900);
       return cdp.evaluate(`!!document.querySelector("#mh-lop .nv-nguon")`);
+    },
+  },
+  {
+    ten: "màn phố xưa",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "pho-xua/ha-noi/1936/ga-ha-noi"`);
+      await sleep(5000);
+      return cdp.evaluate(`!!document.querySelector(".px-ts .nv-nguon")`);
     },
   },
   {

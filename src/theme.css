@@ -219,7 +219,7 @@
   --font-tieu-de: var(--font);
   /* Chữ hiển thị cho tên trang, tiêu đề cấp 1–2 và trang mở đầu. Tự lưu trữ
      qua @fontsource-variable (OFL-1.1, có tập con tiếng Việt), nạp ở main.ts. */
-  --font-hien-thi: "Playfair Display Variable", "Playfair Display", Georgia,
+  --font-hien-thi: "Playfair Display Variable", "Playfair Display",
     "Times New Roman", serif;
 
   --co-2xs: 0.72rem;

@@ -156,7 +156,7 @@ function ve(): void {
       g.fillStyle = "#f0d391";
       g.textAlign = "center";
       g.textBaseline = "middle";
-      g.font = `700 ${co}px "Playfair Display Variable",Georgia,serif`;
+      g.font = `700 ${co}px "Playfair Display Variable","Times New Roman",serif`;
       g.fillText(p.ten, x, y, (f / a[2]) * 3.9);
       if (!het) {
         const [x2, y2] = chieu(b);

@@ -31,7 +31,7 @@ const KEEP = process.argv.includes("--keep");
 const CHI_DU_PHONG = process.argv.includes("--du-phong");
 // `--panel`: chỉ chạy S10 (vị trí mọi panel). Chạy riêng cho nhanh khi sửa CSS panel.
 const CHI_PANEL = process.argv.includes("--panel");
-// `--man`: chỉ chạy S11, S12 và S13 (các màn trên ray điều hướng).
+// `--man`: chỉ chạy S11 đến S14 (các màn trên ray điều hướng).
 const CHI_MAN = process.argv.includes("--man");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
 // Chrome ở /usr/bin/google-chrome. Không có nó thì cổng smoke chỉ chạy được
@@ -99,6 +99,8 @@ const GL_PROBE = `(() => {
   DOMTokenList.prototype.add = function (...ds) {
     return themLop.apply(this, ds.filter((d) => d !== "chuyen-dong-nhe"));
   };
+  // Sự kiện cùng tên gỡ ô mô hình đang mở: để lọt thì một trong 20 lượt mất mô hình.
+  window.addEventListener("chuyen-dong-nhe", (e) => e.stopImmediatePropagation(), true);
   const orig = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
     const ctx = orig.call(this, type, ...rest);
@@ -291,7 +293,10 @@ async function s2(cdp, cycles = 20) {
     const b = document.getElementById("battle-btn");
     if (!j || !b) throw new Error("thiếu journey-btn hoặc battle-btn");
     for (let i = 0; i < ${cycles}; i++) {
-      j.click(); await new Promise(r => setTimeout(r, 420));
+      const truoc = window.__gl.created;
+      j.click();
+      // Chờ mô hình dựng xong, tối đa 5 giây: mức chờ cố định 420 ms thiếu khi máy bận.
+      for (let k = 0; k < 50 && window.__gl.created === truoc; k++) await new Promise(r => setTimeout(r, 100));
       b.click(); await new Promise(r => setTimeout(r, 180));
     }
   })()`);
@@ -442,7 +447,7 @@ async function s3b(cdp) {
   );
 }
 
-/** S4 — SM-2: thẻ ĐẾN HẠN phải được ưu tiên vào phiên ôn, không bị trộn lẫn. */
+/** S4 — lịch ôn (gieo bằng bản ghi SM-2 cũ): thẻ ĐẾN HẠN phải được ưu tiên vào phiên ôn, không bị trộn lẫn. */
 async function s4(cdp) {
   const bank = quizBank();
   const due = bank.slice(0, 3);
@@ -482,7 +487,7 @@ async function s4(cdp) {
   const hit = seen.filter((q) => expected.includes(q)).length;
   record(
     "S4",
-    "Thẻ đến hạn được ưu tiên (SM-2)",
+    "Thẻ đến hạn được ưu tiên (FSRS)",
     hit === 3,
     [
       `3 thẻ gieo sẵn ĐẾN HẠN hôm nay: ${dueIds.join(" · ")}`,
@@ -888,6 +893,59 @@ async function s13(cdp) {
     [...r.loi, `đề ${r.soCau} câu, đúng ${r.dung} · hỏi ra ${r.the} mục`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
 }
 
+/**
+ * S14 — phố xưa: tờ cũ vẽ được lên đường phố ngày nay, đổi năm và kéo màn đổi hình,
+ * địa điểm có tiểu sử kèm nguồn, tên trên bản đồ không đè nhau, đủ hai quần đảo.
+ */
+async function s14(cdp) {
+  cdp.reset();
+  const r = await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const w = (ms) => new Promise((x) => setTimeout(x, ms));
+    const q = (s) => document.querySelector(s);
+    const loi = [];
+    const can = async (dieu, chu) => { if (!(await cho(dieu, 30000))) loi.push(chu); };
+    // Ảnh tờ bản đồ ở máy chủ khác nên canvas không đọc lại được điểm ảnh; đếm lệnh vẽ ảnh thay cho màu.
+    const goc = CanvasRenderingContext2D.prototype.drawImage;
+    let veTo = "";
+    CanvasRenderingContext2D.prototype.drawImage = function (a, ...x) { if (a instanceof HTMLImageElement) veTo = a.src; return goc.call(this, a, ...x); };
+    const deNhau = () => {
+      const h = [...document.querySelectorAll(".px-nhan")].filter((n) => n.style.visibility !== "hidden").map((n) => [n.textContent, n.getBoundingClientRect()]);
+      const ra = [];
+      h.forEach(([a, p], i) => h.slice(i + 1).forEach(([b, z]) => { if (Math.min(p.right, z.right) - Math.max(p.left, z.left) > 1 && Math.min(p.bottom, z.bottom) - Math.max(p.top, z.top) > 1) ra.push(a + " × " + b); }));
+      return { so: h.length, ra };
+    };
+    let soTen = 0;
+    for (const [tp, nam] of [["sai-gon", "1923"], ["ha-noi", "1936"]]) {
+      veTo = "";
+      location.hash = "#pho-xua/" + tp + "/" + nam;
+      await can(() => q("[data-nam='" + nam + "'][aria-pressed=true]") && q(".px-dinh-vi svg"), tp + ": màn không hiện");
+      await can(() => veTo !== "", tp + ": tờ năm " + nam + " không được vẽ");
+      await w(600);
+      const d = deNhau();
+      soTen += d.so;
+      if (d.so < 3) loi.push(tp + ": chỉ " + d.so + " tên địa điểm hiện");
+      if (d.ra.length) loi.push(tp + ": tên đè nhau: " + d.ra.join("; "));
+      const mm = q(".px-dinh-vi")?.textContent ?? "";
+      if (!/Hoàng Sa/.test(mm) || !/Trường Sa/.test(mm)) loi.push(tp + ": bản đồ định vị thiếu quần đảo");
+    }
+    const truoc = veTo;
+    q("[data-nam='1891']").click();
+    await can(() => veTo && veTo !== truoc, "đổi năm mà tờ bản đồ không đổi");
+    q("[data-kieu=man]").click();
+    await can(() => !q(".px-man").hidden, "màn kéo không hiện");
+    q(".px-ds [data-dd=ga-ha-noi]").click();
+    await can(() => document.querySelectorAll(".px-ts ol > li").length >= 3, "tiểu sử Ga Hà Nội không hiện");
+    if ([...document.querySelectorAll(".px-ts ol > li")].some((l) => !l.querySelector(".nv-nguon a"))) loi.push("có mốc tiểu sử thiếu nguồn");
+    if (location.hash !== "#pho-xua/" + encodeURIComponent("ha-noi/1891/ga-ha-noi")) loi.push("địa chỉ không theo màn: " + location.hash);
+    CanvasRenderingContext2D.prototype.drawImage = goc;
+    return { loi, soTen };
+  })()`);
+  const nem = cdp.consoleMsgs.filter((s) => /\[uncaught\]/.test(s));
+  record("S14", "Phố xưa: tờ cũ, đổi năm, kéo màn, tiểu sử địa điểm", r.loi.length === 0 && nem.length === 0,
+    [...r.loi, `${r.soTen} tên địa điểm hiện ở hai thành phố`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
+}
+
 /** S9 — nền bản đồ không tải được: giao diện vẫn dựng xong, nhãn chủ quyền vẫn có. */
 async function s9(cdp) {
   const r = await cdp.evaluate(`(async () => {
@@ -1275,6 +1333,7 @@ async function main() {
       await s11(cdp);
       await s12(cdp);
       await s13(cdp);
+      await s14(cdp);
       await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
     }
 

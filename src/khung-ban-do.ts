@@ -91,10 +91,23 @@ function moBang(mo: boolean, luu: boolean): void {
   if (mo) void veBang();
 }
 
+/** Ẩn tên thời kỳ nào chạm tên đã giữ; thời kỳ đang xem được giữ trước. */
+function xepTen(): void {
+  const ten = [...document.querySelectorAll<HTMLElement>("#ky-nhan span")];
+  const giu: DOMRect[] = [];
+  for (const t of ten.sort((a, b) => Number(b.classList.contains("dang")) - Number(a.classList.contains("dang")))) {
+    const h = t.getBoundingClientRect();
+    const cham = giu.some((g) => h.left < g.right && g.left < h.right);
+    t.style.visibility = cham ? "hidden" : "";
+    if (!cham && h.width) giu.push(h);
+  }
+}
+
 export function doiThoiKy(i: number): void {
   if (i === ky && bang) return;
   ky = i;
   for (const b of document.querySelectorAll<HTMLElement>("#ky-nhan [data-ky-so]")) b.classList.toggle("dang", Number(b.dataset.kySo) === i);
+  xepTen();
   void veBang();
 }
 
@@ -135,6 +148,8 @@ export function initKhungBanDo(o: { ky: KyBanDo[]; hienTai: number; dat: (i: num
     dat(Number(i));
   });
   wrap.append(hang);
+  new ResizeObserver(xepTen).observe(hang);
+  void document.fonts.ready.then(xepTen);
 
   bang = document.createElement("section");
   bang.id = "tk-bang";
