@@ -10,6 +10,8 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ## 2026-12-30 — Phố xưa · phim và sa đồ dựng theo sử liệu · ôn tập theo đường quên
 
+✅ **Đã đăng trên trang công khai 2026-12-30**: `main` = `1f91b09`; lượt `deploy.yml` 52782838868 đạt. Chrome thật 1536×730: Phố xưa Hà Nội 1936, phim Tiểu đoàn 77 và Bạch Đằng 1288, màn Bản đồ có Hoàng Sa và Trường Sa.
+
 **Chủ dự án yêu cầu 2026-12-30:** làm nốt việc trong `PLAN.md`; dựng hình và mô hình trong phim, sa đồ theo sử liệu, chú thích không chồng nhau; đọc bài của Saigoneer về Vietnam Map Archive và lấy phần phù hợp.
 
 | Việc | Trước | Sau |
