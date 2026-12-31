@@ -25,6 +25,7 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 - **Đối chiếu nguồn:** 92 di tích cập nhật cấp, năm hoặc số quyết định xếp hạng; 46 nhân vật đối chiếu lại, 17 mục sửa lời; 5 trận có dòng nêu nguồn ghi khác nhau; 4 nhân vật nguồn yếu được thêm nguồn.
 - **Toạ độ:** 12 trận dời về tâm xã có trận theo nguồn, nền địa hình phim dựng lại; Chư Tan Kra đặt ở Điểm cao 995; 76 trong 186 điểm thành phần của di tích quốc gia đặc biệt có toạ độ.
 - **Cổng kiểm:** thêm `validate_to_dia_hinh.mjs`; `verify:tuongphan` đo thêm 5 trạng thái. `validate_don_vi_xua.mjs` chấp nhận lỵ sở chưa rõ toạ độ khi đơn vị đã có vùng tô và mức tin cậy khác «cao».
+- **Sửa sau khi đăng:** trên bản đồ không WebGL, dòng chú thích che nhãn «Quần đảo Trường Sa» ở 9 triều đại và mốc năm (`a91992c`, khoảng một giờ). Dòng này nay nằm ở góc trên bên phải; `verify:bienhinh` đo khung của hai nhãn ở 20 trang và đỏ khi chạy với CSS cũ.
 - **Nhánh git:** xoá 4 nhánh cũ, không nhánh nào có commit ngoài `main`.
 - **Kiểm chứng:** `npm run validate` 34/34 · `npm run build` rc=0 · smoke 17 đạt, 0 hỏng (sau lần sửa CSS cuối, hai lượt chạy trọn bị treo khi máy còn khoảng 2,4 GB bộ nhớ trống; 9 kịch bản đầu đạt ở lượt đó, 8 kịch bản còn lại đạt khi chạy riêng theo nhóm) · `verify:chuquyen` 13/13 thời kỳ và 36 lớp phủ · `verify:bienhinh` đạt · `verify:tuongphan` ba chế độ, 0 trượt · `verify:nhanphim` 17 trận có dữ liệu thay đổi, cả bản đầy đủ, bản một phút và sa đồ, không có chữ đè nhau.
 

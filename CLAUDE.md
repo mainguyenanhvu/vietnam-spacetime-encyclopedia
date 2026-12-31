@@ -84,7 +84,7 @@ Both are generated: `npm run build:index` (or `node scripts/build_catalog.mjs &&
 | Data (JSON/GeoJSON) | `npm run validate` **plus** load the affected period in the browser and confirm the boundary renders. |
 | Map / boundary rendering | Open the map at that period and **visually confirm Hoàng Sa + Trường Sa are present**. A passing build proves nothing here. |
 | 3D scene | Render it; check the console is clean and it does not tank frame rate on a mid laptop. |
-| Boundary change between periods | `npm run verify:bienhinh`. |
+| Boundary change between periods, map captions | `npm run verify:bienhinh`; it also fails when a caption or the reign strip overlaps either archipelago label. |
 | Film or sa đồ label, drawing | `npm run verify:nhanphim [-- <id> …] [--sa-do] [--ngan]`, then look at one scene of an affected battle. |
 | Any build | `npm run build` — this runs `tsc`, so a type error fails the build. |
 | CSS colour / theme token | `npm run verify:tuongphan` (all three modes), then look at its screenshots (`TP_ANH=<dir>`). It measures HTML + SVG text, hover/focus states and focus rings — not icons or other shapes. Headless Chrome has no page focus: screenshotting `:focus-visible` needs `Emulation.setFocusEmulationEnabled`. |

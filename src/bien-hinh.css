@@ -24,29 +24,31 @@
   pointer-events: none;
 }
 
-/* Thanh chọn triều đại chiếm chỗ của dòng này; đặt lệch để không che nhãn Trường Sa. */
-:root.co-chon-trieu .bien-hinh-chu {
-  top: 4rem;
+/* Có thanh chọn triều đại ở cạnh dưới thì hai dòng chữ này lên góc trên bên phải:
+   ở cạnh dưới chúng che nhãn Trường Sa. */
+:root.co-chon-trieu :is(.bien-hinh-chu, .bdtt-chu-thich) {
+  top: 7.25rem;
+  right: 0.75rem;
   bottom: auto;
+  left: auto;
+  width: auto;
+  max-width: 18rem;
+  transform: none;
+}
+@media (min-width: 1100px) {
+  :root.co-chon-trieu :is(.bien-hinh-chu, .bdtt-chu-thich) {
+    top: 4rem;
+    right: 20.75rem;
+  }
 }
 @media (max-width: 640px) {
-  :root.co-chon-trieu .bien-hinh-chu {
+  :root.co-chon-trieu :is(.bien-hinh-chu, .bdtt-chu-thich) {
     top: 0.5rem;
     right: 0.5rem;
     left: 11rem;
     padding: 0.3rem 0.5rem;
     font-size: 0.7rem;
     line-height: 1.25;
-    transform: none;
-  }
-}
-@media (min-width: 1100px) {
-  :root.co-chon-trieu .bien-hinh-chu {
-    top: auto;
-    bottom: 1rem;
-    left: 19rem;
-    max-width: 13rem;
-    transform: none;
   }
 }
 

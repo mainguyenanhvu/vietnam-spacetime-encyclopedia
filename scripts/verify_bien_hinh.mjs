@@ -46,7 +46,30 @@ const js = `
     await cho(100);
     ra.push({ cap: a + '→' + b, co, khung, matDao, matChu, anLai: !!document.querySelector('.bdtt-dang-bien'), tinh: [...document.querySelectorAll('.bdtt-tinh[data-tinh]')].filter(hien).length, daoSau: chuQuyen() });
   }
-  return JSON.stringify(ra);
+  // Chú thích hoặc thanh chọn triều đè lên nhãn quần đảo thì phép kiểm hiển thị ở trên không thấy.
+  const deNhan = () => {
+    const nhan = [...document.querySelectorAll('.bdtt-chu-quyen')].filter(hien).map((e) => e.getBoundingClientRect());
+    // Chú thích bị ẩn tạm trong lúc biến hình vẫn giữ nguyên khung, nên đo cả lúc đó.
+    return [...document.querySelectorAll('.bdtt-chu-thich, #chon-trieu, .bien-hinh-chu')].some((e) => {
+      const b = e.getBoundingClientRect();
+      return b.width > 0 && nhan.some((n) => n.left < b.right && b.left < n.right && n.top < b.bottom && b.top < n.bottom);
+    });
+  };
+  const xong = () => doi(() => !document.querySelector('.bien-hinh') && !document.querySelector('.bdtt-dang-bien'), 8000);
+  const de = [];
+  let soTrang = 0;
+  for (let v = 0; v <= Number(s.max); v++) {
+    dat(v);
+    await cho(250);
+    await xong();
+    const trieu = [...document.querySelectorAll('#chon-trieu:not([hidden]) [data-trieu]')].map((e) => e.dataset.trieu);
+    for (const t of trieu.length ? trieu : [null]) {
+      if (t) { document.querySelector('[data-trieu="' + t + '"]').click(); await cho(250); await xong(); }
+      soTrang++;
+      if (!chuQuyen() || deNhan()) de.push(t ?? 'thời kỳ ' + v);
+    }
+  }
+  return JSON.stringify({ ra, de, soTrang });
 `;
 
 let server = null;
@@ -61,13 +84,15 @@ try {
     ["--experimental-websocket", path.join(ROOT, "scripts/chup_man_hinh.mjs"), "--url", `${GOC}#ban-do`, "--out", OUT, "--khong-webgl", "--tat-gpu", "--cong", String(PORT + 4300), "--cho", "4000", "--cho-sau", "100", "--js", js],
     { encoding: "utf8", timeout: 170_000 },
   );
-  const kq = JSON.parse(JSON.parse(r.stdout.trim().split("\n").pop()).ketQua[0]);
+  const { ra: kq, de, soTrang } = JSON.parse(JSON.parse(r.stdout.trim().split("\n").pop()).ketQua[0]);
   for (const k of kq) {
     const dat = k.co && k.khung >= 10 && !k.matDao && !k.matChu && !k.anLai && k.tinh > 0 && k.daoSau;
     if (!dat) loi++;
     console.log(`${dat ? "✅" : "❌"} ${k.cap}: ${k.khung} khung hình, ${k.matDao} khung mất quần đảo, ${k.matChu} khung mất dòng minh hoạ, ${k.tinh} hình sau khi xong`);
   }
   if (kq.length !== CAP.length) loi++;
+  if (de.length || soTrang < 20) loi++;
+  console.log(`${de.length || soTrang < 20 ? "❌" : "✅"} nhãn hai quần đảo không bị che: ${soTrang - de.length}/${soTrang} trang${de.length ? `, hỏng: ${de.join(", ")}` : ""}`);
 } catch (e) {
   console.error("❌ verify_bien_hinh:", e.message);
   loi++;
