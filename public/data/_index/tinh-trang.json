@@ -1,23 +1,33 @@
 {
   "ghi_chu": "Sinh bởi scripts/build_tinh_trang.mjs — ĐỪNG sửa tay.",
   "tong": {
-    "tep": 422,
-    "muc": 9079,
-    "nguon_muc": 7828,
+    "tep": 423,
+    "muc": 10240,
+    "nguon_muc": 8790,
     "nguon_tep": 675,
-    "giai_thich": 576,
-    "nhap": 2914
+    "giai_thich": 775,
+    "nhap": 3068
   },
   "mien": [
     {
       "id": "overlays",
       "ten": "Lớp phủ trên bản đồ",
       "tep": 36,
-      "muc": 4582,
-      "nguon_muc": 4567,
+      "muc": 4736,
+      "nguon_muc": 4721,
       "nguon_tep": 15,
       "giai_thich": 0,
-      "nhap": 2045
+      "nhap": 2199
+    },
+    {
+      "id": "media",
+      "ten": "Bản đồ cổ, ảnh, thư mục bản đồ",
+      "tep": 7,
+      "muc": 1721,
+      "nguon_muc": 1554,
+      "nguon_tep": 17,
+      "giai_thich": 150,
+      "nhap": 0
     },
     {
       "id": "literature",
@@ -28,16 +38,6 @@
       "nguon_tep": 0,
       "giai_thich": 15,
       "nhap": 138
-    },
-    {
-      "id": "media",
-      "ten": "Bản đồ cổ, ảnh, thư mục bản đồ",
-      "tep": 6,
-      "muc": 913,
-      "nguon_muc": 746,
-      "nguon_tep": 17,
-      "giai_thich": 150,
-      "nhap": 0
     },
     {
       "id": "figures",
@@ -70,6 +70,16 @@
       "nhap": 0
     },
     {
+      "id": "geo",
+      "ten": "Sông núi, đơn vị hành chính xưa",
+      "tep": 6,
+      "muc": 378,
+      "nguon_muc": 83,
+      "nguon_tep": 0,
+      "giai_thich": 295,
+      "nhap": 0
+    },
+    {
       "id": "battles",
       "ten": "Sa đồ trận đánh",
       "tep": 292,
@@ -78,16 +88,6 @@
       "nguon_tep": 0,
       "giai_thich": 1,
       "nhap": 290
-    },
-    {
-      "id": "geo",
-      "ten": "Sông núi, đơn vị hành chính xưa",
-      "tep": 6,
-      "muc": 179,
-      "nguon_muc": 83,
-      "nguon_tep": 0,
-      "giai_thich": 96,
-      "nhap": 0
     },
     {
       "id": "boundaries",
@@ -233,7 +233,7 @@
     },
     {
       "tep": "geo/vung-don-vi-xua.geojson",
-      "muc": 96,
+      "muc": 295,
       "giai_thich": "Sinh từ danh mục đơn vị hành chính xưa; nguồn nằm ở danh mục đó."
     },
     {
@@ -263,7 +263,7 @@
     }
   ],
   "ban_do": {
-    "hien_anh": 137,
-    "cho_doc": 25
+    "hien_anh": 148,
+    "cho_doc": 19
   }
 }

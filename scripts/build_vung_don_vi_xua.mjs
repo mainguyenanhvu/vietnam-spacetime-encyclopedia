@@ -41,6 +41,30 @@ export const khoaTinh = (s) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
+const veVongNgoai = (g) => (g.type === "Polygon" ? [g.coordinates[0]] : g.coordinates.map((p) => p[0]));
+const dienTich = (v) => Math.abs(v.reduce((s, [x, y], i) => s + x * v[(i + 1) % v.length][1] - v[(i + 1) % v.length][0] * y, 0)) / 2;
+const trongVong = ([x, y], v) => {
+  let t = false;
+  for (let i = 0, j = v.length - 1; i < v.length; j = i++)
+    if (v[i][1] > y !== v[j][1] > y && x < ((v[j][0] - v[i][0]) * (y - v[i][1])) / (v[j][1] - v[i][1]) + v[i][0]) t = !t;
+  return t;
+};
+/** Điểm trong mảnh đất lớn nhất nằm xa đường viền nhất, để tên đơn vị không đè lên ranh giới. */
+export function diemGiua(hinh) {
+  const v = hinh.flatMap(veVongNgoai).sort((a, b) => dienTich(b) - dienTich(a))[0];
+  const [xs, ys] = [v.map((p) => p[0]), v.map((p) => p[1])];
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  let tot = null;
+  for (let i = 1; i < 20; i++)
+    for (let j = 1; j < 20; j++) {
+      const q = [x0 + ((x1 - x0) * i) / 20, y0 + ((y1 - y0) * j) / 20];
+      if (!trongVong(q, v)) continue;
+      const xa = Math.min(...v.map((p) => Math.hypot(p[0] - q[0], p[1] - q[1])));
+      if (!tot || xa > tot.xa) tot = { q, xa };
+    }
+  return tot.q.map((n) => Math.round(n * 1000) / 1000);
+}
+
 export function dungVung() {
   const dv = JSON.parse(readFileSync(DON_VI, "utf8"));
   const gj = JSON.parse(readFileSync(TINH_63, "utf8"));
@@ -67,6 +91,7 @@ export function dungVung() {
       continue;
     }
     soDonVi++;
+    const dau = features.length;
     for (const ten of it.tinh_nay) {
       const ds = theoTinh.get(khoaTinh(ten));
       if (!ds) {
@@ -87,6 +112,10 @@ export function dungVung() {
           geometry: f.geometry,
         });
       }
+    }
+    if (typeof it.lon !== "number" && features.length > dau) {
+      const [lon, lat] = diemGiua(features.slice(dau).map((f) => f.geometry));
+      Object.assign(features[dau].properties, { nhan_lon: lon, nhan_lat: lat });
     }
   }
 

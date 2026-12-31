@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const GOC = process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
 const CAM_O_MUC = ["sources", "nguon_chinh", "source"];
+const MUC_TIN_CAY = new Set(["cao", "trung", "thap", "huyen-su"]);
 const loi = [];
 let soTep = 0;
 let soMuc = 0;
@@ -33,6 +34,9 @@ function xet(p) {
       const muc = m.properties ?? m;
       for (const c of CAM_O_MUC)
         if (Array.isArray(muc[c])) loi.push(`${ten} ${khoa}[${i}] ${muc.id ?? muc.ten ?? ""}: «${c}» phải là «nguon»`);
+      if ("muc_do_tin_cay" in muc) loi.push(`${ten} ${khoa}[${i}]: «muc_do_tin_cay» phải là «do_tin_cay»`);
+      for (const k of ["do_tin_cay", "do_tin_cay_toa_do"])
+        if (muc[k] != null && !MUC_TIN_CAY.has(muc[k])) loi.push(`${ten} ${khoa}[${i}] ${muc.id ?? muc.ten ?? ""}: ${k} «${muc[k]}» phải là cao, trung hoặc thap`);
     });
   }
   if (ten.startsWith("boundaries/")) {

@@ -17,6 +17,7 @@ for (const x of d.items) {
   if (ids.has(x.id)) loi.push(`${x.id}: trùng id`);
   ids.add(x.id);
   if (!x.nguon?.length || x.nguon.some((n) => !n.ten || !/^https?:\/\//.test(n.url ?? ""))) loi.push(`${x.id}: thiếu nguồn hoặc nguồn không có URL`);
+  if ((x.muc_chac === "thap") !== Boolean(x.ghi_chu_tu_lieu)) loi.push(`${x.id}: mức tư liệu «${x.muc_chac}» không khớp với ghi_chu_tu_lieu (mức thấp phải có câu ghi rõ cho người đọc)`);
   for (const [vai, b] of Object.entries({ nu: x.trang_phuc?.nu, nam: x.trang_phuc?.nam })) {
     if (!b) {
       if (vai === "nu") loi.push(`${x.id}: thiếu trang phục nữ`);

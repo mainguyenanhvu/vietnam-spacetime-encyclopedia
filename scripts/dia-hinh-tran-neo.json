@@ -1,293 +1,4908 @@
-{"ghi_chu":"Khung nhìn thật của từng sa đồ: tâm (lon, lat), km là bề ngang của 1000 đơn vị sa đồ; neo là [id phần tử, lon, lat, nguồn toạ độ]; ngoai là [id, hướng] của phần tử có vị trí thật ngoài khung. Chọn tay từ ứng viên của GeoNames, OpenStreetMap và kho dữ liệu; đầu vào của scripts/build_dia_hinh_tran.mjs.","tran":{
-"60-ngay-dem-ha-noi-1946-1947": {"lon":105.84008,"lat":21.03869,"km":17,"neo":[["nhat-tan",105.82139,21.07989,"geonames:8616098"],["cau-long-bien",105.85808,21.04313,"geonames:8556323"],["giang-vo",105.81252,21.03066,"geonames:13680016"],["o-cho-dua",105.82464,21.02146,"geonames:12808881"],["vinh-tuy",105.86828,20.99847,"geonames:8616125"]]},
-"81-ngay-dem-thanh-co-quang-tri-1972": {"lon":107.19,"lat":16.751,"km":9,"neo":[["thanh-co",107.18952,16.75391,"osm:w1189797496"],["nga-ba-long-hung",107.19319,16.7406,"osm:n5137801722"]]},
-"ba-dinh-1886": {"lon":105.93319,"lat":20.03315,"km":6,"neo":[["thuong-tho",105.93333,20.03333,"geonames:1564864"]],"ngoai":[["tang-yen","TN"]],"ghi":"Tâm trận có thể lệch về đông nam làng Thượng Thọ"},
-"bach-dang-1288": {"lon":106.7922,"lat":20.9411,"km":25,"neo":[["bai-coc",106.78549,20.93531,"osm:w1567975868"]],"ngoai":[["van-kiep","TB"]]},
-"bach-dang-938": {"lon":106.7897,"lat":20.9215,"km":25,"neo":[],"ngoai":[["thanh-dai-la","T"]]},
-"bach-dang-981": {"lon":106.35201,"lat":21.06076,"km":300,"neo":[["hoa-lu",105.8996,20.28348,"osm:w1362974362"],["binh-lo",105.84224,21.19959,"osm:n1874173636"]],"ngoai":[["ung-chau","ĐB"]],"ghi":"Phù Lỗ: tâm địa danh, gần đúng."},
-"bai-say-1883": {"lon":106.19761,"lat":20.89502,"km":85,"neo":[["thanh-tri",105.83584,20.92925,"geonames:1905131"],["lieu-trung",106.05558,20.91221,"geonames:8612919"],["ngo-phan",106.13333,20.96667,"geonames:1575204"],["trai-son",106.56667,20.96667,"geonames:1564134"]],"ngoai":[["nam-ninh","ĐB"]]},
-"bao-ve-bien-gioi-hong-ngu-1977-1978": {"lon":105.334,"lat":10.812,"km":40,"neo":[]},
-"bao-ve-bien-gioi-quang-ninh-1979": {"lon":107.418,"lat":21.549,"km":60,"neo":[]},
-"bao-ve-cau-cam-nghe-an-1965-1968": {"lon":105.635,"lat":18.828,"km":6,"neo":[]},
-"bao-ve-cau-ham-rong-1965-1972": {"lon":105.8017,"lat":19.8367,"km":6,"neo":[["cau-ham-rong",105.8,19.83333,"geonames:1581217"]]},
-"bao-ve-cau-long-bien-1965-1972": {"lon":105.8517,"lat":21.0428,"km":5,"neo":[["cau-long-bien",105.85808,21.04313,"geonames:8556323"]]},
-"bao-ve-cau-song-thuong-bac-giang": {"lon":106.1975,"lat":21.2733,"km":5,"neo":[["cau-song-thuong",106.18567,21.27563,"osm:w275585926"]]},
-"bien-gioi-phia-bac-1979": {"lon":105.72016,"lat":22.15899,"km":550,"neo":[["quang-ninh",107.33333,21.25,"geonames:1568758"]],"ghi":"Tâm ở Pò Hèn; khung đặt theo toàn tuyến"},
-"bien-gioi-tay-nam-1978-1979": {"lon":105.28299,"lat":11.22199,"km":420,"neo":[["tay-ninh",106.09828,11.31004,"geonames:1566559"],["an-giang",104.9072,10.49427,"geonames:1594005"],["phnom-penh",104.91601,11.56245,"geonames:1821306"]],"ngoai":[["sa-thay","ĐB"],["buprang-duc-lap","ĐB"]],"ghi":"Tâm lệch: Ba Chúc nằm cách khoảng 21 km về nam"},
-"biet-dong-sai-gon-dai-su-quan-my-1968": {"lon":106.7014,"lat":10.7823,"km":3,"neo":[["toa-dai-su-my-2",106.70026,10.78308,"osm:w165567719"]],"ghi":"Vị trí Toà Đại sứ cũ nay là Tổng Lãnh sự quán."},
-"biet-dong-sai-gon-danh-dinh-doc-lap-1968": {"lon":106.6953,"lat":10.7772,"km":3,"neo":[["cong-dinh-doc-lap",106.69549,10.77703,"osm:w39598493"]],"ghi":"Điểm neo là khuôn viên Dinh, không phải đúng vị trí cổng."},
-"biet-dong-sai-gon-khach-san-caravelle-1964": {"lon":106.7028,"lat":10.7756,"km":3,"neo":[["khach-san-caravelle",106.70361,10.77615,"osm:w39598465"]]},
-"binh-bien-do-luong-1941": {"lon":105.48145,"lat":18.80339,"km":55,"neo":[["do-luong",105.31203,18.89769,"geonames:8627796"],["don-cho-rang",105.28333,18.83333,"geonames:1585311"],["thanh-chuong",105.33356,18.77877,"geonames:1566206"],["thanh-vinh",105.68097,18.69182,"geonames:1905049"]],"ngoai":[["don-kim-nhan","T"],["ha-noi","B"]]},
-"binh-do-400-lang-son-1981": {"lon":106.7833,"lat":21.9167,"km":5,"neo":[]},
-"binh-gia-1964": {"lon":107.27689,"lat":10.61,"km":50,"neo":[["nui-nghe",107.18333,10.6,"geonames:1572598"]],"ngoai":[["me-pu","ĐB"]],"ghi":"Tâm có thể lệch đông so với ấp Bình Giã"},
-"binh-le-nguyen-1258": {"lon":105.57289,"lat":21.25,"km":90,"neo":[["viet-tri",105.40198,21.32274,"geonames:1562820"]],"ngoai":[["chau-thu-vat","TB"],["quy-hoa","TB"]]},
-"bo-co-1408": {"lon":105.99704,"lat":20.32893,"km":10,"neo":[]},
-"cao-ba-quat-khoi-nghia-my-luong-1854": {"lon":105.6167,"lat":20.8333,"km":30,"neo":[]},
-"cao-ba-quat-tu-tran-yen-son-1855": {"lon":105.6,"lat":20.95,"km":20,"neo":[]},
-"che-bong-nga-danh-thang-long-1371": {"lon":105.828,"lat":21.035,"km":15,"neo":[["thang-long-khong-phong-1371",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"che-bong-nga-danh-thang-long-1377": {"lon":105.93559,"lat":20.57534,"km":200,"neo":[["thang-long-that-thu",105.8403,21.03628,"osm:w1582902152"]],"ngoai":[["do-ban","N"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"che-bong-nga-danh-thang-long-1378": {"lon":105.83,"lat":21.03,"km":20,"neo":[["thang-long-lan-3",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"che-bong-nga-danh-thang-long-1383": {"lon":105.841,"lat":21.02,"km":30,"neo":[["thang-long-lan-4",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"che-bong-nga-tu-tran-1390": {"lon":106.35,"lat":20.55,"km":20,"neo":[]},
-"chi-lang-1427": {"lon":106.45,"lat":21.637,"km":135,"neo":[["ai-chi-lang",106.50258,21.57356,"osm:n4753933781"],["can-tram",106.29964,21.41486,"osm:r18763054"],["thanh-xuong-giang",106.22038,21.29773,"osm:w1349147127"],["ai-pha-luy",106.71212,21.97635,"osm:w826481393"]]},
-"chien-dau-bao-ve-bien-gioi-an-giang-1977-1978": {"lon":104.9833,"lat":10.5089,"km":50,"neo":[["trung-doan-2-tinh-bien",104.94865,10.60728,"osm:n2639446470"],["trung-doan-3-ba-chuc",104.90898,10.49433,"osm:r14718332"],["van-giao-cau-bung-tien",105.01038,10.57773,"osm:w1159194089"]],"ngoai":[["trung-doan-1-chau-doc","ĐB"]],"ghi":"Địa danh trong nhãn đơn vị; tâm xã/chợ, gần đúng."},
-"chien-dau-bao-ve-bien-gioi-cao-bang-1979": {"lon":106.10613,"lat":22.75653,"km":55,"neo":[["nguyen-binh",105.95985,22.64995,"geonames:1572274"],["ha-quang",106.04757,22.86468,"geonames:1905514"],["thi-xa-cao-bang",106.25786,22.66568,"geonames:1586185"]]},
-"chien-dau-bao-ve-bien-gioi-ha-tien-1975-1979": {"lon":104.57463,"lat":10.41923,"km":30,"neo":[["da-dung",104.4702,10.41149,"geonames:9280592"],["thi-xa-ha-tien",104.48753,10.3831,"geonames:1581052"],["giang-thanh-vinh-dieu",104.6929,10.46245,"geonames:9280606"]]},
-"chien-dau-bao-ve-bien-gioi-lang-son-1979": {"lon":106.74782,"lat":21.88838,"km":30,"neo":[["san-bay-mai-pha",106.76667,21.81667,"geonames:1575026"],["thi-xa-lang-son",106.76101,21.85264,"geonames:1576633"]]},
-"chien-dau-bao-ve-bien-gioi-lao-cai-1979": {"lon":104.09157,"lat":22.58571,"km":75,"neo":[["bat-xat",103.88989,22.54311,"geonames:8541991"],["muong-khuong",104.12156,22.76141,"geonames:1574263"],["bac-ha",104.29305,22.53911,"geonames:1591522"],["bao-thang",104.11182,22.40956,"geonames:1905007"],["thi-xa-lao-cai",103.97066,22.48556,"geonames:1576303"],["cam-duong",104.01667,22.41667,"geonames:1586407"]]},
-"chien-dau-bao-ve-bien-gioi-tay-ninh-1977": {"lon":106.08004,"lat":11.33644,"km":90,"neo":[["tan-bien",106.01161,11.54441,"geonames:9081304"],["chau-thanh",106.0295,11.31167,"geonames:9081315"],["ben-cau",106.14296,11.12889,"geonames:1904865"],["thi-xa-tay-ninh",106.09828,11.31004,"geonames:1566559"]],"ngoai":[["neak-luong","T"]]},
-"chien-dich-an-khe-1953": {"lon":108.667,"lat":13.955,"km":30,"neo":[["cu-diem-cuu-an",108.71827,14.02252,"geonames:8701190"]]},
-"chien-dich-bac-tay-nguyen-1954": {"lon":108.14663,"lat":14.48026,"km":100,"neo":[["vi-tri-mang-den",108.29088,14.60064,"geonames:8675985"],["thi-xa-kon-tum",108.00759,14.35451,"geonames:1578500"]]},
-"chien-dich-bau-bang-dau-tieng-1965": {"lon":106.49761,"lat":11.28077,"km":40,"neo":[["bau-bang",106.63333,11.26667,"geonames:1593967"],["dau-tieng",106.35879,11.2741,"geonames:1583699"]]},
-"chien-dich-bien-gioi-thu-dong-1950": {"lon":106.43194,"lat":22.36135,"km":170,"neo":[["cao-bang",106.25786,22.66568,"geonames:1586185"],["coc-xa",106.4,22.38333,"geonames:1585023"],["that-khe",106.47359,22.25525,"geonames:1565969"],["na-sam",106.6151,22.05639,"geonames:1572898"]],"ngoai":[["thai-nguyen","TN"]]},
-"chien-dich-buon-ma-thuot-1975": {"lon":107.86056,"lat":12.56292,"km":70,"neo":[["thi-xa-bmt",108.03775,12.66747,"geonames:1586896"],["san-bay-hoa-binh",108.1,12.66667,"geonames:1580832"],["duc-lap",107.62237,12.44957,"geonames:1582203"]]},
-"chien-dich-cau-ke-1949": {"lon":106.06051,"lat":9.87112,"km":30,"neo":[["huyen-ly-cau-ke",106.06051,9.87112,"osm:n369503764"]],"ghi":"Huyện lỵ Cầu Kè (OSM n369503764); tâm cũ làm huyện lỵ rơi ngoài khung (y khoảng 650)."},
-"chien-dich-dak-to-1967": {"lon":107.835,"lat":14.645,"km":40,"neo":[]},
-"chien-dich-duong-14-phuoc-long-1974-1975": {"lon":106.9789,"lat":11.79448,"km":130,"neo":[["km19-bu-dang",107.24433,11.81346,"geonames:1582187"],["cao-diem-ba-ra",106.96667,11.83333,"geonames:1588233"],["thi-xa-phuoc-long",106.98943,11.81942,"geonames:1905484"]]},
-"chien-dich-giai-phong-an-lao-1964": {"lon":108.882,"lat":14.427,"km":20,"neo":[]},
-"chien-dich-hcm-1975": {"lon":106.86009,"lat":10.73208,"km":130,"neo":[["long-thanh-bien-hoa",106.82432,10.94469,"geonames:1587923"],["ba-ria",107.1685,10.49626,"geonames:8594709"],["dinh-doc-lap",106.69547,10.77706,"geonames:6269588"]]},
-"chien-dich-hoang-hoa-tham-duong-18-1951": {"lon":106.53583,"lat":21.07572,"km":65,"neo":[["pha-lai",106.3,21.11667,"geonames:1571110"],["uong-bi",106.77049,21.03433,"geonames:1563241"]]},
-"chien-dich-mb84-vi-xuyen-1984": {"lon":104.84969,"lat":22.93211,"km":10,"neo":[],"ghi":"Tâm lệch: các điểm cao ở Thanh Thủy, tây bắc"},
-"chien-dich-pha-thuy-loi-hai-phong-1972-1973": {"lon":106.6833,"lat":20.8667,"km":150,"neo":[["cang-hai-phong",106.69351,20.86806,"osm:w241199242"]]},
-"chien-dich-plei-me-ia-drang-1965": {"lon":107.7795,"lat":13.5667,"km":50,"neo":[["cu-diem-plei-me",107.91667,13.61667,"geonames:1569399"]]},
-"chien-dich-quang-trung-ha-nam-ninh-1951": {"lon":105.9139,"lat":20.5417,"km":80,"neo":[]},
-"chien-dich-thuong-duc-1974": {"lon":107.88735,"lat":15.85,"km":25,"neo":[["mat-ngoc",107.93333,15.83333,"geonames:1564940"]]},
-"chien-dich-thuong-lao-1953": {"lon":103.28313,"lat":20.43467,"km":400,"neo":[["sam-nua",104.045,20.4164,"geonames:1652203"],["dien-bien-phu",103.02301,21.38602,"geonames:1583477"],["muong-ngoi",102.67458,20.70866,"geonames:1655155"],["nam-bac",102.45255,20.62666,"geonames:1661607"],["noong-het",103.98624,19.49278,"geonames:1654605"],["khang-khay",103.24934,19.48065,"geonames:1656498"]]},
-"chien-dich-tien-cong-giai-phong-quang-tri-1972": {"lon":107.0958,"lat":16.8163,"km":45,"neo":[["doc-mieu-con-tien",106.98333,16.9,"geonames:1584799"]]},
-"chien-dich-tien-cong-tong-hop-khu-8-1972": {"lon":106.18402,"lat":10.49475,"km":150,"neo":[]},
-"chien-dich-tran-hung-dao-trung-du-1950": {"lon":105.6046,"lat":21.3089,"km":40,"neo":[["thi-xa-vinh-yen",105.60489,21.30891,"geonames:1562548"]]},
-"chien-dich-trung-lao-ha-lao-1953-1954": {"lon":105.67464,"lat":16.2422,"km":600,"neo":[["vi-tri-mu-giat",105.76551,17.67075,"geonames:1574354"]],"ghi":"Khung gồm cả Hạ Lào"},
-"chien-dich-xuan-loc-1975": {"lon":107.29181,"lat":10.9333,"km":30,"neo":[["thi-xa-xuan-loc",107.23333,10.93333,"geonames:1560565"]],"ghi":"Tâm lệch đông; thị xã Xuân Lộc cách 16 km về tây"},
-"chien-khu-rung-sac-doan-10-dac-cong": {"lon":106.9667,"lat":10.4,"km":35,"neo":[]},
-"chien-thang-ba-gia-1965": {"lon":108.7642,"lat":15.2306,"km":12,"neo":[]},
-"chien-thang-chuong-thien-1973": {"lon":105.4833,"lat":9.7833,"km":40,"neo":[["chuong-thien",105.47012,9.78449,"geonames:1562538"]]},
-"chien-thang-dak-to-tan-canh-1972": {"lon":107.8494,"lat":14.6503,"km":20,"neo":[["cu-diem-dtc",107.83333,14.65,"geonames:1567033"]]},
-"phuc-kich-deo-bong-lau-1947": {"lon":106.45,"lat":22.35,"km":8,"neo":[["deo-bong-lau",106.45055,22.34065,"osm:n4900749905"]]},
-"chien-thang-deo-bong-lau-1949": {"lon":106.45,"lat":22.35,"km":8,"neo":[["deo-bong-lau",106.45055,22.34065,"osm:n4900749905"]]},
-"chien-thang-giong-dua-1947": {"lon":106.283,"lat":10.35,"km":6,"neo":[]},
-"chien-thang-song-lo-doan-hung-1947": {"lon":105.2,"lat":21.65,"km":10,"neo":[["khuc-song-chi-dam",105.21528,21.64767,"geonames:8138361"]]},
-"chien-thang-tam-vu-1946-1948": {"lon":105.69239,"lat":9.91713,"km":6,"neo":[["cau-tam-vu",105.69272,9.91749,"geonames:9534576"]],"ghi":"Tâm lệch: cầu Tầm Vu cách khoảng 8 km về đông"},
-"chien-thang-tran-dau-hai-quan-1964": {"lon":105.9,"lat":19.6167,"km":60,"neo":[]},
-"chien-thang-tran-dau-khong-quan-ham-rong-1965": {"lon":105.79175,"lat":19.82759,"km":8,"neo":[["cau-ham-rong",105.8,19.83333,"geonames:1581217"]],"ghi":"Tâm lệch khoảng 2 km về tây nam cầu"},
-"chong-can-xe-da-phon-cu-chi-1967": {"lon":106.4939,"lat":11.04283,"km":55,"neo":[["dia-dao-cu-chi",106.46321,11.14325,"osm:n4171787601"]]},
-"chong-thue-trung-ky-1908": {"lon":107.82486,"lat":16.10438,"km":200,"neo":[["toa-kham-su-hue-1908",107.59202,16.46785,"osm:w1033691531"]],"ghi":"Địa điểm Toà Khâm sứ cũ nay là Trường Đại học Sư phạm Huế (qdnd.vn/van-hoa/doi-song/som-mai-do-nguoc-dong-huong-834862)."},
-"chua-nguyen-bac-tien-nghe-an-1655-1660": {"lon":105.8707,"lat":18.23044,"km":200,"neo":[]},
-"chua-nguyen-chiem-nam-bo-chinh-1630": {"lon":106.49,"lat":17.75,"km":40,"neo":[]},
-"chua-nguyen-danh-chan-lap-mo-xoai-1658": {"lon":107.1667,"lat":10.5,"km":15,"neo":[]},
-"chua-nguyen-diet-chiem-thanh-1692": {"lon":108.73527,"lat":11.54665,"km":300,"neo":[["phu-dien-ninh-bi-hai",109.10002,12.25982,"kho:overlays/di-tich-quoc-gia.json#thanh-co-dien-khanh"]],"ghi":"Gần đúng: phủ Diên Ninh đổi thành Diên Khánh năm 1742 (baotanglichsu.vn); thành dựng 1793."},
-"chua-nguyen-lap-dinh-thai-khang-1653": {"lon":109.04987,"lat":11.91644,"km":150,"neo":[["song-phan-rang-ranh-gioi",108.98858,11.56432,"geonames:1571067"]]},
-"chua-nguyen-lap-phu-phu-yen-1611": {"lon":109.246,"lat":13.1658,"km":150,"neo":[["khan-hoang-ba-dai",109.23495,13.3914,"geonames:8719353"]]},
-"cua-eo-thuan-an-1643": {"lon":107.6167,"lat":16.55,"km":15,"neo":[]},
-"cuoc-noi-day-ba-nhan-tien-bot-1833": {"lon":105.35543,"lat":21.35788,"km":110,"neo":[]},
-"dac-cong-hai-quan-126-cua-viet-1966-1973": {"lon":107.1972,"lat":16.8256,"km":35,"neo":[["cang-cua-viet",107.18331,16.91043,"geonames:8648006"]]},
-"dac-cong-rung-sac-kho-xang-nha-be-1973": {"lon":106.74902,"lat":10.69426,"km":5,"neo":[["muc-tieu-so1",106.74902,10.69426,"osm:w1419412042"]],"ghi":"Gần đúng: kho hiện nay gồm nhiều khu. Tổng kho Xăng dầu Nhà Bè, tiền thân là cơ sở Esso, Shell, Caltex (kv2.petrolimex.com.vn); tâm cũ để kho ngoài khung."},
-"dai-doi-nu-phao-binh-ngu-thuy-1967": {"lon":106.7667,"lat":17.1333,"km":10,"neo":[]},
-"dai-doi-tnxp-915-bac-thai-1972": {"lon":105.8383,"lat":21.5567,"km":4,"neo":[["ga-luu-xa",105.84669,21.56227,"osm:w1118357181"]],"ngoai":[["b52-ha-noi","N"]]},
-"dai-don-chi-hoa-1861": {"lon":106.6544,"lat":10.7867,"km":12,"neo":[["ba-queo",106.62917,10.80222,"geonames:1588234"]]},
-"dai-nam-cuu-van-tuong-tran-ninh-1827": {"lon":103.07048,"lat":18.87902,"km":450,"neo":[["dia-danh-tran-ninh",103.5,19.46667,"geonames:1652077"]]},
-"dai-nam-vay-oudong-hoa-uoc-1845": {"lon":104.76854,"lat":11.79467,"km":10,"neo":[["thanh-oudong-vay",104.76854,11.79467,"osm:n2583387260"]],"ghi":"Gần đúng. Núi Phnom Udong (OSM n2583387260); tâm cũ lệch khoảng 16 km so với cố đô Oudong."},
-"danh-bai-hanh-quan-junction-city-1967": {"lon":106.1667,"lat":11.46805,"km":70,"neo":[],"ghi":"Chiến khu nằm phía bắc huyện Dương Minh Châu nay"},
-"dao-bach-long-vi-chien-dau-bao-ve": {"lon":107.7167,"lat":20.1333,"km":8,"neo":[["dao-bach-long-vi",107.72944,20.13389,"geonames:1591498"]]},
-"dao-con-co-1959-1973": {"lon":107.3406,"lat":17.1706,"km":6,"neo":[["dao-con-co",107.33932,17.15862,"geonames:1584912"]]},
-"dao-hon-me-chien-dau-bao-ve": {"lon":105.9153,"lat":19.3494,"km":10,"neo":[["dao-hon-me",105.92547,19.37125,"geonames:1574732"]]},
-"diem-cao-1509-vi-xuyen": {"lon":104.83,"lat":22.95,"km":6,"neo":[]},
-"diem-cao-685-vi-xuyen": {"lon":104.85,"lat":22.92,"km":8,"neo":[]},
-"diem-cao-772-vi-xuyen": {"lon":104.86,"lat":22.91,"km":8,"neo":[]},
-"dien-bien-phu-1954": {"lon":103.018,"lat":21.379,"km":17,"neo":[["doc-lap",103.00659,21.42129,"osm:n4411036392"],["san-bay-muong-thanh",103.00256,21.39439,"osm:w1214669797"],["doi-a1",103.01762,21.38309,"osm:w640290256"],["doi-c1",103.01846,21.38717,"osm:w960016476"],["doi-d1",103.01944,21.39276,"osm:w640295913"],["ham-de-castries",103.01116,21.385,"osm:w1204348923"],["cu-diem-507",103.01183,21.38666,"osm:w532688431"],["him-lam",103.02919,21.40488,"osm:n11186666815"]],"ngoai":[["so-chi-huy-muong-phang","ĐB"]]},
-"dinh-bo-linh-966": {"lon":105.9114,"lat":20.74406,"km":200,"neo":[["ngo-nhat-khanh",105.47474,21.15417,"osm:r18772124"],["hoa-lu",105.81857,20.39642,"osm:n11640741669"]],"ghi":"Động Hoa Lư = Thung Lau (laodong.vn). Đường Lâm: tâm xã, gần đúng."},
-"doan-559-chuyen-hang-dau-tien-1959": {"lon":106.85,"lat":16.78051,"km":150,"neo":[["khe-ho",106.86667,17.01667,"geonames:1579445"]]},
-"dong-bo-dau-1258": {"lon":105.79095,"lat":21.0456,"km":40,"neo":[["co-so",105.68333,21.05,"geonames:1560108"]],"ngoai":[["thien-mac","ĐN"],["trai-quy-hoa","TB"]]},
-"dong-khoi-ben-tre-1960": {"lon":106.34,"lat":10.05,"km":20,"neo":[]},
-"dong-xoai-1965": {"lon":106.9,"lat":11.57492,"km":70,"neo":[["chi-khu-dong-xoai",106.88324,11.53495,"geonames:1582436"],["vien-binh-thuan-loi",106.91667,11.66667,"geonames:1569968"]],"ngoai":[["vien-binh-bau-bang","TN"]]},
-"duong-9-khe-sanh-1968": {"lon":106.73,"lat":16.63,"km":70,"neo":[["san-bay-ta-con",106.7317,16.6528,"kho:san-bay-ta-con"],["huong-hoa",106.73884,16.62825,"geonames:1579363"],["lang-vay",106.6547,16.6247,"kho:can-cu-lang-vay"]]},
-"duong-9-nam-lao-1971": {"lon":106.56512,"lat":16.70385,"km":140,"neo":[["dong-ha",107.10031,16.81625,"geonames:1582926"],["lao-bao",106.60065,16.61406,"geonames:1576304"],["muong-phin",106.02401,16.53399,"geonames:1655126"]]},
-"duong-dinh-nghe-khoi-phuc-tu-chu-931": {"lon":105.77115,"lat":20.45156,"km":250,"neo":[["thanh-dai-la",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."},
-"duong-ho-chi-minh-tren-bien-1961-1975": {"lon":106.7833,"lat":20.7333,"km":500,"neo":[["ben-do-son",106.77054,20.71922,"geonames:1905089"]],"ngoai":[["ben-vam-lung","N"],["ben-tra-vinh","N"]],"ghi":"Tâm ở bến xuất phát; tuyến kéo tới Cà Mau"},
-"duong-ong-xang-dau-truong-son": {"lon":105.9667,"lat":17.6333,"km":500,"neo":[["mu-giap",105.76551,17.67075,"geonames:1574354"]],"ngoai":[["diem-dau","B"],["diem-cuoi","N"]],"ghi":"Tuyến dài hơn khung, từ Lạng Sơn tới Bình Phước"},
-"duy-tan-1916": {"lon":107.5772,"lat":16.4194,"km":200,"neo":[]},
-"gac-ma-1988": {"lon":114.2925,"lat":9.7147,"km":70,"neo":[["gac-ma",114.27943,9.7207,"osm:r8007978"],["co-lin",114.25633,9.77076,"osm:r8007979"],["len-dao",114.36997,9.77877,"osm:w1559928547"],["dao-sinh-ton",114.32987,9.88511,"osm:n13065490563"]]},
-"giai-phong-con-tien-doc-mieu-1972": {"lon":107.0206,"lat":16.9075,"km":20,"neo":[["doc-mieu",107.07605,16.9424,"geonames:8650844"]]},
-"giai-phong-nghe-an-dien-chau-tan-binh-thuan-hoa-1425": {"lon":105.6,"lat":18.71734,"km":450,"neo":[["thanh-dien-chau",105.59884,18.98083,"geonames:8627849"]],"ngoai":[["tan-binh-thuan-hoa","ĐN"]]},
-"giai-phong-phu-quoc-tho-chu-1975": {"lon":103.72954,"lat":9.76754,"km":190,"neo":[["phu-quoc",103.97156,10.22409,"geonames:8531735"],["tho-chu",103.48704,9.30889,"geonames:1565798"]]},
-"giai-phong-thi-xa-thai-nguyen-1945": {"lon":105.848,"lat":21.5944,"km":6,"neo":[]},
-"giai-phong-truong-sa-1975": {"lon":113.41565,"lat":10.07253,"km":560,"neo":[["nam-yet",114.36667,10.18333,"geonames:1821096"]],"ngoai":[["dao-khac","T"]],"ghi":"Khung phải gồm đảo Trường Sa phía tây nam"},
-"gianh-chinh-quyen-ha-noi-1945": {"lon":105.8578,"lat":21.0245,"km":5,"neo":[["ho-hoan-kiem",105.85058,21.02877,"geonames:1580636"]],"ngoai":[["tan-trao","TB"]]},
-"gianh-chinh-quyen-ha-tinh-1945": {"lon":105.8877,"lat":18.356,"km":130,"neo":[["thach-ha-cam-xuyen-17-8",105.86122,18.36788,"geonames:1566411"],["huong-khe-21-8",105.70019,18.17669,"geonames:1580123"]]},
-"gianh-chinh-quyen-hai-duong-1945": {"lon":106.3145,"lat":20.89518,"km":50,"neo":[["hoi-nghi-thanh-tung",106.24623,20.78714,"geonames:8607120"],["kim-thanh-kinh-mon",106.51255,20.93967,"geonames:1905695"]]},
-"gianh-chinh-quyen-hoi-an-quang-nam-1945": {"lon":108.326,"lat":15.8794,"km":4,"neo":[["doan-nguoi-xuat-phat-chua-cau",108.326,15.87715,"osm:w631074476"]]},
-"gianh-chinh-quyen-hue-23-8-1945": {"lon":107.5906,"lat":16.4637,"km":6,"neo":[["ngo-mon-hue",107.57908,16.46768,"osm:w172657562"]]},
-"gianh-chinh-quyen-sai-gon-25-8-1945": {"lon":106.698,"lat":10.7797,"km":6,"neo":[["nha-tho-duc-ba",106.69904,10.77973,"osm:w801950766"],["dinh-thong-doc",106.69962,10.77591,"osm:w802105071"]],"ghi":"Dinh Thống đốc: thanhnien.vn/bao-tang-co-ham-tranh-bom...185250222220833382.htm."},
-"ha-noi-dien-bien-phu-tren-khong-1972": {"lon":105.827,"lat":21.10986,"km":80,"neo":[["noi-bai",105.81667,21.21667,"geonames:1571880"],["dong-anh-co-loa",105.86667,21.11667,"geonames:1584955"]]},
-"ha-thanh-thang-long-diet-mac-1592": {"lon":106.08111,"lat":21.0355,"km":120,"neo":[["huyen-cua-ngo",106.34218,21.0128,"geonames:1905696"]]},
-"hai-chien-hoang-sa-1974": {"lon":111.6,"lat":16.5,"km":80,"neo":[]},
-"hai-duong-quang-yen-dep-cuop-bien-1849": {"lon":106.80272,"lat":20.9418,"km":80,"neo":[]},
-"ham-tu-chuong-duong-1285": {"lon":105.93259,"lat":20.8508,"km":20,"neo":[["ben-chuong-duong",105.91667,20.85,"geonames:1585193"],["ham-tu-quan",105.94907,20.84746,"geonames:8612765"]],"ngoai":[["thang-long","TB"]]},
-"hang-tam-co-duong-20-1972": {"lon":106.26032,"lat":17.5026,"km":6,"neo":[["km16-200",106.26032,17.5026,"osm:n5353612634"]],"ghi":"Gần đúng: điểm sạt lở km 16+200 lấy tại hang Tám Cô (km 16). Di tích Hang Tám Cô (OSM n5353612634); cuutnxpvietnam.org.vn: hang ở km 16 đường 20 Quyết Thắng; tâm cũ lệch khoảng 4 km, di tích rơi ngoài khung."},
-"hoa-binh-1951-1952": {"lon":105.51135,"lat":20.9211,"km":110,"neo":[["nui-che",105.31856,21.01799,"geonames:8200729"],["dan-the-la-phu",105.28237,21.15884,"geonames:1576245"],["ha-noi",105.84117,21.0245,"geonames:1581130"],["tu-vu",105.31667,21.01667,"geonames:1576430"],["da-chong",105.33333,21.13333,"geonames:1593600"],["ba-vi",105.36081,21.06265,"geonames:1566751"],["cho-ben",105.65,20.68333,"geonames:1585364"],["thi-xa-hoa-binh",105.33759,20.81717,"geonames:1580830"]]},
-"hoi-nghi-binh-than-1282": {"lon":106.2768,"lat":21.08668,"km":20,"neo":[["hoi-nghi-binh-than-diem",106.28174,21.0882,"geonames:8340783"]],"ghi":"Vị trí Bình Than còn tranh luận"},
-"hoi-the-lung-nhai-1416": {"lon":105.34651,"lat":19.90358,"km":8,"neo":[]},
-"hue-da-nang-1975": {"lon":107.83754,"lat":16.1622,"km":240,"neo":[["quang-tri",107.2,16.75,"geonames:1568738"],["deo-hai-van",108.13091,16.19275,"geonames:1581286"],["son-tra",108.2737,16.11765,"geonames:1567614"],["tam-ky",108.47403,15.57364,"geonames:1567148"]]},
-"hung-linh-1885": {"lon":105.72211,"lat":20.0185,"km":30,"neo":[["can-cu-bong-trung",105.71667,20,"geonames:1587481"]]},
-"huong-khe-1885": {"lon":105.632,"lat":18.32745,"km":170,"neo":[["le-ninh",105.58302,18.53957,"geonames:1582175"],["thuong-bong-ha-bong",105.51667,18.41667,"geonames:1564961"]],"ngoai":[["quan-thu-nghe-an","B"],["quan-thu-thanh-hoa","B"],["quan-thu-quang-binh","ĐN"]]},
-"kha-luu-bo-ai-1424": {"lon":105.10517,"lat":18.96729,"km":20,"neo":[]},
-"khoi-nghia-ba-to-1945": {"lon":108.73215,"lat":14.76303,"km":6,"neo":[["don-ba-to",108.73223,14.7636,"geonames:1588182"]]},
-"khoi-nghia-ba-trieu-248": {"lon":105.78896,"lat":19.91464,"km":60,"neo":[["nui-nua",105.56505,19.75316,"osm:n11611836366"],["bo-dien",105.81879,19.93082,"osm:n11770575504"],["lach-truong",105.9524,19.88921,"geonames:1563575"],["thanh-tu-pho",105.77654,19.86033,"geonames:8550134"]],"ghi":"Bồ Điền nay là thôn Phú Điền, xã Triệu Lộc (nvsk.vnanet.vn). Thiệu Dương: tâm xã, gần đúng."},
-"khoi-nghia-bac-son-1940": {"lon":106.33847,"lat":21.85034,"km":70,"neo":[["diem-he",106.6,21.88333,"geonames:1583492"],["binh-gia",106.36448,21.96094,"geonames:1587866"],["don-mo-nhai",106.35107,21.83848,"geonames:1574476"],["sa-khao",106.2562,21.81409,"geonames:9889942"],["na-pan",106.25764,21.81764,"geonames:9889927"],["dinh-nong-luc",106.36118,21.85763,"geonames:1571823"],["deo-canh-tiem",106.18454,21.8145,"geonames:8543001"],["vo-nhai",106.08333,21.75,"geonames:1562479"]],"ngoai":[["trang-dinh","B"],["na-sam","ĐB"],["dong-dang","Đ"],["lang-son","Đ"],["thai-nguyen","TN"]],"ghi":"Bỏ các nơi xa: Thái Nguyên, Đồng Đăng, Tràng Định"},
-"khoi-nghia-chay-voi-1866": {"lon":107.583,"lat":16.475,"km":16,"neo":[["cong-su-cong-truong-van-nien",107.56552,16.43304,"osm:r18005954"]]},
-"khoi-nghia-doi-an-lang-son-1921": {"lon":106.87602,"lat":21.88533,"km":60,"neo":[["co-ta-khoi-nghia",106.98333,21.91667,"geonames:1560470"],["quan-dich-phap",106.76101,21.85264,"geonames:1576633"]]},
-"khoi-nghia-duong-thanh-819": {"lon":105.85,"lat":21.03,"km":20,"neo":[["thanh-tong-binh-2",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."},
-"khoi-nghia-hai-ba-trung-40": {"lon":105.76262,"lat":21.12591,"km":90,"neo":[["me-linh",105.739,21.158,"geonames:8609125"],["cam-khe",105.57297,21.23646,"geonames:1560229"]],"ngoai":[["cuu-chan-nhat-nam","N"],["hop-pho","Đ"]]},
-"khoi-nghia-hoang-cong-chat": {"lon":104.55056,"lat":21.04128,"km":450,"neo":[["thanh-sam-mun",103.03,21.35,"kho:thanh-sam-mun"],["muong-loi",103.2,20.91667,"geonames:1574256"]],"ghi":"Tâm lệch đông bắc so với thành Bản Phủ"},
-"khoi-nghia-lam-son-dung-co-1418": {"lon":105.4524,"lat":19.93446,"km":60,"neo":[["lam-son",105.40562,19.9047,"geonames:1577859"]],"ngoai":[["chi-lang-1420","ĐB"],["nghe-an","N"]],"ghi":"Tâm có vẻ lệch đông Lam Kinh khoảng 12 km"},
-"khoi-nghia-mai-thuc-loan-713": {"lon":105.66476,"lat":18.62788,"km":150,"neo":[["mai-phu",105.89003,18.42307,"geonames:8637873"],["ngoc-trung",105.45,18.71667,"geonames:1572375"]],"ngoai":[["ai-chau","B"],["tong-binh","B"],["song-to-lich","B"]]},
-"khoi-nghia-ngo-be-1344": {"lon":106.42,"lat":21.13,"km":30,"neo":[]},
-"khoi-nghia-nguyen-danh-phuong-1740": {"lon":105.74071,"lat":21.433,"km":80,"neo":[["tam-dao",105.64068,21.45358,"geonames:8609095"],["don-uc-ky",105.95,21.46667,"geonames:1563249"],["tinh-luyen",105.53333,21.43333,"geonames:1564543"]],"ngoai":[["thang-long","N"],["dia-ban","T"]]},
-"khoi-nghia-nguyen-huu-cau-1741": {"lon":106.12125,"lat":20.45951,"km":300,"neo":[["do-son",106.77054,20.71922,"geonames:1905089"],["bo-de",105.939,21.02,"geonames:9871722"]],"ngoai":[["hoang-mai","N"]]},
-"khoi-nghia-nguyen-thanh-nguyen-ky-1379": {"lon":105.65,"lat":19.75,"km":60,"neo":[]},
-"khoi-nghia-phan-ba-vanh-1821": {"lon":106.33,"lat":20.2,"km":60,"neo":[["can-cu-tra-lu",106.36667,20.3,"geonames:1564091"]]},
-"khoi-nghia-quang-ngai-1885": {"lon":108.8,"lat":15.12,"km":60,"neo":[["thanh-quang-ngai-lam-chu",108.79232,15.12047,"geonames:1568770"]],"ghi":"Gần đúng: điểm tỉnh lỵ, chưa có đối tượng riêng cho thành cổ."},
-"khoi-nghia-truong-dinh-go-cong": {"lon":106.62921,"lat":10.52672,"km":150,"neo":[["gia-dinh",106.7,10.8,"geonames:1581926"],["ben-luc",106.48333,10.65,"geonames:1588010"],["gia-thuan",106.74305,10.44033,"geonames:9113509"],["luy-phao-dai",106.74078,10.25783,"geonames:9113620"],["tan-hoa",106.66667,10.36667,"geonames:1581529"]]},
-"khoi-nghia-yen-bai-1930": {"lon":105.61785,"lat":21.33563,"km":240,"neo":[["yen-bai",104.9113,21.72288,"geonames:1560349"],["lam-thao",105.29156,21.3201,"geonames:8608578"],["hung-hoa",105.3,21.25,"geonames:1580175"],["don-thong",105.50686,21.14053,"geonames:1567621"],["bac-ninh",106.07631,21.18608,"geonames:1591449"],["ha-noi",105.84117,21.0245,"geonames:1581130"],["hai-duong",106.33302,20.94099,"geonames:1581326"]],"ngoai":[["lao-cai","TB"]]},
-"khuc-thua-du-gianh-quyen-tu-chu-905": {"lon":106.11435,"lat":20.8655,"km":150,"neo":[["thanh-tong-binh-905",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."},
-"kinh-thanh-hue-that-thu-1885": {"lon":107.5778,"lat":16.4698,"km":6,"neo":[["kinh-thanh",107.57839,16.46874,"osm:w531031566"],["toa-kham-su",107.59202,16.46785,"osm:w1033691531"]],"ngoai":[["tan-so","TB"],["don-mang-ca","B"]],"ghi":"Năm 1885 Pháp giữ Trấn Bình Đài (Mang Cá Nhỏ), ngoài góc đông bắc Kinh thành, Mang Cá Lớn nhường năm 1886 (dt.gov.vn/data/tran-binh-dai); đài nằm sát ngoài khung. OSM r8541343 bao cả vòng thành nên không dùng."},
-"lam-sam-khoi-nghia-tra-vinh-1841": {"lon":106.33,"lat":9.9347,"km":40,"neo":[["quan-ta-danh-don-nguyet-lang",106.24241,9.95862,"geonames:9292279"]],"ghi":"Gần đúng: ấp mang tên Nguyệt Lãng."},
-"le-duy-luong-khoi-binh-chi-ne-1833": {"lon":105.6167,"lat":20.4667,"km":25,"neo":[]},
-"le-hoan-phat-chiem-thanh-982": {"lon":108.2571,"lat":15.6874,"km":150,"neo":[["thanh-indrapura",108.2944,15.67533,"osm:n11784634072"]],"ngoai":[["kinh-do-moi-vijaya","ĐN"]]},
-"le-trinh-bac-phat-1559": {"lon":105.8342,"lat":21.0278,"km":200,"neo":[["dong-do-uy-hiep",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"le-van-duyet-ho-tong-nac-ong-chan-1813": {"lon":104.916,"lat":11.37674,"km":250,"neo":[["thanh-nam-vang",104.92244,11.56827,"osm:n560229438"]],"ghi":"Gần đúng: điểm thành phố Phnom Penh."},
-"le-van-khoi-chiem-thanh-phien-an-1833": {"lon":106.689,"lat":10.769,"km":8,"neo":[["thanh-phien-an",106.69964,10.78148,"osm:n411926547"]],"ghi":"Thành Bát Quái giới hạn bởi Lê Thánh Tôn, Nguyễn Đình Chiểu, Nam Kỳ Khởi Nghĩa, Đinh Tiên Hoàng (khoavanhoc-ngonngu.edu.vn); gần đúng."},
-"lu-doan-316-dac-cong-vung-tau-1974": {"lon":107.0722,"lat":10.3459,"km":25,"neo":[]},
-"luy-truong-duc-song-gianh-1648": {"lon":106.35,"lat":17.55,"km":80,"neo":[["cua-nhat-le",106.63124,17.49133,"geonames:1572155"]],"ngoai":[["pha-tam-giang","ĐN"]],"ghi":"Ứng viên cửa Nhật Lệ sai vị trí"},
-"ly-bi-542": {"lon":105.90485,"lat":21.03854,"km":90,"neo":[["chua-khai-quoc",105.83684,21.04788,"osm:w220302249"]],"ngoai":[["hop-pho","Đ"]],"ghi":"Gần đúng: chùa Khai Quốc nguyên ở bãi sông Hồng, nay là chùa Trấn Quốc (vietnam.vnanet.vn)."},
-"ly-phat-tu-tranh-quyen-van-xuan-571": {"lon":106.15,"lat":20.1,"km":40,"neo":[]},
-"ly-thuong-kiet-nam-chinh-1069": {"lon":106.6,"lat":17.47,"km":500,"neo":[],"ngoai":[["kinh-do-champa","ĐN"]],"ghi":"Tâm ở Quảng Bình, kinh đô Phật Thệ ở xa phía nam"},
-"ly-tu-tien-dinh-kien-687": {"lon":105.85,"lat":21.03,"km":20,"neo":[["thanh-tong-binh",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."},
-"mac-dang-dung-soan-ngoi-1527": {"lon":105.84,"lat":21.035,"km":8,"neo":[["thanh-thang-long",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"mai-xuan-thuong-dung-co-1885": {"lon":108.9333,"lat":13.85,"km":30,"neo":[]},
-"mai-xuan-thuong-hy-sinh-1887": {"lon":109.108,"lat":13.885,"km":40,"neo":[]},
-"mat-ha-tien-vao-tay-xiem-1771": {"lon":104.4839,"lat":10.38,"km":10,"neo":[["tran-ha-tien",104.48428,10.38014,"osm:n369496721"]],"ngoai":[["tran-giang","Đ"]],"ghi":"Trấn Giang cách 140 km, không đưa vào khung"},
-"mat-tran-vi-xuyen-1984-1989": {"lon":104.91826,"lat":22.86192,"km":35,"neo":[["suoi-thanh-thuy",104.85,22.91667,"geonames:1566033"],["xa-thanh-thuy",104.87239,22.90269,"geonames:8473975"],["thi-xa-ha-giang",104.98357,22.82333,"geonames:1581349"]],"ngoai":[["yen-minh","ĐB"]],"ghi":"Tâm ở thị xã Hà Giang; điểm cao nằm phía tây bắc"},
-"mau-than-hue-1968": {"lon":107.58634,"lat":16.46393,"km":8,"neo":[["kinh-thanh-hue-mt",107.57839,16.46874,"osm:w531031566"],["ky-dai-ngo-mon",107.58028,16.46635,"osm:w218427614"]]},
-"nac-ong-don-noi-day-tran-tay-thanh-1840": {"lon":104.63,"lat":11.83,"km":110,"neo":[["thanh-tran-tay-1836",104.92244,11.56827,"osm:n560229438"]],"ghi":"Gần đúng: Trấn Tây thành đặt tại Nam Vang; điểm thành phố."},
-"nam-bo-khang-chien-1945": {"lon":106.69134,"lat":10.77158,"km":10,"neo":[["cau-thi-nghe",106.71667,10.78333,"geonames:1893056"],["cau-bong",106.6964,10.79439,"geonames:8986038"],["cho-ben-thanh",106.69811,10.77242,"geonames:6269574"],["cot-co-thu-ngu",106.70634,10.76987,"kho:cot-co-thu-ngu"],["cau-ong-lanh",106.69637,10.7652,"geonames:8336094"],["khanh-hoi",106.704,10.759,"geonames:1579633"]],"ngoai":[["rung-can-cu","TN"]]},
-"nam-chieu-cao-bien-khoi-phuc-dai-la-863": {"lon":105.85,"lat":21.03,"km":15,"neo":[["thanh-dai-la",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."},
-"nam-ky-khoi-nghia-1940": {"lon":106.31849,"lat":10.43689,"km":320,"neo":[["tay-ninh",106.26667,11.21667,"geonames:1563590"],["thu-dau-mot",106.6519,10.9804,"geonames:1565022"],["xuan-thoi-dong",106.59618,10.86268,"geonames:8335840"],["bien-hoa",106.82432,10.94469,"geonames:1587923"],["ba-diem",106.59941,10.8395,"geonames:8336199"],["gia-dinh",106.7,10.8,"geonames:1581926"],["sai-gon-cho-lon",106.70315,10.78039,"geonames:8336104"]]},
-"nga-ba-dong-loc-1968": {"lon":105.7395,"lat":18.4022,"km":5,"neo":[["giao-diem-ql15a-tl2",105.73952,18.4022,"osm:n12245503530"]]},
-"nghia-hoi-quang-nam-1885": {"lon":108.2,"lat":15.8833,"km":20,"neo":[]},
-"nghia-hoi-quang-nam-that-thu-1887": {"lon":108.0333,"lat":15.7167,"km":25,"neo":[]},
-"nghia-quan-my-luong-danh-kim-bang-1855": {"lon":105.8626,"lat":20.635,"km":60,"neo":[]},
-"ngoc-hoi-dong-da-1789": {"lon":105.84374,"lat":20.93125,"km":46,"neo":[["don-ha-hoi",105.8726,20.86198,"geonames:8615946"],["don-ngoc-hoi",105.85198,20.92189,"geonames:1572458"],["dai-ang",105.82634,20.90436,"geonames:8616204"],["don-dong-da",105.82537,21.00323,"geonames:8616235"]],"ngoai":[["phu-xuan","N"],["tam-diep","N"],["don-tien-tieu","N"]]},
-"nguyen-anh-bac-tien-ha-thang-long-1802": {"lon":105.8365,"lat":21.0215,"km":500,"neo":[["thang-long-1802-2",105.8403,21.03628,"osm:w1582902152"],["thanh-hoa-1802",105.78637,19.7996,"osm:r19428631"]],"ngoai":[["hoanh-son-nghe-an","N"],["quan-ta-bac-tien-1802","N"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"nguyen-anh-giu-thanh-dien-khanh-1794": {"lon":109.0958,"lat":12.2597,"km":5,"neo":[["thanh-dien-khanh",109.09332,12.2549,"geonames:1583468"]]},
-"nguyen-anh-ha-thanh-phu-xuan-1801": {"lon":107.579,"lat":16.481,"km":80,"neo":[["kinh-thanh-phu-xuan-1801-2",107.57839,16.46874,"osm:w531031566"]],"ngoai":[["da-nang-1801","ĐN"]],"ghi":"Cửa Tư Dung và cửa Eo là hai cửa biển gộp trong một phần tử, không neo."},
-"nguyen-anh-vay-thanh-binh-dinh-1799": {"lon":109.113,"lat":13.896,"km":30,"neo":[["thanh-quy-nhon",109.07096,13.92649,"osm:w252581205"]],"ghi":"Ứng viên Quy Nhơn là thành phố nay, không phải thành cũ"},
-"nguyen-hue-binh-long-1972": {"lon":106.61,"lat":11.65,"km":80,"neo":[["loc-ninh",106.591,11.84634,"osm:n12925785439"],["thi-xa-an-loc",106.59666,11.68681,"osm:r15461459"],["tau-o-chot-chan",106.61528,11.52112,"osm:n12896995528"]]},
-"nguyen-hue-diet-trinh-1786": {"lon":105.843,"lat":21.031,"km":500,"neo":[["ha-loi",105.73333,21.15,"geonames:1581253"]],"ngoai":[["thanh-phu-xuan","N"],["dong-hai-van","ĐN"],["song-la-ha","N"]],"ghi":"Tâm ở Thăng Long; chiến dịch xuất phát từ Phú Xuân"},
-"nguyen-kim-pho-le-diet-mac-1533": {"lon":105.35,"lat":19.9,"km":150,"neo":[]},
-"nguyen-trung-truc-danh-don-kien-giang-1868": {"lon":105.0809,"lat":10.0125,"km":30,"neo":[["don-kien-giang",105.08091,10.01245,"geonames:1568510"]],"ngoai":[["vam-nhat-tao","Đ"],["hon-chong","T"],["phu-quoc","T"]]},
-"nhu-nguyet-1077": {"lon":105.98,"lat":21.15,"km":45,"neo":[["thang-long",105.8403,21.03628,"osm:w1582902152"]],"ngoai":[["ai-nam-quan","ĐB"]]},
-"nong-van-van-khoi-binh-bao-lac-1833": {"lon":105.68,"lat":22.9,"km":40,"neo":[]},
-"nong-van-van-vay-thanh-cao-bang-1833": {"lon":106.2599,"lat":22.6667,"km":8,"neo":[["thanh-cao-bang-1833",106.25786,22.66568,"geonames:1586185"]]},
-"nui-thanh-1965": {"lon":108.72,"lat":15.38,"km":5,"neo":[]},
-"phai-khat-na-ngan-1944": {"lon":105.9333,"lat":22.6167,"km":30,"neo":[]},
-"phan-ba-vanh-danh-tra-ly-lan-hai-1826": {"lon":106.5667,"lat":20.4,"km":40,"neo":[["phu-tra-ly",106.51667,20.45,"geonames:1564088"]],"ngoai":[["phu-lan-hai","ĐB"]]},
-"phan-ton-phan-liem-khoi-nghia-1867": {"lon":106.38,"lat":10.2433,"km":100,"neo":[]},
-"phong-trao-van-than-nghe-tinh-1874": {"lon":105.6906,"lat":18.6796,"km":180,"neo":[]},
-"phung-hung-766": {"lon":105.67169,"lat":21.08308,"km":100,"neo":[["thanh-tong-binh",105.8403,21.03628,"osm:w1582902152"],["co-ta-duong-lam",105.47474,21.15417,"osm:r18772124"]],"ghi":"Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng. Đường Lâm: tâm xã, gần đúng."},
-"quan-tinh-nguyen-vn-campuchia-1979-1989": {"lon":104.83634,"lat":12.54454,"km":500,"neo":[["phnom-penh",104.91601,11.56245,"geonames:1821306"]]},
-"quang-yen-dep-cuop-bien-1828": {"lon":106.80272,"lat":20.9418,"km":50,"neo":[]},
-"quang-yen-dep-cuop-bien-1829": {"lon":106.80272,"lat":20.9418,"km":50,"neo":[]},
-"quang-yen-dep-cuop-bien-1844": {"lon":106.80272,"lat":20.9418,"km":50,"neo":[]},
-"rach-gam-xoai-mut-1785": {"lon":106.29,"lat":10.347,"km":20,"neo":[["rach-gam",106.24272,10.34334,"osm:w1207678557"],["xoai-mut",106.30152,10.35976,"osm:w482915518"],["cu-lao-thoi-son",106.3207,10.33241,"osm:w26787700"],["my-tho",106.35996,10.36004,"geonames:1574023"]],"ngoai":[["tra-tan","T"]]},
-"si-huy-noi-loan-226": {"lon":105.85791,"lat":20.36135,"km":300,"neo":[],"ghi":"Vị trí Long Biên cổ chưa chắc, không neo."},
-"su-doan-968-quan-tinh-nguyen-nam-lao": {"lon":105.6852,"lat":15.74152,"km":350,"neo":[],"ghi":"Tâm ở Savannakhet; địa bàn trải về đông nam."},
-"su-kien-vung-ro-1965": {"lon":109.4133,"lat":12.8672,"km":8,"neo":[["vung-ro",109.4133,12.8672,"kho:overlays/di-tich-quoc-gia.json#ben-tau-khong-so-vung-ro"]],"ngoai":[["cang-lo-dieu","B"]],"ghi":"kho:overlays/di-tich-quoc-gia.json#ben-tau-khong-so-vung-ro; tâm cũ để Vũng Rô ngoài khung."},
-"tan-so-can-vuong-1885": {"lon":106.94428,"lat":16.78471,"km":20,"neo":[]},
-"tau-235-hon-heo-1968": {"lon":109.25,"lat":12.47,"km":15,"neo":[["bai-ninh-phuoc",109.28333,12.45,"geonames:1571933"]],"ghi":"Gần đúng: điểm địa danh, không phải đúng bãi."},
-"tay-bac-1952": {"lon":103.92249,"lat":21.46245,"km":280,"neo":[["lai-chau",103.1563,22.07021,"geonames:1577955"],["tuan-giao",103.42179,21.58992,"geonames:8594715"],["dien-bien-phu",103.02301,21.38602,"geonames:1583477"],["thuan-chau",103.69,21.43849,"geonames:1590900"],["son-la",103.91882,21.3256,"geonames:1567681"],["ca-vinh",104.71667,21.58333,"geonames:1585916"],["phu-yen",104.64439,21.26331,"geonames:1569806"],["moc-chau",104.62177,20.85199,"geonames:1574561"],["thuong-bang-la",104.76895,21.39607,"geonames:8526367"]]},
-"tay-ket-1285": {"lon":105.97845,"lat":20.84037,"km":30,"neo":[],"ngoai":[["thang-long","TB"],["thien-truong","ĐN"]]},
-"tay-nguyen-1975": {"lon":108.23441,"lat":13.38535,"km":400,"neo":[["kon-tum",108.00759,14.35451,"geonames:1578500"],["pleiku",108,13.98333,"geonames:1569684"],["thuan-man",108.3,13.25,"geonames:1565062"],["duc-lap",107.62237,12.44957,"geonames:1582203"],["buon-ma-thuot",108.03775,12.66747,"geonames:1586896"],["cheo-reo",108.43503,13.40025,"geonames:8701253"],["cung-son",108.97895,13.04998,"geonames:1584613"]]},
-"tay-son-diet-chua-nguyen-gia-dinh-1777": {"lon":106.7009,"lat":10.7769,"km":40,"neo":[]},
-"thai-nguyen-1917": {"lon":105.8252,"lat":21.5944,"km":5,"neo":[]},
-"tham-sat-ba-chuc-1978": {"lon":104.90483,"lat":10.49237,"km":10,"neo":[["ba-chuc",104.9072,10.49427,"geonames:1594005"]],"ghi":"Tâm trận sai: lệch bắc Ba Chúc khoảng 22 km."},
-"thanh-da-bang-1406-1407": {"lon":105.35,"lat":21.27,"km":30,"neo":[],"ngoai":[["dong-do","ĐN"]]},
-"tieng-sam-duong-5": {"lon":106.5,"lat":20.9167,"km":60,"neo":[["ga-phu-thai",106.51667,20.96667,"geonames:1569933"]]},
-"tieu-ap-dep-cuop-bien-1835": {"lon":108.62306,"lat":15.50818,"km":20,"neo":[]},
-"tieu-doan-ten-lua-57-ha-2-b52-1972": {"lon":105.85,"lat":21.15,"km":30,"neo":[]},
-"tieu-doan-ten-lua-59-b52-dau-tien-1972": {"lon":105.8333,"lat":21.2,"km":10,"neo":[["phu-lo",105.84224,21.19959,"osm:n1874173636"]],"ghi":"Gần đúng: điểm xã, chưa có toạ độ cánh đồng Chuôm."},
-"tieu-doan-ten-lua-77-ban-roi-b52-1972": {"lon":105.75,"lat":20.85,"km":15,"neo":[["tam-hung",105.79343,20.87862,"osm:r19514800"]],"ghi":"Gần đúng: tâm xã."},
-"tieu-doi-thep-truong-bon-1968": {"lon":105.2833,"lat":18.9167,"km":8,"neo":[]},
-"tong-tien-cong-mau-than-1968-sai-gon": {"lon":106.6958,"lat":10.7769,"km":40,"neo":[["dinh-doc-lap",106.69547,10.77706,"geonames:6269588"]]},
-"tot-dong-chuc-dong-1426": {"lon":105.6706,"lat":20.8837,"km":18,"neo":[["tot-dong",105.66667,20.86667,"geonames:1564318"]],"ngoai":[["dong-quan","ĐB"]]},
-"tra-ban-1471": {"lon":109.11416,"lat":13.8163,"km":60,"neo":[["deo-cu-mong",109.17732,13.68051,"geonames:1584631"]]},
-"tra-lu-that-thu-phan-ba-vanh-bi-bat-1827": {"lon":106.335,"lat":20.205,"km":60,"neo":[["can-cu-tra-lu-2",106.36581,20.29992,"osm:n12153138896"]],"ghi":"Gần đúng: điểm làng."},
-"tran-ap-bac-1963": {"lon":106.16613,"lat":10.43452,"km":8,"neo":[["tan-thoi",106.18333,10.45,"geonames:1592155"]],"ngoai":[["san-bay-than-cuu-nghia","Đ"]]},
-"tran-bo-dang-1424": {"lon":105.13216,"lat":19.53587,"km":15,"neo":[]},
-"tran-cao-diem-doc-tra-my-1971": {"lon":108.23,"lat":15.34,"km":6,"neo":[],"ghi":"Vị trí cao điểm Đốc chưa kiểm được."},
-"tran-cau-giay-1873": {"lon":105.82261,"lat":21.02922,"km":8,"neo":[["thanh-ha-noi",105.84117,21.0245,"geonames:1581130"],["dia-diem-cau-giay",105.80073,21.03228,"geonames:8616113"]]},
-"tran-cau-giay-1883": {"lon":105.82381,"lat":21.03012,"km":8,"neo":[["thanh-ha-noi",105.84117,21.0245,"geonames:1581130"]],"ngoai":[["thuan-an","N"]]},
-"tran-cau-rach-chiec-1975": {"lon":106.7524,"lat":10.80938,"km":5,"neo":[["cau-rach-chiec",106.75639,10.81444,"geonames:1904592"]]},
-"tran-cau-van-tieu-doan-263-1968": {"lon":106.46201,"lat":10.42299,"km":20,"neo":[["di-tich-tuong-niem",106.46201,10.42299,"osm:r8447700"]],"ghi":"Gần đúng: tâm xã, chưa có toạ độ khu tưởng niệm. qdnd.vn/xa-hoi/cac-van-de/cau-van-khac-ghi-khuc-trang-ca-677923: khu vực Cầu Ván, xã An Lục Long. Lấy tâm xã, gần đúng."},
-"tran-chu-tan-kra-1968": {"lon":107.71289,"lat":14.39729,"km":6,"neo":[["diem-cao-995",107.71667,14.4,"geonames:1566914"]],"ghi":"Tâm trận lệch núi Chư Tan Kra khoảng 17 km."},
-"tran-da-nang-1858": {"lon":108.24601,"lat":16.09354,"km":16,"neo":[["son-tra",108.2737,16.11765,"geonames:1567614"],["thanh-dien-hai",108.22139,16.07611,"kho:thanh-dien-hai"],["thanh-an-hai",108.23333,16.06667,"geonames:1594436"]],"ngoai":[["hue","TB"]]},
-"tran-dak-po-1954": {"lon":108.55401,"lat":13.97564,"km":40,"neo":[],"ghi":"tapchilichsudang.vn/chien-thang-dak-po-6-1954...: cầu Đắk Pơ trên QL19 phía tây An Khê 15 km; tâm cũ nằm phía đông An Khê nên sai. Lấy thị trấn Đak Pơ, gần đúng (sai số vài km)."},
-"tran-dam-doi-cai-nuoc-cha-la-1963": {"lon":105.107,"lat":8.967,"km":70,"neo":[["cu-diem-dam-doi",105.19786,8.99494,"osm:n12927072095"],["cu-diem-cai-nuoc",105.01611,8.93946,"osm:n369497742"]],"ghi":"Chà Là chưa nhận diện được, không neo. Trung điểm hai chi khu Đầm Dơi (OSM n12927072095) và Cái Nước (n369497742); tâm cũ để cả hai ngoài khung."},
-"tran-dau-giay-1975": {"lon":107.1866,"lat":10.93975,"km":24,"neo":[["nga-ba-dau-giay",107.14667,10.93833,"geonames:1892516"],["xuan-loc-phia-dong",107.23333,10.93333,"geonames:1560565"]],"ngoai":[["san-bay-bien-hoa","T"]]},
-"tran-dau-su-doan-320-1951": {"lon":105.7167,"lat":20.3,"km":15,"neo":[]},
-"tran-dinh-tuong-my-tho-1861": {"lon":106.36,"lat":10.36,"km":8,"neo":[["thanh-my-tho-that-thu",106.35996,10.36004,"geonames:1574023"]]},
-"tran-do-ban-1377": {"lon":109.0864,"lat":13.9241,"km":15,"neo":[["thanh-do-ban",109.07096,13.92649,"osm:w252581205"]]},
-"tran-doi-a-bia-1969": {"lon":107.1743,"lat":16.25244,"km":6,"neo":[["dia-danh-a-bia",107.1743,16.25244,"osm:n3524608431"]],"ghi":"Núi A Bia (OSM n3524608431, khớp GeoNames 1593903); qdnd.vn: cao điểm 937 thuộc xã Hồng Bắc, huyện A Lưới, cách biên giới Việt–Lào khoảng 2 km. Tâm cũ lệch khoảng 13 km."},
-"tran-duc-lap-1975": {"lon":107.64933,"lat":12.35754,"km":48,"neo":[["quan-ly-duc-lap",107.62237,12.44957,"geonames:1582203"],["can-cu-dak-sak",107.69565,12.42095,"geonames:8746453"]],"ghi":"Tâm trận sai: lệch đông Đắk Mil khoảng 23 km."},
-"tran-ho-dien-triet-545": {"lon":105.3667,"lat":21.3667,"km":35,"neo":[]},
-"tran-la-nga-1948": {"lon":107.32357,"lat":11.17392,"km":12,"neo":[["km104-113",107.32357,11.17392,"osm:w1212153930"]],"ghi":"Gần đúng: một đoạn QL20 trong khu phục kích km104–km113. nvsk.vnanet.vn/tran-la-nga-1-3-1948-1-34345.vna: phục kích từ cầu La Ngà đến nam thị trấn Định Quán (9 km); tâm cũ ở thị trấn Định Quán, cầu La Ngà nằm ngoài khung."},
-"tran-lang-vay-1968": {"lon":106.66822,"lat":16.60048,"km":5,"neo":[["tuyen-phong-thu-lv",106.66822,16.60048,"osm:n4409014090"]],"ngoai":[["boi-canh-duong-9-ks","Đ"]],"ghi":"Di tích Làng Vây (OSM n4409014090); sggp.org.vn và ubmttqvn.quangtri.gov.vn: Làng Vây ở xã Tân Long. Tâm cũ lệch khoảng 9 km."},
-"tran-loc-ninh-an-loc-1972": {"lon":106.6022,"lat":11.72313,"km":60,"neo":[["an-loc-chao-lua",106.60586,11.64711,"geonames:1580349"]]},
-"tran-moc-hoa-1948": {"lon":105.92911,"lat":10.77042,"km":8,"neo":[["don-moc-hoa",105.93333,10.76667,"geonames:1574556"]],"ghi":"Tâm lệch tây thị trấn Mộc Hóa cũ 16 km."},
-"tran-nhat-le-1627": {"lon":106.6,"lat":17.48,"km":40,"neo":[["cua-nhat-le",106.63124,17.49133,"geonames:1572155"]],"ghi":"Nhãn nêu cả sông Gianh; neo theo cửa Nhật Lệ, nơi giao tranh."},
-"tran-nhat-le-luy-thay-1633": {"lon":106.61,"lat":17.47,"km":65,"neo":[["cua-nhat-le",106.63124,17.49133,"geonames:1572155"],["luy-nhat-le",106.62405,17.46334,"osm:n8706712863"]],"ngoai":[["bac-bo-chinh","TB"]],"ghi":"Lũy: lấy Quảng Bình Quan, một cửa trên tuyến lũy (scov.gov.vn); gần đúng."},
-"tran-nhat-tao-1861": {"lon":106.51736,"lat":10.56118,"km":8,"neo":[["thuyen-dich-esperance",106.51736,10.56118,"osm:w1181428811"]],"ghi":"Khu di tích Vàm Nhựt Tảo (svhttdl.tayninh.gov.vn: nơi đốt tàu Espérance); tâm cũ lệch khoảng 5 km về phía nam."},
-"tran-ninh-nhat-le-1672": {"lon":106.6,"lat":17.54076,"km":80,"neo":[["cua-nhat-le",106.63124,17.49133,"geonames:1572155"],["luy-nhat-le",106.62405,17.46334,"osm:n8706712863"]],"ngoai":[["nghe-an","TB"]],"ghi":"Lũy: lấy Quảng Bình Quan, một cửa trên tuyến lũy (scov.gov.vn); gần đúng."},
-"tran-phu-xuan-1786": {"lon":107.58,"lat":16.46,"km":12,"neo":[["thanh-phu-xuan-1786",107.57839,16.46874,"osm:w531031566"]],"ngoai":[["quan-ta-vuot-hai-van","ĐN"]],"ghi":"Thành Phú Xuân cũ nằm trong phạm vi Kinh thành Huế; gần đúng."},
-"tran-po-hen-1979": {"lon":107.9206,"lat":21.6683,"km":5,"neo":[]},
-"tran-tau-o-duong-13-1972": {"lon":106.62413,"lat":11.53856,"km":45,"neo":[["chot-tau-o",106.63333,11.51667,"geonames:1592135"],["an-loc-phia-bac",106.60586,11.64711,"geonames:1580349"],["chon-thanh-phia-nam",106.63536,11.42821,"geonames:1585317"]]},
-"tran-thanh-bien-hoa-1861": {"lon":106.8167,"lat":10.95,"km":8,"neo":[["thanh-bien-hoa-that-thu",106.81705,10.95078,"osm:w972604572"]]},
-"tran-thanh-gia-dinh-1859": {"lon":106.70163,"lat":10.78658,"km":8,"neo":[["thanh-gia-dinh",106.70163,10.78658,"osm:w1472910298"]],"ghi":"Gần đúng. Tâm thành Phụng (Nguyễn Du, Nguyễn Đình Chiểu, Nguyễn Bỉnh Khiêm, Mạc Đĩnh Chi; khoavanhoc-ngonngu.edu.vn); tâm cũ để thành ngoài khung."},
-"tran-thanh-ha-noi-1873": {"lon":105.8395,"lat":21.0385,"km":4,"neo":[["thanh-ha-noi-1873-2",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"tran-thanh-ha-noi-1882": {"lon":105.84262,"lat":21.03061,"km":4,"neo":[["cua-dong",105.84473,21.03293,"geonames:8616266"],["cua-nam",105.84153,21.02541,"geonames:13415723"]]},
-"tran-thanh-huong-my-xuyen-1951": {"lon":107.35419,"lat":16.6706,"km":18,"neo":[["thanh-huong-my-xuyen",107.36667,16.7,"geonames:1565298"]],"ghi":"Tâm trận lệch đông nam Thanh Hương khoảng 14 km."},
-"tran-thanh-tuyen-quang-1884-1885": {"lon":105.218,"lat":21.823,"km":6,"neo":[["thanh-tuyen-quang",105.214,21.823,"kho:thanh-tuyen-quang"]]},
-"tran-thanh-vinh-long-1867": {"lon":105.9722,"lat":10.2537,"km":6,"neo":[]},
-"tran-thi-nai-1792": {"lon":109.232,"lat":13.842,"km":18,"neo":[["thuyen-dich-tay-son-1792",109.23896,13.83764,"osm:r7068594"]],"ghi":"Điểm giữa đầm."},
-"tran-thi-nai-1801": {"lon":109.23896,"lat":13.83764,"km":18,"neo":[["thuyen-dich-tay-son",109.23896,13.83764,"osm:r7068594"]],"ghi":"Điểm giữa đầm."},
-"tran-thuan-an-1883": {"lon":107.6444,"lat":16.5667,"km":8,"neo":[["quan-ta-tu-tran",107.62396,16.56743,"geonames:1565105"]],"ghi":"Gần đúng: điểm cửa biển, các pháo đài quanh cửa."},
-"tran-thuan-ninh-1965": {"lon":108.85,"lat":14.35,"km":12,"neo":[],"ngoai":[["rung-ba-boi","N"]]},
-"tran-tua-hai-1960": {"lon":106.05694,"lat":11.35563,"km":6,"neo":[["can-cu-tua-hai",106.05969,11.35627,"geonames:9081416"]],"ghi":"Tâm trận lệch đông Tua Hai khoảng 9 km."},
-"tran-vam-nao-co-ho-1834": {"lon":105.3931,"lat":10.5497,"km":15,"neo":[["thuyen-dich-xiem-vam-nao",105.34789,10.55523,"osm:w1154895610"]],"ngoai":[["thanh-chau-doc-ha-tien-thu-phuc","T"]],"ghi":"Điểm giữa đối tượng sông, gần đúng."},
-"tran-van-tuong-1965": {"lon":108.72908,"lat":15.34369,"km":30,"neo":[["chu-lai",108.67144,15.41624,"geonames:1585232"]]},
-"tran-xuan-trach-1950": {"lon":105.436,"lat":21.45772,"km":12,"neo":[["xuan-trach",105.45,21.45,"geonames:1560491"]]},
-"trieu-dinh-dep-le-duy-luong-1838": {"lon":105.55,"lat":20.55,"km":150,"neo":[]},
-"trieu-dinh-giai-vay-cao-bang-lang-son-1834": {"lon":106.76,"lat":21.85,"km":220,"neo":[]},
-"trieu-dinh-ha-thanh-phien-an-1835": {"lon":106.69964,"lat":10.78148,"km":6,"neo":[["thanh-phien-an-2",106.69964,10.78148,"osm:n411926547"]],"ghi":"Gần đúng. Tâm thành Bát Quái (khoavanhoc-ngonngu.edu.vn); tâm cũ để thành ngoài khung."},
-"trieu-quang-phuc-da-trach-546": {"lon":105.97,"lat":20.83,"km":20,"neo":[["can-cu-da-trach",105.95352,20.86698,"geonames:8612763"]],"ngoai":[["thanh-long-bien","B"]],"ghi":"Gần đúng: tâm xã mang tên đầm."},
-"trinh-sam-chiem-phu-xuan-1774": {"lon":107.568,"lat":16.485,"km":12,"neo":[["kinh-thanh-phu-xuan-1774",107.57839,16.46874,"osm:w531031566"]],"ngoai":[["tay-son-bung-no","ĐN"]],"ghi":"Gần đúng như trên."},
-"trong-diem-atp-duong-20-quyet-thang": {"lon":106.15,"lat":17.52,"km":15,"neo":[]},
-"trung-doi-nu-dan-quan-hoa-loc-1967": {"lon":105.9167,"lat":19.9667,"km":10,"neo":[]},
-"trung-doi-nu-du-kich-cu-chi-1965": {"lon":106.4939,"lat":11.0069,"km":30,"neo":[["cu-chi-dat-thep",106.50845,11.00513,"geonames:1904892"]]},
-"truong-luy-quang-ngai-1819": {"lon":108.59299,"lat":14.95777,"km":170,"neo":[],"ghi":"Tâm ở đầu bắc; lũy kéo về nam."},
-"truong-minh-giang-rut-quan-an-giang-1841": {"lon":105.02521,"lat":11.14916,"km":200,"neo":[],"ghi":"Tâm ở Châu Đốc; đường rút từ Phnom Penh."},
-"truy-kich-duong-7-1975": {"lon":108.4667,"lat":13.4911,"km":190,"neo":[["phu-tuc-cung-son",108.96027,13.05277,"geonames:8719379"]]},
-"ung-chau-1075": {"lon":107.87921,"lat":22.11949,"km":450,"neo":[["vinh-an",107.96619,21.52471,"geonames:1574507"]],"ghi":"Tâm ở biên giới; chiến trường lệch đông bắc."},
-"van-don-1288": {"lon":107.5225,"lat":21.15458,"km":140,"neo":[["cua-luc",107.0755,20.97026,"geonames:11549690"],["mui-ngoc",107.93333,21.46667,"geonames:1563005"]],"ngoai":[["kham-chau","ĐB"]]},
-"van-kiep-1285": {"lon":106.3427,"lat":21.1364,"km":20,"neo":[["van-kiep",106.32767,21.15111,"osm:w1549018362"]],"ngoai":[["bac-giang","TB"],["chau-tu-minh","ĐB"]]},
-"van-ninh-dep-cuop-bien-1843": {"lon":107.96894,"lat":21.52976,"km":30,"neo":[]},
-"van-ninh-dep-cuop-bien-trinh-that-1802": {"lon":107.96894,"lat":21.52976,"km":30,"neo":[]},
-"van-ninh-giac-tau-o-dau-hang-1810": {"lon":107.96894,"lat":21.52976,"km":30,"neo":[]},
-"van-trung-ngoc-mao-nong-van-van-tu-thieu-1835": {"lon":105.685,"lat":22.895,"km":25,"neo":[]},
-"vay-thanh-dong-quan-1427": {"lon":105.855,"lat":21.03,"km":8,"neo":[["thanh-dong-quan",105.8403,21.03628,"osm:w1582902152"]],"ghi":"Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."},
-"viet-bac-thu-dong-1947": {"lon":105.72815,"lat":22.04819,"km":250,"neo":[["cao-bang",106.26402,22.64727,"geonames:1905857"],["deo-giang",105.90566,22.29657,"geonames:1583582"],["dai-thi",105.33664,22.21764,"geonames:1584264"],["chiem-hoa",105.27277,22.14413,"geonames:1585550"],["cho-don",105.5728,22.18681,"geonames:1905671"],["bac-kan",105.83481,22.14701,"geonames:1591538"],["phu-thong",105.87943,22.27314,"geonames:1569898"],["cho-moi",105.77281,21.88374,"geonames:1585324"],["tuyen-quang",105.21424,21.82356,"geonames:1563287"],["cho-chu",105.64219,21.90724,"geonames:1585356"],["khoan-bo",105.38049,21.44134,"geonames:1579286"],["binh-ca",105.274,21.704,"geonames:1587891"],["thai-nguyen",105.84817,21.59422,"geonames:1566319"],["doan-hung",105.18462,21.62254,"geonames:1583240"],["son-duong",105.39901,21.69676,"geonames:1567649"]]},
-"vinh-linh-tuyen-lua-1965-1972": {"lon":107.12946,"lat":17.08593,"km":70,"neo":[["dao-con-co",107.33932,17.15862,"geonames:1584912"]]},
-"vo-tanh-ngo-tung-chau-tuan-tiet-1801": {"lon":109.12,"lat":13.904,"km":12,"neo":[["thanh-binh-dinh-1801",109.07096,13.92649,"osm:w252581205"]]},
-"xiem-chiem-ha-tien-chau-doc-1833": {"lon":104.80973,"lat":10.54271,"km":120,"neo":[],"ngoai":[["boi-canh-dep-le-van-khoi","Đ"]]},
-"xo-viet-nghe-tinh-1930": {"lon":105.4619,"lat":18.67203,"km":130,"neo":[["dien-chau",105.59884,18.98083,"geonames:8627849"],["do-luong",105.31203,18.89769,"geonames:8627796"],["nghi-loc",105.64597,18.77927,"geonames:1572536"],["hanh-lam",105.054,18.755,"geonames:8627746"],["vo-liet",105.34117,18.70664,"geonames:8627761"],["nam-dan",105.49474,18.70131,"geonames:8627951"],["vinh-ben-thuy",105.69232,18.67337,"geonames:1562798"],["hung-nguyen",105.62882,18.67165,"geonames:8627929"],["can-loc",105.7635,18.44414,"geonames:1905593"],["thach-ha",105.86122,18.36788,"geonames:1566411"]],"ngoai":[["con-dao","N"]]},
-"yen-the-1884": {"lon":106.1268,"lat":21.4789,"km":40,"neo":[["don-phon-xuong",106.12681,21.45718,"geonames:8376444"]]}
-}}
+{
+  "ghi_chu": "Khung nhìn thật của từng sa đồ: tâm (lon, lat), km là bề ngang của 1000 đơn vị sa đồ; neo là [id phần tử, lon, lat, nguồn toạ độ]; ngoai là [id, hướng] của phần tử có vị trí thật ngoài khung. Chọn tay từ ứng viên của GeoNames, OpenStreetMap và kho dữ liệu; đầu vào của scripts/build_dia_hinh_tran.mjs.",
+  "tran": {
+    "60-ngay-dem-ha-noi-1946-1947": {
+      "lon": 105.84008,
+      "lat": 21.03869,
+      "km": 17,
+      "neo": [
+        [
+          "nhat-tan",
+          105.82139,
+          21.07989,
+          "geonames:8616098"
+        ],
+        [
+          "cau-long-bien",
+          105.85808,
+          21.04313,
+          "geonames:8556323"
+        ],
+        [
+          "giang-vo",
+          105.81252,
+          21.03066,
+          "geonames:13680016"
+        ],
+        [
+          "o-cho-dua",
+          105.82464,
+          21.02146,
+          "geonames:12808881"
+        ],
+        [
+          "vinh-tuy",
+          105.86828,
+          20.99847,
+          "geonames:8616125"
+        ]
+      ]
+    },
+    "81-ngay-dem-thanh-co-quang-tri-1972": {
+      "lon": 107.19,
+      "lat": 16.751,
+      "km": 9,
+      "neo": [
+        [
+          "thanh-co",
+          107.18952,
+          16.75391,
+          "osm:w1189797496"
+        ],
+        [
+          "nga-ba-long-hung",
+          107.19319,
+          16.7406,
+          "osm:n5137801722"
+        ]
+      ]
+    },
+    "ba-dinh-1886": {
+      "lon": 105.93319,
+      "lat": 20.03315,
+      "km": 6,
+      "neo": [
+        [
+          "thuong-tho",
+          105.93333,
+          20.03333,
+          "geonames:1564864"
+        ]
+      ],
+      "ngoai": [
+        [
+          "tang-yen",
+          "TN"
+        ]
+      ],
+      "ghi": "Tâm trận có thể lệch về đông nam làng Thượng Thọ"
+    },
+    "bach-dang-1288": {
+      "lon": 106.7922,
+      "lat": 20.9411,
+      "km": 25,
+      "neo": [
+        [
+          "bai-coc",
+          106.78549,
+          20.93531,
+          "osm:w1567975868"
+        ]
+      ],
+      "ngoai": [
+        [
+          "van-kiep",
+          "TB"
+        ]
+      ]
+    },
+    "bach-dang-938": {
+      "lon": 106.7897,
+      "lat": 20.9215,
+      "km": 25,
+      "neo": [],
+      "ngoai": [
+        [
+          "thanh-dai-la",
+          "T"
+        ]
+      ]
+    },
+    "bach-dang-981": {
+      "lon": 106.35201,
+      "lat": 21.06076,
+      "km": 300,
+      "neo": [
+        [
+          "hoa-lu",
+          105.8996,
+          20.28348,
+          "osm:w1362974362"
+        ],
+        [
+          "binh-lo",
+          105.84224,
+          21.19959,
+          "osm:n1874173636"
+        ]
+      ],
+      "ngoai": [
+        [
+          "ung-chau",
+          "ĐB"
+        ]
+      ],
+      "ghi": "Phù Lỗ: tâm địa danh, gần đúng."
+    },
+    "bai-say-1883": {
+      "lon": 106.19761,
+      "lat": 20.89502,
+      "km": 85,
+      "neo": [
+        [
+          "thanh-tri",
+          105.83584,
+          20.92925,
+          "geonames:1905131"
+        ],
+        [
+          "lieu-trung",
+          106.05558,
+          20.91221,
+          "geonames:8612919"
+        ],
+        [
+          "ngo-phan",
+          106.13333,
+          20.96667,
+          "geonames:1575204"
+        ],
+        [
+          "trai-son",
+          106.56667,
+          20.96667,
+          "geonames:1564134"
+        ]
+      ],
+      "ngoai": [
+        [
+          "nam-ninh",
+          "ĐB"
+        ]
+      ]
+    },
+    "bao-ve-bien-gioi-hong-ngu-1977-1978": {
+      "lon": 105.334,
+      "lat": 10.812,
+      "km": 40,
+      "neo": []
+    },
+    "bao-ve-bien-gioi-quang-ninh-1979": {
+      "lon": 107.418,
+      "lat": 21.549,
+      "km": 60,
+      "neo": []
+    },
+    "bao-ve-cau-cam-nghe-an-1965-1968": {
+      "lon": 105.635,
+      "lat": 18.828,
+      "km": 6,
+      "neo": []
+    },
+    "bao-ve-cau-ham-rong-1965-1972": {
+      "lon": 105.8017,
+      "lat": 19.8367,
+      "km": 6,
+      "neo": [
+        [
+          "cau-ham-rong",
+          105.8,
+          19.83333,
+          "geonames:1581217"
+        ]
+      ]
+    },
+    "bao-ve-cau-long-bien-1965-1972": {
+      "lon": 105.8517,
+      "lat": 21.0428,
+      "km": 5,
+      "neo": [
+        [
+          "cau-long-bien",
+          105.85808,
+          21.04313,
+          "geonames:8556323"
+        ]
+      ]
+    },
+    "bao-ve-cau-song-thuong-bac-giang": {
+      "lon": 106.1975,
+      "lat": 21.2733,
+      "km": 5,
+      "neo": [
+        [
+          "cau-song-thuong",
+          106.18567,
+          21.27563,
+          "osm:w275585926"
+        ]
+      ]
+    },
+    "bien-gioi-phia-bac-1979": {
+      "lon": 105.72016,
+      "lat": 22.15899,
+      "km": 550,
+      "neo": [
+        [
+          "quang-ninh",
+          107.33333,
+          21.25,
+          "geonames:1568758"
+        ]
+      ],
+      "ghi": "Tâm ở Pò Hèn; khung đặt theo toàn tuyến"
+    },
+    "bien-gioi-tay-nam-1978-1979": {
+      "lon": 105.28299,
+      "lat": 11.22199,
+      "km": 420,
+      "neo": [
+        [
+          "tay-ninh",
+          106.09828,
+          11.31004,
+          "geonames:1566559"
+        ],
+        [
+          "an-giang",
+          104.9072,
+          10.49427,
+          "geonames:1594005"
+        ],
+        [
+          "phnom-penh",
+          104.91601,
+          11.56245,
+          "geonames:1821306"
+        ]
+      ],
+      "ngoai": [
+        [
+          "sa-thay",
+          "ĐB"
+        ],
+        [
+          "buprang-duc-lap",
+          "ĐB"
+        ]
+      ],
+      "ghi": "Tâm lệch: Ba Chúc nằm cách khoảng 21 km về nam"
+    },
+    "biet-dong-sai-gon-dai-su-quan-my-1968": {
+      "lon": 106.7014,
+      "lat": 10.7823,
+      "km": 3,
+      "neo": [
+        [
+          "toa-dai-su-my-2",
+          106.70026,
+          10.78308,
+          "osm:w165567719"
+        ]
+      ],
+      "ghi": "Vị trí Toà Đại sứ cũ nay là Tổng Lãnh sự quán."
+    },
+    "biet-dong-sai-gon-danh-dinh-doc-lap-1968": {
+      "lon": 106.6953,
+      "lat": 10.7772,
+      "km": 3,
+      "neo": [
+        [
+          "cong-dinh-doc-lap",
+          106.69549,
+          10.77703,
+          "osm:w39598493"
+        ]
+      ],
+      "ghi": "Điểm neo là khuôn viên Dinh, không phải đúng vị trí cổng."
+    },
+    "biet-dong-sai-gon-khach-san-caravelle-1964": {
+      "lon": 106.7028,
+      "lat": 10.7756,
+      "km": 3,
+      "neo": [
+        [
+          "khach-san-caravelle",
+          106.70361,
+          10.77615,
+          "osm:w39598465"
+        ]
+      ]
+    },
+    "binh-bien-do-luong-1941": {
+      "lon": 105.48145,
+      "lat": 18.80339,
+      "km": 55,
+      "neo": [
+        [
+          "do-luong",
+          105.31203,
+          18.89769,
+          "geonames:8627796"
+        ],
+        [
+          "don-cho-rang",
+          105.28333,
+          18.83333,
+          "geonames:1585311"
+        ],
+        [
+          "thanh-chuong",
+          105.33356,
+          18.77877,
+          "geonames:1566206"
+        ],
+        [
+          "thanh-vinh",
+          105.68097,
+          18.69182,
+          "geonames:1905049"
+        ]
+      ],
+      "ngoai": [
+        [
+          "don-kim-nhan",
+          "T"
+        ],
+        [
+          "ha-noi",
+          "B"
+        ]
+      ]
+    },
+    "binh-do-400-lang-son-1981": {
+      "lon": 106.7833,
+      "lat": 21.9167,
+      "km": 5,
+      "neo": []
+    },
+    "binh-gia-1964": {
+      "lon": 107.27689,
+      "lat": 10.61,
+      "km": 50,
+      "neo": [
+        [
+          "nui-nghe",
+          107.18333,
+          10.6,
+          "geonames:1572598"
+        ]
+      ],
+      "ngoai": [
+        [
+          "me-pu",
+          "ĐB"
+        ]
+      ],
+      "ghi": "Tâm có thể lệch đông so với ấp Bình Giã"
+    },
+    "binh-le-nguyen-1258": {
+      "lon": 105.57289,
+      "lat": 21.25,
+      "km": 90,
+      "neo": [
+        [
+          "viet-tri",
+          105.40198,
+          21.32274,
+          "geonames:1562820"
+        ]
+      ],
+      "ngoai": [
+        [
+          "chau-thu-vat",
+          "TB"
+        ],
+        [
+          "quy-hoa",
+          "TB"
+        ]
+      ]
+    },
+    "bo-co-1408": {
+      "lon": 105.99704,
+      "lat": 20.32893,
+      "km": 10,
+      "neo": []
+    },
+    "cao-ba-quat-khoi-nghia-my-luong-1854": {
+      "lon": 105.6167,
+      "lat": 20.8333,
+      "km": 30,
+      "neo": []
+    },
+    "cao-ba-quat-tu-tran-yen-son-1855": {
+      "lon": 105.6,
+      "lat": 20.95,
+      "km": 20,
+      "neo": []
+    },
+    "che-bong-nga-danh-thang-long-1371": {
+      "lon": 105.828,
+      "lat": 21.035,
+      "km": 15,
+      "neo": [
+        [
+          "thang-long-khong-phong-1371",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "che-bong-nga-danh-thang-long-1377": {
+      "lon": 105.93559,
+      "lat": 20.57534,
+      "km": 200,
+      "neo": [
+        [
+          "thang-long-that-thu",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ngoai": [
+        [
+          "do-ban",
+          "N"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "che-bong-nga-danh-thang-long-1378": {
+      "lon": 105.83,
+      "lat": 21.03,
+      "km": 20,
+      "neo": [
+        [
+          "thang-long-lan-3",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "che-bong-nga-danh-thang-long-1383": {
+      "lon": 105.841,
+      "lat": 21.02,
+      "km": 30,
+      "neo": [
+        [
+          "thang-long-lan-4",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "che-bong-nga-tu-tran-1390": {
+      "lon": 106.35,
+      "lat": 20.55,
+      "km": 20,
+      "neo": []
+    },
+    "chi-lang-1427": {
+      "lon": 106.45,
+      "lat": 21.637,
+      "km": 135,
+      "neo": [
+        [
+          "ai-chi-lang",
+          106.50258,
+          21.57356,
+          "osm:n4753933781"
+        ],
+        [
+          "can-tram",
+          106.29964,
+          21.41486,
+          "osm:r18763054"
+        ],
+        [
+          "thanh-xuong-giang",
+          106.22038,
+          21.29773,
+          "osm:w1349147127"
+        ],
+        [
+          "ai-pha-luy",
+          106.71212,
+          21.97635,
+          "osm:w826481393"
+        ]
+      ]
+    },
+    "chien-dau-bao-ve-bien-gioi-an-giang-1977-1978": {
+      "lon": 104.9833,
+      "lat": 10.5089,
+      "km": 50,
+      "neo": [
+        [
+          "trung-doan-2-tinh-bien",
+          104.94865,
+          10.60728,
+          "osm:n2639446470"
+        ],
+        [
+          "trung-doan-3-ba-chuc",
+          104.90898,
+          10.49433,
+          "osm:r14718332"
+        ],
+        [
+          "van-giao-cau-bung-tien",
+          105.01038,
+          10.57773,
+          "osm:w1159194089"
+        ]
+      ],
+      "ngoai": [
+        [
+          "trung-doan-1-chau-doc",
+          "ĐB"
+        ]
+      ],
+      "ghi": "Địa danh trong nhãn đơn vị; tâm xã/chợ, gần đúng."
+    },
+    "chien-dau-bao-ve-bien-gioi-cao-bang-1979": {
+      "lon": 106.10613,
+      "lat": 22.75653,
+      "km": 55,
+      "neo": [
+        [
+          "nguyen-binh",
+          105.95985,
+          22.64995,
+          "geonames:1572274"
+        ],
+        [
+          "ha-quang",
+          106.04757,
+          22.86468,
+          "geonames:1905514"
+        ],
+        [
+          "thi-xa-cao-bang",
+          106.25786,
+          22.66568,
+          "geonames:1586185"
+        ]
+      ]
+    },
+    "chien-dau-bao-ve-bien-gioi-ha-tien-1975-1979": {
+      "lon": 104.57463,
+      "lat": 10.41923,
+      "km": 30,
+      "neo": [
+        [
+          "da-dung",
+          104.4702,
+          10.41149,
+          "geonames:9280592"
+        ],
+        [
+          "thi-xa-ha-tien",
+          104.48753,
+          10.3831,
+          "geonames:1581052"
+        ],
+        [
+          "giang-thanh-vinh-dieu",
+          104.6929,
+          10.46245,
+          "geonames:9280606"
+        ]
+      ]
+    },
+    "chien-dau-bao-ve-bien-gioi-lang-son-1979": {
+      "lon": 106.74782,
+      "lat": 21.88838,
+      "km": 30,
+      "neo": [
+        [
+          "san-bay-mai-pha",
+          106.76667,
+          21.81667,
+          "geonames:1575026"
+        ],
+        [
+          "thi-xa-lang-son",
+          106.76101,
+          21.85264,
+          "geonames:1576633"
+        ]
+      ]
+    },
+    "chien-dau-bao-ve-bien-gioi-lao-cai-1979": {
+      "lon": 104.09157,
+      "lat": 22.58571,
+      "km": 75,
+      "neo": [
+        [
+          "bat-xat",
+          103.88989,
+          22.54311,
+          "geonames:8541991"
+        ],
+        [
+          "muong-khuong",
+          104.12156,
+          22.76141,
+          "geonames:1574263"
+        ],
+        [
+          "bac-ha",
+          104.29305,
+          22.53911,
+          "geonames:1591522"
+        ],
+        [
+          "bao-thang",
+          104.11182,
+          22.40956,
+          "geonames:1905007"
+        ],
+        [
+          "thi-xa-lao-cai",
+          103.97066,
+          22.48556,
+          "geonames:1576303"
+        ],
+        [
+          "cam-duong",
+          104.01667,
+          22.41667,
+          "geonames:1586407"
+        ]
+      ]
+    },
+    "chien-dau-bao-ve-bien-gioi-tay-ninh-1977": {
+      "lon": 106.08004,
+      "lat": 11.33644,
+      "km": 90,
+      "neo": [
+        [
+          "tan-bien",
+          106.01161,
+          11.54441,
+          "geonames:9081304"
+        ],
+        [
+          "chau-thanh",
+          106.0295,
+          11.31167,
+          "geonames:9081315"
+        ],
+        [
+          "ben-cau",
+          106.14296,
+          11.12889,
+          "geonames:1904865"
+        ],
+        [
+          "thi-xa-tay-ninh",
+          106.09828,
+          11.31004,
+          "geonames:1566559"
+        ]
+      ],
+      "ngoai": [
+        [
+          "neak-luong",
+          "T"
+        ]
+      ]
+    },
+    "chien-dich-an-khe-1953": {
+      "lon": 108.667,
+      "lat": 13.955,
+      "km": 30,
+      "neo": [
+        [
+          "cu-diem-cuu-an",
+          108.71827,
+          14.02252,
+          "geonames:8701190"
+        ]
+      ]
+    },
+    "chien-dich-bac-tay-nguyen-1954": {
+      "lon": 108.14663,
+      "lat": 14.48026,
+      "km": 100,
+      "neo": [
+        [
+          "vi-tri-mang-den",
+          108.29088,
+          14.60064,
+          "geonames:8675985"
+        ],
+        [
+          "thi-xa-kon-tum",
+          108.00759,
+          14.35451,
+          "geonames:1578500"
+        ]
+      ]
+    },
+    "chien-dich-bau-bang-dau-tieng-1965": {
+      "lon": 106.49761,
+      "lat": 11.28077,
+      "km": 40,
+      "neo": [
+        [
+          "bau-bang",
+          106.63333,
+          11.26667,
+          "geonames:1593967"
+        ],
+        [
+          "dau-tieng",
+          106.35879,
+          11.2741,
+          "geonames:1583699"
+        ]
+      ]
+    },
+    "chien-dich-bien-gioi-thu-dong-1950": {
+      "lon": 106.43194,
+      "lat": 22.36135,
+      "km": 170,
+      "neo": [
+        [
+          "cao-bang",
+          106.25786,
+          22.66568,
+          "geonames:1586185"
+        ],
+        [
+          "coc-xa",
+          106.4,
+          22.38333,
+          "geonames:1585023"
+        ],
+        [
+          "that-khe",
+          106.47359,
+          22.25525,
+          "geonames:1565969"
+        ],
+        [
+          "na-sam",
+          106.6151,
+          22.05639,
+          "geonames:1572898"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thai-nguyen",
+          "TN"
+        ]
+      ]
+    },
+    "chien-dich-buon-ma-thuot-1975": {
+      "lon": 107.86056,
+      "lat": 12.56292,
+      "km": 70,
+      "neo": [
+        [
+          "thi-xa-bmt",
+          108.03775,
+          12.66747,
+          "geonames:1586896"
+        ],
+        [
+          "san-bay-hoa-binh",
+          108.1,
+          12.66667,
+          "geonames:1580832"
+        ],
+        [
+          "duc-lap",
+          107.62237,
+          12.44957,
+          "geonames:1582203"
+        ]
+      ]
+    },
+    "chien-dich-cau-ke-1949": {
+      "lon": 106.06051,
+      "lat": 9.87112,
+      "km": 30,
+      "neo": [
+        [
+          "huyen-ly-cau-ke",
+          106.06051,
+          9.87112,
+          "osm:n369503764"
+        ]
+      ],
+      "ghi": "Huyện lỵ Cầu Kè (OSM n369503764); tâm cũ làm huyện lỵ rơi ngoài khung (y khoảng 650)."
+    },
+    "chien-dich-dak-to-1967": {
+      "lon": 107.835,
+      "lat": 14.645,
+      "km": 40,
+      "neo": []
+    },
+    "chien-dich-duong-14-phuoc-long-1974-1975": {
+      "lon": 106.9789,
+      "lat": 11.79448,
+      "km": 130,
+      "neo": [
+        [
+          "km19-bu-dang",
+          107.24433,
+          11.81346,
+          "geonames:1582187"
+        ],
+        [
+          "cao-diem-ba-ra",
+          106.96667,
+          11.83333,
+          "geonames:1588233"
+        ],
+        [
+          "thi-xa-phuoc-long",
+          106.98943,
+          11.81942,
+          "geonames:1905484"
+        ]
+      ]
+    },
+    "chien-dich-giai-phong-an-lao-1964": {
+      "lon": 108.91389,
+      "lat": 14.63039,
+      "km": 20,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "chien-dich-hcm-1975": {
+      "lon": 106.86009,
+      "lat": 10.73208,
+      "km": 130,
+      "neo": [
+        [
+          "long-thanh-bien-hoa",
+          106.82432,
+          10.94469,
+          "geonames:1587923"
+        ],
+        [
+          "ba-ria",
+          107.1685,
+          10.49626,
+          "geonames:8594709"
+        ],
+        [
+          "dinh-doc-lap",
+          106.69547,
+          10.77706,
+          "geonames:6269588"
+        ]
+      ]
+    },
+    "chien-dich-hoang-hoa-tham-duong-18-1951": {
+      "lon": 106.53583,
+      "lat": 21.07572,
+      "km": 65,
+      "neo": [
+        [
+          "pha-lai",
+          106.3,
+          21.11667,
+          "geonames:1571110"
+        ],
+        [
+          "uong-bi",
+          106.77049,
+          21.03433,
+          "geonames:1563241"
+        ]
+      ]
+    },
+    "chien-dich-mb84-vi-xuyen-1984": {
+      "lon": 104.84969,
+      "lat": 22.93211,
+      "km": 10,
+      "neo": [],
+      "ghi": "Tâm lệch: các điểm cao ở Thanh Thủy, tây bắc"
+    },
+    "chien-dich-pha-thuy-loi-hai-phong-1972-1973": {
+      "lon": 106.6833,
+      "lat": 20.8667,
+      "km": 150,
+      "neo": [
+        [
+          "cang-hai-phong",
+          106.69351,
+          20.86806,
+          "osm:w241199242"
+        ]
+      ]
+    },
+    "chien-dich-plei-me-ia-drang-1965": {
+      "lon": 107.7795,
+      "lat": 13.5667,
+      "km": 50,
+      "neo": [
+        [
+          "cu-diem-plei-me",
+          107.91667,
+          13.61667,
+          "geonames:1569399"
+        ]
+      ]
+    },
+    "chien-dich-quang-trung-ha-nam-ninh-1951": {
+      "lon": 105.9139,
+      "lat": 20.5417,
+      "km": 80,
+      "neo": []
+    },
+    "chien-dich-thuong-duc-1974": {
+      "lon": 107.88735,
+      "lat": 15.85,
+      "km": 25,
+      "neo": [
+        [
+          "mat-ngoc",
+          107.93333,
+          15.83333,
+          "geonames:1564940"
+        ]
+      ]
+    },
+    "chien-dich-thuong-lao-1953": {
+      "lon": 103.28313,
+      "lat": 20.43467,
+      "km": 400,
+      "neo": [
+        [
+          "sam-nua",
+          104.045,
+          20.4164,
+          "geonames:1652203"
+        ],
+        [
+          "dien-bien-phu",
+          103.02301,
+          21.38602,
+          "geonames:1583477"
+        ],
+        [
+          "muong-ngoi",
+          102.67458,
+          20.70866,
+          "geonames:1655155"
+        ],
+        [
+          "nam-bac",
+          102.45255,
+          20.62666,
+          "geonames:1661607"
+        ],
+        [
+          "noong-het",
+          103.98624,
+          19.49278,
+          "geonames:1654605"
+        ],
+        [
+          "khang-khay",
+          103.24934,
+          19.48065,
+          "geonames:1656498"
+        ]
+      ]
+    },
+    "chien-dich-tien-cong-giai-phong-quang-tri-1972": {
+      "lon": 107.0958,
+      "lat": 16.8163,
+      "km": 45,
+      "neo": [
+        [
+          "doc-mieu-con-tien",
+          106.98333,
+          16.9,
+          "geonames:1584799"
+        ]
+      ]
+    },
+    "chien-dich-tien-cong-tong-hop-khu-8-1972": {
+      "lon": 106.18402,
+      "lat": 10.49475,
+      "km": 150,
+      "neo": []
+    },
+    "chien-dich-tran-hung-dao-trung-du-1950": {
+      "lon": 105.6046,
+      "lat": 21.3089,
+      "km": 40,
+      "neo": [
+        [
+          "thi-xa-vinh-yen",
+          105.60489,
+          21.30891,
+          "geonames:1562548"
+        ]
+      ]
+    },
+    "chien-dich-trung-lao-ha-lao-1953-1954": {
+      "lon": 105.67464,
+      "lat": 16.2422,
+      "km": 600,
+      "neo": [
+        [
+          "vi-tri-mu-giat",
+          105.76551,
+          17.67075,
+          "geonames:1574354"
+        ]
+      ],
+      "ghi": "Khung gồm cả Hạ Lào"
+    },
+    "chien-dich-xuan-loc-1975": {
+      "lon": 107.29181,
+      "lat": 10.9333,
+      "km": 30,
+      "neo": [
+        [
+          "thi-xa-xuan-loc",
+          107.23333,
+          10.93333,
+          "geonames:1560565"
+        ]
+      ],
+      "ghi": "Tâm lệch đông; thị xã Xuân Lộc cách 16 km về tây"
+    },
+    "chien-khu-rung-sac-doan-10-dac-cong": {
+      "lon": 106.9667,
+      "lat": 10.4,
+      "km": 35,
+      "neo": []
+    },
+    "chien-thang-ba-gia-1965": {
+      "lon": 108.7642,
+      "lat": 15.2306,
+      "km": 12,
+      "neo": []
+    },
+    "chien-thang-chuong-thien-1973": {
+      "lon": 105.4833,
+      "lat": 9.7833,
+      "km": 40,
+      "neo": [
+        [
+          "chuong-thien",
+          105.47012,
+          9.78449,
+          "geonames:1562538"
+        ]
+      ]
+    },
+    "chien-thang-dak-to-tan-canh-1972": {
+      "lon": 107.8494,
+      "lat": 14.6503,
+      "km": 20,
+      "neo": [
+        [
+          "cu-diem-dtc",
+          107.83333,
+          14.65,
+          "geonames:1567033"
+        ]
+      ]
+    },
+    "phuc-kich-deo-bong-lau-1947": {
+      "lon": 106.45,
+      "lat": 22.35,
+      "km": 8,
+      "neo": [
+        [
+          "deo-bong-lau",
+          106.45055,
+          22.34065,
+          "osm:n4900749905"
+        ]
+      ]
+    },
+    "chien-thang-deo-bong-lau-1949": {
+      "lon": 106.45,
+      "lat": 22.35,
+      "km": 8,
+      "neo": [
+        [
+          "deo-bong-lau",
+          106.45055,
+          22.34065,
+          "osm:n4900749905"
+        ]
+      ]
+    },
+    "chien-thang-giong-dua-1947": {
+      "lon": 106.24641,
+      "lat": 10.4114,
+      "km": 6,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "chien-thang-song-lo-doan-hung-1947": {
+      "lon": 105.2,
+      "lat": 21.65,
+      "km": 10,
+      "neo": [
+        [
+          "khuc-song-chi-dam",
+          105.21528,
+          21.64767,
+          "geonames:8138361"
+        ]
+      ]
+    },
+    "chien-thang-tam-vu-1946-1948": {
+      "lon": 105.69239,
+      "lat": 9.91713,
+      "km": 6,
+      "neo": [
+        [
+          "cau-tam-vu",
+          105.69272,
+          9.91749,
+          "geonames:9534576"
+        ]
+      ],
+      "ghi": "Tâm lệch: cầu Tầm Vu cách khoảng 8 km về đông"
+    },
+    "chien-thang-tran-dau-hai-quan-1964": {
+      "lon": 105.9,
+      "lat": 19.6167,
+      "km": 60,
+      "neo": []
+    },
+    "chien-thang-tran-dau-khong-quan-ham-rong-1965": {
+      "lon": 105.79175,
+      "lat": 19.82759,
+      "km": 8,
+      "neo": [
+        [
+          "cau-ham-rong",
+          105.8,
+          19.83333,
+          "geonames:1581217"
+        ]
+      ],
+      "ghi": "Tâm lệch khoảng 2 km về tây nam cầu"
+    },
+    "chong-can-xe-da-phon-cu-chi-1967": {
+      "lon": 106.4939,
+      "lat": 11.04283,
+      "km": 55,
+      "neo": [
+        [
+          "dia-dao-cu-chi",
+          106.46321,
+          11.14325,
+          "osm:n4171787601"
+        ]
+      ]
+    },
+    "chong-thue-trung-ky-1908": {
+      "lon": 107.82486,
+      "lat": 16.10438,
+      "km": 200,
+      "neo": [
+        [
+          "toa-kham-su-hue-1908",
+          107.59202,
+          16.46785,
+          "osm:w1033691531"
+        ]
+      ],
+      "ghi": "Địa điểm Toà Khâm sứ cũ nay là Trường Đại học Sư phạm Huế (qdnd.vn/van-hoa/doi-song/som-mai-do-nguoc-dong-huong-834862)."
+    },
+    "chua-nguyen-bac-tien-nghe-an-1655-1660": {
+      "lon": 105.8707,
+      "lat": 18.23044,
+      "km": 200,
+      "neo": []
+    },
+    "chua-nguyen-chiem-nam-bo-chinh-1630": {
+      "lon": 106.49,
+      "lat": 17.75,
+      "km": 40,
+      "neo": []
+    },
+    "chua-nguyen-danh-chan-lap-mo-xoai-1658": {
+      "lon": 107.1667,
+      "lat": 10.5,
+      "km": 15,
+      "neo": []
+    },
+    "chua-nguyen-diet-chiem-thanh-1692": {
+      "lon": 108.73527,
+      "lat": 11.54665,
+      "km": 300,
+      "neo": [
+        [
+          "phu-dien-ninh-bi-hai",
+          109.10002,
+          12.25982,
+          "kho:overlays/di-tich-quoc-gia.json#thanh-co-dien-khanh"
+        ]
+      ],
+      "ghi": "Gần đúng: phủ Diên Ninh đổi thành Diên Khánh năm 1742 (baotanglichsu.vn); thành dựng 1793."
+    },
+    "chua-nguyen-lap-dinh-thai-khang-1653": {
+      "lon": 109.04987,
+      "lat": 11.91644,
+      "km": 150,
+      "neo": [
+        [
+          "song-phan-rang-ranh-gioi",
+          108.98858,
+          11.56432,
+          "geonames:1571067"
+        ]
+      ]
+    },
+    "chua-nguyen-lap-phu-phu-yen-1611": {
+      "lon": 109.246,
+      "lat": 13.1658,
+      "km": 150,
+      "neo": [
+        [
+          "khan-hoang-ba-dai",
+          109.23495,
+          13.3914,
+          "geonames:8719353"
+        ]
+      ]
+    },
+    "cua-eo-thuan-an-1643": {
+      "lon": 107.6167,
+      "lat": 16.55,
+      "km": 15,
+      "neo": []
+    },
+    "cuoc-noi-day-ba-nhan-tien-bot-1833": {
+      "lon": 105.35543,
+      "lat": 21.35788,
+      "km": 110,
+      "neo": []
+    },
+    "dac-cong-hai-quan-126-cua-viet-1966-1973": {
+      "lon": 107.1972,
+      "lat": 16.8256,
+      "km": 35,
+      "neo": [
+        [
+          "cang-cua-viet",
+          107.18331,
+          16.91043,
+          "geonames:8648006"
+        ]
+      ]
+    },
+    "dac-cong-rung-sac-kho-xang-nha-be-1973": {
+      "lon": 106.74902,
+      "lat": 10.69426,
+      "km": 5,
+      "neo": [
+        [
+          "muc-tieu-so1",
+          106.74902,
+          10.69426,
+          "osm:w1419412042"
+        ]
+      ],
+      "ghi": "Gần đúng: kho hiện nay gồm nhiều khu. Tổng kho Xăng dầu Nhà Bè, tiền thân là cơ sở Esso, Shell, Caltex (kv2.petrolimex.com.vn); tâm cũ để kho ngoài khung."
+    },
+    "dai-doi-nu-phao-binh-ngu-thuy-1967": {
+      "lon": 106.91552,
+      "lat": 17.17078,
+      "km": 10,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "dai-doi-tnxp-915-bac-thai-1972": {
+      "lon": 105.8383,
+      "lat": 21.5567,
+      "km": 4,
+      "neo": [
+        [
+          "ga-luu-xa",
+          105.84669,
+          21.56227,
+          "osm:w1118357181"
+        ]
+      ],
+      "ngoai": [
+        [
+          "b52-ha-noi",
+          "N"
+        ]
+      ]
+    },
+    "dai-don-chi-hoa-1861": {
+      "lon": 106.6544,
+      "lat": 10.7867,
+      "km": 12,
+      "neo": [
+        [
+          "ba-queo",
+          106.62917,
+          10.80222,
+          "geonames:1588234"
+        ]
+      ]
+    },
+    "dai-nam-cuu-van-tuong-tran-ninh-1827": {
+      "lon": 103.07048,
+      "lat": 18.87902,
+      "km": 450,
+      "neo": [
+        [
+          "dia-danh-tran-ninh",
+          103.5,
+          19.46667,
+          "geonames:1652077"
+        ]
+      ]
+    },
+    "dai-nam-vay-oudong-hoa-uoc-1845": {
+      "lon": 104.76854,
+      "lat": 11.79467,
+      "km": 10,
+      "neo": [
+        [
+          "thanh-oudong-vay",
+          104.76854,
+          11.79467,
+          "osm:n2583387260"
+        ]
+      ],
+      "ghi": "Gần đúng. Núi Phnom Udong (OSM n2583387260); tâm cũ lệch khoảng 16 km so với cố đô Oudong."
+    },
+    "danh-bai-hanh-quan-junction-city-1967": {
+      "lon": 106.1667,
+      "lat": 11.46805,
+      "km": 70,
+      "neo": [],
+      "ghi": "Chiến khu nằm phía bắc huyện Dương Minh Châu nay"
+    },
+    "dao-bach-long-vi-chien-dau-bao-ve": {
+      "lon": 107.7167,
+      "lat": 20.1333,
+      "km": 8,
+      "neo": [
+        [
+          "dao-bach-long-vi",
+          107.72944,
+          20.13389,
+          "geonames:1591498"
+        ]
+      ]
+    },
+    "dao-con-co-1959-1973": {
+      "lon": 107.3406,
+      "lat": 17.1706,
+      "km": 6,
+      "neo": [
+        [
+          "dao-con-co",
+          107.33932,
+          17.15862,
+          "geonames:1584912"
+        ]
+      ]
+    },
+    "dao-hon-me-chien-dau-bao-ve": {
+      "lon": 105.9153,
+      "lat": 19.3494,
+      "km": 10,
+      "neo": [
+        [
+          "dao-hon-me",
+          105.92547,
+          19.37125,
+          "geonames:1574732"
+        ]
+      ]
+    },
+    "diem-cao-1509-vi-xuyen": {
+      "lon": 104.83,
+      "lat": 22.95,
+      "km": 6,
+      "neo": []
+    },
+    "diem-cao-685-vi-xuyen": {
+      "lon": 104.85,
+      "lat": 22.92,
+      "km": 8,
+      "neo": []
+    },
+    "diem-cao-772-vi-xuyen": {
+      "lon": 104.86,
+      "lat": 22.91,
+      "km": 8,
+      "neo": []
+    },
+    "dien-bien-phu-1954": {
+      "lon": 103.018,
+      "lat": 21.379,
+      "km": 17,
+      "neo": [
+        [
+          "doc-lap",
+          103.00659,
+          21.42129,
+          "osm:n4411036392"
+        ],
+        [
+          "san-bay-muong-thanh",
+          103.00256,
+          21.39439,
+          "osm:w1214669797"
+        ],
+        [
+          "doi-a1",
+          103.01762,
+          21.38309,
+          "osm:w640290256"
+        ],
+        [
+          "doi-c1",
+          103.01846,
+          21.38717,
+          "osm:w960016476"
+        ],
+        [
+          "doi-d1",
+          103.01944,
+          21.39276,
+          "osm:w640295913"
+        ],
+        [
+          "ham-de-castries",
+          103.01116,
+          21.385,
+          "osm:w1204348923"
+        ],
+        [
+          "cu-diem-507",
+          103.01183,
+          21.38666,
+          "osm:w532688431"
+        ],
+        [
+          "him-lam",
+          103.02919,
+          21.40488,
+          "osm:n11186666815"
+        ]
+      ],
+      "ngoai": [
+        [
+          "so-chi-huy-muong-phang",
+          "ĐB"
+        ]
+      ]
+    },
+    "dinh-bo-linh-966": {
+      "lon": 105.9114,
+      "lat": 20.74406,
+      "km": 200,
+      "neo": [
+        [
+          "ngo-nhat-khanh",
+          105.47474,
+          21.15417,
+          "osm:r18772124"
+        ],
+        [
+          "hoa-lu",
+          105.81857,
+          20.39642,
+          "osm:n11640741669"
+        ]
+      ],
+      "ghi": "Động Hoa Lư = Thung Lau (laodong.vn). Đường Lâm: tâm xã, gần đúng."
+    },
+    "doan-559-chuyen-hang-dau-tien-1959": {
+      "lon": 106.85,
+      "lat": 16.78051,
+      "km": 150,
+      "neo": [
+        [
+          "khe-ho",
+          106.86667,
+          17.01667,
+          "geonames:1579445"
+        ]
+      ]
+    },
+    "dong-bo-dau-1258": {
+      "lon": 105.79095,
+      "lat": 21.0456,
+      "km": 40,
+      "neo": [
+        [
+          "co-so",
+          105.68333,
+          21.05,
+          "geonames:1560108"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thien-mac",
+          "ĐN"
+        ],
+        [
+          "trai-quy-hoa",
+          "TB"
+        ]
+      ]
+    },
+    "dong-khoi-ben-tre-1960": {
+      "lon": 106.34,
+      "lat": 10.05,
+      "km": 20,
+      "neo": []
+    },
+    "dong-xoai-1965": {
+      "lon": 106.9,
+      "lat": 11.57492,
+      "km": 70,
+      "neo": [
+        [
+          "chi-khu-dong-xoai",
+          106.88324,
+          11.53495,
+          "geonames:1582436"
+        ],
+        [
+          "vien-binh-thuan-loi",
+          106.91667,
+          11.66667,
+          "geonames:1569968"
+        ]
+      ],
+      "ngoai": [
+        [
+          "vien-binh-bau-bang",
+          "TN"
+        ]
+      ]
+    },
+    "duong-9-khe-sanh-1968": {
+      "lon": 106.73,
+      "lat": 16.63,
+      "km": 70,
+      "neo": [
+        [
+          "san-bay-ta-con",
+          106.7317,
+          16.6528,
+          "kho:san-bay-ta-con"
+        ],
+        [
+          "huong-hoa",
+          106.73884,
+          16.62825,
+          "geonames:1579363"
+        ],
+        [
+          "lang-vay",
+          106.6547,
+          16.6247,
+          "kho:can-cu-lang-vay"
+        ]
+      ]
+    },
+    "duong-9-nam-lao-1971": {
+      "lon": 106.56512,
+      "lat": 16.70385,
+      "km": 140,
+      "neo": [
+        [
+          "dong-ha",
+          107.10031,
+          16.81625,
+          "geonames:1582926"
+        ],
+        [
+          "lao-bao",
+          106.60065,
+          16.61406,
+          "geonames:1576304"
+        ],
+        [
+          "muong-phin",
+          106.02401,
+          16.53399,
+          "geonames:1655126"
+        ]
+      ]
+    },
+    "duong-dinh-nghe-khoi-phuc-tu-chu-931": {
+      "lon": 105.77115,
+      "lat": 20.45156,
+      "km": 250,
+      "neo": [
+        [
+          "thanh-dai-la",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."
+    },
+    "duong-ho-chi-minh-tren-bien-1961-1975": {
+      "lon": 106.7833,
+      "lat": 20.7333,
+      "km": 500,
+      "neo": [
+        [
+          "ben-do-son",
+          106.77054,
+          20.71922,
+          "geonames:1905089"
+        ]
+      ],
+      "ngoai": [
+        [
+          "ben-vam-lung",
+          "N"
+        ],
+        [
+          "ben-tra-vinh",
+          "N"
+        ]
+      ],
+      "ghi": "Tâm ở bến xuất phát; tuyến kéo tới Cà Mau"
+    },
+    "duong-ong-xang-dau-truong-son": {
+      "lon": 105.9667,
+      "lat": 17.6333,
+      "km": 500,
+      "neo": [
+        [
+          "mu-giap",
+          105.76551,
+          17.67075,
+          "geonames:1574354"
+        ]
+      ],
+      "ngoai": [
+        [
+          "diem-dau",
+          "B"
+        ],
+        [
+          "diem-cuoi",
+          "N"
+        ]
+      ],
+      "ghi": "Tuyến dài hơn khung, từ Lạng Sơn tới Bình Phước"
+    },
+    "duy-tan-1916": {
+      "lon": 107.5772,
+      "lat": 16.4194,
+      "km": 200,
+      "neo": []
+    },
+    "gac-ma-1988": {
+      "lon": 114.2925,
+      "lat": 9.7147,
+      "km": 70,
+      "neo": [
+        [
+          "gac-ma",
+          114.27943,
+          9.7207,
+          "osm:r8007978"
+        ],
+        [
+          "co-lin",
+          114.25633,
+          9.77076,
+          "osm:r8007979"
+        ],
+        [
+          "len-dao",
+          114.36997,
+          9.77877,
+          "osm:w1559928547"
+        ],
+        [
+          "dao-sinh-ton",
+          114.32987,
+          9.88511,
+          "osm:n13065490563"
+        ]
+      ]
+    },
+    "giai-phong-con-tien-doc-mieu-1972": {
+      "lon": 107.0206,
+      "lat": 16.9075,
+      "km": 20,
+      "neo": [
+        [
+          "doc-mieu",
+          107.07605,
+          16.9424,
+          "geonames:8650844"
+        ]
+      ]
+    },
+    "giai-phong-nghe-an-dien-chau-tan-binh-thuan-hoa-1425": {
+      "lon": 105.6,
+      "lat": 18.71734,
+      "km": 450,
+      "neo": [
+        [
+          "thanh-dien-chau",
+          105.59884,
+          18.98083,
+          "geonames:8627849"
+        ]
+      ],
+      "ngoai": [
+        [
+          "tan-binh-thuan-hoa",
+          "ĐN"
+        ]
+      ]
+    },
+    "giai-phong-phu-quoc-tho-chu-1975": {
+      "lon": 103.72954,
+      "lat": 9.76754,
+      "km": 190,
+      "neo": [
+        [
+          "phu-quoc",
+          103.97156,
+          10.22409,
+          "geonames:8531735"
+        ],
+        [
+          "tho-chu",
+          103.48704,
+          9.30889,
+          "geonames:1565798"
+        ]
+      ]
+    },
+    "giai-phong-thi-xa-thai-nguyen-1945": {
+      "lon": 105.848,
+      "lat": 21.5944,
+      "km": 6,
+      "neo": []
+    },
+    "giai-phong-truong-sa-1975": {
+      "lon": 113.41565,
+      "lat": 10.07253,
+      "km": 560,
+      "neo": [
+        [
+          "nam-yet",
+          114.36667,
+          10.18333,
+          "geonames:1821096"
+        ]
+      ],
+      "ngoai": [
+        [
+          "dao-khac",
+          "T"
+        ]
+      ],
+      "ghi": "Khung phải gồm đảo Trường Sa phía tây nam"
+    },
+    "gianh-chinh-quyen-ha-noi-1945": {
+      "lon": 105.8578,
+      "lat": 21.0245,
+      "km": 5,
+      "neo": [
+        [
+          "ho-hoan-kiem",
+          105.85058,
+          21.02877,
+          "geonames:1580636"
+        ]
+      ],
+      "ngoai": [
+        [
+          "tan-trao",
+          "TB"
+        ]
+      ]
+    },
+    "gianh-chinh-quyen-ha-tinh-1945": {
+      "lon": 105.8877,
+      "lat": 18.356,
+      "km": 130,
+      "neo": [
+        [
+          "thach-ha-cam-xuyen-17-8",
+          105.86122,
+          18.36788,
+          "geonames:1566411"
+        ],
+        [
+          "huong-khe-21-8",
+          105.70019,
+          18.17669,
+          "geonames:1580123"
+        ]
+      ]
+    },
+    "gianh-chinh-quyen-hai-duong-1945": {
+      "lon": 106.3145,
+      "lat": 20.89518,
+      "km": 50,
+      "neo": [
+        [
+          "hoi-nghi-thanh-tung",
+          106.24623,
+          20.78714,
+          "geonames:8607120"
+        ],
+        [
+          "kim-thanh-kinh-mon",
+          106.51255,
+          20.93967,
+          "geonames:1905695"
+        ]
+      ]
+    },
+    "gianh-chinh-quyen-hoi-an-quang-nam-1945": {
+      "lon": 108.326,
+      "lat": 15.8794,
+      "km": 4,
+      "neo": [
+        [
+          "doan-nguoi-xuat-phat-chua-cau",
+          108.326,
+          15.87715,
+          "osm:w631074476"
+        ]
+      ]
+    },
+    "gianh-chinh-quyen-hue-23-8-1945": {
+      "lon": 107.5906,
+      "lat": 16.4637,
+      "km": 6,
+      "neo": [
+        [
+          "ngo-mon-hue",
+          107.57908,
+          16.46768,
+          "osm:w172657562"
+        ]
+      ]
+    },
+    "gianh-chinh-quyen-sai-gon-25-8-1945": {
+      "lon": 106.698,
+      "lat": 10.7797,
+      "km": 6,
+      "neo": [
+        [
+          "nha-tho-duc-ba",
+          106.69904,
+          10.77973,
+          "osm:w801950766"
+        ],
+        [
+          "dinh-thong-doc",
+          106.69962,
+          10.77591,
+          "osm:w802105071"
+        ]
+      ],
+      "ghi": "Dinh Thống đốc: thanhnien.vn/bao-tang-co-ham-tranh-bom...185250222220833382.htm."
+    },
+    "ha-noi-dien-bien-phu-tren-khong-1972": {
+      "lon": 105.827,
+      "lat": 21.10986,
+      "km": 80,
+      "neo": [
+        [
+          "noi-bai",
+          105.81667,
+          21.21667,
+          "geonames:1571880"
+        ],
+        [
+          "dong-anh-co-loa",
+          105.86667,
+          21.11667,
+          "geonames:1584955"
+        ]
+      ]
+    },
+    "ha-thanh-thang-long-diet-mac-1592": {
+      "lon": 106.08111,
+      "lat": 21.0355,
+      "km": 120,
+      "neo": [
+        [
+          "huyen-cua-ngo",
+          106.34218,
+          21.0128,
+          "geonames:1905696"
+        ]
+      ]
+    },
+    "hai-chien-hoang-sa-1974": {
+      "lon": 111.6,
+      "lat": 16.5,
+      "km": 80,
+      "neo": []
+    },
+    "hai-duong-quang-yen-dep-cuop-bien-1849": {
+      "lon": 106.80272,
+      "lat": 20.9418,
+      "km": 80,
+      "neo": []
+    },
+    "ham-tu-chuong-duong-1285": {
+      "lon": 105.93259,
+      "lat": 20.8508,
+      "km": 20,
+      "neo": [
+        [
+          "ben-chuong-duong",
+          105.91667,
+          20.85,
+          "geonames:1585193"
+        ],
+        [
+          "ham-tu-quan",
+          105.94907,
+          20.84746,
+          "geonames:8612765"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thang-long",
+          "TB"
+        ]
+      ]
+    },
+    "hang-tam-co-duong-20-1972": {
+      "lon": 106.26032,
+      "lat": 17.5026,
+      "km": 6,
+      "neo": [
+        [
+          "km16-200",
+          106.26032,
+          17.5026,
+          "osm:n5353612634"
+        ]
+      ],
+      "ghi": "Gần đúng: điểm sạt lở km 16+200 lấy tại hang Tám Cô (km 16). Di tích Hang Tám Cô (OSM n5353612634); cuutnxpvietnam.org.vn: hang ở km 16 đường 20 Quyết Thắng; tâm cũ lệch khoảng 4 km, di tích rơi ngoài khung."
+    },
+    "hoa-binh-1951-1952": {
+      "lon": 105.51135,
+      "lat": 20.9211,
+      "km": 110,
+      "neo": [
+        [
+          "nui-che",
+          105.31856,
+          21.01799,
+          "geonames:8200729"
+        ],
+        [
+          "dan-the-la-phu",
+          105.28237,
+          21.15884,
+          "geonames:1576245"
+        ],
+        [
+          "ha-noi",
+          105.84117,
+          21.0245,
+          "geonames:1581130"
+        ],
+        [
+          "tu-vu",
+          105.31667,
+          21.01667,
+          "geonames:1576430"
+        ],
+        [
+          "da-chong",
+          105.33333,
+          21.13333,
+          "geonames:1593600"
+        ],
+        [
+          "ba-vi",
+          105.36081,
+          21.06265,
+          "geonames:1566751"
+        ],
+        [
+          "cho-ben",
+          105.65,
+          20.68333,
+          "geonames:1585364"
+        ],
+        [
+          "thi-xa-hoa-binh",
+          105.33759,
+          20.81717,
+          "geonames:1580830"
+        ]
+      ]
+    },
+    "hoi-nghi-binh-than-1282": {
+      "lon": 106.2768,
+      "lat": 21.08668,
+      "km": 20,
+      "neo": [
+        [
+          "hoi-nghi-binh-than-diem",
+          106.28174,
+          21.0882,
+          "geonames:8340783"
+        ]
+      ],
+      "ghi": "Vị trí Bình Than còn tranh luận"
+    },
+    "hoi-the-lung-nhai-1416": {
+      "lon": 105.34651,
+      "lat": 19.90358,
+      "km": 8,
+      "neo": []
+    },
+    "hue-da-nang-1975": {
+      "lon": 107.83754,
+      "lat": 16.1622,
+      "km": 240,
+      "neo": [
+        [
+          "quang-tri",
+          107.2,
+          16.75,
+          "geonames:1568738"
+        ],
+        [
+          "deo-hai-van",
+          108.13091,
+          16.19275,
+          "geonames:1581286"
+        ],
+        [
+          "son-tra",
+          108.2737,
+          16.11765,
+          "geonames:1567614"
+        ],
+        [
+          "tam-ky",
+          108.47403,
+          15.57364,
+          "geonames:1567148"
+        ]
+      ]
+    },
+    "hung-linh-1885": {
+      "lon": 105.72211,
+      "lat": 20.0185,
+      "km": 30,
+      "neo": [
+        [
+          "can-cu-bong-trung",
+          105.71667,
+          20,
+          "geonames:1587481"
+        ]
+      ]
+    },
+    "huong-khe-1885": {
+      "lon": 105.632,
+      "lat": 18.32745,
+      "km": 170,
+      "neo": [
+        [
+          "le-ninh",
+          105.58302,
+          18.53957,
+          "geonames:1582175"
+        ],
+        [
+          "thuong-bong-ha-bong",
+          105.51667,
+          18.41667,
+          "geonames:1564961"
+        ]
+      ],
+      "ngoai": [
+        [
+          "quan-thu-nghe-an",
+          "B"
+        ],
+        [
+          "quan-thu-thanh-hoa",
+          "B"
+        ],
+        [
+          "quan-thu-quang-binh",
+          "ĐN"
+        ]
+      ]
+    },
+    "kha-luu-bo-ai-1424": {
+      "lon": 105.10517,
+      "lat": 18.96729,
+      "km": 20,
+      "neo": []
+    },
+    "khoi-nghia-ba-to-1945": {
+      "lon": 108.73215,
+      "lat": 14.76303,
+      "km": 6,
+      "neo": [
+        [
+          "don-ba-to",
+          108.73223,
+          14.7636,
+          "geonames:1588182"
+        ]
+      ]
+    },
+    "khoi-nghia-ba-trieu-248": {
+      "lon": 105.78896,
+      "lat": 19.91464,
+      "km": 60,
+      "neo": [
+        [
+          "nui-nua",
+          105.56505,
+          19.75316,
+          "osm:n11611836366"
+        ],
+        [
+          "bo-dien",
+          105.81879,
+          19.93082,
+          "osm:n11770575504"
+        ],
+        [
+          "lach-truong",
+          105.9524,
+          19.88921,
+          "geonames:1563575"
+        ],
+        [
+          "thanh-tu-pho",
+          105.77654,
+          19.86033,
+          "geonames:8550134"
+        ]
+      ],
+      "ghi": "Bồ Điền nay là thôn Phú Điền, xã Triệu Lộc (nvsk.vnanet.vn). Thiệu Dương: tâm xã, gần đúng."
+    },
+    "khoi-nghia-bac-son-1940": {
+      "lon": 106.33847,
+      "lat": 21.85034,
+      "km": 70,
+      "neo": [
+        [
+          "diem-he",
+          106.6,
+          21.88333,
+          "geonames:1583492"
+        ],
+        [
+          "binh-gia",
+          106.36448,
+          21.96094,
+          "geonames:1587866"
+        ],
+        [
+          "don-mo-nhai",
+          106.35107,
+          21.83848,
+          "geonames:1574476"
+        ],
+        [
+          "sa-khao",
+          106.2562,
+          21.81409,
+          "geonames:9889942"
+        ],
+        [
+          "na-pan",
+          106.25764,
+          21.81764,
+          "geonames:9889927"
+        ],
+        [
+          "dinh-nong-luc",
+          106.36118,
+          21.85763,
+          "geonames:1571823"
+        ],
+        [
+          "deo-canh-tiem",
+          106.18454,
+          21.8145,
+          "geonames:8543001"
+        ],
+        [
+          "vo-nhai",
+          106.08333,
+          21.75,
+          "geonames:1562479"
+        ]
+      ],
+      "ngoai": [
+        [
+          "trang-dinh",
+          "B"
+        ],
+        [
+          "na-sam",
+          "ĐB"
+        ],
+        [
+          "dong-dang",
+          "Đ"
+        ],
+        [
+          "lang-son",
+          "Đ"
+        ],
+        [
+          "thai-nguyen",
+          "TN"
+        ]
+      ],
+      "ghi": "Bỏ các nơi xa: Thái Nguyên, Đồng Đăng, Tràng Định"
+    },
+    "khoi-nghia-chay-voi-1866": {
+      "lon": 107.583,
+      "lat": 16.475,
+      "km": 16,
+      "neo": [
+        [
+          "cong-su-cong-truong-van-nien",
+          107.56552,
+          16.43304,
+          "osm:r18005954"
+        ]
+      ]
+    },
+    "khoi-nghia-doi-an-lang-son-1921": {
+      "lon": 106.87602,
+      "lat": 21.88533,
+      "km": 60,
+      "neo": [
+        [
+          "co-ta-khoi-nghia",
+          106.98333,
+          21.91667,
+          "geonames:1560470"
+        ],
+        [
+          "quan-dich-phap",
+          106.76101,
+          21.85264,
+          "geonames:1576633"
+        ]
+      ]
+    },
+    "khoi-nghia-duong-thanh-819": {
+      "lon": 105.85,
+      "lat": 21.03,
+      "km": 20,
+      "neo": [
+        [
+          "thanh-tong-binh-2",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."
+    },
+    "khoi-nghia-hai-ba-trung-40": {
+      "lon": 105.76262,
+      "lat": 21.12591,
+      "km": 90,
+      "neo": [
+        [
+          "me-linh",
+          105.739,
+          21.158,
+          "geonames:8609125"
+        ],
+        [
+          "cam-khe",
+          105.57297,
+          21.23646,
+          "geonames:1560229"
+        ]
+      ],
+      "ngoai": [
+        [
+          "cuu-chan-nhat-nam",
+          "N"
+        ],
+        [
+          "hop-pho",
+          "Đ"
+        ]
+      ]
+    },
+    "khoi-nghia-hoang-cong-chat": {
+      "lon": 104.55056,
+      "lat": 21.04128,
+      "km": 450,
+      "neo": [
+        [
+          "thanh-sam-mun",
+          103.03,
+          21.35,
+          "kho:thanh-sam-mun"
+        ],
+        [
+          "muong-loi",
+          103.2,
+          20.91667,
+          "geonames:1574256"
+        ]
+      ],
+      "ghi": "Tâm lệch đông bắc so với thành Bản Phủ"
+    },
+    "khoi-nghia-lam-son-dung-co-1418": {
+      "lon": 105.4524,
+      "lat": 19.93446,
+      "km": 60,
+      "neo": [
+        [
+          "lam-son",
+          105.40562,
+          19.9047,
+          "geonames:1577859"
+        ]
+      ],
+      "ngoai": [
+        [
+          "chi-lang-1420",
+          "ĐB"
+        ],
+        [
+          "nghe-an",
+          "N"
+        ]
+      ],
+      "ghi": "Tâm có vẻ lệch đông Lam Kinh khoảng 12 km"
+    },
+    "khoi-nghia-mai-thuc-loan-713": {
+      "lon": 105.66476,
+      "lat": 18.62788,
+      "km": 150,
+      "neo": [
+        [
+          "mai-phu",
+          105.89003,
+          18.42307,
+          "geonames:8637873"
+        ],
+        [
+          "ngoc-trung",
+          105.45,
+          18.71667,
+          "geonames:1572375"
+        ]
+      ],
+      "ngoai": [
+        [
+          "ai-chau",
+          "B"
+        ],
+        [
+          "tong-binh",
+          "B"
+        ],
+        [
+          "song-to-lich",
+          "B"
+        ]
+      ]
+    },
+    "khoi-nghia-ngo-be-1344": {
+      "lon": 106.42,
+      "lat": 21.13,
+      "km": 30,
+      "neo": []
+    },
+    "khoi-nghia-nguyen-danh-phuong-1740": {
+      "lon": 105.74071,
+      "lat": 21.433,
+      "km": 80,
+      "neo": [
+        [
+          "tam-dao",
+          105.64068,
+          21.45358,
+          "geonames:8609095"
+        ],
+        [
+          "don-uc-ky",
+          105.95,
+          21.46667,
+          "geonames:1563249"
+        ],
+        [
+          "tinh-luyen",
+          105.53333,
+          21.43333,
+          "geonames:1564543"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thang-long",
+          "N"
+        ],
+        [
+          "dia-ban",
+          "T"
+        ]
+      ]
+    },
+    "khoi-nghia-nguyen-huu-cau-1741": {
+      "lon": 106.12125,
+      "lat": 20.45951,
+      "km": 300,
+      "neo": [
+        [
+          "do-son",
+          106.77054,
+          20.71922,
+          "geonames:1905089"
+        ],
+        [
+          "bo-de",
+          105.939,
+          21.02,
+          "geonames:9871722"
+        ]
+      ],
+      "ngoai": [
+        [
+          "hoang-mai",
+          "N"
+        ]
+      ]
+    },
+    "khoi-nghia-nguyen-thanh-nguyen-ky-1379": {
+      "lon": 105.65,
+      "lat": 19.75,
+      "km": 60,
+      "neo": []
+    },
+    "khoi-nghia-phan-ba-vanh-1821": {
+      "lon": 106.33,
+      "lat": 20.2,
+      "km": 60,
+      "neo": [
+        [
+          "can-cu-tra-lu",
+          106.36667,
+          20.3,
+          "geonames:1564091"
+        ]
+      ]
+    },
+    "khoi-nghia-quang-ngai-1885": {
+      "lon": 108.8,
+      "lat": 15.12,
+      "km": 60,
+      "neo": [
+        [
+          "thanh-quang-ngai-lam-chu",
+          108.79232,
+          15.12047,
+          "geonames:1568770"
+        ]
+      ],
+      "ghi": "Gần đúng: điểm tỉnh lỵ, chưa có đối tượng riêng cho thành cổ."
+    },
+    "khoi-nghia-truong-dinh-go-cong": {
+      "lon": 106.62921,
+      "lat": 10.52672,
+      "km": 150,
+      "neo": [
+        [
+          "gia-dinh",
+          106.7,
+          10.8,
+          "geonames:1581926"
+        ],
+        [
+          "ben-luc",
+          106.48333,
+          10.65,
+          "geonames:1588010"
+        ],
+        [
+          "gia-thuan",
+          106.74305,
+          10.44033,
+          "geonames:9113509"
+        ],
+        [
+          "luy-phao-dai",
+          106.74078,
+          10.25783,
+          "geonames:9113620"
+        ],
+        [
+          "tan-hoa",
+          106.66667,
+          10.36667,
+          "geonames:1581529"
+        ]
+      ]
+    },
+    "khoi-nghia-yen-bai-1930": {
+      "lon": 105.61785,
+      "lat": 21.33563,
+      "km": 240,
+      "neo": [
+        [
+          "yen-bai",
+          104.9113,
+          21.72288,
+          "geonames:1560349"
+        ],
+        [
+          "lam-thao",
+          105.29156,
+          21.3201,
+          "geonames:8608578"
+        ],
+        [
+          "hung-hoa",
+          105.3,
+          21.25,
+          "geonames:1580175"
+        ],
+        [
+          "don-thong",
+          105.50686,
+          21.14053,
+          "geonames:1567621"
+        ],
+        [
+          "bac-ninh",
+          106.07631,
+          21.18608,
+          "geonames:1591449"
+        ],
+        [
+          "ha-noi",
+          105.84117,
+          21.0245,
+          "geonames:1581130"
+        ],
+        [
+          "hai-duong",
+          106.33302,
+          20.94099,
+          "geonames:1581326"
+        ]
+      ],
+      "ngoai": [
+        [
+          "lao-cai",
+          "TB"
+        ]
+      ]
+    },
+    "khuc-thua-du-gianh-quyen-tu-chu-905": {
+      "lon": 106.11435,
+      "lat": 20.8655,
+      "km": 150,
+      "neo": [
+        [
+          "thanh-tong-binh-905",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."
+    },
+    "kinh-thanh-hue-that-thu-1885": {
+      "lon": 107.5778,
+      "lat": 16.4698,
+      "km": 6,
+      "neo": [
+        [
+          "kinh-thanh",
+          107.57839,
+          16.46874,
+          "osm:w531031566"
+        ],
+        [
+          "toa-kham-su",
+          107.59202,
+          16.46785,
+          "osm:w1033691531"
+        ]
+      ],
+      "ngoai": [
+        [
+          "tan-so",
+          "TB"
+        ],
+        [
+          "don-mang-ca",
+          "B"
+        ]
+      ],
+      "ghi": "Năm 1885 Pháp giữ Trấn Bình Đài (Mang Cá Nhỏ), ngoài góc đông bắc Kinh thành, Mang Cá Lớn nhường năm 1886 (dt.gov.vn/data/tran-binh-dai); đài nằm sát ngoài khung. OSM r8541343 bao cả vòng thành nên không dùng."
+    },
+    "lam-sam-khoi-nghia-tra-vinh-1841": {
+      "lon": 106.33,
+      "lat": 9.9347,
+      "km": 40,
+      "neo": [
+        [
+          "quan-ta-danh-don-nguyet-lang",
+          106.24241,
+          9.95862,
+          "geonames:9292279"
+        ]
+      ],
+      "ghi": "Gần đúng: ấp mang tên Nguyệt Lãng."
+    },
+    "le-duy-luong-khoi-binh-chi-ne-1833": {
+      "lon": 105.6167,
+      "lat": 20.4667,
+      "km": 25,
+      "neo": []
+    },
+    "le-hoan-phat-chiem-thanh-982": {
+      "lon": 108.2571,
+      "lat": 15.6874,
+      "km": 150,
+      "neo": [
+        [
+          "thanh-indrapura",
+          108.2944,
+          15.67533,
+          "osm:n11784634072"
+        ]
+      ],
+      "ngoai": [
+        [
+          "kinh-do-moi-vijaya",
+          "ĐN"
+        ]
+      ]
+    },
+    "le-trinh-bac-phat-1559": {
+      "lon": 105.8342,
+      "lat": 21.0278,
+      "km": 200,
+      "neo": [
+        [
+          "dong-do-uy-hiep",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "le-van-duyet-ho-tong-nac-ong-chan-1813": {
+      "lon": 104.916,
+      "lat": 11.37674,
+      "km": 250,
+      "neo": [
+        [
+          "thanh-nam-vang",
+          104.92244,
+          11.56827,
+          "osm:n560229438"
+        ]
+      ],
+      "ghi": "Gần đúng: điểm thành phố Phnom Penh."
+    },
+    "le-van-khoi-chiem-thanh-phien-an-1833": {
+      "lon": 106.689,
+      "lat": 10.769,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-phien-an",
+          106.69964,
+          10.78148,
+          "osm:n411926547"
+        ]
+      ],
+      "ghi": "Thành Bát Quái giới hạn bởi Lê Thánh Tôn, Nguyễn Đình Chiểu, Nam Kỳ Khởi Nghĩa, Đinh Tiên Hoàng (khoavanhoc-ngonngu.edu.vn); gần đúng."
+    },
+    "lu-doan-316-dac-cong-vung-tau-1974": {
+      "lon": 107.0722,
+      "lat": 10.3459,
+      "km": 25,
+      "neo": []
+    },
+    "luy-truong-duc-song-gianh-1648": {
+      "lon": 106.35,
+      "lat": 17.55,
+      "km": 80,
+      "neo": [
+        [
+          "cua-nhat-le",
+          106.63124,
+          17.49133,
+          "geonames:1572155"
+        ]
+      ],
+      "ngoai": [
+        [
+          "pha-tam-giang",
+          "ĐN"
+        ]
+      ],
+      "ghi": "Ứng viên cửa Nhật Lệ sai vị trí"
+    },
+    "ly-bi-542": {
+      "lon": 105.90485,
+      "lat": 21.03854,
+      "km": 90,
+      "neo": [
+        [
+          "chua-khai-quoc",
+          105.83684,
+          21.04788,
+          "osm:w220302249"
+        ]
+      ],
+      "ngoai": [
+        [
+          "hop-pho",
+          "Đ"
+        ]
+      ],
+      "ghi": "Gần đúng: chùa Khai Quốc nguyên ở bãi sông Hồng, nay là chùa Trấn Quốc (vietnam.vnanet.vn)."
+    },
+    "ly-phat-tu-tranh-quyen-van-xuan-571": {
+      "lon": 106.15,
+      "lat": 20.1,
+      "km": 40,
+      "neo": []
+    },
+    "ly-thuong-kiet-nam-chinh-1069": {
+      "lon": 106.6,
+      "lat": 17.47,
+      "km": 500,
+      "neo": [],
+      "ngoai": [
+        [
+          "kinh-do-champa",
+          "ĐN"
+        ]
+      ],
+      "ghi": "Tâm ở Quảng Bình, kinh đô Phật Thệ ở xa phía nam"
+    },
+    "ly-tu-tien-dinh-kien-687": {
+      "lon": 105.85,
+      "lat": 21.03,
+      "km": 20,
+      "neo": [
+        [
+          "thanh-tong-binh",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."
+    },
+    "mac-dang-dung-soan-ngoi-1527": {
+      "lon": 105.84,
+      "lat": 21.035,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-thang-long",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "mai-xuan-thuong-dung-co-1885": {
+      "lon": 108.9333,
+      "lat": 13.85,
+      "km": 30,
+      "neo": []
+    },
+    "mai-xuan-thuong-hy-sinh-1887": {
+      "lon": 109.108,
+      "lat": 13.885,
+      "km": 40,
+      "neo": []
+    },
+    "mat-ha-tien-vao-tay-xiem-1771": {
+      "lon": 104.4839,
+      "lat": 10.38,
+      "km": 10,
+      "neo": [
+        [
+          "tran-ha-tien",
+          104.48428,
+          10.38014,
+          "osm:n369496721"
+        ]
+      ],
+      "ngoai": [
+        [
+          "tran-giang",
+          "Đ"
+        ]
+      ],
+      "ghi": "Trấn Giang cách 140 km, không đưa vào khung"
+    },
+    "mat-tran-vi-xuyen-1984-1989": {
+      "lon": 104.91826,
+      "lat": 22.86192,
+      "km": 35,
+      "neo": [
+        [
+          "suoi-thanh-thuy",
+          104.85,
+          22.91667,
+          "geonames:1566033"
+        ],
+        [
+          "xa-thanh-thuy",
+          104.87239,
+          22.90269,
+          "geonames:8473975"
+        ],
+        [
+          "thi-xa-ha-giang",
+          104.98357,
+          22.82333,
+          "geonames:1581349"
+        ]
+      ],
+      "ngoai": [
+        [
+          "yen-minh",
+          "ĐB"
+        ]
+      ],
+      "ghi": "Tâm ở thị xã Hà Giang; điểm cao nằm phía tây bắc"
+    },
+    "mau-than-hue-1968": {
+      "lon": 107.58634,
+      "lat": 16.46393,
+      "km": 8,
+      "neo": [
+        [
+          "kinh-thanh-hue-mt",
+          107.57839,
+          16.46874,
+          "osm:w531031566"
+        ],
+        [
+          "ky-dai-ngo-mon",
+          107.58028,
+          16.46635,
+          "osm:w218427614"
+        ]
+      ]
+    },
+    "nac-ong-don-noi-day-tran-tay-thanh-1840": {
+      "lon": 104.63,
+      "lat": 11.83,
+      "km": 110,
+      "neo": [
+        [
+          "thanh-tran-tay-1836",
+          104.92244,
+          11.56827,
+          "osm:n560229438"
+        ]
+      ],
+      "ghi": "Gần đúng: Trấn Tây thành đặt tại Nam Vang; điểm thành phố."
+    },
+    "nam-bo-khang-chien-1945": {
+      "lon": 106.69134,
+      "lat": 10.77158,
+      "km": 10,
+      "neo": [
+        [
+          "cau-thi-nghe",
+          106.71667,
+          10.78333,
+          "geonames:1893056"
+        ],
+        [
+          "cau-bong",
+          106.6964,
+          10.79439,
+          "geonames:8986038"
+        ],
+        [
+          "cho-ben-thanh",
+          106.69811,
+          10.77242,
+          "geonames:6269574"
+        ],
+        [
+          "cot-co-thu-ngu",
+          106.70634,
+          10.76987,
+          "kho:cot-co-thu-ngu"
+        ],
+        [
+          "cau-ong-lanh",
+          106.69637,
+          10.7652,
+          "geonames:8336094"
+        ],
+        [
+          "khanh-hoi",
+          106.704,
+          10.759,
+          "geonames:1579633"
+        ]
+      ],
+      "ngoai": [
+        [
+          "rung-can-cu",
+          "TN"
+        ]
+      ]
+    },
+    "nam-chieu-cao-bien-khoi-phuc-dai-la-863": {
+      "lon": 105.85,
+      "lat": 21.03,
+      "km": 15,
+      "neo": [
+        [
+          "thanh-dai-la",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng."
+    },
+    "nam-ky-khoi-nghia-1940": {
+      "lon": 106.31849,
+      "lat": 10.43689,
+      "km": 320,
+      "neo": [
+        [
+          "tay-ninh",
+          106.26667,
+          11.21667,
+          "geonames:1563590"
+        ],
+        [
+          "thu-dau-mot",
+          106.6519,
+          10.9804,
+          "geonames:1565022"
+        ],
+        [
+          "xuan-thoi-dong",
+          106.59618,
+          10.86268,
+          "geonames:8335840"
+        ],
+        [
+          "bien-hoa",
+          106.82432,
+          10.94469,
+          "geonames:1587923"
+        ],
+        [
+          "ba-diem",
+          106.59941,
+          10.8395,
+          "geonames:8336199"
+        ],
+        [
+          "gia-dinh",
+          106.7,
+          10.8,
+          "geonames:1581926"
+        ],
+        [
+          "sai-gon-cho-lon",
+          106.70315,
+          10.78039,
+          "geonames:8336104"
+        ]
+      ]
+    },
+    "nga-ba-dong-loc-1968": {
+      "lon": 105.7395,
+      "lat": 18.4022,
+      "km": 5,
+      "neo": [
+        [
+          "giao-diem-ql15a-tl2",
+          105.73952,
+          18.4022,
+          "osm:n12245503530"
+        ]
+      ]
+    },
+    "nghia-hoi-quang-nam-1885": {
+      "lon": 108.26736,
+      "lat": 15.87924,
+      "km": 20,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "nghia-hoi-quang-nam-that-thu-1887": {
+      "lon": 108.0333,
+      "lat": 15.7167,
+      "km": 25,
+      "neo": []
+    },
+    "nghia-quan-my-luong-danh-kim-bang-1855": {
+      "lon": 105.8626,
+      "lat": 20.635,
+      "km": 60,
+      "neo": []
+    },
+    "ngoc-hoi-dong-da-1789": {
+      "lon": 105.84374,
+      "lat": 20.93125,
+      "km": 46,
+      "neo": [
+        [
+          "don-ha-hoi",
+          105.8726,
+          20.86198,
+          "geonames:8615946"
+        ],
+        [
+          "don-ngoc-hoi",
+          105.85198,
+          20.92189,
+          "geonames:1572458"
+        ],
+        [
+          "dai-ang",
+          105.82634,
+          20.90436,
+          "geonames:8616204"
+        ],
+        [
+          "don-dong-da",
+          105.82537,
+          21.00323,
+          "geonames:8616235"
+        ]
+      ],
+      "ngoai": [
+        [
+          "phu-xuan",
+          "N"
+        ],
+        [
+          "tam-diep",
+          "N"
+        ],
+        [
+          "don-tien-tieu",
+          "N"
+        ]
+      ]
+    },
+    "nguyen-anh-bac-tien-ha-thang-long-1802": {
+      "lon": 105.8365,
+      "lat": 21.0215,
+      "km": 500,
+      "neo": [
+        [
+          "thang-long-1802-2",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ],
+        [
+          "thanh-hoa-1802",
+          105.78637,
+          19.7996,
+          "osm:r19428631"
+        ]
+      ],
+      "ngoai": [
+        [
+          "hoanh-son-nghe-an",
+          "N"
+        ],
+        [
+          "quan-ta-bac-tien-1802",
+          "N"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "nguyen-anh-giu-thanh-dien-khanh-1794": {
+      "lon": 109.0958,
+      "lat": 12.2597,
+      "km": 5,
+      "neo": [
+        [
+          "thanh-dien-khanh",
+          109.09332,
+          12.2549,
+          "geonames:1583468"
+        ]
+      ]
+    },
+    "nguyen-anh-ha-thanh-phu-xuan-1801": {
+      "lon": 107.579,
+      "lat": 16.481,
+      "km": 80,
+      "neo": [
+        [
+          "kinh-thanh-phu-xuan-1801-2",
+          107.57839,
+          16.46874,
+          "osm:w531031566"
+        ]
+      ],
+      "ngoai": [
+        [
+          "da-nang-1801",
+          "ĐN"
+        ]
+      ],
+      "ghi": "Cửa Tư Dung và cửa Eo là hai cửa biển gộp trong một phần tử, không neo."
+    },
+    "nguyen-anh-vay-thanh-binh-dinh-1799": {
+      "lon": 109.113,
+      "lat": 13.896,
+      "km": 30,
+      "neo": [
+        [
+          "thanh-quy-nhon",
+          109.07096,
+          13.92649,
+          "osm:w252581205"
+        ]
+      ],
+      "ghi": "Ứng viên Quy Nhơn là thành phố nay, không phải thành cũ"
+    },
+    "nguyen-hue-binh-long-1972": {
+      "lon": 106.61,
+      "lat": 11.65,
+      "km": 80,
+      "neo": [
+        [
+          "loc-ninh",
+          106.591,
+          11.84634,
+          "osm:n12925785439"
+        ],
+        [
+          "thi-xa-an-loc",
+          106.59666,
+          11.68681,
+          "osm:r15461459"
+        ],
+        [
+          "tau-o-chot-chan",
+          106.61528,
+          11.52112,
+          "osm:n12896995528"
+        ]
+      ]
+    },
+    "nguyen-hue-diet-trinh-1786": {
+      "lon": 105.843,
+      "lat": 21.031,
+      "km": 500,
+      "neo": [
+        [
+          "ha-loi",
+          105.73333,
+          21.15,
+          "geonames:1581253"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thanh-phu-xuan",
+          "N"
+        ],
+        [
+          "dong-hai-van",
+          "ĐN"
+        ],
+        [
+          "song-la-ha",
+          "N"
+        ]
+      ],
+      "ghi": "Tâm ở Thăng Long; chiến dịch xuất phát từ Phú Xuân"
+    },
+    "nguyen-kim-pho-le-diet-mac-1533": {
+      "lon": 105.35,
+      "lat": 19.9,
+      "km": 150,
+      "neo": []
+    },
+    "nguyen-trung-truc-danh-don-kien-giang-1868": {
+      "lon": 105.0809,
+      "lat": 10.0125,
+      "km": 30,
+      "neo": [
+        [
+          "don-kien-giang",
+          105.08091,
+          10.01245,
+          "geonames:1568510"
+        ]
+      ],
+      "ngoai": [
+        [
+          "vam-nhat-tao",
+          "Đ"
+        ],
+        [
+          "hon-chong",
+          "T"
+        ],
+        [
+          "phu-quoc",
+          "T"
+        ]
+      ]
+    },
+    "nhu-nguyet-1077": {
+      "lon": 105.98,
+      "lat": 21.15,
+      "km": 45,
+      "neo": [
+        [
+          "thang-long",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ngoai": [
+        [
+          "ai-nam-quan",
+          "ĐB"
+        ]
+      ]
+    },
+    "nong-van-van-khoi-binh-bao-lac-1833": {
+      "lon": 105.68,
+      "lat": 22.9,
+      "km": 40,
+      "neo": []
+    },
+    "nong-van-van-vay-thanh-cao-bang-1833": {
+      "lon": 106.2599,
+      "lat": 22.6667,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-cao-bang-1833",
+          106.25786,
+          22.66568,
+          "geonames:1586185"
+        ]
+      ]
+    },
+    "nui-thanh-1965": {
+      "lon": 108.65804,
+      "lat": 15.42712,
+      "km": 5,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "phai-khat-na-ngan-1944": {
+      "lon": 106.02382,
+      "lat": 22.58731,
+      "km": 30,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "phan-ba-vanh-danh-tra-ly-lan-hai-1826": {
+      "lon": 106.5667,
+      "lat": 20.4,
+      "km": 40,
+      "neo": [
+        [
+          "phu-tra-ly",
+          106.51667,
+          20.45,
+          "geonames:1564088"
+        ]
+      ],
+      "ngoai": [
+        [
+          "phu-lan-hai",
+          "ĐB"
+        ]
+      ]
+    },
+    "phan-ton-phan-liem-khoi-nghia-1867": {
+      "lon": 106.38,
+      "lat": 10.2433,
+      "km": 100,
+      "neo": []
+    },
+    "phong-trao-van-than-nghe-tinh-1874": {
+      "lon": 105.6906,
+      "lat": 18.6796,
+      "km": 180,
+      "neo": []
+    },
+    "phung-hung-766": {
+      "lon": 105.67169,
+      "lat": 21.08308,
+      "km": 100,
+      "neo": [
+        [
+          "thanh-tong-binh",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ],
+        [
+          "co-ta-duong-lam",
+          105.47474,
+          21.15417,
+          "osm:r18772124"
+        ]
+      ],
+      "ghi": "Sa đồ: trị sở Tống Bình/Đại La đặt tại Hoàng thành Thăng Long (tầng văn hoá Đại La ở 18 Hoàng Diệu, baotanglichsu.vn); gần đúng. Đường Lâm: tâm xã, gần đúng."
+    },
+    "quan-tinh-nguyen-vn-campuchia-1979-1989": {
+      "lon": 104.83634,
+      "lat": 12.54454,
+      "km": 500,
+      "neo": [
+        [
+          "phnom-penh",
+          104.91601,
+          11.56245,
+          "geonames:1821306"
+        ]
+      ]
+    },
+    "quang-yen-dep-cuop-bien-1828": {
+      "lon": 106.80272,
+      "lat": 20.9418,
+      "km": 50,
+      "neo": []
+    },
+    "quang-yen-dep-cuop-bien-1829": {
+      "lon": 106.80272,
+      "lat": 20.9418,
+      "km": 50,
+      "neo": []
+    },
+    "quang-yen-dep-cuop-bien-1844": {
+      "lon": 106.80272,
+      "lat": 20.9418,
+      "km": 50,
+      "neo": []
+    },
+    "rach-gam-xoai-mut-1785": {
+      "lon": 106.29,
+      "lat": 10.347,
+      "km": 20,
+      "neo": [
+        [
+          "rach-gam",
+          106.24272,
+          10.34334,
+          "osm:w1207678557"
+        ],
+        [
+          "xoai-mut",
+          106.30152,
+          10.35976,
+          "osm:w482915518"
+        ],
+        [
+          "cu-lao-thoi-son",
+          106.3207,
+          10.33241,
+          "osm:w26787700"
+        ],
+        [
+          "my-tho",
+          106.35996,
+          10.36004,
+          "geonames:1574023"
+        ]
+      ],
+      "ngoai": [
+        [
+          "tra-tan",
+          "T"
+        ]
+      ]
+    },
+    "si-huy-noi-loan-226": {
+      "lon": 105.85791,
+      "lat": 20.36135,
+      "km": 300,
+      "neo": [],
+      "ghi": "Vị trí Long Biên cổ chưa chắc, không neo."
+    },
+    "su-doan-968-quan-tinh-nguyen-nam-lao": {
+      "lon": 105.6852,
+      "lat": 15.74152,
+      "km": 350,
+      "neo": [],
+      "ghi": "Tâm ở Savannakhet; địa bàn trải về đông nam."
+    },
+    "su-kien-vung-ro-1965": {
+      "lon": 109.4133,
+      "lat": 12.8672,
+      "km": 8,
+      "neo": [
+        [
+          "vung-ro",
+          109.4133,
+          12.8672,
+          "kho:overlays/di-tich-quoc-gia.json#ben-tau-khong-so-vung-ro"
+        ]
+      ],
+      "ngoai": [
+        [
+          "cang-lo-dieu",
+          "B"
+        ]
+      ],
+      "ghi": "kho:overlays/di-tich-quoc-gia.json#ben-tau-khong-so-vung-ro; tâm cũ để Vũng Rô ngoài khung."
+    },
+    "tan-so-can-vuong-1885": {
+      "lon": 106.94428,
+      "lat": 16.78471,
+      "km": 20,
+      "neo": []
+    },
+    "tau-235-hon-heo-1968": {
+      "lon": 109.25,
+      "lat": 12.47,
+      "km": 15,
+      "neo": [
+        [
+          "bai-ninh-phuoc",
+          109.28333,
+          12.45,
+          "geonames:1571933"
+        ]
+      ],
+      "ghi": "Gần đúng: điểm địa danh, không phải đúng bãi."
+    },
+    "tay-bac-1952": {
+      "lon": 103.92249,
+      "lat": 21.46245,
+      "km": 280,
+      "neo": [
+        [
+          "lai-chau",
+          103.1563,
+          22.07021,
+          "geonames:1577955"
+        ],
+        [
+          "tuan-giao",
+          103.42179,
+          21.58992,
+          "geonames:8594715"
+        ],
+        [
+          "dien-bien-phu",
+          103.02301,
+          21.38602,
+          "geonames:1583477"
+        ],
+        [
+          "thuan-chau",
+          103.69,
+          21.43849,
+          "geonames:1590900"
+        ],
+        [
+          "son-la",
+          103.91882,
+          21.3256,
+          "geonames:1567681"
+        ],
+        [
+          "ca-vinh",
+          104.71667,
+          21.58333,
+          "geonames:1585916"
+        ],
+        [
+          "phu-yen",
+          104.64439,
+          21.26331,
+          "geonames:1569806"
+        ],
+        [
+          "moc-chau",
+          104.62177,
+          20.85199,
+          "geonames:1574561"
+        ],
+        [
+          "thuong-bang-la",
+          104.76895,
+          21.39607,
+          "geonames:8526367"
+        ]
+      ]
+    },
+    "tay-ket-1285": {
+      "lon": 105.97845,
+      "lat": 20.84037,
+      "km": 30,
+      "neo": [],
+      "ngoai": [
+        [
+          "thang-long",
+          "TB"
+        ],
+        [
+          "thien-truong",
+          "ĐN"
+        ]
+      ]
+    },
+    "tay-nguyen-1975": {
+      "lon": 108.23441,
+      "lat": 13.38535,
+      "km": 400,
+      "neo": [
+        [
+          "kon-tum",
+          108.00759,
+          14.35451,
+          "geonames:1578500"
+        ],
+        [
+          "pleiku",
+          108,
+          13.98333,
+          "geonames:1569684"
+        ],
+        [
+          "thuan-man",
+          108.3,
+          13.25,
+          "geonames:1565062"
+        ],
+        [
+          "duc-lap",
+          107.62237,
+          12.44957,
+          "geonames:1582203"
+        ],
+        [
+          "buon-ma-thuot",
+          108.03775,
+          12.66747,
+          "geonames:1586896"
+        ],
+        [
+          "cheo-reo",
+          108.43503,
+          13.40025,
+          "geonames:8701253"
+        ],
+        [
+          "cung-son",
+          108.97895,
+          13.04998,
+          "geonames:1584613"
+        ]
+      ]
+    },
+    "tay-son-diet-chua-nguyen-gia-dinh-1777": {
+      "lon": 106.7009,
+      "lat": 10.7769,
+      "km": 40,
+      "neo": []
+    },
+    "thai-nguyen-1917": {
+      "lon": 105.8252,
+      "lat": 21.5944,
+      "km": 5,
+      "neo": []
+    },
+    "tham-sat-ba-chuc-1978": {
+      "lon": 104.90483,
+      "lat": 10.49237,
+      "km": 10,
+      "neo": [
+        [
+          "ba-chuc",
+          104.9072,
+          10.49427,
+          "geonames:1594005"
+        ]
+      ],
+      "ghi": "Tâm trận sai: lệch bắc Ba Chúc khoảng 22 km."
+    },
+    "thanh-da-bang-1406-1407": {
+      "lon": 105.35,
+      "lat": 21.27,
+      "km": 30,
+      "neo": [],
+      "ngoai": [
+        [
+          "dong-do",
+          "ĐN"
+        ]
+      ]
+    },
+    "tieng-sam-duong-5": {
+      "lon": 106.5,
+      "lat": 20.9167,
+      "km": 60,
+      "neo": [
+        [
+          "ga-phu-thai",
+          106.51667,
+          20.96667,
+          "geonames:1569933"
+        ]
+      ]
+    },
+    "tieu-ap-dep-cuop-bien-1835": {
+      "lon": 108.62306,
+      "lat": 15.50818,
+      "km": 20,
+      "neo": []
+    },
+    "tieu-doan-ten-lua-57-ha-2-b52-1972": {
+      "lon": 105.77154,
+      "lat": 21.12407,
+      "km": 30,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "tieu-doan-ten-lua-59-b52-dau-tien-1972": {
+      "lon": 105.8333,
+      "lat": 21.2,
+      "km": 10,
+      "neo": [
+        [
+          "phu-lo",
+          105.84224,
+          21.19959,
+          "osm:n1874173636"
+        ]
+      ],
+      "ghi": "Gần đúng: điểm xã, chưa có toạ độ cánh đồng Chuôm."
+    },
+    "tieu-doan-ten-lua-77-ban-roi-b52-1972": {
+      "lon": 105.75,
+      "lat": 20.85,
+      "km": 15,
+      "neo": [
+        [
+          "tam-hung",
+          105.79343,
+          20.87862,
+          "osm:r19514800"
+        ]
+      ],
+      "ghi": "Gần đúng: tâm xã."
+    },
+    "tieu-doi-thep-truong-bon-1968": {
+      "lon": 105.43892,
+      "lat": 18.82618,
+      "km": 8,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "tong-tien-cong-mau-than-1968-sai-gon": {
+      "lon": 106.6958,
+      "lat": 10.7769,
+      "km": 40,
+      "neo": [
+        [
+          "dinh-doc-lap",
+          106.69547,
+          10.77706,
+          "geonames:6269588"
+        ]
+      ]
+    },
+    "tot-dong-chuc-dong-1426": {
+      "lon": 105.6706,
+      "lat": 20.8837,
+      "km": 18,
+      "neo": [
+        [
+          "tot-dong",
+          105.66667,
+          20.86667,
+          "geonames:1564318"
+        ]
+      ],
+      "ngoai": [
+        [
+          "dong-quan",
+          "ĐB"
+        ]
+      ]
+    },
+    "tra-ban-1471": {
+      "lon": 109.11416,
+      "lat": 13.8163,
+      "km": 60,
+      "neo": [
+        [
+          "deo-cu-mong",
+          109.17732,
+          13.68051,
+          "geonames:1584631"
+        ]
+      ]
+    },
+    "tra-lu-that-thu-phan-ba-vanh-bi-bat-1827": {
+      "lon": 106.335,
+      "lat": 20.205,
+      "km": 60,
+      "neo": [
+        [
+          "can-cu-tra-lu-2",
+          106.36581,
+          20.29992,
+          "osm:n12153138896"
+        ]
+      ],
+      "ghi": "Gần đúng: điểm làng."
+    },
+    "tran-ap-bac-1963": {
+      "lon": 106.16613,
+      "lat": 10.43452,
+      "km": 8,
+      "neo": [
+        [
+          "tan-thoi",
+          106.18333,
+          10.45,
+          "geonames:1592155"
+        ]
+      ],
+      "ngoai": [
+        [
+          "san-bay-than-cuu-nghia",
+          "Đ"
+        ]
+      ]
+    },
+    "tran-bo-dang-1424": {
+      "lon": 105.13216,
+      "lat": 19.53587,
+      "km": 15,
+      "neo": []
+    },
+    "tran-cao-diem-doc-tra-my-1971": {
+      "lon": 108.06813,
+      "lat": 15.35324,
+      "km": 6,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "tran-cau-giay-1873": {
+      "lon": 105.82261,
+      "lat": 21.02922,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-ha-noi",
+          105.84117,
+          21.0245,
+          "geonames:1581130"
+        ],
+        [
+          "dia-diem-cau-giay",
+          105.80073,
+          21.03228,
+          "geonames:8616113"
+        ]
+      ]
+    },
+    "tran-cau-giay-1883": {
+      "lon": 105.82381,
+      "lat": 21.03012,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-ha-noi",
+          105.84117,
+          21.0245,
+          "geonames:1581130"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thuan-an",
+          "N"
+        ]
+      ]
+    },
+    "tran-cau-rach-chiec-1975": {
+      "lon": 106.7524,
+      "lat": 10.80938,
+      "km": 5,
+      "neo": [
+        [
+          "cau-rach-chiec",
+          106.75639,
+          10.81444,
+          "geonames:1904592"
+        ]
+      ]
+    },
+    "tran-cau-van-tieu-doan-263-1968": {
+      "lon": 106.46201,
+      "lat": 10.42299,
+      "km": 20,
+      "neo": [
+        [
+          "di-tich-tuong-niem",
+          106.46201,
+          10.42299,
+          "osm:r8447700"
+        ]
+      ],
+      "ghi": "Gần đúng: tâm xã, chưa có toạ độ khu tưởng niệm. qdnd.vn/xa-hoi/cac-van-de/cau-van-khac-ghi-khuc-trang-ca-677923: khu vực Cầu Ván, xã An Lục Long. Lấy tâm xã, gần đúng."
+    },
+    "tran-chu-tan-kra-1968": {
+      "lon": 107.71289,
+      "lat": 14.39729,
+      "km": 6,
+      "neo": [
+        [
+          "diem-cao-995",
+          107.71667,
+          14.4,
+          "geonames:1566914"
+        ]
+      ],
+      "ghi": "Tâm là Điểm cao 995 theo GeoNames."
+    },
+    "tran-da-nang-1858": {
+      "lon": 108.24601,
+      "lat": 16.09354,
+      "km": 16,
+      "neo": [
+        [
+          "son-tra",
+          108.2737,
+          16.11765,
+          "geonames:1567614"
+        ],
+        [
+          "thanh-dien-hai",
+          108.22139,
+          16.07611,
+          "kho:thanh-dien-hai"
+        ],
+        [
+          "thanh-an-hai",
+          108.23333,
+          16.06667,
+          "geonames:1594436"
+        ]
+      ],
+      "ngoai": [
+        [
+          "hue",
+          "TB"
+        ]
+      ]
+    },
+    "tran-dak-po-1954": {
+      "lon": 108.55401,
+      "lat": 13.97564,
+      "km": 40,
+      "neo": [],
+      "ghi": "tapchilichsudang.vn/chien-thang-dak-po-6-1954...: cầu Đắk Pơ trên QL19 phía tây An Khê 15 km; tâm cũ nằm phía đông An Khê nên sai. Lấy thị trấn Đak Pơ, gần đúng (sai số vài km)."
+    },
+    "tran-dam-doi-cai-nuoc-cha-la-1963": {
+      "lon": 105.107,
+      "lat": 8.967,
+      "km": 70,
+      "neo": [
+        [
+          "cu-diem-dam-doi",
+          105.19786,
+          8.99494,
+          "osm:n12927072095"
+        ],
+        [
+          "cu-diem-cai-nuoc",
+          105.01611,
+          8.93946,
+          "osm:n369497742"
+        ]
+      ],
+      "ghi": "Chà Là chưa nhận diện được, không neo. Trung điểm hai chi khu Đầm Dơi (OSM n12927072095) và Cái Nước (n369497742); tâm cũ để cả hai ngoài khung."
+    },
+    "tran-dau-giay-1975": {
+      "lon": 107.1866,
+      "lat": 10.93975,
+      "km": 24,
+      "neo": [
+        [
+          "nga-ba-dau-giay",
+          107.14667,
+          10.93833,
+          "geonames:1892516"
+        ],
+        [
+          "xuan-loc-phia-dong",
+          107.23333,
+          10.93333,
+          "geonames:1560565"
+        ]
+      ],
+      "ngoai": [
+        [
+          "san-bay-bien-hoa",
+          "T"
+        ]
+      ]
+    },
+    "tran-dau-su-doan-320-1951": {
+      "lon": 105.7167,
+      "lat": 20.3,
+      "km": 15,
+      "neo": []
+    },
+    "tran-dinh-tuong-my-tho-1861": {
+      "lon": 106.36,
+      "lat": 10.36,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-my-tho-that-thu",
+          106.35996,
+          10.36004,
+          "geonames:1574023"
+        ]
+      ]
+    },
+    "tran-do-ban-1377": {
+      "lon": 109.0864,
+      "lat": 13.9241,
+      "km": 15,
+      "neo": [
+        [
+          "thanh-do-ban",
+          109.07096,
+          13.92649,
+          "osm:w252581205"
+        ]
+      ]
+    },
+    "tran-doi-a-bia-1969": {
+      "lon": 107.1743,
+      "lat": 16.25244,
+      "km": 6,
+      "neo": [
+        [
+          "dia-danh-a-bia",
+          107.1743,
+          16.25244,
+          "osm:n3524608431"
+        ]
+      ],
+      "ghi": "Núi A Bia (OSM n3524608431, khớp GeoNames 1593903); qdnd.vn: cao điểm 937 thuộc xã Hồng Bắc, huyện A Lưới, cách biên giới Việt–Lào khoảng 2 km. Tâm cũ lệch khoảng 13 km."
+    },
+    "tran-duc-lap-1975": {
+      "lon": 107.64933,
+      "lat": 12.35754,
+      "km": 48,
+      "neo": [
+        [
+          "quan-ly-duc-lap",
+          107.62237,
+          12.44957,
+          "geonames:1582203"
+        ],
+        [
+          "can-cu-dak-sak",
+          107.69565,
+          12.42095,
+          "geonames:8746453"
+        ]
+      ],
+      "ghi": "Tâm trận sai: lệch đông Đắk Mil khoảng 23 km."
+    },
+    "tran-ho-dien-triet-545": {
+      "lon": 105.4213,
+      "lat": 21.37758,
+      "km": 35,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "tran-la-nga-1948": {
+      "lon": 107.32357,
+      "lat": 11.17392,
+      "km": 12,
+      "neo": [
+        [
+          "km104-113",
+          107.32357,
+          11.17392,
+          "osm:w1212153930"
+        ]
+      ],
+      "ghi": "Gần đúng: một đoạn QL20 trong khu phục kích km104–km113. nvsk.vnanet.vn/tran-la-nga-1-3-1948-1-34345.vna: phục kích từ cầu La Ngà đến nam thị trấn Định Quán (9 km); tâm cũ ở thị trấn Định Quán, cầu La Ngà nằm ngoài khung."
+    },
+    "tran-lang-vay-1968": {
+      "lon": 106.66822,
+      "lat": 16.60048,
+      "km": 5,
+      "neo": [
+        [
+          "tuyen-phong-thu-lv",
+          106.66822,
+          16.60048,
+          "osm:n4409014090"
+        ]
+      ],
+      "ngoai": [
+        [
+          "boi-canh-duong-9-ks",
+          "Đ"
+        ]
+      ],
+      "ghi": "Di tích Làng Vây (OSM n4409014090); sggp.org.vn và ubmttqvn.quangtri.gov.vn: Làng Vây ở xã Tân Long. Tâm cũ lệch khoảng 9 km."
+    },
+    "tran-loc-ninh-an-loc-1972": {
+      "lon": 106.6022,
+      "lat": 11.72313,
+      "km": 60,
+      "neo": [
+        [
+          "an-loc-chao-lua",
+          106.60586,
+          11.64711,
+          "geonames:1580349"
+        ]
+      ]
+    },
+    "tran-moc-hoa-1948": {
+      "lon": 105.92911,
+      "lat": 10.77042,
+      "km": 8,
+      "neo": [
+        [
+          "don-moc-hoa",
+          105.93333,
+          10.76667,
+          "geonames:1574556"
+        ]
+      ],
+      "ghi": "Tâm lệch tây thị trấn Mộc Hóa cũ 16 km."
+    },
+    "tran-nhat-le-1627": {
+      "lon": 106.6,
+      "lat": 17.48,
+      "km": 40,
+      "neo": [
+        [
+          "cua-nhat-le",
+          106.63124,
+          17.49133,
+          "geonames:1572155"
+        ]
+      ],
+      "ghi": "Nhãn nêu cả sông Gianh; neo theo cửa Nhật Lệ, nơi giao tranh."
+    },
+    "tran-nhat-le-luy-thay-1633": {
+      "lon": 106.61,
+      "lat": 17.47,
+      "km": 65,
+      "neo": [
+        [
+          "cua-nhat-le",
+          106.63124,
+          17.49133,
+          "geonames:1572155"
+        ],
+        [
+          "luy-nhat-le",
+          106.62405,
+          17.46334,
+          "osm:n8706712863"
+        ]
+      ],
+      "ngoai": [
+        [
+          "bac-bo-chinh",
+          "TB"
+        ]
+      ],
+      "ghi": "Lũy: lấy Quảng Bình Quan, một cửa trên tuyến lũy (scov.gov.vn); gần đúng."
+    },
+    "tran-nhat-tao-1861": {
+      "lon": 106.51736,
+      "lat": 10.56118,
+      "km": 8,
+      "neo": [
+        [
+          "thuyen-dich-esperance",
+          106.51736,
+          10.56118,
+          "osm:w1181428811"
+        ]
+      ],
+      "ghi": "Khu di tích Vàm Nhựt Tảo (svhttdl.tayninh.gov.vn: nơi đốt tàu Espérance); tâm cũ lệch khoảng 5 km về phía nam."
+    },
+    "tran-ninh-nhat-le-1672": {
+      "lon": 106.6,
+      "lat": 17.54076,
+      "km": 80,
+      "neo": [
+        [
+          "cua-nhat-le",
+          106.63124,
+          17.49133,
+          "geonames:1572155"
+        ],
+        [
+          "luy-nhat-le",
+          106.62405,
+          17.46334,
+          "osm:n8706712863"
+        ]
+      ],
+      "ngoai": [
+        [
+          "nghe-an",
+          "TB"
+        ]
+      ],
+      "ghi": "Lũy: lấy Quảng Bình Quan, một cửa trên tuyến lũy (scov.gov.vn); gần đúng."
+    },
+    "tran-phu-xuan-1786": {
+      "lon": 107.58,
+      "lat": 16.46,
+      "km": 12,
+      "neo": [
+        [
+          "thanh-phu-xuan-1786",
+          107.57839,
+          16.46874,
+          "osm:w531031566"
+        ]
+      ],
+      "ngoai": [
+        [
+          "quan-ta-vuot-hai-van",
+          "ĐN"
+        ]
+      ],
+      "ghi": "Thành Phú Xuân cũ nằm trong phạm vi Kinh thành Huế; gần đúng."
+    },
+    "tran-po-hen-1979": {
+      "lon": 107.9206,
+      "lat": 21.6683,
+      "km": 5,
+      "neo": []
+    },
+    "tran-tau-o-duong-13-1972": {
+      "lon": 106.62413,
+      "lat": 11.53856,
+      "km": 45,
+      "neo": [
+        [
+          "chot-tau-o",
+          106.63333,
+          11.51667,
+          "geonames:1592135"
+        ],
+        [
+          "an-loc-phia-bac",
+          106.60586,
+          11.64711,
+          "geonames:1580349"
+        ],
+        [
+          "chon-thanh-phia-nam",
+          106.63536,
+          11.42821,
+          "geonames:1585317"
+        ]
+      ]
+    },
+    "tran-thanh-bien-hoa-1861": {
+      "lon": 106.8167,
+      "lat": 10.95,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-bien-hoa-that-thu",
+          106.81705,
+          10.95078,
+          "osm:w972604572"
+        ]
+      ]
+    },
+    "tran-thanh-gia-dinh-1859": {
+      "lon": 106.70163,
+      "lat": 10.78658,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-gia-dinh",
+          106.70163,
+          10.78658,
+          "osm:w1472910298"
+        ]
+      ],
+      "ghi": "Gần đúng. Tâm thành Phụng (Nguyễn Du, Nguyễn Đình Chiểu, Nguyễn Bỉnh Khiêm, Mạc Đĩnh Chi; khoavanhoc-ngonngu.edu.vn); tâm cũ để thành ngoài khung."
+    },
+    "tran-thanh-ha-noi-1873": {
+      "lon": 105.8395,
+      "lat": 21.0385,
+      "km": 4,
+      "neo": [
+        [
+          "thanh-ha-noi-1873-2",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "tran-thanh-ha-noi-1882": {
+      "lon": 105.84262,
+      "lat": 21.03061,
+      "km": 4,
+      "neo": [
+        [
+          "cua-dong",
+          105.84473,
+          21.03293,
+          "geonames:8616266"
+        ],
+        [
+          "cua-nam",
+          105.84153,
+          21.02541,
+          "geonames:13415723"
+        ]
+      ]
+    },
+    "tran-thanh-huong-my-xuyen-1951": {
+      "lon": 107.35419,
+      "lat": 16.6706,
+      "km": 18,
+      "neo": [
+        [
+          "thanh-huong-my-xuyen",
+          107.36667,
+          16.7,
+          "geonames:1565298"
+        ]
+      ],
+      "ghi": "Tâm trận lệch đông nam Thanh Hương khoảng 14 km."
+    },
+    "tran-thanh-tuyen-quang-1884-1885": {
+      "lon": 105.218,
+      "lat": 21.823,
+      "km": 6,
+      "neo": [
+        [
+          "thanh-tuyen-quang",
+          105.214,
+          21.823,
+          "kho:thanh-tuyen-quang"
+        ]
+      ]
+    },
+    "tran-thanh-vinh-long-1867": {
+      "lon": 105.9722,
+      "lat": 10.2537,
+      "km": 6,
+      "neo": []
+    },
+    "tran-thi-nai-1792": {
+      "lon": 109.232,
+      "lat": 13.842,
+      "km": 18,
+      "neo": [
+        [
+          "thuyen-dich-tay-son-1792",
+          109.23896,
+          13.83764,
+          "osm:r7068594"
+        ]
+      ],
+      "ghi": "Điểm giữa đầm."
+    },
+    "tran-thi-nai-1801": {
+      "lon": 109.23896,
+      "lat": 13.83764,
+      "km": 18,
+      "neo": [
+        [
+          "thuyen-dich-tay-son",
+          109.23896,
+          13.83764,
+          "osm:r7068594"
+        ]
+      ],
+      "ghi": "Điểm giữa đầm."
+    },
+    "tran-thuan-an-1883": {
+      "lon": 107.6444,
+      "lat": 16.5667,
+      "km": 8,
+      "neo": [
+        [
+          "quan-ta-tu-tran",
+          107.62396,
+          16.56743,
+          "geonames:1565105"
+        ]
+      ],
+      "ghi": "Gần đúng: điểm cửa biển, các pháo đài quanh cửa."
+    },
+    "tran-thuan-ninh-1965": {
+      "lon": 108.93369,
+      "lat": 14.01563,
+      "km": 12,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "tran-tua-hai-1960": {
+      "lon": 106.05694,
+      "lat": 11.35563,
+      "km": 6,
+      "neo": [
+        [
+          "can-cu-tua-hai",
+          106.05969,
+          11.35627,
+          "geonames:9081416"
+        ]
+      ],
+      "ghi": "Tâm trận lệch đông Tua Hai khoảng 9 km."
+    },
+    "tran-vam-nao-co-ho-1834": {
+      "lon": 105.3931,
+      "lat": 10.5497,
+      "km": 15,
+      "neo": [
+        [
+          "thuyen-dich-xiem-vam-nao",
+          105.34789,
+          10.55523,
+          "osm:w1154895610"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thanh-chau-doc-ha-tien-thu-phuc",
+          "T"
+        ]
+      ],
+      "ghi": "Điểm giữa đối tượng sông, gần đúng."
+    },
+    "tran-van-tuong-1965": {
+      "lon": 108.72908,
+      "lat": 15.34369,
+      "km": 30,
+      "neo": [
+        [
+          "chu-lai",
+          108.67144,
+          15.41624,
+          "geonames:1585232"
+        ]
+      ]
+    },
+    "tran-xuan-trach-1950": {
+      "lon": 105.436,
+      "lat": 21.45772,
+      "km": 12,
+      "neo": [
+        [
+          "xuan-trach",
+          105.45,
+          21.45,
+          "geonames:1560491"
+        ]
+      ]
+    },
+    "trieu-dinh-dep-le-duy-luong-1838": {
+      "lon": 105.55,
+      "lat": 20.55,
+      "km": 150,
+      "neo": []
+    },
+    "trieu-dinh-giai-vay-cao-bang-lang-son-1834": {
+      "lon": 106.76,
+      "lat": 21.85,
+      "km": 220,
+      "neo": []
+    },
+    "trieu-dinh-ha-thanh-phien-an-1835": {
+      "lon": 106.69964,
+      "lat": 10.78148,
+      "km": 6,
+      "neo": [
+        [
+          "thanh-phien-an-2",
+          106.69964,
+          10.78148,
+          "osm:n411926547"
+        ]
+      ],
+      "ghi": "Gần đúng. Tâm thành Bát Quái (khoavanhoc-ngonngu.edu.vn); tâm cũ để thành ngoài khung."
+    },
+    "trieu-quang-phuc-da-trach-546": {
+      "lon": 105.97,
+      "lat": 20.83,
+      "km": 20,
+      "neo": [
+        [
+          "can-cu-da-trach",
+          105.95352,
+          20.86698,
+          "geonames:8612763"
+        ]
+      ],
+      "ngoai": [
+        [
+          "thanh-long-bien",
+          "B"
+        ]
+      ],
+      "ghi": "Gần đúng: tâm xã mang tên đầm."
+    },
+    "trinh-sam-chiem-phu-xuan-1774": {
+      "lon": 107.568,
+      "lat": 16.485,
+      "km": 12,
+      "neo": [
+        [
+          "kinh-thanh-phu-xuan-1774",
+          107.57839,
+          16.46874,
+          "osm:w531031566"
+        ]
+      ],
+      "ngoai": [
+        [
+          "tay-son-bung-no",
+          "ĐN"
+        ]
+      ],
+      "ghi": "Gần đúng như trên."
+    },
+    "trong-diem-atp-duong-20-quyet-thang": {
+      "lon": 106.15,
+      "lat": 17.52,
+      "km": 15,
+      "neo": []
+    },
+    "trung-doi-nu-dan-quan-hoa-loc-1967": {
+      "lon": 105.91626,
+      "lat": 19.9206,
+      "km": 10,
+      "neo": [],
+      "ghi": "Tâm xã theo nguồn chỉ địa danh, gần đúng."
+    },
+    "trung-doi-nu-du-kich-cu-chi-1965": {
+      "lon": 106.4939,
+      "lat": 11.0069,
+      "km": 30,
+      "neo": [
+        [
+          "cu-chi-dat-thep",
+          106.50845,
+          11.00513,
+          "geonames:1904892"
+        ]
+      ]
+    },
+    "truong-luy-quang-ngai-1819": {
+      "lon": 108.59299,
+      "lat": 14.95777,
+      "km": 170,
+      "neo": [],
+      "ghi": "Tâm ở đầu bắc; lũy kéo về nam."
+    },
+    "truong-minh-giang-rut-quan-an-giang-1841": {
+      "lon": 105.02521,
+      "lat": 11.14916,
+      "km": 200,
+      "neo": [],
+      "ghi": "Tâm ở Châu Đốc; đường rút từ Phnom Penh."
+    },
+    "truy-kich-duong-7-1975": {
+      "lon": 108.4667,
+      "lat": 13.4911,
+      "km": 190,
+      "neo": [
+        [
+          "phu-tuc-cung-son",
+          108.96027,
+          13.05277,
+          "geonames:8719379"
+        ]
+      ]
+    },
+    "ung-chau-1075": {
+      "lon": 107.87921,
+      "lat": 22.11949,
+      "km": 450,
+      "neo": [
+        [
+          "vinh-an",
+          107.96619,
+          21.52471,
+          "geonames:1574507"
+        ]
+      ],
+      "ghi": "Tâm ở biên giới; chiến trường lệch đông bắc."
+    },
+    "van-don-1288": {
+      "lon": 107.5225,
+      "lat": 21.15458,
+      "km": 140,
+      "neo": [
+        [
+          "cua-luc",
+          107.0755,
+          20.97026,
+          "geonames:11549690"
+        ],
+        [
+          "mui-ngoc",
+          107.93333,
+          21.46667,
+          "geonames:1563005"
+        ]
+      ],
+      "ngoai": [
+        [
+          "kham-chau",
+          "ĐB"
+        ]
+      ]
+    },
+    "van-kiep-1285": {
+      "lon": 106.3427,
+      "lat": 21.1364,
+      "km": 20,
+      "neo": [
+        [
+          "van-kiep",
+          106.32767,
+          21.15111,
+          "osm:w1549018362"
+        ]
+      ],
+      "ngoai": [
+        [
+          "bac-giang",
+          "TB"
+        ],
+        [
+          "chau-tu-minh",
+          "ĐB"
+        ]
+      ]
+    },
+    "van-ninh-dep-cuop-bien-1843": {
+      "lon": 107.96894,
+      "lat": 21.52976,
+      "km": 30,
+      "neo": []
+    },
+    "van-ninh-dep-cuop-bien-trinh-that-1802": {
+      "lon": 107.96894,
+      "lat": 21.52976,
+      "km": 30,
+      "neo": []
+    },
+    "van-ninh-giac-tau-o-dau-hang-1810": {
+      "lon": 107.96894,
+      "lat": 21.52976,
+      "km": 30,
+      "neo": []
+    },
+    "van-trung-ngoc-mao-nong-van-van-tu-thieu-1835": {
+      "lon": 105.685,
+      "lat": 22.895,
+      "km": 25,
+      "neo": []
+    },
+    "vay-thanh-dong-quan-1427": {
+      "lon": 105.855,
+      "lat": 21.03,
+      "km": 8,
+      "neo": [
+        [
+          "thanh-dong-quan",
+          105.8403,
+          21.03628,
+          "osm:w1582902152"
+        ]
+      ],
+      "ghi": "Neo vào khu Hoàng thành; kinh thành qua các đời rộng hơn một điểm, gần đúng."
+    },
+    "viet-bac-thu-dong-1947": {
+      "lon": 105.72815,
+      "lat": 22.04819,
+      "km": 250,
+      "neo": [
+        [
+          "cao-bang",
+          106.26402,
+          22.64727,
+          "geonames:1905857"
+        ],
+        [
+          "deo-giang",
+          105.90566,
+          22.29657,
+          "geonames:1583582"
+        ],
+        [
+          "dai-thi",
+          105.33664,
+          22.21764,
+          "geonames:1584264"
+        ],
+        [
+          "chiem-hoa",
+          105.27277,
+          22.14413,
+          "geonames:1585550"
+        ],
+        [
+          "cho-don",
+          105.5728,
+          22.18681,
+          "geonames:1905671"
+        ],
+        [
+          "bac-kan",
+          105.83481,
+          22.14701,
+          "geonames:1591538"
+        ],
+        [
+          "phu-thong",
+          105.87943,
+          22.27314,
+          "geonames:1569898"
+        ],
+        [
+          "cho-moi",
+          105.77281,
+          21.88374,
+          "geonames:1585324"
+        ],
+        [
+          "tuyen-quang",
+          105.21424,
+          21.82356,
+          "geonames:1563287"
+        ],
+        [
+          "cho-chu",
+          105.64219,
+          21.90724,
+          "geonames:1585356"
+        ],
+        [
+          "khoan-bo",
+          105.38049,
+          21.44134,
+          "geonames:1579286"
+        ],
+        [
+          "binh-ca",
+          105.274,
+          21.704,
+          "geonames:1587891"
+        ],
+        [
+          "thai-nguyen",
+          105.84817,
+          21.59422,
+          "geonames:1566319"
+        ],
+        [
+          "doan-hung",
+          105.18462,
+          21.62254,
+          "geonames:1583240"
+        ],
+        [
+          "son-duong",
+          105.39901,
+          21.69676,
+          "geonames:1567649"
+        ]
+      ]
+    },
+    "vinh-linh-tuyen-lua-1965-1972": {
+      "lon": 107.12946,
+      "lat": 17.08593,
+      "km": 70,
+      "neo": [
+        [
+          "dao-con-co",
+          107.33932,
+          17.15862,
+          "geonames:1584912"
+        ]
+      ]
+    },
+    "vo-tanh-ngo-tung-chau-tuan-tiet-1801": {
+      "lon": 109.12,
+      "lat": 13.904,
+      "km": 12,
+      "neo": [
+        [
+          "thanh-binh-dinh-1801",
+          109.07096,
+          13.92649,
+          "osm:w252581205"
+        ]
+      ]
+    },
+    "xiem-chiem-ha-tien-chau-doc-1833": {
+      "lon": 104.80973,
+      "lat": 10.54271,
+      "km": 120,
+      "neo": [],
+      "ngoai": [
+        [
+          "boi-canh-dep-le-van-khoi",
+          "Đ"
+        ]
+      ]
+    },
+    "xo-viet-nghe-tinh-1930": {
+      "lon": 105.4619,
+      "lat": 18.67203,
+      "km": 130,
+      "neo": [
+        [
+          "dien-chau",
+          105.59884,
+          18.98083,
+          "geonames:8627849"
+        ],
+        [
+          "do-luong",
+          105.31203,
+          18.89769,
+          "geonames:8627796"
+        ],
+        [
+          "nghi-loc",
+          105.64597,
+          18.77927,
+          "geonames:1572536"
+        ],
+        [
+          "hanh-lam",
+          105.054,
+          18.755,
+          "geonames:8627746"
+        ],
+        [
+          "vo-liet",
+          105.34117,
+          18.70664,
+          "geonames:8627761"
+        ],
+        [
+          "nam-dan",
+          105.49474,
+          18.70131,
+          "geonames:8627951"
+        ],
+        [
+          "vinh-ben-thuy",
+          105.69232,
+          18.67337,
+          "geonames:1562798"
+        ],
+        [
+          "hung-nguyen",
+          105.62882,
+          18.67165,
+          "geonames:8627929"
+        ],
+        [
+          "can-loc",
+          105.7635,
+          18.44414,
+          "geonames:1905593"
+        ],
+        [
+          "thach-ha",
+          105.86122,
+          18.36788,
+          "geonames:1566411"
+        ]
+      ],
+      "ngoai": [
+        [
+          "con-dao",
+          "N"
+        ]
+      ]
+    },
+    "yen-the-1884": {
+      "lon": 106.1268,
+      "lat": 21.4789,
+      "km": 40,
+      "neo": [
+        [
+          "don-phon-xuong",
+          106.12681,
+          21.45718,
+          "geonames:8376444"
+        ]
+      ]
+    }
+  }
+}

@@ -21,7 +21,9 @@ const loi = [];
 let soMuc = 0;
 for (const tep of readdirSync(THU_MUC).filter((f) => f.endsWith(".json"))) {
   const d = JSON.parse(readFileSync(THU_MUC + tep, "utf8"));
-  for (const m of d.items ?? []) {
+  const muc = (d.items ?? []).flatMap((m) => [m, ...(m.diem_thanh_phan ?? []).map((h) => ({ ...h, id: `${m.id}/${h.ten}` }))]);
+  for (const m of muc) {
+    if (m.id?.includes("/") && m.lat != null && m.phuong_phap_toa_do !== "tam-xa") loi.push(`${tep}#${m.id}: hạng mục có toạ độ mà không ghi cách neo`);
     if (m.phuong_phap_toa_do !== "tam-xa") continue;
     soMuc++;
     const ten = `${tep}#${m.id ?? m.ten}`;

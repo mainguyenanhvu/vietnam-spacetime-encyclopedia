@@ -1,6 +1,6 @@
 {
   "ghi_chu": "ĐƠN VỊ HÀNH CHÍNH QUA CÁC THỜI KỲ — quận · châu · phủ · lộ · trấn · thừa tuyên · tỉnh. Mỗi mục là MỘT ĐIỂM đặt tại LỴ SỞ (nơi đặt trị sở) của đơn vị đó, KHÔNG phải một vùng. Đây là quyết định sử liệu chứ không phải giới hạn kỹ thuật: chính sử và địa chí ghi rõ TÊN đơn vị, lỵ sở và vùng tương ứng ngày nay, nhưng KHÔNG ghi đường biên — vẽ vùng là bịa ra một độ chính xác không tồn tại (cùng nguyên tắc đã áp cho đường biên 1887, xem docs/ranh-gioi-1887-1895-phan-quyet.md). Trường `ky_id` nối mục với thời kỳ trên thanh thời gian; kéo thanh trượt thì lớp này đổi theo. Trường `do_tin_cay` nói rõ vì sao điểm đứng ở đó: `cao` = lỵ sở đã định vị bằng khảo cổ hoặc di tích còn tại chỗ · `trung` = neo về nơi cùng tên ngày nay · `thap` = chỉ biết vùng, chưa tra được lỵ sở. Chưa xác định được từ nguồn chính thống: tên 10 đạo của Đại Cồ Việt (968).",
-  "ngay_cap_nhat": "2026-08-25",
+  "ngay_cap_nhat": "2026-12-31",
   "sources": [
     "Báo Nhân Dân — Thời kỳ chống các tập đoàn phong kiến Bắc thuộc (https://nhandan.vn/thoi-ky-chong-cac-tap-doan-phong-kien-bac-thuoc-post522065.html)",
     "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)",
@@ -113,7 +113,7 @@
       "lat": 21.0333,
       "lon": 105.84,
       "nay_la": "Trung tâm Hà Nội ngày nay.",
-      "ghi_chu": "Nhà Tuỳ đặt Tống Bình làm trị sở. Năm 679, nhà Đường đổi Giao Châu thành An Nam đô hộ phủ, cai quản 12 châu: Giao, Lục, Phong, Ái, Hoan, Trường, Phúc Lộc, Thang, Chi, Vũ Nga, Diễn và Vũ An. Một bài của Báo Nhân Dân ghi năm lập phủ là 612, trước khi nhà Đường thành lập (618). Năm 866, Cao Biền đắp thành Đại La và nhà Đường lập Tĩnh Hải quân ở Giao Châu.",
+      "ghi_chu": "An Nam đô hộ phủ lập năm 679, gồm 12 châu theo Việt Nam sử lược. Vùng tô chỉ gồm các tỉnh được nguồn gọi tên trong 6 châu Giao, Lục, Phong, Ái, Hoan, Diễn và trong các trang lịch sử tỉnh. Sách ghi dấu hỏi ở các châu Trường, Chi, Võ Nga, Võ An, Thang nên bản đồ không tô theo các châu ấy; riêng Thái Nguyên được trang lịch sử tỉnh xếp vào châu Vũ Nga. Các nguồn khác nhau về châu Phúc Lộc: Việt Nam sử lược đặt ở Sơn Tây, Đào Duy Anh và Văn Tân đặt ở nam Nghệ Tĩnh.",
       "ghi_chu_bien_tap": "2026-12-28: năm lập phủ là 679 theo Bảo tàng Lịch sử Quốc gia, Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội và GS Phan Huy Lê (Khoa Lịch sử, ĐHQGHN). Năm 612 của bài nhandan.vn post522065 mâu thuẫn với chính bài đó (nhà Đường thành lập năm 618; «từ năm 679 gọi là đô hộ»). Tên 12 châu lấy từ hoangthanhthanglong.vn. Chưa có nguồn hợp lệ gắn từng châu với tỉnh nay nên không tô bản đồ.",
       "do_tin_cay": "cao",
       "nguon": [
@@ -123,6 +123,35 @@
         "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội — Hà Nội thời kỳ tiền Thăng Long, kỳ 1 (https://hoangthanhthanglong.vn/nguoc-dong-lich-su-ha-noi-thoi-ky-tien-thang-long-ky-1-vai-net-ve-vung-dat-ha-noi-thoi-ky-tien-thang-long)",
         "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội — Quá trình tìm chọn kinh đô muôn đời của đất nước — https://hoangthanhthanglong.vn/qua-trinh-tim-chon-kinh-do-muon-doi-cua-dat-nuoc",
         "Khoa Lịch sử, Trường ĐHKHXH&NV, ĐHQGHN — Phan Huy Lê: Khảo cứu lại cuộc khởi nghĩa Mai Thúc Loan — https://his.ussh.vnu.edu.vn/vi/news/nghien-cuu-trao-doi/khao-cuu-lai-cuoc-khoi-nghia-mai-thuc-loan-gs-vs-phan-huy-le-5743.html"
+      ],
+      "tinh_nay": [
+        "Hà Nội",
+        "Nam Định",
+        "Lạng Sơn",
+        "Quảng Ninh",
+        "Thanh Hoá",
+        "Nghệ An",
+        "Hà Tĩnh",
+        "Thái Nguyên",
+        "Hải Dương",
+        "Hưng Yên",
+        "Bắc Ninh",
+        "Ninh Bình",
+        "Vĩnh Phúc",
+        "Phú Thọ"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Ủy ban Nhà nước về người Việt Nam ở nước ngoài — Việt Nam sử lược — https://scov.gov.vn/dat-nuoc-con-nguoi/viet-nam-su-luoc/bac-thuoc-thoi-dai-chuong-v-vi.html",
+        "Báo Nhân Dân — https://special.nhandan.vn/Quang-Ninh-thoi-tien-su-va-so-su",
+        "Báo Lao Động — https://laodong.vn/xa-hoi/thanh-hoa-da-qua-bao-nhieu-lan-doi-ten-729558.ldo",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-nguyen-trung-tam-cong-nghiep-lon-cua-khu-vuc-mien-bac/202361.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html",
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/",
+        "Tạp chí Văn hóa và Phát triển — https://vanhoavaphattrien.vn/vinh-phuc-tim-hieu-qua-trinh-dien-cach-tu-phu-tam-doi-den-phu-vinh-tuong-qua-thu-tich-co-a16446.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html"
       ]
     },
     {
@@ -225,7 +254,7 @@
       "lat": 21.138,
       "lon": 105.507,
       "nay_la": "Neo về thị xã Sơn Tây, Hà Nội ngày nay — xứ Đoài.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Năm 1469, trấn sở đóng tại xã La Phẩm; điểm đánh dấu trên bản đồ đặt tại thị xã Sơn Tây, không phải tại trấn sở đó. Bản đồ mới tô phần thuộc tỉnh Phú Thọ (địa giới trước năm 2025), là phần đã có nguồn; phạm vi các phần còn lại của thừa tuyên chưa xác định được từ nguồn chính thống.",
+      "ghi_chu": "Thừa tuyên Sơn Tây lập năm 1469. Báo Hànộimới ghi 24 huyện thuộc 6 phủ, trong đó có phần đất nay thuộc Vĩnh Phúc và Phú Thọ. Thị xã Sơn Tây, nay thuộc Hà Nội, khi ấy thuộc phủ Quốc Oai; bản đồ không tô cả Hà Nội vì nguồn chỉ nêu một phần.",
       "ghi_chu_bien_tap": "⚠️ Ánh xạ: vùng lõi Sơn Tây (tây Hà Nội nay, Vĩnh Phúc) ai cũng «biết» nhưng CHƯA có nguồn hợp lệ nào phát biểu — mọi lần truy vết đều dẫn về Wikipedia (cấm). Chỉ tô phần Phú Thọ có nguồn; tô thêm khi tra được cổng Vĩnh Phúc/Hà Nội.",
       "do_tin_cay": "trung",
       "nguon": [
@@ -233,11 +262,13 @@
         "Cổng TTĐT thành phố Hà Nội — Thị xã Sơn Tây — https://hanoi.gov.vn/thong-tin-ve-cac-don-vi-hanh-chinh-xa-phuong/thi-xa-son-tay-42807973.htm"
       ],
       "tinh_nay": [
+        "Vĩnh Phúc",
         "Phú Thọ"
       ],
       "khop": "mot-phan",
       "nguon_anh_xa": [
-        "Trang TTĐT Báo cáo viên (Ban Tuyên giáo TW) — «Từ thời nhà Lê đến đầu triều nhà Nguyễn (1428-1891), phần lớn tỉnh Phú Thọ ngày nay thuộc tỉnh Sơn Tây trừ huyện Thanh Xuyên và huyện Yên Lập thuộc tỉnh Hưng Hoá.» — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html"
+        "Trang TTĐT Báo cáo viên (Ban Tuyên giáo TW) — «Từ thời nhà Lê đến đầu triều nhà Nguyễn (1428-1891), phần lớn tỉnh Phú Thọ ngày nay thuộc tỉnh Sơn Tây trừ huyện Thanh Xuyên và huyện Yên Lập thuộc tỉnh Hưng Hoá.» — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html",
+        "Báo Hànộimới — https://hanoimoi.vn/ten-goi-ha-dong-son-tay-qua-nhung-bien-thien-lich-su-704106.html"
       ]
     },
     {
@@ -250,7 +281,7 @@
       "lat": 20.94,
       "lon": 106.33,
       "nay_la": "Neo về Hải Dương ngày nay — xứ Đông.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Tên cũ 1466 là thừa tuyên NAM SÁCH, đổi Hải Dương 1469.",
+      "ghi_chu": "Thừa tuyên Nam Sách lập năm 1466, đổi tên thành Hải Dương năm 1469. Vùng tô gồm Hải Dương và Hải Phòng. Đất Đông Triều, nay thuộc Quảng Ninh, thuộc phủ Kinh Môn của Hải Dương; Quảng Ninh được tô cho thừa tuyên Yên Bang nên phần này chỉ ghi chú.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -262,7 +293,9 @@
       "khop": "mot-phan",
       "nguon_anh_xa": [
         "Báo Hải Phòng (04/04/2025) — «Năm 1469, cả nước định bản đồ, Nam Sách thừa tuyên đổi thành thừa tuyên Hải Dương, gồm 4 phủ, 18 huyện.» — https://baohaiphong.vn/nhung-lan-thay-doi-dia-gioi-hai-duong-tu-the-ky-15-den-nay-408311.html",
-        "Báo Dân Việt — «Thời phong kiến (trước năm 1887), Hải Dương là một miền đất rộng lớn … phía Đông kéo đến vùng biển An Dương (nay thuộc TP.Hải Phòng).» — https://danviet.vn/ngay-xua-dia-gioi-tinh-hai-duong-keo-dai-ra-tan-bien-nay-chinh-la-mot-so-huyen-cua-tphai-phong-20250317102130824-d1216011.html"
+        "Báo Dân Việt — «Thời phong kiến (trước năm 1887), Hải Dương là một miền đất rộng lớn … phía Đông kéo đến vùng biển An Dương (nay thuộc TP.Hải Phòng).» — https://danviet.vn/ngay-xua-dia-gioi-tinh-hai-duong-keo-dai-ra-tan-bien-nay-chinh-la-mot-so-huyen-cua-tphai-phong-20250317102130824-d1216011.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-hai-phong-thanh-pho-co-vi-tri-quan-trong-chien-luoc-cua-quoc-gia/189880.html"
       ],
       "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «Tuyên bố vươn tới Yên Tử (Quảng Ninh nay) không tái xác nhận được qua fetch trực tiếp — không tô Quảng Ninh.»]"
     },
@@ -299,7 +332,7 @@
       "lat": 21.853,
       "lon": 106.761,
       "nay_la": "Neo về Lạng Sơn ngày nay — vùng biên giới đông bắc.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471.",
+      "ghi_chu": "Năm 1466, trấn Lạng Sơn đổi thành thừa tuyên Lạng Sơn. Nguồn không nêu phần đất nào nay thuộc tỉnh khác, nên vùng tô giữ một tỉnh Lạng Sơn.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -310,7 +343,8 @@
       "khop": "toi-thieu",
       "nguon_anh_xa": [
         "Trang TTĐT Báo cáo viên (Ban Tuyên giáo TW) — «Năm 1466, vua Lê Thánh Tông chia nước thành 12 thừa tuyên, trấn Lạng Sơn được đổi thành thừa tuyên Lạng Sơn»; «Năm Minh Mệnh thứ 12 (1831), thừa tuyên Lạng Sơn được đổi thành tỉnh Lạng Sơn gồm 1 phủ Trường Khánh; 7 châu…» — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html",
-        "Ánh xạ mức TỐI THIỂU: nguồn mô tả tính liên tục thừa tuyên→trấn→tỉnh cùng tên, không phát biểu thẳng phạm vi — tô một tỉnh trùng tên là khẳng định dè dặt nhất"
+        "Ánh xạ mức TỐI THIỂU: nguồn mô tả tính liên tục thừa tuyên→trấn→tỉnh cùng tên, không phát biểu thẳng phạm vi — tô một tỉnh trùng tên là khẳng định dè dặt nhất",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
       ]
     },
     {
@@ -350,7 +384,7 @@
       "lat": 21.818,
       "lon": 105.214,
       "nay_la": "Neo về Tuyên Quang ngày nay — vùng thượng du phía bắc.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Hà Giang tách khỏi Tuyên Quang lập tỉnh riêng năm 1900.",
+      "ghi_chu": "Thừa tuyên Tuyên Quang gồm phủ Yên Bình, huyện Phúc Yên và 5 châu. Báo Tuyên Quang đối chiếu địa giới này với Tuyên Quang, Hà Giang, hai huyện Yên Bình, Lục Yên của Yên Bái và hai huyện Bảo Lâm, Bảo Lạc của Cao Bằng. Bốn huyện sau được tô theo đơn vị khác cùng thời nên chỉ ghi chú.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -362,7 +396,8 @@
       "khop": "mot-phan",
       "nguon_anh_xa": [
         "Báo Tuyên Quang điện tử — «Phủ An Bình, huyện Phúc Yên và 5 châu là Thu Vật, Lục An, Đại Man, Bình Nguyên và Bảo Lạc» — địa giới trùng với «tỉnh Tuyên Quang, tỉnh Hà Giang, huyện Yên Bình, huyện Lục Yên (tỉnh Yên Bái), huyện Bảo Lâm, huyện Bảo Lạc (tỉnh Cao Bằng) hiện nay»; «Hà Giang trong Tuyên Quang gần 700 năm, từ thế kỷ XIII đến đầu thế kỷ XX» — https://baotuyenquang.com.vn/700-nam-danh-xung-tuyen-quang-lam-ro-nhung-su-kien-lich-su-tiep-theo-ky-truoc-209498.html",
-        "Phần huyện Yên Bình, Lục Yên (Yên Bái) và Bảo Lâm, Bảo Lạc (Cao Bằng) là ĐẤT CHIA SẺ — Yên Bái đã tô cho Hưng Hoá, Cao Bằng cho Ninh Sóc trong cùng thời kỳ, chỉ ghi chú (quy tắc không tô chồng)"
+        "Phần huyện Yên Bình, Lục Yên (Yên Bái) và Bảo Lâm, Bảo Lạc (Cao Bằng) là ĐẤT CHIA SẺ — Yên Bái đã tô cho Hưng Hoá, Cao Bằng cho Ninh Sóc trong cùng thời kỳ, chỉ ghi chú (quy tắc không tô chồng)",
+        "Báo Tuyên Quang — https://baotuyenquang.com.vn/700-nam-danh-xung-tuyen-quang-lam-ro-nhung-su-kien-lich-su-tiep-theo-ky-truoc-209498.html"
       ]
     },
     {
@@ -375,20 +410,24 @@
       "lat": 21.35,
       "lon": 105.28,
       "nay_la": "Neo về Hưng Hoá (Tam Nông, Phú Thọ) ngày nay — vùng tây bắc.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471.",
+      "ghi_chu": "Trấn Hưng Hoá lập năm 1463, gồm ba phủ Gia Hưng, Quy Hoá, An Tây; năm 1466 là một trong các thừa tuyên. Nguồn đối chiếu vùng này với Lai Châu, Sơn La, Yên Bái, Lào Cai, Phú Thọ. Phú Thọ được tô cho thừa tuyên Sơn Tây vì một nguồn khác xếp phần đất nay thuộc Phú Thọ vào Sơn Tây. Mường Thanh, nay thuộc Điện Biên, thuộc phủ An Tây.",
       "do_tin_cay": "thap",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
       ],
       "tinh_nay": [
-        "Yên Bái",
+        "Lai Châu",
         "Sơn La",
-        "Lai Châu"
+        "Yên Bái",
+        "Lào Cai",
+        "Điện Biên"
       ],
       "khop": "mot-phan",
       "nguon_anh_xa": [
         "Báo Dân Việt — «Hưng Hoá là một tỉnh với 3 phủ, 5 huyện, 16 châu có địa vực khá rộng bao gồm phần lớn đất đai các tỉnh Phú Thọ, Yên Bái, Tuyên Quang, Lai Châu và Sơn La ngày nay» (mô tả tỉnh Hưng Hoá 1831 — hậu duệ trực tiếp cùng tên của thừa tuyên Hưng Hoá) — https://danviet.vn/mot-tinh-xua-co-dien-tich-rong-lon-gom-hoa-binh-son-la-yen-bai-lai-chau-tien-than-cua-tinh-phu-tho-ngay-nay-20250328111720554.htm",
-        "Phần Phú Thọ: chỉ 2 huyện Thanh Xuyên, Yên Lập thuộc Hưng Hoá — «phần lớn tỉnh Phú Thọ ngày nay thuộc tỉnh Sơn Tây» (baocaovien.vn bài Phú Thọ) nên Phú Thọ tô cho Sơn Tây; phần Tuyên Quang tô cho thừa tuyên Tuyên Quang — đất chia sẻ, không tô chồng"
+        "Phần Phú Thọ: chỉ 2 huyện Thanh Xuyên, Yên Lập thuộc Hưng Hoá — «phần lớn tỉnh Phú Thọ ngày nay thuộc tỉnh Sơn Tây» (baocaovien.vn bài Phú Thọ) nên Phú Thọ tô cho Sơn Tây; phần Tuyên Quang tô cho thừa tuyên Tuyên Quang — đất chia sẻ, không tô chồng",
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-lai-chau-vi-tri-chien-luoc-quan-trong-ve-quoc-phong-an-ninh-post1022190.vnp",
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html"
       ],
       "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: Điện Biên nay nằm trong địa bàn Lai Châu cũ (tách 2004) nhưng nguồn không nêu tên nên không tô. Hoà Bình chỉ có trong tựa bài nguồn, không có trong đoạn trích — không tô.»]"
     },
@@ -402,7 +441,7 @@
       "lat": 19.807,
       "lon": 105.776,
       "nay_la": "Neo về Thanh Hoá ngày nay.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Còn viết là Thanh Hoa. Thừa tuyên còn gồm vùng Hủa Phăn (Sầm Nưa), nay thuộc Lào; bản đồ không tô phần này.",
+      "ghi_chu": "Thừa tuyên Thanh Hoá gồm đất Thanh Hoá và Ninh Bình ngày nay theo Trang thông tin Báo cáo viên. Trang của Quần thể danh thắng Tràng An ghi khác: vua Lê Thánh Tông nhập hai phủ của Ninh Bình vào thừa tuyên Sơn Nam. Bản đồ giữ cách xếp thứ nhất và nêu chỗ khác nhau.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)"
@@ -411,9 +450,10 @@
         "Thanh Hoá",
         "Ninh Bình"
       ],
-      "khop": "mot-phan",
+      "khop": "gan-dung",
       "nguon_anh_xa": [
-        "TTXVN/VietnamPlus — «đặt tên là thừa tuyên Thanh Hoá, gồm phần đất tỉnh Thanh Hoá ngày nay và tỉnh Ninh Bình (thời kỳ đó là phủ Trường Yên, trực thuộc) và tỉnh Hủa Phăn (Sầm Nưa) của Lào» — https://www.vietnamplus.vn/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son-post1022422.vnp"
+        "TTXVN/VietnamPlus — «đặt tên là thừa tuyên Thanh Hoá, gồm phần đất tỉnh Thanh Hoá ngày nay và tỉnh Ninh Bình (thời kỳ đó là phủ Trường Yên, trực thuộc) và tỉnh Hủa Phăn (Sầm Nưa) của Lào» — https://www.vietnamplus.vn/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son-post1022422.vnp",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
       ],
       "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: khop «một phần» vì đơn vị còn gồm Hủa Phăn (Sầm Nưa) nay thuộc Lào — ngoài phạm vi tô của bộ 63 tỉnh.»]"
     },
@@ -451,20 +491,25 @@
       "lat": 16.463,
       "lon": 107.59,
       "nay_la": "Neo về Huế ngày nay — đất Thuận Châu và Hoá Châu.",
-      "ghi_chu": "Một trong 12 thừa tuyên có trước năm 1471. Gốc là hai châu Ô và Lý do Chế Mân dâng làm sính lễ năm 1306, nhà Trần đổi thành Thuận Châu và Hoá Châu. Nguồn chép vùng này kéo dài tới bắc sông Thu Bồn và có thể gồm phần Quảng Bình (phủ Tân Bình).",
+      "ghi_chu": "Xứ Thuận Hoá kéo dài từ Đèo Ngang đến huyện Điện Bàn ở phía nam đèo Hải Vân. Vùng tô gồm Quảng Bình, Quảng Trị, Huế và Đà Nẵng. Huyện Điện Bàn, nay thuộc Quảng Nam, cũng thuộc Thuận Hoá; Quảng Nam được tô cho thừa tuyên Quảng Nam nên phần này chỉ ghi chú.",
       "do_tin_cay": "trung",
       "nguon": [
         "Cổng TTĐT thành phố Đà Nẵng — Về sự ra đời của danh xưng Quảng Nam (1471) (https://danang.gov.vn/w/ve-su-ra-doi-cua-danh-xung-quang-nam-1471-i)",
         "Cổng TTĐT tỉnh Thừa Thiên Huế — Thừa Thiên Huế dưới thời Trần (1306–1400) (https://thuathienhue.gov.vn/Thong-tin-du-dia-chi/tid/Thua-Thien-Hue-duoi-thoi-Tran-1306-1400/newsid/E100BA4A-F181-40A6-B0B6-58FE7C1EA1FD/cid/3495DBC2-0A1B-4624-A857-A30895DD2960)"
       ],
       "tinh_nay": [
+        "Quảng Bình",
         "Quảng Trị",
-        "Huế"
+        "Huế",
+        "Đà Nẵng"
       ],
-      "khop": "mot-phan",
+      "khop": "gan-dung",
       "nguon_anh_xa": [
         "Cục Văn thư và Lưu trữ nhà nước (archives.org.vn), bài «Thuận Hoá - Phú Xuân - Huế trong dòng lịch sử» — «Năm 1466, vua Lê Thánh Tông cải cách hành chính đặt 13 thừa tuyên trong cả nước, châu Thuận và châu Hoá đổi làm Thừa tuyên Thuận Hoá»; «Đây là vùng đất kéo dài từ Quảng Trị đến phía bắc sông Thu Bồn (Quảng Nam) ngày nay.» — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/thuan-hoa-phu-xuan-hue-trong-dong-lich-su.htm",
-        "Tạp chí Cửa Việt — «Châu Thuận cải đặt thành hai huyện: Hải Lăng … và Vũ Xương … thuộc phủ Triệu Phong nằm trong thừa tuyên Thuận Hoá» — https://tapchicuaviet.vn/nguoi-dat-que-huong/dia-ly-hanh-chinh-dong-ha-qua-cac-thoi-ky-lich-su-2038.html"
+        "Tạp chí Cửa Việt — «Châu Thuận cải đặt thành hai huyện: Hải Lăng … và Vũ Xương … thuộc phủ Triệu Phong nằm trong thừa tuyên Thuận Hoá» — https://tapchicuaviet.vn/nguoi-dat-que-huong/dia-ly-hanh-chinh-dong-ha-qua-cac-thoi-ky-lich-su-2038.html",
+        "Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam — https://vusta.vn/cuong-vuc-nuoc-ta-duoi-thoi-chua-nguyen-va-trieu-nguyen-p73343.html",
+        "Mộc bản triều Nguyễn (Trung tâm Lưu trữ quốc gia IV) — https://mocban.vn/nhung-dau-moc-lich-su-tinh-quang-tri-qua-tai-lieu-luu-tru",
+        "Cổng thông tin điện tử nguhanhson.danang.gov.vn — https://nguhanhson.danang.gov.vn/chi-tiet-tin-tuc?dinhdanh=33941&cat=1102"
       ],
       "ghi_chu_bien_tap": "[Chuyển từ ghi_chu: «⚠️ Ánh xạ: khop «một phần» — nguồn chép vùng kéo dài tới bắc sông Thu Bồn và có thể gồm phần Quảng Bình (phủ Tân Bình), nhưng phần Quảng Bình chưa fetch xác nhận được nguồn nào (quangbinh.gov.vn lỗi 500) nên không tô; phần bắc Quảng Nam đã tô cho thừa tuyên Quảng Nam.»]"
     },
@@ -504,10 +549,17 @@
       "lat": 22.666,
       "lon": 106.258,
       "nay_la": "Neo về Cao Bằng ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Cao Bằng đổi từ trấn năm 1831, gồm 1 phủ và 4 châu Thạch Lâm, Quảng Uyên, Thượng Lang, Hạ Lang. Châu Bảo Lạc, nay thuộc Cao Bằng, khi ấy thuộc tỉnh Tuyên Quang.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
+      ],
+      "tinh_nay": [
+        "Cao Bằng"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử caobang.gov.vn — https://caobang.gov.vn/lich-su/cao-bang-thoi-phong-kien-doc-lap-trong-nua-dau-the-ky-xix-938602"
       ]
     },
     {
@@ -520,10 +572,17 @@
       "lat": 21.853,
       "lon": 106.761,
       "nay_la": "Neo về Lạng Sơn ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Lạng Sơn đổi từ trấn cùng tên năm 1831, gồm 1 phủ và 7 châu. Nguồn không nêu phần đất nào nay thuộc tỉnh khác, nên bản đồ chỉ tô tỉnh Lạng Sơn.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
+      ],
+      "tinh_nay": [
+        "Lạng Sơn"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
       ]
     },
     {
@@ -536,21 +595,24 @@
       "lat": 21.35,
       "lon": 105.28,
       "nay_la": "Neo về Hưng Hoá ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Hưng Hoá đổi từ trấn năm 1831, gồm phần lớn vùng Tây Bắc ngày nay. Lỵ sở đặt ở Hưng Hoá, huyện Tam Nông, nay thuộc Phú Thọ. Các huyện Tam Nông, Thanh Xuyên, Yên Lập nay thuộc Phú Thọ; phần lớn Phú Thọ thuộc tỉnh Sơn Tây nên được tô cho Sơn Tây. Hoà Bình thuộc hai tỉnh Sơn Tây và Hưng Hoá nên không tô.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
       ],
       "tinh_nay": [
-        "Phú Thọ",
         "Yên Bái",
-        "Tuyên Quang",
+        "Sơn La",
         "Lai Châu",
-        "Sơn La"
+        "Lào Cai",
+        "Điện Biên"
       ],
-      "khop": "gan-dung",
+      "khop": "mot-phan",
       "nguon_anh_xa": [
-        "TTXVN/VietnamPlus — «Lịch sử tỉnh Phú Thọ»: năm Minh Mệnh 12 (1831) Hưng Hoá là tỉnh có 3 phủ, 5 huyện, 16 châu, «bao gồm phần lớn đất đai các tỉnh Phú Thọ, Yên Bái, Tuyên Quang, Lai Châu và Sơn La ngày nay» — https://www.vietnamplus.vn/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam-post1022725.vnp"
+        "TTXVN/VietnamPlus — «Lịch sử tỉnh Phú Thọ»: năm Minh Mệnh 12 (1831) Hưng Hoá là tỉnh có 3 phủ, 5 huyện, 16 châu, «bao gồm phần lớn đất đai các tỉnh Phú Thọ, Yên Bái, Tuyên Quang, Lai Châu và Sơn La ngày nay» — https://www.vietnamplus.vn/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam-post1022725.vnp",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html",
+        "Cổng thông tin điện tử socongthuong.dienbien.gov.vn — http://socongthuong.dienbien.gov.vn/vi/about/Gioi-thieu-tinh-Dien-Bien/",
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html"
       ]
     },
     {
@@ -587,11 +649,20 @@
       "lat": 21.818,
       "lon": 105.214,
       "nay_la": "Neo về Tuyên Quang ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Tháng 10 âm lịch năm Tân Mão (1831), Minh Mệnh đổi các trấn từ Quảng Trị trở ra bắc thành 18 tỉnh, trong đó có Tuyên Quang; các trấn còn lại đổi thành tỉnh năm 1832, cả nước có 30 tỉnh và 1 phủ Thừa Thiên. Mốc 1834 trong một số tài liệu là năm chia cả nước thành ba kỳ, không phải năm lập tỉnh. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Bản đồ chưa tô phạm vi tỉnh này vì địa giới thời kỳ đó chưa được xác định chắc chắn.",
+      "ghi_chu": "Các nguồn của tỉnh Tuyên Quang thống nhất rằng đất tỉnh năm 1831 gồm Tuyên Quang và Hà Giang; bản đồ chỉ tô phần chung này. Báo Tuyên Quang và trang của Đảng bộ tỉnh kể thêm huyện Yên Bình, Lục Yên nay thuộc Yên Bái và Bảo Lạc, Bảo Lâm nay thuộc Cao Bằng. Các huyện này được tô theo đơn vị khác cùng thời nên chỉ ghi chú.",
       "ghi_chu_bien_tap": "⚠️ Toạ độ neo về nơi cùng tên ngày nay — nguồn không nêu vị trí lỵ sở. ⚠️ Ánh xạ 2026-08-25: Báo Tuyên Quang («700 năm danh xưng», bài 209498) chép tường minh phương án RỘNG — trùng địa giới Tuyên Quang + Hà Giang + huyện Yên Bình, Lục Yên (Yên Bái) + Bảo Lâm, Bảo Lạc (Cao Bằng) nay; cổng tuyenquang.gov.vn lại chép phương án HẸP (phủ Yên Bình, ranh giới «phía đông giáp Cao Bằng»). Hai nguồn nhà nước vênh nhau, và phương án rộng tô sẽ chồng lên Hưng Hoá 1831 (Yên Bái) — CHƯA TÔ, chờ Đại Nam nhất thống chí. [Đối chiếu 2026-12-24: Báo Tuyên Quang bài 209498 và tuyenquang.dcs.vn (tin «Tên gọi và địa giới hành chính cấp tỉnh của Tuyên Quang qua các thời kỳ lịch sử») cùng chép phương án RỘNG; congan.tuyenquang.gov.vn (đăng lại Cổng TTĐT tỉnh) liệt kê phủ Yên Bình và phủ Yên Ninh gồm cả đất Hà Giang, Bảo Lạc. Chưa thấy trang nào chép phương án HẸP — cần kiểm lại nhận định «hai nguồn vênh nhau».] 2026-12-28: hai mốc 1831–1832 và 1834 là hai việc khác nhau (đổi trấn thành tỉnh; chia ba kỳ), không mâu thuẫn.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
+      ],
+      "tinh_nay": [
+        "Tuyên Quang",
+        "Hà Giang"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Tuyên Quang — https://baotuyenquang.com.vn/buoc-ngoat-lich-su-trong-qua-trinh-phat-trien-tuyen-quang-150864.html",
+        "Đảng bộ tỉnh Tuyên Quang — https://tuyenquang.dcs.vn/tin/cac-cq-dang/khao-cuu-ten-goi-va-dia-gioi-hanh-chinh-tinh-tuyen-quang-qua-cac-thoi-ky-lich-su"
       ]
     },
     {
@@ -604,10 +675,19 @@
       "lat": 21.138,
       "lon": 105.507,
       "nay_la": "Neo về Sơn Tây ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Sơn Tây năm 1831 có 5 phủ Quốc Oai, Quảng Oai, Vĩnh Tường, Lâm Thao, Đoan Hùng và 2 huyện Đan Phượng, Yên Lãng. Vùng tô gồm Vĩnh Phúc và phần lớn Phú Thọ. Vùng thị xã Sơn Tây nay thuộc Hà Nội; Hà Nội được tô cho tỉnh Hà Nội năm 1831 nên phần này chỉ ghi chú. Hai huyện Thanh Xuyên, Yên Lập của Phú Thọ thuộc tỉnh Hưng Hoá.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
+      ],
+      "tinh_nay": [
+        "Vĩnh Phúc",
+        "Phú Thọ"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Tạp chí Văn hóa và Phát triển — https://vanhoavaphattrien.vn/vinh-phuc-su-bien-dong-cuong-vuc-tu-phu-vinh-tuong-den-huyen-vinh-tuong-qua-cac-thoi-ky-lich-su-a16455.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html"
       ]
     },
     {
@@ -693,7 +773,7 @@
       "lat": 20.646,
       "lon": 106.051,
       "nay_la": "Neo về Hưng Yên ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Tỉnh Hưng Yên năm 1831 rộng hơn vùng tô trên bản đồ, còn gồm phủ Tiên Hưng (3 huyện Hưng Nhân, Thần Khê, Duyên Hà) nay thuộc Thái Bình, cắt sang năm 1890/1894.",
+      "ghi_chu": "Tỉnh Hưng Yên lập năm 1831 từ phủ Khoái Châu và 3 huyện Thần Khê, Diên Hà, Hưng Nhân của phủ Tiên Hưng. Ba huyện này nay thuộc Thái Bình; Thái Bình được tô cho tỉnh Nam Định nên phần này chỉ ghi chú.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -704,7 +784,9 @@
       "khop": "mot-phan",
       "nguon_anh_xa": [
         "Trang TTĐT Báo cáo viên (Ban Tuyên giáo TW) — «Lịch sử tỉnh Hưng Yên»: «Tỉnh Hưng Yên được thành lập gồm 2 phủ, 8 huyện; phủ Khoái Châu có 5 huyện … và phủ Tiên Hưng có 3 huyện (Hưng Nhân, Thần Khê, Duyên Hà)»; 1890/1894 ba huyện này cắt về Thái Bình — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html",
-        "Phủ Tiên Hưng (nay thuộc Thái Bình) là ĐẤT CHIA SẺ với tỉnh Nam Định 1832 — Thái Bình tô cho Nam Định (phần lớn hơn), phần Tiên Hưng chỉ ghi chú"
+        "Phủ Tiên Hưng (nay thuộc Thái Bình) là ĐẤT CHIA SẺ với tỉnh Nam Định 1832 — Thái Bình tô cho Nam Định (phần lớn hơn), phần Tiên Hưng chỉ ghi chú",
+        "Ban Tuyên giáo Tỉnh uỷ Hưng Yên — https://tuyengiao.hungyen.dcs.vn/hung-yen-vai-net-ve-dia-ly-lich-su-c26034.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html"
       ]
     },
     {
@@ -767,7 +849,7 @@
       "lat": 20.254,
       "lon": 105.975,
       "nay_la": "Neo về Ninh Bình ngày nay — Bắc Kỳ.",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở. Tỉnh Ninh Bình 1831 còn gồm huyện Yên Lạc — nay là huyện Lạc Sơn tỉnh Hoà Bình.",
+      "ghi_chu": "Tỉnh Ninh Bình dưới triều Nguyễn có 2 phủ, 7 huyện. Huyện Yên Lạc nay là huyện Lạc Sơn, tỉnh Hoà Bình; Hoà Bình không được tô vì nguồn chỉ nêu một huyện.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -775,10 +857,11 @@
       "tinh_nay": [
         "Ninh Bình"
       ],
-      "khop": "mot-phan",
+      "khop": "gan-dung",
       "nguon_anh_xa": [
         "Cổng TTĐT xã Tây Hoa Lư, tỉnh Ninh Bình — «Ninh Bình theo dòng lịch sử»: «Tỉnh Ninh Bình dưới triều Nguyễn có 2 phủ gồm 7 huyện» … «huyện Yên Lạc (trước là Lạc Thổ, sau là Lạc Yên, ngày nay là huyện Lạc Sơn tỉnh Hoà Bình)» — https://tayhoalu.ninhbinh.gov.vn/van-hoa-xa-hoi/ninh-bi-nh-theo-do-ng-li-ch-su-437.html",
-        "Huyện Yên Lạc (nay Lạc Sơn, Hoà Bình) là ĐẤT CHIA SẺ — chỉ 1/10 huyện của Hoà Bình nay nên không tô cả tỉnh Hoà Bình, chỉ ghi chú"
+        "Huyện Yên Lạc (nay Lạc Sơn, Hoà Bình) là ĐẤT CHIA SẺ — chỉ 1/10 huyện của Hoà Bình nay nên không tô cả tỉnh Hoà Bình, chỉ ghi chú",
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/"
       ]
     },
     {
@@ -1056,19 +1139,22 @@
       "lat": 10.776,
       "lon": 106.7,
       "nay_la": "Neo về Phiên An ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1836 đổi thành Gia Định; sau người Pháp gọi là Sài Gòn. Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Phiên An lập năm 1832, đổi thành Gia Định năm 1836. Vùng tô gồm Thành phố Hồ Chí Minh, Tây Ninh và Long An. Long An thuộc phủ Tân An, phủ Tân Bình của Gia Định, và một phần thuộc Định Tường; bản đồ tô theo phần nguồn kể trước và ghi chú phần còn lại.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
       ],
       "tinh_nay": [
         "TP HCM",
-        "Tây Ninh"
+        "Tây Ninh",
+        "Long An"
       ],
       "khop": "mot-phan",
       "nguon_anh_xa": [
         "Báo Công Thương (Bộ Công Thương) — «Lịch sử sáp nhập tỉnh của Long An và Tây Ninh»: năm 1832 «vùng đất Tây Ninh thuộc tỉnh Phiên An» — https://congthuong.vn/lich-su-sap-nhap-tinh-cua-long-an-va-tay-ninh-381154.html",
-        "⚠️ CHƯA ĐƯA LONG AN VÀO: nguồn nói đất Long An thuộc phủ Tân An – Tân Bình của Gia Định VÀ một phần Định Tường, tức chia đôi giữa hai tỉnh; dự án chưa tra được ranh giới phần chia nên không tô."
+        "⚠️ CHƯA ĐƯA LONG AN VÀO: nguồn nói đất Long An thuộc phủ Tân An – Tân Bình của Gia Định VÀ một phần Định Tường, tức chia đôi giữa hai tỉnh; dự án chưa tra được ranh giới phần chia nên không tô.",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-thanh-pho-ho-chi-minh-trung-tam-kinh-te-van-hoa-giao-duc-cua-ca-nuoc/204698.html",
+        "Cổng thông tin điện tử dulich.tayninh.gov.vn — https://dulich.tayninh.gov.vn/thong-tin/gioi-thieu-1.html"
       ]
     },
     {
@@ -1081,7 +1167,7 @@
       "lat": 10.945,
       "lon": 106.824,
       "nay_la": "Neo về Biên Hoà ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Biên Hoà gồm đất Đồng Nai, Bà Rịa - Vũng Tàu, Bình Phước, Bình Dương và một phần Thành phố Hồ Chí Minh. Phần thuộc Thành phố Hồ Chí Minh chỉ ghi chú vì thành phố được tô cho tỉnh Phiên An.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1089,13 +1175,14 @@
       "tinh_nay": [
         "Đồng Nai",
         "Bà Rịa - Vũng Tàu",
-        "Bình Dương",
-        "Bình Phước"
+        "Bình Phước",
+        "Bình Dương"
       ],
-      "khop": "mot-phan",
+      "khop": "gan-dung",
       "nguon_anh_xa": [
         "Báo Đồng Nai — «Biên Hòa - Đồng Nai qua các thời kỳ»: năm 1832 trấn Biên Hòa nâng thành tỉnh Biên Hòa; địa giới ứng với phạm vi các tỉnh Bình Phước, Bình Dương, Đồng Nai, Bà Rịa – Vũng Tàu và MỘT PHẦN Bình Thuận — https://baodongnai.com.vn/phongsukysu/201807/bien-hoa-dong-nai-qua-cac-thoi-ky-2904280/",
-        "⚠️ KHÔNG TÔ BÌNH THUẬN dù nguồn có nhắc «một phần»: Bình Thuận là một tỉnh RIÊNG trong 31 tỉnh Minh Mệnh và đã tô riêng — tô thêm vào Biên Hoà là hai đơn vị cùng nhận một tỉnh."
+        "⚠️ KHÔNG TÔ BÌNH THUẬN dù nguồn có nhắc «một phần»: Bình Thuận là một tỉnh RIÊNG trong 31 tỉnh Minh Mệnh và đã tô riêng — tô thêm vào Biên Hoà là hai đơn vị cùng nhận một tỉnh.",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-nai-nhung-thay-doi-ve-dia-gioi-hanh-chinh-qua-tung-thoi-ky/214338.html"
       ]
     },
     {
@@ -1108,7 +1195,7 @@
       "lat": 10.386,
       "lon": 105.435,
       "nay_la": "Neo về An Giang ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh An Giang lập năm 1832 với 2 phủ, 4 huyện. Trang lịch sử Sóc Trăng ghi vùng Ba Thắc thuộc Vĩnh Long năm 1832 và nhập vào An Giang năm 1835. Đồng Tháp nằm chủ yếu ở các huyện An Xuyên, Đông Xuyên, Vĩnh An của An Giang; một phần thuộc tỉnh Định Tường. Bạc Liêu được hai trang lịch sử tỉnh xếp vào An Giang.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1116,7 +1203,6 @@
       "tinh_nay": [
         "An Giang",
         "Cần Thơ",
-        "Hậu Giang",
         "Sóc Trăng",
         "Đồng Tháp"
       ],
@@ -1124,7 +1210,11 @@
       "nguon_anh_xa": [
         "Cổng TTĐT tỉnh An Giang (Văn nghệ An Giang) — «Quá trình hình thành, thay đổi tên tỉnh An Giang»: địa bàn tỉnh An Giang thời Nguyễn «bao gồm toàn bộ tỉnh An Giang, thành phố Cần Thơ, Hậu Giang, Sóc Trăng, phần lớn tỉnh Đồng Tháp và huyện Giá Rai (thuộc tỉnh Bạc Liêu) hiện nay»; lỵ sở đặt tại Châu Đốc — https://vannghe.angiang.gov.vn/qua-trinh-hinh-thanh-thay-doi-ten-tinh-an-giang-va-thanh-pho-chau-doc-thanh-pho-long-xuyen/",
         "⚠️ KHÔNG TÔ BẠC LIÊU dù nguồn có kể huyện Giá Rai: đất Bạc Liêu đã tô cho tỉnh Hà Tiên theo Trung tâm Lưu trữ quốc gia I, tô hai lần thì bản đồ chồng màu và nói hai điều trái nhau.",
-        "⚠️ ĐỒNG THÁP — BA NGUỒN XẾP BA KIỂU, dự án tô về An Giang và ghi lại chỗ vênh: (a) cổng An Giang nói «phần lớn tỉnh Đồng Tháp» thuộc An Giang; (b) cổng Vĩnh Long kể Sa Đéc là một tiểu khu của Vĩnh Long; (c) Cục Văn thư và Lưu trữ nhà nước («Đồng Tháp – Những dấu mốc lịch sử») nói đất Đồng Tháp nay nằm trên huyện Vĩnh An phủ Tân Thành và huyện Đông Xuyên phủ Tuy Biên (tỉnh An Giang) VÀ huyện Kiến Đăng phủ Kiến An (tỉnh Định Tường) — tức bị CHIA giữa hai tỉnh. Ba nguồn đều là nguồn nhà nước."
+        "⚠️ ĐỒNG THÁP — BA NGUỒN XẾP BA KIỂU, dự án tô về An Giang và ghi lại chỗ vênh: (a) cổng An Giang nói «phần lớn tỉnh Đồng Tháp» thuộc An Giang; (b) cổng Vĩnh Long kể Sa Đéc là một tiểu khu của Vĩnh Long; (c) Cục Văn thư và Lưu trữ nhà nước («Đồng Tháp – Những dấu mốc lịch sử») nói đất Đồng Tháp nay nằm trên huyện Vĩnh An phủ Tân Thành và huyện Đông Xuyên phủ Tuy Biên (tỉnh An Giang) VÀ huyện Kiến Đăng phủ Kiến An (tỉnh Định Tường) — tức bị CHIA giữa hai tỉnh. Ba nguồn đều là nguồn nhà nước.",
+        "Cổng thông tin điện tử chauphu.angiang.gov.vn — https://chauphu.angiang.gov.vn/qua-trinh-hinh-thanh-va-phat-trien",
+        "Báo Tuổi Trẻ — https://tuoitre.vn/gan-300-nam-giu-vai-tro-tay-do-can-tho-co-nen-doi-trung-tam-hanh-chinh-100260913095935683.htm",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-soc-trang-cua-ngo-giao-thuong-cua-cac-tinh-mien-tay/214746.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-thap-dat-sen-hong-thanh-binh-va-thinh-vuong/224816.html"
       ]
     },
     {
@@ -1137,20 +1227,22 @@
       "lat": 10.253,
       "lon": 105.972,
       "nay_la": "Neo về Vĩnh Long ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Vĩnh Long lập năm 1832. Phủ Định Viễn ở Vĩnh Long, phủ Lạc Hoá ở Trà Vinh, phủ Hoằng Trị ở Bến Tre. Trang lịch sử Sóc Trăng ghi vùng Ba Thắc thuộc Vĩnh Long từ năm 1832 đến năm 1835; phần này chỉ ghi chú.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
       ],
       "tinh_nay": [
         "Vĩnh Long",
-        "Bến Tre",
-        "Trà Vinh"
+        "Trà Vinh",
+        "Bến Tre"
       ],
-      "khop": "mot-phan",
+      "khop": "gan-dung",
       "nguon_anh_xa": [
         "Cổng TTĐT tỉnh Vĩnh Long — «Lịch sử hình thành»: khu vực hành chính Vĩnh Long gồm 4 tiểu khu Vĩnh Long, Trà Vinh, Bến Tre, Sa Đéc; nghị định 20/12/1899 của Toàn quyền Doumer đổi tiểu khu thành tỉnh, tỉnh Vĩnh Long cũ tách thành 3 tỉnh mới Vĩnh Long, Bến Tre, Trà Vinh — https://vinhlong.gov.vn/gioi-thieu/lich-su-hinh-thanh",
-        "⚠️ KHÔNG TÔ ĐỒNG THÁP dù nguồn Vĩnh Long có kể tiểu khu Sa Đéc: đất Sa Đéc bị hai nguồn nhà nước xếp về hai tỉnh khác nhau — xem ghi chú ở mục tỉnh An Giang."
+        "⚠️ KHÔNG TÔ ĐỒNG THÁP dù nguồn Vĩnh Long có kể tiểu khu Sa Đéc: đất Sa Đéc bị hai nguồn nhà nước xếp về hai tỉnh khác nhau — xem ghi chú ở mục tỉnh An Giang.",
+        "Cổng thông tin điện tử hdnd.vinhlong.gov.vn — https://hdnd.vinhlong.gov.vn/Default.aspx?ID=200384&tabid=12746",
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-ben-tre-que-huong-cua-phong-trao-dong-khoi-post1024315.vnp"
       ]
     },
     {
@@ -1163,7 +1255,7 @@
       "lat": 10.36,
       "lon": 106.36,
       "nay_la": "Neo về Định Tường ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Định Tường lập năm 1832, tỉnh thành ở Mỹ Tho, nay thuộc Tiền Giang. Một phần Đồng Tháp (huyện Kiến Đăng) và một phần Long An cũng thuộc tỉnh này. Hai tỉnh ấy được tô cho An Giang và Phiên An vì nguồn xếp phần lớn đất vào đó. Huyện Tân Hoà chuyển sang tỉnh Gia Định năm 1841.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
@@ -1171,11 +1263,12 @@
       "tinh_nay": [
         "Tiền Giang"
       ],
-      "khop": "toi-thieu",
+      "khop": "mot-phan",
       "nguon_anh_xa": [
         "Cục Văn thư và Lưu trữ nhà nước — «Đồng Tháp – Những dấu mốc lịch sử»: năm 1832 lập Nam Kỳ lục tỉnh; đất Đồng Tháp nay thuộc huyện Vĩnh An phủ Tân Thành, huyện Đông Xuyên phủ Tuy Biên (tỉnh An Giang) và huyện Kiến Đăng phủ Kiến An (tỉnh Định Tường) — https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/dong-thap-%E2%80%93-nhung-dau-moc-lich-su.htm",
         "Địa giới tỉnh Định Tường thời kỳ đầu ứng với phần lớn tỉnh Tiền Giang ngày nay, gồm vùng Mỹ Tho và Gò Công.",
-        "⚠️ CHỈ TÔ TIỀN GIANG: một phần đất Đồng Tháp ngày nay (huyện Kiến Đăng, phủ Kiến An) cũng thuộc Định Tường, và một phần Long An nữa — nhưng chưa tra được ranh giới phần chia nên không tô, tránh chồng lấn với An Giang và Phiên An."
+        "⚠️ CHỈ TÔ TIỀN GIANG: một phần đất Đồng Tháp ngày nay (huyện Kiến Đăng, phủ Kiến An) cũng thuộc Định Tường, và một phần Long An nữa — nhưng chưa tra được ranh giới phần chia nên không tô, tránh chồng lấn với An Giang và Phiên An.",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-tien-giang-cua-ngo-vao-khu-vuc-tay-nam-bo/214312.html"
       ]
     },
     {
@@ -1188,19 +1281,20 @@
       "lat": 10.383,
       "lon": 104.487,
       "nay_la": "Neo về Hà Tiên ngày nay — Nam Kỳ — «Nam Kỳ lục tỉnh».",
-      "ghi_chu": "Năm 1831–1832 Minh Mệnh bỏ cấp Bắc Thành và Gia Định Thành, đổi thành và trấn thành TỈNH, chia cả nước làm 30 tỉnh và 1 phủ Thừa Thiên. Điểm đánh dấu đặt tại nơi cùng tên ngày nay, vì nguồn không nêu vị trí lỵ sở.",
+      "ghi_chu": "Tỉnh Hà Tiên lập năm 1832. Kiên Giang thuộc phủ An Biên; Cà Mau là huyện Long Xuyên. Các nguồn xếp Bạc Liêu khác nhau: hai trang lịch sử tỉnh đưa dải đất từ Châu Đốc qua Bạc Liêu đến cửa Gành Hào vào tỉnh An Giang; trang Lưu trữ quốc gia kể Bạc Liêu trong đất Hà Tiên xưa, trước cải cách năm 1832. Vùng tô chỉ gồm hai tỉnh không có nguồn trái ngược.",
       "do_tin_cay": "trung",
       "nguon": [
         "Bảo tàng Lịch sử Quốc gia — Tổ chức chính quyền địa phương thời Minh Mệnh (https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html)"
       ],
       "tinh_nay": [
         "Kiên Giang",
-        "Cà Mau",
-        "Bạc Liêu"
+        "Cà Mau"
       ],
-      "khop": "toi-thieu",
+      "khop": "mot-phan",
       "nguon_anh_xa": [
-        "Trung tâm Lưu trữ quốc gia I — «Địa giới Kiên Giang dưới Triều Nguyễn»: năm 1832 Minh Mạng lập Nam Kỳ lục tỉnh, đất Kiên Giang – Cà Mau – Bạc Liêu ngày nay thuộc tỉnh Hà Tiên — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/dia-gioi-kien-giang-duoi-trieu-nguyen.htm"
+        "Trung tâm Lưu trữ quốc gia I — «Địa giới Kiên Giang dưới Triều Nguyễn»: năm 1832 Minh Mạng lập Nam Kỳ lục tỉnh, đất Kiên Giang – Cà Mau – Bạc Liêu ngày nay thuộc tỉnh Hà Tiên — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/dia-gioi-kien-giang-duoi-trieu-nguyen.htm",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-kien-giang-vua-lua-vua-ca-cua-dong-bang-song-cuu-long/199747.html",
+        "Báo Lao Động — https://laodong.vn/van-hoa/nhin-lai-lich-su-hinh-thanh-sap-nhap-tinh-ca-mau-va-bac-lieu-1492110.ldo"
       ]
     },
     {
@@ -1296,7 +1390,2767 @@
         "Đại Việt sử ký toàn thư — Ngoại kỷ, Kỷ Hồng Bàng thị",
         "Đào Duy Anh — Đất nước Việt Nam qua các đời"
       ]
+    },
+    {
+      "id": "dao-ai-chau",
+      "ten": "Đạo Ái Châu",
+      "cap": "đạo",
+      "ky_id": "dai-co-viet",
+      "thoi_ky": "Đinh – Tiền Lê (968–1009)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thanh Hoá (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Đất Thanh Hoá thời Đinh và Tiền Lê gọi là đạo Ái Châu.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "tinh_nay": [
+        "Thanh Hoá"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ]
+    },
+    {
+      "id": "dang-dao-dinh",
+      "ten": "Đằng Đạo (phủ Thái Bình từ năm 1005)",
+      "cap": "đạo",
+      "ky_id": "dai-co-viet",
+      "thoi_ky": "Đinh – Tiền Lê (968–1009)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hưng Yên và Thái Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 974, nhà Đinh chia nước thành các đạo; vùng Hưng Yên thuộc Đằng Đạo. Nguồn thứ hai ghi phủ Thái Bình gồm phía nam Hưng Yên và phần lớn đất Thái Bình ngày nay.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-binh-que-lua-dat-nghe-chi-hai-5-tan/199042.html",
+        "Báo Dân Việt — https://danviet.vn/neu-sap-nhap-hung-yen-thai-binh-tinh-co-banh-cay-tinh-co-nhan-long-chung-dong-song-luoc-d1324083.html"
+      ],
+      "tinh_nay": [
+        "Hưng Yên",
+        "Thái Bình"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-binh-que-lua-dat-nghe-chi-hai-5-tan/199042.html",
+        "Báo Dân Việt — https://danviet.vn/neu-sap-nhap-hung-yen-thai-binh-tinh-co-banh-cay-tinh-co-nhan-long-chung-dong-song-luoc-d1324083.html"
+      ]
+    },
+    {
+      "id": "chau-dai-hoang",
+      "ten": "Châu Đại Hoàng",
+      "cap": "châu",
+      "ky_id": "dai-co-viet",
+      "thoi_ky": "Đinh – Tiền Lê (968–1009)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Ninh Bình và Hoà Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Ninh Bình thời Đinh gọi là châu Đại Hoàng. Trang lịch sử Hoà Bình ghi thêm vùng Hoà Bình thuộc đạo Đại Hoàng.",
+      "neo_tu": "kinh-do-hoa-lu",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hoa-binh-cai-noi-van-hoa-cua-nguoi-viet-co/198996.html"
+      ],
+      "tinh_nay": [
+        "Ninh Bình",
+        "Hoà Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hoa-binh-cai-noi-van-hoa-cua-nguoi-viet-co/198996.html"
+      ],
+      "ghi_chu_bien_tap": "Chưa có toạ độ lỵ sở. Có thể dùng điểm neo của mục kinh-do-hoa-lu nếu người điều phối chấp nhận."
+    },
+    {
+      "id": "tran-trieu-duong",
+      "ten": "Trấn Triều Dương",
+      "cap": "trấn",
+      "ky_id": "dai-co-viet",
+      "thoi_ky": "Đinh – Tiền Lê (968–1009)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Ninh (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Quảng Ninh thuộc trấn Triều Dương. Phần Đông Triều được một nguồn khác xếp vào lộ Nam Sách Giang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Nhân Dân — https://special.nhandan.vn/QN-thoi-phong-kien/index.html"
+      ],
+      "tinh_nay": [
+        "Quảng Ninh"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Báo Nhân Dân — https://special.nhandan.vn/QN-thoi-phong-kien/index.html"
+      ]
+    },
+    {
+      "id": "ly-lo-bac-giang",
+      "ten": "Lộ Bắc Giang",
+      "cap": "lộ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bắc Ninh và Bắc Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vua Lý Thái Tổ đổi 10 đạo thành 24 lộ. Bắc Ninh và Bắc Giang thuộc lộ Bắc Giang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "VietnamPlus (TTXVN) — https://www.vietnamplus.vn/lich-su-tinh-bac-giang-diem-den-moi-thu-hut-nha-dau-tu-cong-nghe-post1021072.vnp"
+      ],
+      "tinh_nay": [
+        "Bắc Ninh",
+        "Bắc Giang"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "VietnamPlus (TTXVN) — https://www.vietnamplus.vn/lich-su-tinh-bac-giang-diem-den-moi-thu-hut-nha-dau-tu-cong-nghe-post1021072.vnp"
+      ]
+    },
+    {
+      "id": "ly-lo-khoai",
+      "ten": "Lộ Khoái",
+      "cap": "lộ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hưng Yên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Hưng Yên thời Lý thuộc lộ Khoái.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html"
+      ],
+      "tinh_nay": [
+        "Hưng Yên"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html"
+      ]
+    },
+    {
+      "id": "ly-phu-long-hung",
+      "ten": "Phủ Long Hưng",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thái Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trang lịch sử Thái Bình xếp vùng Thái Bình thời Lý vào phủ Long Hưng.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-binh-que-lua-dat-nghe-chi-hai-5-tan/199042.html"
+      ],
+      "tinh_nay": [
+        "Thái Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-binh-que-lua-dat-nghe-chi-hai-5-tan/199042.html"
+      ]
+    },
+    {
+      "id": "ly-lo-dai-la-thanh",
+      "ten": "Lộ Đại La thành",
+      "cap": "lộ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hà Nam (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Hà Nam thời Lý thuộc lộ Đại La thành.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html"
+      ],
+      "tinh_nay": [
+        "Hà Nam"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html"
+      ]
+    },
+    {
+      "id": "ly-nam-sach-hong-lo",
+      "ten": "Nam Sách Lộ và Hồng Lộ",
+      "cap": "lộ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hải Dương (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Hải Dương thời Lý, Trần gồm Nam Sách Lộ và Hồng Lộ. Nguồn không tách ranh giới giữa hai lộ nên bản đồ gộp làm một mục.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử caoloc.langson.gov.vn — https://caoloc.langson.gov.vn/thong-tin-tong-quan/lich-su-van-hoa/qua-trinh-hinh-thanh-va-phat-trien-xu-dong.html"
+      ],
+      "tinh_nay": [
+        "Hải Dương"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử caoloc.langson.gov.vn — https://caoloc.langson.gov.vn/thong-tin-tong-quan/lich-su-van-hoa/qua-trinh-hinh-thanh-va-phat-trien-xu-dong.html"
+      ]
+    },
+    {
+      "id": "ly-chau-vinh-an",
+      "ten": "Châu Vĩnh An",
+      "cap": "châu",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (từ năm 1023)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Ninh (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1023, nhà Lý đổi trấn Triều Dương thành châu Vĩnh An, nay thuộc Quảng Ninh.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Nhân Dân — https://special.nhandan.vn/QN-thoi-phong-kien/index.html"
+      ],
+      "tinh_nay": [
+        "Quảng Ninh"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Báo Nhân Dân — https://special.nhandan.vn/QN-thoi-phong-kien/index.html"
+      ]
+    },
+    {
+      "id": "ly-phu-truong-yen",
+      "ten": "Phủ Trường Yên",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Ninh Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Ninh Bình thời Lý gọi là phủ Trường Yên.",
+      "neo_tu": "kinh-do-hoa-lu",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/"
+      ],
+      "tinh_nay": [
+        "Ninh Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/"
+      ],
+      "ghi_chu_bien_tap": "Chưa có toạ độ lỵ sở. Có thể dùng điểm neo của mục kinh-do-hoa-lu nếu người điều phối chấp nhận."
+    },
+    {
+      "id": "ly-phu-thanh-hoa",
+      "ten": "Phủ Thanh Hoá",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (từ năm 1029)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thanh Hoá (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1029, vua Lý Thái Tông đổi Ái Châu thành phủ Thanh Hoá.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "tinh_nay": [
+        "Thanh Hoá"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ]
+    },
+    {
+      "id": "ly-chau-nghe-an",
+      "ten": "Châu Nghệ An",
+      "cap": "châu",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (từ năm 1030)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Nghệ An (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Lý đổi tên Hoan Châu thành châu Nghệ An. Vùng tô chỉ gồm tỉnh được trang lịch sử tỉnh Nghệ An nêu.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ],
+      "tinh_nay": [
+        "Nghệ An"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ]
+    },
+    {
+      "id": "ly-phu-phu-luong",
+      "ten": "Phủ Phú Lương",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bắc Kạn (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Bắc Kạn thời Lý thuộc phủ Phú Lương.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-bac-kan-tinh-co-dan-so-it-nhat-trong-ca-nuoc/199704.html"
+      ],
+      "tinh_nay": [
+        "Bắc Kạn"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-bac-kan-tinh-co-dan-so-it-nhat-trong-ca-nuoc/199704.html"
+      ]
+    },
+    {
+      "id": "ly-lang-chau",
+      "ten": "Lạng Châu",
+      "cap": "châu",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Lạng Sơn (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Lạng Sơn thời Lý chủ yếu thuộc Lạng Châu.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
+      ],
+      "tinh_nay": [
+        "Lạng Sơn"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
+      ]
+    },
+    {
+      "id": "ly-chau-dang",
+      "ten": "Châu Đăng",
+      "cap": "châu",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Yên Bái (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Yên Bái thời Lý thuộc châu Đăng.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html"
+      ],
+      "tinh_nay": [
+        "Yên Bái"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html"
+      ]
+    },
+    {
+      "id": "ly-chau-binh-nguyen",
+      "ten": "Châu Bình Nguyên",
+      "cap": "châu",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (từ năm 1075)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hà Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trang lịch sử Hà Giang xếp vùng đất này vào châu Bình Nguyên từ năm 1075.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-giang-vung-dat-dia-dau-to-quoc/199459.html"
+      ],
+      "tinh_nay": [
+        "Hà Giang"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-giang-vung-dat-dia-dau-to-quoc/199459.html"
+      ]
+    },
+    {
+      "id": "ly-lam-tay",
+      "ten": "Đạo Lâm Tây (châu Lâm Tây)",
+      "cap": "đạo",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Sơn La và Điện Biên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trang Sơn La gọi là đạo Lâm Tây; trang Điện Biên gọi là châu Lâm Tây. Bản đồ gộp làm một mục và ghi cả hai tên.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455",
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html"
+      ],
+      "tinh_nay": [
+        "Sơn La",
+        "Điện Biên"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455",
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html"
+      ]
+    },
+    {
+      "id": "ly-lo-da-giang",
+      "ten": "Lộ Đà Giang",
+      "cap": "lộ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (1010–1225)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Lai Châu (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Lai Châu thời Lý thuộc lộ Đà Giang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-lai-chau-vi-tri-chien-luoc-quan-trong-ve-quoc-phong-an-ninh-post1022190.vnp"
+      ],
+      "tinh_nay": [
+        "Lai Châu"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-lai-chau-vi-tri-chien-luoc-quan-trong-ve-quoc-phong-an-ninh-post1022190.vnp"
+      ]
+    },
+    {
+      "id": "ly-ba-chau-1075",
+      "ten": "Ba châu Bố Chính, Lâm Bình, Minh Linh",
+      "cap": "châu",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (từ năm 1075)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Bình và Quảng Trị (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1069, vua Chiêm Thành dâng ba châu Địa Lý, Ma Linh, Bố Chính. Năm 1075, Địa Lý đổi thành Lâm Bình, Ma Linh đổi thành Minh Linh. Nguồn xác định đất từ Đèo Ngang đến Quảng Trị; phần phía nam Quảng Trị chưa thuộc ba châu này.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo ảnh Việt Nam (TTXVN) — https://vietnam.vnanet.vn/vietnamese/long-form/khong-ngung-khoi-day-hao-khi-que-huong-quang-binh-368331.html",
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ky-i-dia-gioi-hanh-chinh-viet-nam-thoi-ky-quan-chu.htm"
+      ],
+      "tinh_nay": [
+        "Quảng Bình",
+        "Quảng Trị"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Báo ảnh Việt Nam (TTXVN) — https://vietnam.vnanet.vn/vietnamese/long-form/khong-ngung-khoi-day-hao-khi-que-huong-quang-binh-368331.html",
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ky-i-dia-gioi-hanh-chinh-viet-nam-thoi-ky-quan-chu.htm"
+      ]
+    },
+    {
+      "id": "ly-phu-ung-thien",
+      "ten": "Phủ Ứng Thiên (kinh đô Thăng Long)",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ly",
+      "ky_id_de_xuat": "ly (1010–1225)",
+      "thoi_ky": "Lý (từ năm 1010)",
+      "ly_so": "Thăng Long, nay thuộc Hà Nội; chấm trên bản đồ là vị trí ước lượng",
+      "lat": 21.0333,
+      "lon": 105.84,
+      "nay_la": "Hà Nội (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Lý đổi thành Đại La thành Thăng Long và đặt phủ Ứng Thiên. Hà Nội trong địa giới 63 tỉnh, thành phố rộng hơn phủ này.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trung tâm Lưu trữ quốc gia I — https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ha-noi-va-nhung-bien-dong-ve-dia-gioi-hanh-chinh-trong-lich-su.htm"
+      ],
+      "tinh_nay": [
+        "Hà Nội"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trung tâm Lưu trữ quốc gia I — https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ha-noi-va-nhung-bien-dong-ve-dia-gioi-hanh-chinh-trong-lich-su.htm"
+      ],
+      "ghi_chu_bien_tap": "Toạ độ lấy từ mục có sẵn trong kho: an-nam-do-ho-phu."
+    },
+    {
+      "id": "tran-lo-bac-giang",
+      "ten": "Lộ Bắc Giang",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bắc Ninh và Bắc Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Bắc Ninh và Bắc Giang tiếp tục thuộc lộ Bắc Giang dưới thời Trần.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "VietnamPlus (TTXVN) — https://www.vietnamplus.vn/lich-su-tinh-bac-giang-diem-den-moi-thu-hut-nha-dau-tu-cong-nghe-post1021072.vnp"
+      ],
+      "tinh_nay": [
+        "Bắc Ninh",
+        "Bắc Giang"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "VietnamPlus (TTXVN) — https://www.vietnamplus.vn/lich-su-tinh-bac-giang-diem-den-moi-thu-hut-nha-dau-tu-cong-nghe-post1021072.vnp"
+      ]
+    },
+    {
+      "id": "tran-khoai-lo",
+      "ten": "Khoái Lộ (lộ Khoái Châu)",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1242)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hưng Yên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1242, nhà Trần chia lại các lộ; Hưng Yên thuộc Khoái Lộ.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html"
+      ],
+      "tinh_nay": [
+        "Hưng Yên"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html"
+      ]
+    },
+    {
+      "id": "tran-long-hung",
+      "ten": "Lộ Long Hưng (phủ Long Hưng)",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thái Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Đầu thời Trần, Thái Bình thuộc hai lộ Long Hưng và Thiên Trường. Vùng tô xếp Thái Bình vào Long Hưng và ghi chú phần thuộc Thiên Trường.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-binh-que-lua-dat-nghe-chi-hai-5-tan/199042.html"
+      ],
+      "tinh_nay": [
+        "Thái Bình"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-binh-que-lua-dat-nghe-chi-hai-5-tan/199042.html"
+      ]
+    },
+    {
+      "id": "tran-thien-truong",
+      "ten": "Phủ Thiên Trường",
+      "cap": "phủ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1262)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Nam Định (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Phủ Thiên Trường ở Nam Định ngày nay. Một phần Thái Bình cũng thuộc Thiên Trường theo trang lịch sử tỉnh Thái Bình.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Sài Gòn Giải Phóng — https://sggp.org.vn/thien-truong-nam-dinh-hanh-trinh-750-nam-tu-hao-post210573.html"
+      ],
+      "tinh_nay": [
+        "Nam Định"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Sài Gòn Giải Phóng — https://sggp.org.vn/thien-truong-nam-dinh-hanh-trinh-750-nam-tu-hao-post210573.html"
+      ]
+    },
+    {
+      "id": "tran-chau-ly-nhan",
+      "ten": "Châu Lỵ Nhân (lộ Đại La thành)",
+      "cap": "châu",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hà Nam (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Hà Nam thời Trần thuộc châu Lỵ Nhân, lộ Đại La thành.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html"
+      ],
+      "tinh_nay": [
+        "Hà Nam"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html"
+      ]
+    },
+    {
+      "id": "tran-lo-hong",
+      "ten": "Lộ Hồng",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hải Dương (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Hải Dương thời Trần là lộ Hồng, sau đổi thành lộ Hải Đông. Một nguồn khác đặt lộ Hải Đông ở Quảng Ninh và một phần Hải Dương.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html"
+      ],
+      "tinh_nay": [
+        "Hải Dương"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html"
+      ]
+    },
+    {
+      "id": "tran-lo-hai-dong",
+      "ten": "Lộ Hải Đông",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Ninh (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Lộ Hải Đông gồm Quảng Ninh và một phần Hải Dương ngày nay. Hải Dương được tô cho lộ Hồng nên phần này chỉ ghi chú.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Quân đội nhân dân (Sự kiện và Nhân chứng) — https://sknc.qdnd.vn/chuyen-xua-nay/pho-do-tuong-quan-va-tran-van-don-503030"
+      ],
+      "tinh_nay": [
+        "Quảng Ninh"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Quân đội nhân dân (Sự kiện và Nhân chứng) — https://sknc.qdnd.vn/chuyen-xua-nay/pho-do-tuong-quan-va-tran-van-don-503030"
+      ]
+    },
+    {
+      "id": "tran-truong-yen",
+      "ten": "Lộ Trường Yên (trấn Trường Yên)",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1398)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Ninh Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Ninh Bình đầu đời Trần là lộ, sau đổi thành trấn Trường Yên; năm 1398 đổi thành trấn Thiên Quan.",
+      "neo_tu": "kinh-do-hoa-lu",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/"
+      ],
+      "tinh_nay": [
+        "Ninh Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/"
+      ],
+      "ghi_chu_bien_tap": "Chưa có toạ độ lỵ sở. Có thể dùng điểm neo của mục kinh-do-hoa-lu nếu người điều phối chấp nhận."
+    },
+    {
+      "id": "tran-thien-quan",
+      "ten": "Trấn Thiên Quan (phần Hoà Bình)",
+      "cap": "trấn",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hoà Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trang lịch sử Hoà Bình xếp vùng này vào phủ Gia Hưng, trấn Thiên Quan trong thời Lý – Trần. Trang lịch sử Ninh Bình ghi trấn Thiên Quan chỉ có từ năm 1398, đổi từ trấn Trường Yên. Hai nguồn khác nhau về thời điểm.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hoa-binh-cai-noi-van-hoa-cua-nguoi-viet-co/198996.html"
+      ],
+      "tinh_nay": [
+        "Hoà Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hoa-binh-cai-noi-van-hoa-cua-nguoi-viet-co/198996.html"
+      ]
+    },
+    {
+      "id": "tran-tuyen-quang",
+      "ten": "Trấn Tuyên Quang",
+      "cap": "trấn",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1397)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Tuyên Quang và Hà Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Thời Trần, vùng Hà Giang – Tuyên Quang là châu Tuyên Quang, thuộc lộ Quốc Oai; năm 1397 đổi thành trấn Tuyên Quang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử sovhttdl.tuyenquang.gov.vn — https://sovhttdl.tuyenquang.gov.vn/vi/tin-bai/ha-giang-hanh-trinh-lich-su-vung-bien-vien?type=NEWS&id=180677"
+      ],
+      "tinh_nay": [
+        "Tuyên Quang",
+        "Hà Giang"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử sovhttdl.tuyenquang.gov.vn — https://sovhttdl.tuyenquang.gov.vn/vi/tin-bai/ha-giang-hanh-trinh-lich-su-vung-bien-vien?type=NEWS&id=180677"
+      ]
+    },
+    {
+      "id": "tran-lo-tam-dai",
+      "ten": "Lộ Tam Đái",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Vĩnh Phúc (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng đất nay thuộc Vĩnh Phúc thời Trần là lộ Tam Đái.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Tạp chí Văn hóa và Phát triển — https://vanhoavaphattrien.vn/vinh-phuc-tim-hieu-qua-trinh-dien-cach-tu-phu-tam-doi-den-phu-vinh-tuong-qua-thu-tich-co-a16446.html"
+      ],
+      "tinh_nay": [
+        "Vĩnh Phúc"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Tạp chí Văn hóa và Phát triển — https://vanhoavaphattrien.vn/vinh-phuc-tim-hieu-qua-trinh-dien-cach-tu-phu-tam-doi-den-phu-vinh-tuong-qua-thu-tich-co-a16446.html"
+      ]
+    },
+    {
+      "id": "tran-thai-nguyen",
+      "ten": "Trấn Thái Nguyên",
+      "cap": "trấn",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1397)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thái Nguyên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1397, nhà Trần đổi châu Thái Nguyên thành trấn Thái Nguyên.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-nguyen-trung-tam-cong-nghiep-lon-cua-khu-vuc-mien-bac/202361.html"
+      ],
+      "tinh_nay": [
+        "Thái Nguyên"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-nguyen-trung-tam-cong-nghiep-lon-cua-khu-vuc-mien-bac/202361.html"
+      ]
+    },
+    {
+      "id": "tran-lang-son",
+      "ten": "Trấn Lạng Sơn",
+      "cap": "trấn",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1397)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Lạng Sơn (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Lạng Sơn thuộc lộ Lạng Giang, sau đổi thành phủ Lạng Sơn; năm 1397 đổi thành trấn Lạng Sơn.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
+      ],
+      "tinh_nay": [
+        "Lạng Sơn"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
+      ]
+    },
+    {
+      "id": "tran-lo-quy-hoa",
+      "ten": "Lộ Quy Hoá",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Yên Bái (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Yên Bái thời Trần thuộc lộ Quy Hoá.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html"
+      ],
+      "tinh_nay": [
+        "Yên Bái"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html"
+      ]
+    },
+    {
+      "id": "tran-thien-hung",
+      "ten": "Trấn Thiên Hưng (trước là lộ Đà Giang)",
+      "cap": "trấn",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1397)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Điện Biên và Sơn La (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Điện Biên thuộc lộ Đà Giang, cuối thời Trần là trấn Thiên Hưng. Sơn La thuộc trấn Thiên Hưng năm 1397.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử socongthuong.dienbien.gov.vn — http://socongthuong.dienbien.gov.vn/vi/about/Gioi-thieu-tinh-Dien-Bien/",
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455"
+      ],
+      "tinh_nay": [
+        "Điện Biên",
+        "Sơn La"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử socongthuong.dienbien.gov.vn — http://socongthuong.dienbien.gov.vn/vi/about/Gioi-thieu-tinh-Dien-Bien/",
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455"
+      ]
+    },
+    {
+      "id": "tran-chau-ninh-vien",
+      "ten": "Châu Ninh Viễn",
+      "cap": "châu",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Lai Châu (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Lai Châu thời Trần thuộc châu Ninh Viễn.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-lai-chau-vi-tri-chien-luoc-quan-trong-ve-quoc-phong-an-ninh-post1022190.vnp"
+      ],
+      "tinh_nay": [
+        "Lai Châu"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-lai-chau-vi-tri-chien-luoc-quan-trong-ve-quoc-phong-an-ninh-post1022190.vnp"
+      ]
+    },
+    {
+      "id": "tran-thanh-hoa",
+      "ten": "Thanh Hoá phủ lộ (trấn Thanh Đô)",
+      "cap": "phủ lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (1225–1400)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thanh Hoá (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vua Trần Thái Tông đổi 24 lộ đời Lý thành 12 lộ, trong đó có Thanh Hoá phủ lộ.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "tinh_nay": [
+        "Thanh Hoá"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ]
+    },
+    {
+      "id": "tran-dien-chau-nghe-an",
+      "ten": "Diễn Châu Lộ và bốn lộ đất Hoan Châu",
+      "cap": "lộ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1375)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Nghệ An (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1375, nhà Trần lập Diễn Châu Lộ và chia Hoan Châu làm bốn lộ. Nguồn không nêu ranh giới từng lộ nên bản đồ gộp làm một mục.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ],
+      "tinh_nay": [
+        "Nghệ An"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ]
+    },
+    {
+      "id": "tran-tan-binh",
+      "ten": "Phủ Tân Bình (trấn Tân Bình từ năm 1397)",
+      "cap": "phủ",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1375)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Quảng Bình là phủ Tân Bình năm 1375, trấn Tân Bình năm 1397.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo ảnh Việt Nam (TTXVN) — https://vietnam.vnanet.vn/vietnamese/long-form/khong-ngung-khoi-day-hao-khi-que-huong-quang-binh-368331.html"
+      ],
+      "tinh_nay": [
+        "Quảng Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Báo ảnh Việt Nam (TTXVN) — https://vietnam.vnanet.vn/vietnamese/long-form/khong-ngung-khoi-day-hao-khi-que-huong-quang-binh-368331.html"
+      ]
+    },
+    {
+      "id": "tran-chau-thuan",
+      "ten": "Châu Thuận",
+      "cap": "châu",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1307)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Trị (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Trần đổi hai châu Ô, Lý thành châu Thuận và châu Hoá. Trang của phường Quảng Trị xếp vùng thị xã Quảng Trị vào Thuận Châu.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử phuongquangtri.quangtri.gov.vn — https://phuongquangtri.quangtri.gov.vn/l%E1%BB%8Bch-s%E1%BB%AD-h%C3%ACnh-th%C3%A0nh"
+      ],
+      "tinh_nay": [
+        "Quảng Trị"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử phuongquangtri.quangtri.gov.vn — https://phuongquangtri.quangtri.gov.vn/l%E1%BB%8Bch-s%E1%BB%AD-h%C3%ACnh-th%C3%A0nh"
+      ]
+    },
+    {
+      "id": "tran-chau-hoa",
+      "ten": "Châu Hoá",
+      "cap": "châu",
+      "ky_id": "dai-viet-tran",
+      "ky_id_de_xuat": "tran (1225–1400)",
+      "thoi_ky": "Trần (từ năm 1307)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Huế (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Trần đổi hai châu Ô, Lý thành châu Thuận và châu Hoá. Thừa Thiên Huế là phần lớn của châu Hoá.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử hue.gov.vn — https://hue.gov.vn/Du-dia-chi/tb/Thua-Thien-Hue-duoi-thoi-Tran-1306-1400-788389"
+      ],
+      "tinh_nay": [
+        "Huế"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử hue.gov.vn — https://hue.gov.vn/Du-dia-chi/tb/Thua-Thien-Hue-duoi-thoi-Tran-1306-1400-788389"
+      ]
+    },
+    {
+      "id": "ho-thien-xuong",
+      "ten": "Phủ Thiên Xương",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ho",
+      "ky_id_de_xuat": "ho (1400–1407)",
+      "thoi_ky": "Hồ (1403–1407)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thanh Hoá (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1403, Hồ Hán Thương đổi phủ Thanh Hoá thành phủ Thiên Xương.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "tinh_nay": [
+        "Thanh Hoá"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ]
+    },
+    {
+      "id": "ho-linh-nguyen",
+      "ten": "Phủ Linh Nguyên",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ho",
+      "ky_id_de_xuat": "ho (1400–1407)",
+      "thoi_ky": "Hồ (1400–1407)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Nghệ An (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Hồ đổi Diễn Châu thành phủ Linh Nguyên. Trang lịch sử Nghệ An gọi đơn vị cũ là trấn Diễn Châu; Trung tâm Lưu trữ quốc gia I gọi là phủ Diễn Châu.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ],
+      "tinh_nay": [
+        "Nghệ An"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ]
+    },
+    {
+      "id": "ho-thang-hoa",
+      "ten": "Lộ Thăng Hoa",
+      "cap": "lộ",
+      "ky_id": "dai-viet-ho",
+      "ky_id_de_xuat": "ho (1400–1407)",
+      "thoi_ky": "Hồ (1402–1407)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Ngãi và Quảng Nam (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Hồ lập bốn châu Thăng, Hoa, Tư, Nghĩa. Hai châu Tư, Nghĩa nay thuộc Quảng Ngãi. Nguồn thứ hai đối chiếu Thăng Hoa với Quảng Nam và Tư Nghĩa với Quảng Ngãi, theo tên phủ thời sau.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Tạp chí Văn nghệ (Hội Nhà văn Việt Nam) — https://vanvn.vn/huyen-tran-cong-chua-va-van-de-mo-rong-lanh-tho-ve-phia-nam-cua-dai-viet",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-quang-nam-vi-tri-chien-luoc-cho-cong-cuoc-mo-coi/216246.html"
+      ],
+      "tinh_nay": [
+        "Quảng Ngãi",
+        "Quảng Nam"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Tạp chí Văn nghệ (Hội Nhà văn Việt Nam) — https://vanvn.vn/huyen-tran-cong-chua-va-van-de-mo-rong-lanh-tho-ve-phia-nam-cua-dai-viet",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-quang-nam-vi-tri-chien-luoc-cho-cong-cuoc-mo-coi/216246.html"
+      ]
+    },
+    {
+      "id": "ho-tay-binh",
+      "ten": "Phủ Tây Bình",
+      "cap": "phủ",
+      "ky_id": "dai-viet-ho",
+      "ky_id_de_xuat": "ho (1400–1407)",
+      "thoi_ky": "Hồ (từ năm 1402)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Quảng Bình năm 1402 gọi là phủ Tây Bình.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo ảnh Việt Nam (TTXVN) — https://vietnam.vnanet.vn/vietnamese/long-form/khong-ngung-khoi-day-hao-khi-que-huong-quang-binh-368331.html"
+      ],
+      "tinh_nay": [
+        "Quảng Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Báo ảnh Việt Nam (TTXVN) — https://vietnam.vnanet.vn/vietnamese/long-form/khong-ngung-khoi-day-hao-khi-que-huong-quang-binh-368331.html"
+      ]
+    },
+    {
+      "id": "mac-duong-kinh",
+      "ten": "Dương Kinh",
+      "cap": "kinh",
+      "ky_id": "dai-viet-mac",
+      "ky_id_de_xuat": "mac (1527–1592; Cao Bằng đến 1677)",
+      "thoi_ky": "Mạc (1527–1592)",
+      "ly_so": "Dương Kinh, nay thuộc Hải Phòng; chấm trên bản đồ là vị trí ước lượng",
+      "lat": 20.7150886,
+      "lon": 106.6756348,
+      "nay_la": "Hải Phòng (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Mạc xây dựng Dương Kinh làm kinh đô thứ hai, nay thuộc Hải Phòng. Nguồn không nêu ranh giới của Dương Kinh; phần còn lại của Hải Phòng thuộc đạo Hải Dương.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-hai-phong-thanh-pho-co-vi-tri-quan-trong-chien-luoc-cua-quoc-gia/189880.html"
+      ],
+      "tinh_nay": [
+        "Hải Phòng"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-hai-phong-thanh-pho-co-vi-tri-quan-trong-chien-luoc-cua-quoc-gia/189880.html"
+      ],
+      "ghi_chu_bien_tap": "Toạ độ lấy từ mục có sẵn trong kho: cụm di tích liên quan đến nhà Mạc ở Dương Kinh trong di-tich-qgdb.json."
+    },
+    {
+      "id": "mac-dao-hai-duong",
+      "ten": "Đạo Hải Dương",
+      "cap": "đạo",
+      "ky_id": "dai-viet-mac",
+      "ky_id_de_xuat": "mac (1527–1592; Cao Bằng đến 1677)",
+      "thoi_ky": "Mạc (1527–1592)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hải Dương và Hưng Yên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Mạc gọi là đạo Hải Dương. Trang lịch sử Hưng Yên xếp vùng Hưng Yên vào Hải Dương từ năm 1527.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html"
+      ],
+      "tinh_nay": [
+        "Hải Dương",
+        "Hưng Yên"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hung-yen-manh-dat-phu-sa-mau-mo-dam-truyen-thong-van-hoa/199272.html"
+      ]
+    },
+    {
+      "id": "mac-thanh-hoa-ngoai-tran",
+      "ten": "Thanh Hoa ngoại trấn",
+      "cap": "trấn",
+      "ky_id": "dai-viet-mac",
+      "ky_id_de_xuat": "mac (1527–1592; Cao Bằng đến 1677)",
+      "thoi_ky": "Mạc (1527–1592)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Ninh Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Hai phủ của Ninh Bình thời Mạc gọi là Thanh Hoa ngoại trấn.",
+      "neo_tu": "kinh-do-hoa-lu",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/"
+      ],
+      "tinh_nay": [
+        "Ninh Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Ban Quản lý Quần thể danh thắng Tràng An — http://trangandanhthang.vn/vung-dat-dia-danh-ninh-binh-qua-cac-thoi-ky/"
+      ],
+      "ghi_chu_bien_tap": "Chưa có toạ độ lỵ sở. Có thể dùng điểm neo của mục kinh-do-hoa-lu nếu người điều phối chấp nhận."
+    },
+    {
+      "id": "mac-cao-bang",
+      "ten": "Cao Bằng thời Mạc",
+      "cap": "trấn",
+      "ky_id": "dai-viet-mac",
+      "ky_id_de_xuat": "mac (1527–1592; Cao Bằng đến 1677)",
+      "thoi_ky": "Mạc (1592–1677)",
+      "ly_so": "Cao Bình, nay thuộc xã Hưng Đạo, thành phố Cao Bằng (địa giới trước tháng 7/2025). Chưa tra được toạ độ.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Cao Bằng (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Sau năm 1592, nhà Mạc đóng ở Cao Bình, Cao Bằng đến năm 1677. Nguồn ghi nhà Mạc còn quản lý các vùng Tuyên Quang, Thái Nguyên, Lạng Sơn; bản đồ chỉ tô Cao Bằng vì nguồn không nêu phạm vi và thời gian của phần còn lại.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-cao-bang-va-nhung-lan-dieu-chinh-dia-gioi-hanh-chinh/199300.html"
+      ],
+      "tinh_nay": [
+        "Cao Bằng"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-cao-bang-va-nhung-lan-dieu-chinh-dia-gioi-hanh-chinh/199300.html"
+      ]
+    },
+    {
+      "id": "lth-cao-bang",
+      "ten": "Trấn Cao Bằng",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (từ năm 1677)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Cao Bằng (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Cao Bằng đặt lần đầu năm 1499. Năm 1677, nhà Lê đặt lại trấn sau khi nhà Mạc mất.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-cao-bang-va-nhung-lan-dieu-chinh-dia-gioi-hanh-chinh/199300.html"
+      ],
+      "tinh_nay": [
+        "Cao Bằng"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-cao-bang-va-nhung-lan-dieu-chinh-dia-gioi-hanh-chinh/199300.html"
+      ]
+    },
+    {
+      "id": "lth-hai-duong",
+      "ten": "Trấn Hải Dương",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (1533–1789)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hải Dương và Hải Phòng (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Hải Phòng thuộc trấn Hải Dương từ thời Lê trung hưng đến thời Nguyễn. Năm 1741, trấn Hải Dương chia thành 4 đạo.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-hai-phong-thanh-pho-co-vi-tri-quan-trong-chien-luoc-cua-quoc-gia/189880.html"
+      ],
+      "tinh_nay": [
+        "Hải Dương",
+        "Hải Phòng"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-hai-duong-mot-trong-tu-tran-bao-ve-kinh-thanh-xua/188430.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-hai-phong-thanh-pho-co-vi-tri-quan-trong-chien-luoc-cua-quoc-gia/189880.html"
+      ]
+    },
+    {
+      "id": "lth-son-nam-thuong",
+      "ten": "Trấn Sơn Nam Thượng",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (từ năm 1741)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hà Nam và Hưng Yên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1741, trấn Sơn Nam chia thành Sơn Nam Thượng và Sơn Nam Hạ. Phủ Lỵ Nhân (Hà Nam) và phủ Khoái Châu (Hưng Yên) thuộc Sơn Nam Thượng.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html",
+        "Ban Tuyên giáo Tỉnh uỷ Hưng Yên — https://tuyengiao.hungyen.dcs.vn/hung-yen-vai-net-ve-dia-ly-lich-su-c26034.html"
+      ],
+      "tinh_nay": [
+        "Hà Nam",
+        "Hưng Yên"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html",
+        "Ban Tuyên giáo Tỉnh uỷ Hưng Yên — https://tuyengiao.hungyen.dcs.vn/hung-yen-vai-net-ve-dia-ly-lich-su-c26034.html"
+      ]
+    },
+    {
+      "id": "lth-son-nam-ha",
+      "ten": "Trấn Sơn Nam Hạ",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (từ năm 1741)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Nam Định và Thái Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1741, trấn Sơn Nam chia thành Sơn Nam Thượng và Sơn Nam Hạ. Sơn Nam Hạ gồm 5 phủ, ba phủ nay thuộc Thái Bình và hai phủ nay thuộc Nam Định. Một trang lịch sử tỉnh Thái Bình ghi khác, xếp Thái Bình vào Sơn Nam Thượng.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Dân Việt — https://danviet.vn/ba-tinh-ninh-binh-nam-dinh-ha-nam-sap-nhap-tach-ra-may-lan-cho-nao-dung-o-ca-3-tinh-deu-nghe-duoc-tieng-ga-gay-d1321748.html"
+      ],
+      "tinh_nay": [
+        "Nam Định",
+        "Thái Bình"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Dân Việt — https://danviet.vn/ba-tinh-ninh-binh-nam-dinh-ha-nam-sap-nhap-tach-ra-may-lan-cho-nao-dung-o-ca-3-tinh-deu-nghe-duoc-tieng-ga-gay-d1321748.html"
+      ]
+    },
+    {
+      "id": "lth-noi-tran-thanh-hoa",
+      "ten": "Nội trấn Thanh Hoa",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (1533–1789)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thanh Hoá (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Thanh Hoa thời Lê trung hưng gồm nội trấn ở Thanh Hoá và ngoại trấn ở Ninh Bình.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "tinh_nay": [
+        "Thanh Hoá"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ]
+    },
+    {
+      "id": "lth-ngoai-tran-thanh-hoa",
+      "ten": "Ngoại trấn Thanh Hoa",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (1533–1789)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Ninh Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Hai phủ Trường Yên và Thiên Quan tách khỏi trấn Sơn Nam để lập ngoại trấn Thanh Hoa, nay là Ninh Bình.",
+      "neo_tu": "kinh-do-hoa-lu",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "tinh_nay": [
+        "Ninh Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "ghi_chu_bien_tap": "Chưa có toạ độ lỵ sở. Có thể dùng điểm neo của mục kinh-do-hoa-lu nếu người điều phối chấp nhận."
+    },
+    {
+      "id": "lth-tuyen-quang",
+      "ten": "Trấn Tuyên Quang",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (thế kỷ XVII–XVIII)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Tuyên Quang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Lê bỏ quyền thế tập của họ Vũ và chia vùng này thành hai trấn Tuyên Quang và Hưng Hoá. Báo Tuyên Quang ghi hai trấn từng gộp lại năm 1689 và tách ra năm 1713.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-tuyen-quang-trung-tam-chien-khu-cach-mang/200692.html"
+      ],
+      "tinh_nay": [
+        "Tuyên Quang"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-tuyen-quang-trung-tam-chien-khu-cach-mang/200692.html"
+      ]
+    },
+    {
+      "id": "lth-hung-hoa",
+      "ten": "Trấn Hưng Hoá",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (thế kỷ XVII–XVIII)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Yên Bái và Điện Biên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Hưng Hoá gồm phủ Quy Hoá (Yên Bái) và phủ An Tây. Năm 1775, chúa Trịnh đặt châu Ninh Biên thuộc phủ An Tây, trung tâm ở Điện Biên.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html",
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html"
+      ],
+      "tinh_nay": [
+        "Yên Bái",
+        "Điện Biên"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html",
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html"
+      ]
+    },
+    {
+      "id": "lth-kinh-bac",
+      "ten": "Trấn Kinh Bắc",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (1533–1789)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bắc Ninh và Bắc Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Thừa tuyên Kinh Bắc đổi thành xứ Kinh Bắc năm 1490, sau đó thành trấn Kinh Bắc. Vùng tô gồm Bắc Ninh và Bắc Giang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "Báo Dân trí — https://dantri.com.vn/noi-vu/nhung-tinh-lon-tai-lap-sau-nhieu-nam-chia-tach-20250415184830426.htm"
+      ],
+      "tinh_nay": [
+        "Bắc Ninh",
+        "Bắc Giang"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "Báo Dân trí — https://dantri.com.vn/noi-vu/nhung-tinh-lon-tai-lap-sau-nhieu-nam-chia-tach-20250415184830426.htm"
+      ]
+    },
+    {
+      "id": "lth-son-tay",
+      "ten": "Trấn Sơn Tây",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (1533–1789)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Phú Thọ (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Từ thời Lê đến đầu thời Nguyễn, phần lớn Phú Thọ thuộc Sơn Tây, trừ hai huyện Thanh Xuyên và Yên Lập thuộc Hưng Hoá. Vùng Vĩnh Phúc chưa được tô vì nguồn đã mở không nêu riêng cho thời Lê trung hưng.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html"
+      ],
+      "tinh_nay": [
+        "Phú Thọ"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html"
+      ]
+    },
+    {
+      "id": "lth-lang-son",
+      "ten": "Trấn Lạng Sơn",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (1533–1789)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Lạng Sơn (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trong thời Lê trung hưng, các đơn vị hành chính của Lạng Sơn cơ bản giữ như trước.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
+      ],
+      "tinh_nay": [
+        "Lạng Sơn"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-lang-son-vung-dat-giau-truyen-thong-cach-mang/215293.html"
+      ]
+    },
+    {
+      "id": "lth-thai-nguyen",
+      "ten": "Trấn Thái Nguyên",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Lê trung hưng (từ năm 1533)",
+      "ly_so": "Xã Bình Kỳ, huyện Thiên Phúc, nay thuộc Sóc Sơn, Hà Nội. Chưa tra được toạ độ.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thái Nguyên và Bắc Kạn (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1533, xứ Thái Nguyên đổi thành trấn Thái Nguyên; năm 1677, phủ Cao Bằng tách ra. Bắc Kạn nằm trong phủ Thông Hoá của xứ Thái Nguyên. Trấn sở đặt ở xã Bình Kỳ, nay thuộc Sóc Sơn, Hà Nội.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-nguyen-trung-tam-cong-nghiep-lon-cua-khu-vuc-mien-bac/202361.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-bac-kan-tinh-co-dan-so-it-nhat-trong-ca-nuoc/199704.html"
+      ],
+      "tinh_nay": [
+        "Thái Nguyên",
+        "Bắc Kạn"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-nguyen-trung-tam-cong-nghiep-lon-cua-khu-vuc-mien-bac/202361.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-bac-kan-tinh-co-dan-so-it-nhat-trong-ca-nuoc/199704.html"
+      ]
+    },
+    {
+      "id": "dinh-1744-chinh-dinh",
+      "ten": "Chính dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Phú Xuân, nay thuộc Huế; chấm trên bản đồ là vị trí ước lượng",
+      "lat": 16.463,
+      "lon": 107.59,
+      "nay_la": "Huế (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1744, chúa Nguyễn Phúc Khoát xưng vương và chia Đàng Trong thành 12 dinh. Chính dinh đóng ở Phú Xuân, nay thuộc Huế.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Thanh Niên — https://thanhnien.vn/chuyen-o-thu-phu-dau-tien-cua-chua-nguyen-185606218.htm"
+      ],
+      "tinh_nay": [
+        "Huế"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Báo Thanh Niên — https://thanhnien.vn/chuyen-o-thu-phu-dau-tien-cua-chua-nguyen-185606218.htm"
+      ],
+      "ghi_chu_bien_tap": "Toạ độ lấy từ mục có sẵn trong kho: phu-thua-thien-1831."
+    },
+    {
+      "id": "dinh-1744-cuu-dinh",
+      "ten": "Cựu dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Ái Tử, nay thuộc huyện Triệu Phong, Quảng Trị (địa giới trước tháng 7/2025). Chưa tra được toạ độ.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Trị (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Cựu dinh đóng ở Ái Tử, nay thuộc huyện Triệu Phong, Quảng Trị.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Thanh Niên — https://thanhnien.vn/chuyen-o-thu-phu-dau-tien-cua-chua-nguyen-185606218.htm",
+        "Cổng thông tin điện tử vov.gov.vn — https://vov.gov.vn/som-cong-bo-do-an-quy-hoach-tu-bo-phuc-hoi-di-tich-quoc-gia-dinh-chua-nguyen-dtnew-564549"
+      ],
+      "tinh_nay": [
+        "Quảng Trị"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Báo Thanh Niên — https://thanhnien.vn/chuyen-o-thu-phu-dau-tien-cua-chua-nguyen-185606218.htm",
+        "Cổng thông tin điện tử vov.gov.vn — https://vov.gov.vn/som-cong-bo-do-an-quy-hoach-tu-bo-phuc-hoi-di-tich-quoc-gia-dinh-chua-nguyen-dtnew-564549"
+      ]
+    },
+    {
+      "id": "dinh-1744-quang-binh",
+      "ten": "Quảng Bình dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Quảng Bình ở dọc luỹ Đồng Hới. Hai dinh Vũ Xá (Lưu Đồn) và Bố Chính cũng nằm trên đất Quảng Bình ngày nay; bản đồ tô một lần cho dinh Quảng Bình.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Bảo tàng Lịch sử quốc gia — https://baotanglichsu.vn/VI/Articles/3096/16151/ket-thuc-buon-cua-truong-luy-hiem-yeu-o-quang-binh.html"
+      ],
+      "tinh_nay": [
+        "Quảng Bình"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Bảo tàng Lịch sử quốc gia — https://baotanglichsu.vn/VI/Articles/3096/16151/ket-thuc-buon-cua-truong-luy-hiem-yeu-o-quang-binh.html"
+      ]
+    },
+    {
+      "id": "dinh-1744-quang-nam",
+      "ten": "Quảng Nam dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Nam, Đà Nẵng, Quảng Ngãi và Bình Định (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Quảng Nam gồm đất Quảng Nam, Đà Nẵng và hai phủ Quảng Nghĩa, Quy Nhơn, nay là Quảng Ngãi và Bình Định.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử danang.gov.vn — https://danang.gov.vn/web/dng/-/quang-nam-da-nang-qua-cac-dia-danh-phan-14-i",
+        "Cổng thông tin điện tử nguhanhson.danang.gov.vn — https://nguhanhson.danang.gov.vn/chi-tiet-tin-tuc?dinhdanh=33941&cat=1102",
+        "Ủy ban Nhà nước về người Việt Nam ở nước ngoài — Việt Nam sử lược — https://scov.gov.vn/dat-nuoc-con-nguoi/viet-nam-su-luoc/tu-chu-thoi-dai-nha-hau-le.-chuong-vi.-cong-viec-ho-nguyen-lam-o-mien-nam.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-binh-dinh-mien-dat-vo-troi-van-giau-truyen-thong/215369.html"
+      ],
+      "tinh_nay": [
+        "Quảng Nam",
+        "Đà Nẵng",
+        "Quảng Ngãi",
+        "Bình Định"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử danang.gov.vn — https://danang.gov.vn/web/dng/-/quang-nam-da-nang-qua-cac-dia-danh-phan-14-i",
+        "Cổng thông tin điện tử nguhanhson.danang.gov.vn — https://nguhanhson.danang.gov.vn/chi-tiet-tin-tuc?dinhdanh=33941&cat=1102",
+        "Ủy ban Nhà nước về người Việt Nam ở nước ngoài — Việt Nam sử lược — https://scov.gov.vn/dat-nuoc-con-nguoi/viet-nam-su-luoc/tu-chu-thoi-dai-nha-hau-le.-chuong-vi.-cong-viec-ho-nguyen-lam-o-mien-nam.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-binh-dinh-mien-dat-vo-troi-van-giau-truyen-thong/215369.html"
+      ]
+    },
+    {
+      "id": "dinh-1744-phu-yen",
+      "ten": "Phú Yên dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Phú Yên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Phú Yên đổi tên từ dinh Trấn Biên cũ.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-phu-yen-vung-dat-hoa-vang-co-xanh-tung-mot-lan-sap-nhap/209818.html"
+      ],
+      "tinh_nay": [
+        "Phú Yên"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-phu-yen-vung-dat-hoa-vang-co-xanh-tung-mot-lan-sap-nhap/209818.html"
+      ]
+    },
+    {
+      "id": "dinh-1744-binh-khang",
+      "ten": "Bình Khang dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Khánh Hòa (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Bình Khang gồm hai phủ Bình Khang và Diên Khánh, nay thuộc Khánh Hòa.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-khanh-hoa-hinh-thanh-chia-tach-va-sap-nhap-qua-tung-thoi-ky/209654.html"
+      ],
+      "tinh_nay": [
+        "Khánh Hòa"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-khanh-hoa-hinh-thanh-chia-tach-va-sap-nhap-qua-tung-thoi-ky/209654.html"
+      ]
+    },
+    {
+      "id": "dinh-1744-binh-thuan",
+      "ten": "Bình Thuận dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bình Thuận và Ninh Thuận (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Thuận Thành đổi tên thành dinh Bình Thuận năm 1698. Trấn này trải từ phía nam sông Phan Rang đến hết tỉnh Bình Thuận ngày nay. Phần Ninh Thuận ở phía bắc sông thuộc dinh Bình Khang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Lâm Đồng — https://baolamdong.vn/binh-thuan-vai-chuyen-thoi-mo-dat-362289.html",
+        "Cổng thông tin điện tử khanhhoa.gov.vn — https://khanhhoa.gov.vn/vi/gioi-thieu-tong-quan-789/lich-su-hinh-thanh"
+      ],
+      "tinh_nay": [
+        "Bình Thuận",
+        "Ninh Thuận"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Lâm Đồng — https://baolamdong.vn/binh-thuan-vai-chuyen-thoi-mo-dat-362289.html",
+        "Cổng thông tin điện tử khanhhoa.gov.vn — https://khanhhoa.gov.vn/vi/gioi-thieu-tong-quan-789/lich-su-hinh-thanh"
+      ]
+    },
+    {
+      "id": "dinh-1744-tran-bien",
+      "ten": "Trấn Biên dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Đồng Nai, Bà Rịa - Vũng Tàu, Bình Dương và Bình Phước (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Trấn Biên ở huyện Phước Long, nay là Đồng Nai, Bà Rịa - Vũng Tàu, Bình Dương, Bình Phước và một phần nhỏ Thành phố Hồ Chí Minh. Phần cuối được tô cho dinh Phiên Trấn.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-thanh-pho-ho-chi-minh-trung-tam-kinh-te-van-hoa-giao-duc-cua-ca-nuoc/204698.html",
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/lich-su-binh-phuoc-qua-cac-thoi-ky-ky-1-vung-dat-binh-phuoc-trong-thoi-ky-phong-kien"
+      ],
+      "tinh_nay": [
+        "Đồng Nai",
+        "Bà Rịa - Vũng Tàu",
+        "Bình Dương",
+        "Bình Phước"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-thanh-pho-ho-chi-minh-trung-tam-kinh-te-van-hoa-giao-duc-cua-ca-nuoc/204698.html",
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/lich-su-binh-phuoc-qua-cac-thoi-ky-ky-1-vung-dat-binh-phuoc-trong-thoi-ky-phong-kien"
+      ]
+    },
+    {
+      "id": "dinh-1744-phien-tran",
+      "ten": "Phiên Trấn dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (1744)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "TP HCM, Tây Ninh và Long An (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Phiên Trấn ở huyện Tân Bình, nay là Thành phố Hồ Chí Minh, Tây Ninh, phần lớn Long An và một phần Tiền Giang. Tiền Giang không được tô vì nguồn chỉ nêu một phần.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-thanh-pho-ho-chi-minh-trung-tam-kinh-te-van-hoa-giao-duc-cua-ca-nuoc/204698.html"
+      ],
+      "tinh_nay": [
+        "TP HCM",
+        "Tây Ninh",
+        "Long An"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-thanh-pho-ho-chi-minh-trung-tam-kinh-te-van-hoa-giao-duc-cua-ca-nuoc/204698.html"
+      ]
+    },
+    {
+      "id": "dinh-1744-long-ho",
+      "ten": "Long Hồ dinh",
+      "cap": "dinh",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (từ năm 1732)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Vĩnh Long, Bến Tre, Trà Vinh, An Giang và Đồng Tháp (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Long Hồ lập năm 1732 trên đất Vĩnh Long, Bến Tre. Trang lịch sử Vĩnh Long kể thêm Trà Vinh và An Giang. Vùng Châu Đốc (An Giang) và Sa Đéc (Đồng Tháp) nhập vào từ năm 1757; Trà Vinh nhập vào đời chúa Nguyễn Phúc Khoát (1738–1765). Phạm vi tô vì vậy rộng hơn dinh Long Hồ năm 1744. Nguồn này còn ghi sau năm 1749 dinh nhận Long Xuyên, Kiên Giang, Trấn Di, Trấn Giang, khác với các nguồn xếp bốn vùng ấy vào trấn Hà Tiên.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ky-i-dia-gioi-hanh-chinh-viet-nam-thoi-ky-quan-chu.htm",
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-vinh-long-trai-tim-cua-vung-dong-bang-song-cuu-long-post1021583.vnp",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-thap-dat-sen-hong-thanh-binh-va-thinh-vuong/224816.html"
+      ],
+      "tinh_nay": [
+        "Vĩnh Long",
+        "Bến Tre",
+        "Trà Vinh",
+        "An Giang",
+        "Đồng Tháp"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ky-i-dia-gioi-hanh-chinh-viet-nam-thoi-ky-quan-chu.htm",
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-vinh-long-trai-tim-cua-vung-dong-bang-song-cuu-long-post1021583.vnp",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-thap-dat-sen-hong-thanh-binh-va-thinh-vuong/224816.html"
+      ]
+    },
+    {
+      "id": "tran-ha-tien-1744",
+      "ten": "Trấn Hà Tiên",
+      "cap": "trấn",
+      "ky_id": "dai-viet-le-trung-hung",
+      "ky_id_de_xuat": "trinh-nguyen (1533–1789, mốc 1744 cho 12 dinh)",
+      "thoi_ky": "Chúa Nguyễn (từ năm 1714)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Kiên Giang, Cà Mau, Bạc Liêu, Hậu Giang và Cần Thơ (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Hà Tiên là trấn riêng, đứng ngoài 12 dinh. Mạc Thiên Tứ mở rộng đất đến Cà Mau, Bạc Liêu, Hậu Giang, Cần Thơ. Vùng Trấn Di được một nguồn ghi là Bạc Liêu, nguồn khác ghi là Sóc Trăng và Bạc Liêu; Sóc Trăng vì vậy không được tô.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Cần Thơ — https://baocantho.com.vn/tp-can-tho-a24892.html",
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ky-i-dia-gioi-hanh-chinh-viet-nam-thoi-ky-quan-chu.htm"
+      ],
+      "tinh_nay": [
+        "Kiên Giang",
+        "Cà Mau",
+        "Bạc Liêu",
+        "Hậu Giang",
+        "Cần Thơ"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Cần Thơ — https://baocantho.com.vn/tp-can-tho-a24892.html",
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/ky-i-dia-gioi-hanh-chinh-viet-nam-thoi-ky-quan-chu.htm"
+      ]
+    },
+    {
+      "id": "tran-1802-kinh-bac",
+      "ten": "Trấn Kinh Bắc (trấn Bắc Ninh từ năm 1822)",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bắc Ninh và Bắc Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Đầu thời Nguyễn, trấn Kinh Bắc gồm 4 phủ Thuận An, Từ Sơn, Lạng Giang, Bắc Hà và 20 huyện.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "Báo Dân trí — https://dantri.com.vn/noi-vu/nhung-tinh-lon-tai-lap-sau-nhieu-nam-chia-tach-20250415184830426.htm"
+      ],
+      "tinh_nay": [
+        "Bắc Ninh",
+        "Bắc Giang"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử anlac.bacninh.gov.vn — https://anlac.bacninh.gov.vn/news?p_p_id=newsdetail_WAR_bacninhportlet&p_p_lifecycle=0&p_p_state=pop_up&p_p_mode=view&_newsdetail_WAR_bacninhportlet_urlTitle=tu-tran-kinh-bac-en-thanh-pho-bac-ninh-155439278&_newsdetail_WAR_bacninhportlet_languageId=vi_VN&_newsdetail_WAR_bacninhportlet_viewMode=print&_newsdetail_WAR_bacninhportlet_print=true",
+        "Báo Dân trí — https://dantri.com.vn/noi-vu/nhung-tinh-lon-tai-lap-sau-nhieu-nam-chia-tach-20250415184830426.htm"
+      ]
+    },
+    {
+      "id": "tran-1802-son-nam-thuong",
+      "ten": "Trấn Sơn Nam Thượng",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hà Nam (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Hà Nam đầu thời Nguyễn là phủ Lỵ Nhân thuộc trấn Sơn Nam Thượng. Một phần phía nam Hà Nội ngày nay cũng thuộc trấn này nhưng không được tô.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html"
+      ],
+      "tinh_nay": [
+        "Hà Nam"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ha-nam-tinh-co-it-don-vi-hanh-chinh-cap-huyen-nhat-ca-nuoc/199198.html"
+      ]
+    },
+    {
+      "id": "tran-1802-son-nam-ha",
+      "ten": "Trấn Sơn Nam Hạ (trấn Nam Định từ năm 1822)",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Nam Định và Thái Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Sơn Nam Hạ đổi tên thành trấn Nam Định, gồm cả phần đất Thái Bình ngày nay.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nam-dinh-va-bon-lan-sap-nhap-chia-tach/198610.html"
+      ],
+      "tinh_nay": [
+        "Nam Định",
+        "Thái Bình"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nam-dinh-va-bon-lan-sap-nhap-chia-tach/198610.html"
+      ]
+    },
+    {
+      "id": "tran-1802-son-tay",
+      "ten": "Trấn Sơn Tây",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Trấn sở ở vùng trung tâm thị xã Sơn Tây, nay thuộc Hà Nội, từ năm 1822; chấm trên bản đồ là vị trí ước lượng",
+      "lat": 21.1391975,
+      "lon": 105.5045137,
+      "nay_la": "Vĩnh Phúc và Phú Thọ (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn sở Sơn Tây chuyển về vùng trung tâm thị xã Sơn Tây ngày nay năm 1822. Phủ Tam Đới, sau đổi là Vĩnh Tường, nay thuộc Vĩnh Phúc. Phần lớn Phú Thọ thuộc Sơn Tây, trừ hai huyện Thanh Xuyên và Yên Lập. Hoà Bình thuộc cả Sơn Tây và Hưng Hoá nên không tô.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Tạp chí Văn hóa và Phát triển — https://vanhoavaphattrien.vn/vinh-phuc-su-bien-dong-cuong-vuc-tu-phu-vinh-tuong-den-huyen-vinh-tuong-qua-cac-thoi-ky-lich-su-a16455.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html"
+      ],
+      "tinh_nay": [
+        "Vĩnh Phúc",
+        "Phú Thọ"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Tạp chí Văn hóa và Phát triển — https://vanhoavaphattrien.vn/vinh-phuc-su-bien-dong-cuong-vuc-tu-phu-vinh-tuong-den-huyen-vinh-tuong-qua-cac-thoi-ky-lich-su-a16455.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-phu-tho-vung-dat-to-coi-nguon-cua-dan-toc-viet-nam/215275.html"
+      ],
+      "ghi_chu_bien_tap": "Toạ độ lấy từ mục có sẵn trong kho: thanh-co-son-tay trong di-tich-quoc-gia.json."
+    },
+    {
+      "id": "tran-1802-hai-duong",
+      "ten": "Trấn Hải Dương",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hải Dương và Hải Phòng (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Hải Dương là một trong năm nội trấn của Bắc Thành. Vùng Hải Phòng thuộc trấn này.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Bảo tàng Lịch sử quốc gia — https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-hai-phong-thanh-pho-co-vi-tri-quan-trong-chien-luoc-cua-quoc-gia/189880.html"
+      ],
+      "tinh_nay": [
+        "Hải Dương",
+        "Hải Phòng"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Bảo tàng Lịch sử quốc gia — https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-hai-phong-thanh-pho-co-vi-tri-quan-trong-chien-luoc-cua-quoc-gia/189880.html"
+      ]
+    },
+    {
+      "id": "tran-1802-cao-bang",
+      "ten": "Trấn Cao Bằng",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Cao Bằng (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Cao Bằng gồm 4 châu Thạch Lâm, Quảng Uyên, Thượng Lang, Hạ Lang. Vùng Bảo Lạc thuộc trấn Tuyên Quang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử caobang.gov.vn — https://caobang.gov.vn/lich-su/cao-bang-thoi-phong-kien-doc-lap-trong-nua-dau-the-ky-xix-938602"
+      ],
+      "tinh_nay": [
+        "Cao Bằng"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử caobang.gov.vn — https://caobang.gov.vn/lich-su/cao-bang-thoi-phong-kien-doc-lap-trong-nua-dau-the-ky-xix-938602"
+      ]
+    },
+    {
+      "id": "tran-1802-tuyen-quang",
+      "ten": "Trấn Tuyên Quang",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Tuyên Quang và Hà Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Tuyên Quang có phủ Yên Bình, huyện Phúc Yên và 5 châu, trong đó có Đại Man, Vị Xuyên, Bảo Lạc, Lục Yên. Hà Giang ứng với châu Vị Xuyên theo cùng bài báo. Lục Yên và Bảo Lạc nay thuộc Yên Bái và Cao Bằng, chỉ ghi chú.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Tuyên Quang — https://baotuyenquang.com.vn/buoc-ngoat-lich-su-trong-qua-trinh-phat-trien-tuyen-quang-150864.html"
+      ],
+      "tinh_nay": [
+        "Tuyên Quang",
+        "Hà Giang"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Tuyên Quang — https://baotuyenquang.com.vn/buoc-ngoat-lich-su-trong-qua-trinh-phat-trien-tuyen-quang-150864.html"
+      ]
+    },
+    {
+      "id": "tran-1802-hung-hoa",
+      "ten": "Trấn Hưng Hoá",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Điện Biên, Yên Bái, Lào Cai và Sơn La (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Đầu đời Gia Long, Điện Biên thuộc phủ Gia Hưng; Yên Bái thuộc phủ Quy Hoá. Trang tỉnh Lào Cai xếp vùng này vào các châu Thuỷ Vỹ, Văn Bàn của phủ Quy Hoá. Hoà Bình thuộc cả Hưng Hoá và Sơn Tây nên không tô.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html",
+        "Cổng thông tin điện tử laocai.gov.vn — http://www.laocai.gov.vn/qua-trinh-hinh-thanh-va-phat-trien",
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455"
+      ],
+      "tinh_nay": [
+        "Điện Biên",
+        "Yên Bái",
+        "Lào Cai",
+        "Sơn La"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Nhân Dân — https://special.nhandan.vn/Dien-Bien-Phu-duoi-goc-nhin-dan-toc-hoc-lich-su/index.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-yen-bai-cua-ngo-phen-dau-vung-tay-bac/198851.html",
+        "Cổng thông tin điện tử laocai.gov.vn — http://www.laocai.gov.vn/qua-trinh-hinh-thanh-va-phat-trien",
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455"
+      ]
+    },
+    {
+      "id": "tran-1802-quang-yen",
+      "ten": "Trấn Yên Quảng (trấn Quảng Yên từ năm 1822)",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Ninh (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nhà Nguyễn đổi trấn Yên Quảng thành trấn Quảng Yên, nay thuộc Quảng Ninh.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-quang-ninh-dau-tau-cua-vung-kinh-te-trong-diem-phia-bac/198646.html"
+      ],
+      "tinh_nay": [
+        "Quảng Ninh"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-quang-ninh-dau-tau-cua-vung-kinh-te-trong-diem-phia-bac/198646.html"
+      ]
+    },
+    {
+      "id": "tran-1802-ninh-binh",
+      "ten": "Đạo Thanh Bình (đạo Ninh Bình, trấn Ninh Bình)",
+      "cap": "đạo",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1806–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Ninh Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vùng Ninh Bình là đạo Thanh Bình từ năm 1806, đạo Ninh Bình từ năm 1822 và trấn Ninh Bình từ năm 1829.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ninh-binh-kinh-do-cua-ba-vuong-trieu-dinh-le-ly/209659.html"
+      ],
+      "tinh_nay": [
+        "Ninh Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-ninh-binh-kinh-do-cua-ba-vuong-trieu-dinh-le-ly/209659.html"
+      ]
+    },
+    {
+      "id": "tran-1802-nghe-an",
+      "ten": "Trấn Nghệ An",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Nghệ An và Hà Tĩnh (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Nghệ An gồm đất Nghệ An và Hà Tĩnh. Năm 1831, vua Minh Mệnh chia trấn thành hai tỉnh.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ],
+      "tinh_nay": [
+        "Nghệ An",
+        "Hà Tĩnh"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-nghe-an-vung-dat-dia-linh-nhan-kiet-giau-truyen-thong-cach-mang/203487.html"
+      ]
+    },
+    {
+      "id": "dinh-1802-quang-duc",
+      "ten": "Dinh Quảng Đức",
+      "cap": "dinh",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1801–1822)",
+      "ly_so": "Phú Xuân, nay thuộc Huế; chấm trên bản đồ là vị trí ước lượng",
+      "lat": 16.463,
+      "lon": 107.59,
+      "nay_la": "Huế (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Quảng Đức gồm ba huyện Hương Trà, Quảng Điền, Phú Vang của phủ Triệu Phong, nay thuộc Huế.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/lich-su-bien-dong-dia-gioi-hanh-chinh-thua-thien-hue-tu-do-thi-co-den-thanh-pho-truc-thuoc-trung-uong-ky-i-tu-thuan-hoa-phu-xuan-den-kinh-thanh-hue.htm"
+      ],
+      "tinh_nay": [
+        "Huế"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/lich-su-bien-dong-dia-gioi-hanh-chinh-thua-thien-hue-tu-do-thi-co-den-thanh-pho-truc-thuoc-trung-uong-ky-i-tu-thuan-hoa-phu-xuan-den-kinh-thanh-hue.htm"
+      ],
+      "ghi_chu_bien_tap": "Toạ độ lấy từ mục có sẵn trong kho: phu-thua-thien-1831."
+    },
+    {
+      "id": "dinh-1802-quang-tri",
+      "ten": "Dinh Quảng Trị",
+      "cap": "dinh",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (từ năm 1801)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Trị (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nguyễn Ánh lập dinh Quảng Trị năm 1801, gồm đất các huyện Hải Lăng, Đăng Xương và vùng lân cận.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-quang-tri-vung-dat-anh-hung-va-nhung-lan-thay-doi-dia-gioi-hanh-chinh/199599.html"
+      ],
+      "tinh_nay": [
+        "Quảng Trị"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-quang-tri-vung-dat-anh-hung-va-nhung-lan-thay-doi-dia-gioi-hanh-chinh/199599.html"
+      ]
+    },
+    {
+      "id": "dinh-1802-quang-nam",
+      "ten": "Dinh Quảng Nam",
+      "cap": "dinh",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Nam và Đà Nẵng (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Vua Gia Long đặt lại dinh Quảng Nam gồm hai phủ Điện Bàn và Thăng Hoa. Vùng Đà Nẵng thuộc phủ Điện Bàn.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử nguhanhson.danang.gov.vn — https://nguhanhson.danang.gov.vn/chi-tiet-tin-tuc?dinhdanh=33941&cat=1102"
+      ],
+      "tinh_nay": [
+        "Quảng Nam",
+        "Đà Nẵng"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử nguhanhson.danang.gov.vn — https://nguhanhson.danang.gov.vn/chi-tiet-tin-tuc?dinhdanh=33941&cat=1102"
+      ]
+    },
+    {
+      "id": "tran-1802-quang-nghia",
+      "ten": "Dinh Quảng Nghĩa (trấn Quảng Nghĩa từ năm 1808)",
+      "cap": "dinh",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Ngãi (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Phủ Hoà Nghĩa thời Tây Sơn đổi thành dinh Quảng Nghĩa, năm 1808 đổi thành trấn.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-quang-ngai-cai-noi-cua-nen-van-hoa-sa-huynh/214945.html"
+      ],
+      "tinh_nay": [
+        "Quảng Ngãi"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-quang-ngai-cai-noi-cua-nen-van-hoa-sa-huynh/214945.html"
+      ]
+    },
+    {
+      "id": "tran-1802-phu-yen",
+      "ten": "Trấn Phú Yên",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (từ năm 1808)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Phú Yên (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1808, vua Gia Long đổi dinh Phú Yên thành trấn Phú Yên.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-phu-yen-vung-dat-hoa-vang-co-xanh-tung-mot-lan-sap-nhap/209818.html"
+      ],
+      "tinh_nay": [
+        "Phú Yên"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-phu-yen-vung-dat-hoa-vang-co-xanh-tung-mot-lan-sap-nhap/209818.html"
+      ]
+    },
+    {
+      "id": "tran-1802-binh-hoa",
+      "ten": "Dinh Bình Hoà (trấn Bình Hoà)",
+      "cap": "dinh",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1803–1831)",
+      "ly_so": "Thành Diên Khánh, nay thuộc Khánh Hòa; chấm trên bản đồ là vị trí ước lượng",
+      "lat": 12.2598246,
+      "lon": 109.1000184,
+      "nay_la": "Khánh Hòa (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Dinh Bình Khang đổi tên thành dinh Bình Hoà năm 1803, nay thuộc Khánh Hòa. Lỵ sở đặt ở thành Diên Khánh.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-khanh-hoa-hinh-thanh-chia-tach-va-sap-nhap-qua-tung-thoi-ky/209654.html"
+      ],
+      "tinh_nay": [
+        "Khánh Hòa"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-khanh-hoa-hinh-thanh-chia-tach-va-sap-nhap-qua-tung-thoi-ky/209654.html"
+      ],
+      "ghi_chu_bien_tap": "Toạ độ lấy từ mục có sẵn trong kho: Thành cổ Diên Khánh trong lớp di tích."
+    },
+    {
+      "id": "tran-1802-phien-an",
+      "ten": "Trấn Phiên An",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1808–1832)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "TP HCM, Tây Ninh và Long An (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Phiên Trấn dinh cũ đổi thành trấn Phiên An, một trong năm trấn của Gia Định thành. Huyện Tân Bình cũ ứng với Thành phố Hồ Chí Minh, Tây Ninh và phần lớn Long An. Một nguồn khác mô tả trấn Phiên An là vùng Sài Gòn và Bình Dương; Bình Dương được các nguồn khác xếp vào Biên Hoà.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-thanh-pho-ho-chi-minh-trung-tam-kinh-te-van-hoa-giao-duc-cua-ca-nuoc/204698.html"
+      ],
+      "tinh_nay": [
+        "TP HCM",
+        "Tây Ninh",
+        "Long An"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-thanh-pho-ho-chi-minh-trung-tam-kinh-te-van-hoa-giao-duc-cua-ca-nuoc/204698.html"
+      ]
+    },
+    {
+      "id": "tran-1802-bien-hoa",
+      "ten": "Trấn Biên Hoà",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1808–1832)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Đồng Nai, Bà Rịa - Vũng Tàu, Bình Phước và Bình Dương (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Biên Hoà gồm đất Đồng Nai, Bà Rịa - Vũng Tàu, Bình Phước, Bình Dương và một phần Thành phố Hồ Chí Minh. Phần cuối được tô cho trấn Phiên An.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-nai-nhung-thay-doi-ve-dia-gioi-hanh-chinh-qua-tung-thoi-ky/214338.html"
+      ],
+      "tinh_nay": [
+        "Đồng Nai",
+        "Bà Rịa - Vũng Tàu",
+        "Bình Phước",
+        "Bình Dương"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-nai-nhung-thay-doi-ve-dia-gioi-hanh-chinh-qua-tung-thoi-ky/214338.html"
+      ]
+    },
+    {
+      "id": "tran-1802-vinh-thanh",
+      "ten": "Trấn Vĩnh Thanh",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1808–1832)",
+      "ly_so": "Tầm Bào, nay là thành phố Vĩnh Long (địa giới trước tháng 7/2025). Chưa tra được toạ độ.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "An Giang, Vĩnh Long, Trà Vinh, Bến Tre, Cần Thơ, Sóc Trăng và Đồng Tháp (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Trấn Vĩnh Thanh có phủ Định Viễn và 4 huyện. Đồng Tháp nằm trên cả trấn Vĩnh Thanh và trấn Định Tường; bản đồ tô theo phần nguồn kể trước.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-an-giang-cua-ngo-giao-thuong-quoc-te-quan-trong-cua-vung/215038.html",
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-vinh-long-trai-tim-cua-vung-dong-bang-song-cuu-long-post1021583.vnp",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-tra-vinh-vi-tri-chien-luoc-vung-dong-bang-song-cuu-long/223155.html",
+        "Báo Cần Thơ — https://baocantho.com.vn/tinh-ben-tre-a24899.html",
+        "Báo Cần Thơ — https://baocantho.com.vn/tp-can-tho-a24892.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-soc-trang-cua-ngo-giao-thuong-cua-cac-tinh-mien-tay/214746.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-thap-dat-sen-hong-thanh-binh-va-thinh-vuong/224816.html"
+      ],
+      "tinh_nay": [
+        "An Giang",
+        "Vĩnh Long",
+        "Trà Vinh",
+        "Bến Tre",
+        "Cần Thơ",
+        "Sóc Trăng",
+        "Đồng Tháp"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-an-giang-cua-ngo-giao-thuong-quoc-te-quan-trong-cua-vung/215038.html",
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-vinh-long-trai-tim-cua-vung-dong-bang-song-cuu-long-post1021583.vnp",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-tra-vinh-vi-tri-chien-luoc-vung-dong-bang-song-cuu-long/223155.html",
+        "Báo Cần Thơ — https://baocantho.com.vn/tinh-ben-tre-a24899.html",
+        "Báo Cần Thơ — https://baocantho.com.vn/tp-can-tho-a24892.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-soc-trang-cua-ngo-giao-thuong-cua-cac-tinh-mien-tay/214746.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-thap-dat-sen-hong-thanh-binh-va-thinh-vuong/224816.html"
+      ]
+    },
+    {
+      "id": "tran-1802-lang-son",
+      "ten": "Trấn Lạng Sơn",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Lạng Sơn (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Lạng Sơn là một trong sáu ngoại trấn của Bắc Thành. Vùng tô giữ một tỉnh Lạng Sơn vì nguồn không nêu phần đất nay thuộc tỉnh khác.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Bảo tàng Lịch sử quốc gia — https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html"
+      ],
+      "tinh_nay": [
+        "Lạng Sơn"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Bảo tàng Lịch sử quốc gia — https://baotanglichsu.vn/vi/Articles/3096/11163/to-chuc-chinh-quyen-djia-phuong-thoi-minh-menh.html"
+      ]
+    },
+    {
+      "id": "tran-1802-thai-nguyen",
+      "ten": "Trấn Thái Nguyên",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thái Nguyên và Bắc Kạn (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Thái Nguyên là một trong sáu ngoại trấn của Bắc Thành. Năm 1831, xứ này đổi thành tỉnh gồm hai phủ Phú Bình và Thông Hoá; Bắc Kạn thuộc phủ Thông Hoá.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-nguyen-trung-tam-cong-nghiep-lon-cua-khu-vuc-mien-bac/202361.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-bac-kan-tinh-co-dan-so-it-nhat-trong-ca-nuoc/199704.html"
+      ],
+      "tinh_nay": [
+        "Thái Nguyên",
+        "Bắc Kạn"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thai-nguyen-trung-tam-cong-nghiep-lon-cua-khu-vuc-mien-bac/202361.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-bac-kan-tinh-co-dan-so-it-nhat-trong-ca-nuoc/199704.html"
+      ]
+    },
+    {
+      "id": "tran-1802-thanh-hoa",
+      "ten": "Trấn Thanh Hoá (trấn Thanh Hoa)",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thanh Hoá (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1802, nhà Nguyễn đặt trấn Thanh Hoá. Đạo Thanh Bình, nay là Ninh Bình, vẫn thuộc trấn này đến năm 1829; bản đồ tô Ninh Bình theo đơn vị riêng.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ],
+      "tinh_nay": [
+        "Thanh Hoá"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-thanh-hoa-noi-phat-trien-ruc-ro-cua-nen-van-hoa-dong-son/198690.html"
+      ]
+    },
+    {
+      "id": "dinh-1802-quang-binh",
+      "ten": "Dinh Quảng Bình",
+      "cap": "dinh",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1831)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Quảng Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Năm 1806, các dinh Quảng Bình và Quảng Trị được đặt làm Hữu dực của kinh đô.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/lich-su-bien-dong-dia-gioi-hanh-chinh-thua-thien-hue-tu-do-thi-co-den-thanh-pho-truc-thuoc-trung-uong-ky-i-tu-thuan-hoa-phu-xuan-den-kinh-thanh-hue.htm"
+      ],
+      "tinh_nay": [
+        "Quảng Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/lich-su-bien-dong-dia-gioi-hanh-chinh-thua-thien-hue-tu-do-thi-co-den-thanh-pho-truc-thuoc-trung-uong-ky-i-tu-thuan-hoa-phu-xuan-den-kinh-thanh-hue.htm"
+      ]
+    },
+    {
+      "id": "tran-1802-binh-dinh",
+      "ten": "Dinh Bình Định (trấn Bình Định)",
+      "cap": "dinh",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (từ năm 1803)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bình Định (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Phủ Quy Nhơn được đặt làm dinh Bình Định đầu đời Gia Long.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử danang.gov.vn — https://danang.gov.vn/web/dng/-/quang-nam-da-nang-qua-cac-dia-danh-phan-14-i"
+      ],
+      "tinh_nay": [
+        "Bình Định"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử danang.gov.vn — https://danang.gov.vn/web/dng/-/quang-nam-da-nang-qua-cac-dia-danh-phan-14-i"
+      ]
+    },
+    {
+      "id": "tran-1802-binh-thuan",
+      "ten": "Trấn Bình Thuận",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (từ năm 1808)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Bình Thuận (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Từ năm 1808 gọi là trấn Bình Thuận, có phủ Bình Thuận và hai huyện An Phước, Hoà Đa. Huyện An Phước nay thuộc Ninh Thuận; bản đồ chỉ ghi chú vì nguồn nêu một huyện.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Lâm Đồng — https://baolamdong.vn/190-nam-binh-thuan-duoc-vua-minh-mang-doi-tu-tran-sang-tinh-354405.html"
+      ],
+      "tinh_nay": [
+        "Bình Thuận"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Lâm Đồng — https://baolamdong.vn/190-nam-binh-thuan-duoc-vua-minh-mang-doi-tu-tran-sang-tinh-354405.html"
+      ]
+    },
+    {
+      "id": "tran-1802-dinh-tuong",
+      "ten": "Trấn Định Tường",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1832)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Tiền Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Đất Tiền Giang thuộc trấn Định Tường, gồm phủ Kiến An và ba huyện Kiến Hưng, Kiến Hoà, Kiến Đăng. Trung tâm Lưu trữ quốc gia I và Bảo tàng Lịch sử quốc gia gọi trấn này đầu đời Gia Long là Vĩnh Tường.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Dân trí — https://dantri.com.vn/thoi-su/tien-giang-da-trai-qua-bao-nhieu-lan-dieu-chinh-dia-gioi-hanh-chinh-20250402092508251.htm"
+      ],
+      "tinh_nay": [
+        "Tiền Giang"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Báo Dân trí — https://dantri.com.vn/thoi-su/tien-giang-da-trai-qua-bao-nhieu-lan-dieu-chinh-dia-gioi-hanh-chinh-20250402092508251.htm"
+      ]
+    },
+    {
+      "id": "tran-1802-ha-tien",
+      "ten": "Trấn Hà Tiên",
+      "cap": "trấn",
+      "ky_id": "dai-nam-1802",
+      "ky_id_de_xuat": "nguyen-1802-1831",
+      "thoi_ky": "Nguyễn (1802–1832)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Kiên Giang và Cà Mau (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Huyện Kiên Giang thuộc trấn Vĩnh Thanh đầu đời Gia Long, chuyển về phủ An Biên, trấn Hà Tiên năm 1810. Cà Mau là huyện Long Xuyên của trấn Hà Tiên.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/dia-gioi-kien-giang-duoi-trieu-nguyen.htm",
+        "Báo Lao Động — https://laodong.vn/van-hoa/nhin-lai-lich-su-hinh-thanh-sap-nhap-tinh-ca-mau-va-bac-lieu-1492110.ldo"
+      ],
+      "tinh_nay": [
+        "Kiên Giang",
+        "Cà Mau"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trung tâm Lưu trữ quốc gia I — https://archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/dia-gioi-kien-giang-duoi-trieu-nguyen.htm",
+        "Báo Lao Động — https://laodong.vn/van-hoa/nhin-lai-lich-su-hinh-thanh-sap-nhap-tinh-ca-mau-va-bac-lieu-1492110.ldo"
+      ]
+    },
+    {
+      "id": "khu-vuc-1876-sai-gon",
+      "ten": "Khu vực hành chính Sài Gòn",
+      "cap": "khu vực hành chính",
+      "ky_id": "dai-nam-1876",
+      "ky_id_de_xuat": "phap-1862-1887",
+      "thoi_ky": "Nam Kỳ thuộc Pháp (từ năm 1876)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Tây Ninh, Bình Dương, Đồng Nai, Bà Rịa - Vũng Tàu và TP HCM (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nghị định ngày 5/1/1876 chia Nam Kỳ thành 4 khu vực hành chính. Khu vực Sài Gòn gồm 5 tiểu khu Tây Ninh, Thủ Dầu Một, Biên Hoà, Bà Rịa, Gia Định. Tiểu khu Thủ Dầu Một ứng với Bình Dương, Biên Hoà với Đồng Nai theo trang lịch sử hai tỉnh.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-binh-duong-tu-vung-dat-thuan-nong-thanh-trung-tam-cua-viet-nam/214895.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-nai-nhung-thay-doi-ve-dia-gioi-hanh-chinh-qua-tung-thoi-ky/214338.html",
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/qua-trinh-thanh-lap-tinh-tay-ninh-thoi-ky-phong-kien-phap-thuoc/"
+      ],
+      "tinh_nay": [
+        "Tây Ninh",
+        "Bình Dương",
+        "Đồng Nai",
+        "Bà Rịa - Vũng Tàu",
+        "TP HCM"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-binh-duong-tu-vung-dat-thuan-nong-thanh-trung-tam-cua-viet-nam/214895.html",
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-dong-nai-nhung-thay-doi-ve-dia-gioi-hanh-chinh-qua-tung-thoi-ky/214338.html",
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/qua-trinh-thanh-lap-tinh-tay-ninh-thoi-ky-phong-kien-phap-thuoc/"
+      ]
+    },
+    {
+      "id": "khu-vuc-1876-my-tho",
+      "ten": "Khu vực hành chính Mỹ Tho",
+      "cap": "khu vực hành chính",
+      "ky_id": "dai-nam-1876",
+      "ky_id_de_xuat": "phap-1862-1887",
+      "thoi_ky": "Nam Kỳ thuộc Pháp (từ năm 1876)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Tiền Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Khu vực Mỹ Tho gồm Mỹ Tho, Tân An, Gò Công và Chợ Lớn. Chợ Lớn nay thuộc Thành phố Hồ Chí Minh, được tô cho khu vực Sài Gòn. Tân An nay thuộc Long An; nguồn đã mở không nêu phạm vi đối chiếu nên Long An chỉ ghi chú.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/qua-trinh-thanh-lap-tinh-tay-ninh-thoi-ky-phong-kien-phap-thuoc/"
+      ],
+      "tinh_nay": [
+        "Tiền Giang"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/qua-trinh-thanh-lap-tinh-tay-ninh-thoi-ky-phong-kien-phap-thuoc/"
+      ]
+    },
+    {
+      "id": "khu-vuc-1876-vinh-long",
+      "ten": "Khu vực hành chính Vĩnh Long",
+      "cap": "khu vực hành chính",
+      "ky_id": "dai-nam-1876",
+      "ky_id_de_xuat": "phap-1862-1887",
+      "thoi_ky": "Nam Kỳ thuộc Pháp (từ năm 1876)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Vĩnh Long, Trà Vinh, Bến Tre và Đồng Tháp (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Khu vực Vĩnh Long gồm 4 tiểu khu Vĩnh Long, Trà Vinh, Bến Tre, Sa Đéc. Sa Đéc nay thuộc Đồng Tháp; một phần Đồng Tháp thuộc các hạt Long Xuyên và Châu Đốc.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Vĩnh Long — https://travinh.baovinhlong.vn/xa-hoi/lich-su-nhung-lan-doi-ten-chia-tach-sap-nhap-vung-dat-tra-vinh-44656.html",
+        "Trung tâm Lưu trữ quốc gia I — https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/dong-thap-%E2%80%93-nhung-dau-moc-lich-su.htm"
+      ],
+      "tinh_nay": [
+        "Vĩnh Long",
+        "Trà Vinh",
+        "Bến Tre",
+        "Đồng Tháp"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Báo Vĩnh Long — https://travinh.baovinhlong.vn/xa-hoi/lich-su-nhung-lan-doi-ten-chia-tach-sap-nhap-vung-dat-tra-vinh-44656.html",
+        "Trung tâm Lưu trữ quốc gia I — https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/dong-thap-%E2%80%93-nhung-dau-moc-lich-su.htm"
+      ]
+    },
+    {
+      "id": "khu-vuc-1876-bat-sac",
+      "ten": "Khu vực hành chính Bát Sắc (Bassac)",
+      "cap": "khu vực hành chính",
+      "ky_id": "dai-nam-1876",
+      "ky_id_de_xuat": "phap-1862-1887",
+      "thoi_ky": "Nam Kỳ thuộc Pháp (từ năm 1876)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Sóc Trăng, An Giang và Kiên Giang (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Khu vực Bát Sắc gồm Châu Đốc, Long Xuyên, Rạch Giá, Trà Ôn và Sóc Trăng. Châu Đốc thuộc An Giang; Rạch Giá thuộc Kiên Giang.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-soc-trang-cua-ngo-giao-thuong-cua-cac-tinh-mien-tay/214746.html",
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/qua-trinh-thanh-lap-tinh-tay-ninh-thoi-ky-phong-kien-phap-thuoc/",
+        "Cổng thông tin điện tử chauphu.angiang.gov.vn — https://chauphu.angiang.gov.vn/qua-trinh-hinh-thanh-va-phat-trien",
+        "Báo Cần Thơ — https://baocantho.com.vn/tp-can-tho-a24892.html"
+      ],
+      "tinh_nay": [
+        "Sóc Trăng",
+        "An Giang",
+        "Kiên Giang"
+      ],
+      "khop": "mot-phan",
+      "nguon_anh_xa": [
+        "Trang thông tin Báo cáo viên — https://baocaovien.vn/tin-tuc/lich-su-tinh-soc-trang-cua-ngo-giao-thuong-cua-cac-tinh-mien-tay/214746.html",
+        "Tạp chí Văn thư Lưu trữ Việt Nam — https://luutruvn.com/qua-trinh-thanh-lap-tinh-tay-ninh-thoi-ky-phong-kien-phap-thuoc/",
+        "Cổng thông tin điện tử chauphu.angiang.gov.vn — https://chauphu.angiang.gov.vn/qua-trinh-hinh-thanh-va-phat-trien",
+        "Báo Cần Thơ — https://baocantho.com.vn/tp-can-tho-a24892.html"
+      ]
+    },
+    {
+      "id": "tinh-muong-1886",
+      "ten": "Tỉnh Mường",
+      "cap": "tỉnh",
+      "ky_id": "dai-nam-1876",
+      "ky_id_de_xuat": "phap-1862-1887",
+      "thoi_ky": "Bắc Kỳ (từ ngày 22/6/1886)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Hoà Bình (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nghị định ngày 22/6/1886 lập tỉnh Mường, năm 1891 đổi tên thành tỉnh Hoà Bình.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-hoa-binh-cai-noi-van-hoa-cua-nguoi-viet-co-post1022522.vnp"
+      ],
+      "tinh_nay": [
+        "Hoà Bình"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "VietnamPlus (TTXVN) — https://vietnamplus.vn/lich-su-tinh-hoa-binh-cai-noi-van-hoa-cua-nguoi-viet-co-post1022522.vnp"
+      ]
+    },
+    {
+      "id": "chau-son-la-1886",
+      "ten": "Châu Sơn La (tương đương cấp tỉnh)",
+      "cap": "châu",
+      "ky_id": "dai-nam-1876",
+      "ky_id_de_xuat": "phap-1862-1887",
+      "thoi_ky": "Bắc Kỳ (từ ngày 24/5/1886)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Sơn La (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Nghị định ngày 24/5/1886 chuyển châu Sơn La thành đơn vị hành chính tương đương cấp tỉnh.",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455"
+      ],
+      "tinh_nay": [
+        "Sơn La"
+      ],
+      "khop": "toi-thieu",
+      "nguon_anh_xa": [
+        "Cổng thông tin điện tử sonla.gov.vn — https://sonla.gov.vn/lich-su-son-la/son-la-qua-cac-thoi-ky-lich-su-464455"
+      ]
+    },
+    {
+      "id": "nam-viet-cuu-chan",
+      "ten": "Quận Cửu Chân (nước Nam Việt)",
+      "cap": "quận",
+      "ky_id": "nam-viet",
+      "thoi_ky": "Nam Việt (đến năm 111 TCN)",
+      "ly_so": "Chưa tra được lỵ sở trong các nguồn đã mở.",
+      "lat": null,
+      "lon": null,
+      "nay_la": "Thanh Hoá, Nghệ An và Hà Tĩnh (theo địa giới 63 tỉnh, thành phố trước tháng 7/2025)",
+      "ghi_chu": "Triệu Đà sáp nhập Giao Chỉ và Cửu Chân vào nước Nam Việt; Cửu Chân gồm Thanh Hoá, Nghệ An và Hà Tĩnh. Các sử gia chưa thống nhất về vị trí của nhà Triệu trong lịch sử Việt Nam: Lê Văn Hưu xếp nhà Triệu vào các triều đại của nước Việt, Ngô Thì Sĩ bác cách xếp ấy.",
+      "neo_tu": "quan-cuu-chan",
+      "do_tin_cay": "trung",
+      "nguon": [
+        "Báo Nhân Dân — https://nhandan.vn/thoi-ky-chong-cac-tap-doan-phong-kien-bac-thuoc-post522065.html"
+      ],
+      "tinh_nay": [
+        "Thanh Hoá",
+        "Nghệ An",
+        "Hà Tĩnh"
+      ],
+      "khop": "gan-dung",
+      "nguon_anh_xa": [
+        "Báo Nhân Dân — https://nhandan.vn/thoi-ky-chong-cac-tap-doan-phong-kien-bac-thuoc-post522065.html"
+      ],
+      "ghi_chu_bien_tap": "Chưa có toạ độ lỵ sở. Có thể dùng điểm neo của mục quan-cuu-chan nếu người điều phối chấp nhận."
     }
   ],
-  "ghi_chu_anh_xa": "ÁNH XẠ «đơn vị xưa → tỉnh ngày nay» (thêm 2026-08-25). Mỗi mục có `tinh_nay[]` sẽ được tô lên đúng những polygon tỉnh đó trong lớp «Vùng đơn vị hành chính xưa». 🔴 ĐÂY KHÔNG PHẢI ĐƯỜNG BIÊN XƯA. Đường vẽ ra là đường biên tỉnh NGÀY NAY; lời khẳng định duy nhất là «đơn vị xưa này phủ lên đất của những tỉnh nay đó», và lời đó phải có `nguon_anh_xa[]` riêng — nguồn của mục chỉ chứng minh đơn vị có thật, không chứng minh phạm vi. Đã tra được 16/54 đơn vị. ⚠️ CHƯA TRA ĐƯỢC, ĐỪNG ĐOÁN: quận Giao Chỉ (nguồn chỉ ghi «vùng Bắc Bộ», không liệt kê được ra tỉnh); 11/13 thừa tuyên Hồng Đức (chính sử chép TÊN và LỴ SỞ, không chép phạm vi); 22/31 tỉnh Minh Mệnh. ⚠️ TỈNH TUYÊN QUANG 1831 — HAI NGUỒN NHÀ NƯỚC VÊNH NHAU, chưa đối chiếu xong nên chưa tô: Báo Tuyên Quang loạt «700 năm danh xưng Tuyên Quang» có chỗ chép tỉnh này gồm cả Hà Giang cùng vài huyện của Yên Bái và Cao Bằng, có chỗ lại chỉ chép phủ Yên Bình với 2 huyện Hàm Yên, Sơn Dương và châu Chiêm Hoá. ── ĐỢT 2026-08-26: +6 tỉnh Minh Mệnh (Bắc Ninh · Vĩnh Long · An Giang · Định Tường · Biên Hoà · Bình Thuận). Cách tra ĐỔI: không đi tìm một bảng đối chiếu đủ 31 tỉnh (không tồn tại), mà vào CỔNG TTĐT của từng tỉnh — mục «Lịch sử hình thành» của họ chép rõ tỉnh mình tách ra từ đâu, năm nào, theo nghị định nào. 🔴 QUY TẮC MỚI TỰ ĐẶT: một tỉnh ngày nay chỉ được gán cho MỘT đơn vị xưa trong cùng thời kỳ. Tô hai lần thì bản đồ chồng màu và nói hai điều trái nhau. Chỗ nguồn có nhắc phần đất chia sẻ (Bạc Liêu, Bình Thuận, Đồng Tháp, Long An) đều ghi vào nguon_anh_xa chứ không tô. ── ĐỢT 2026-08-25 (sóng 2): +15 đơn vị Minh Mệnh qua cổng tỉnh/TTXVN/Cục Lưu trữ (9 Bắc Kỳ tra 6 được, 10 Trung Kỳ tra đủ 10 — trong đó Hà Nội=HN+Hà Nam, Hải Dương=HD+HP, Nam Định=NĐ+TB, Quảng Nam=QN+ĐN). Phân xử tô chồng: Thái Bình tô cho Nam Định (phần lớn), phủ Tiên Hưng của Hưng Yên chỉ ghi chú; Hoà Bình (1 huyện Lạc Sơn từ Ninh Bình) và Quảng Ninh (dải Yên Tử từ Hải Dương) là đất chia sẻ — ghi vào nguon_anh_xa, không tô. Minh Mệnh còn thiếu: Cao Bằng, Lạng Sơn (nguồn chỉ chép phủ/châu, không chép tỉnh nay; baolangson.vn chặn fetch 403), Sơn Tây (chỉ chắc phần Vĩnh Phúc — chưa đủ), Tuyên Quang (vênh nguồn, xem ghi_chu mục). ── ĐỢT 2026-08-25 (sóng 3 — Hồng Đức + Bắc thuộc): +11 thừa tuyên 1490 (đủ 13/13 có ánh xạ) + quận Giao Chỉ (cand.vn liệt kê 10 huyện → 10 tỉnh — gỡ chốt «vùng Bắc Bộ»). Phương pháp chiều-ngược hiệu quả: bài «danh xưng/lịch sử tỉnh X» chép «X ngày nay thời Lê thuộc thừa tuyên Y» — gom từng tỉnh dựng được ánh xạ cả thời kỳ. Phân xử tô chồng 1490: Phú Thọ→Sơn Tây (baocaovien chép thẳng, 1428-1891) · Yên Bái→Hưng Hoá · Tuyên Quang→TT Tuyên Quang · Cao Bằng→Ninh Sóc; các phần chia sẻ (Yên Bình/Lục Yên, Bảo Lâm/Bảo Lạc, Yên Tử, phủ Tân Bình-Quảng Bình của Thuận Hoá) ghi vào nguon_anh_xa, không tô. Còn thiếu thật sự: Sơn Tây phần Vĩnh Phúc/Hà Nội (mọi vết dẫn về Wikipedia) · Thuận Hoá phần Quảng Bình (cổng tỉnh lỗi 500) · Tĩnh Hải quân (chỉ có tên 12 châu) · Chu Diên/Hà Nam (hai nguồn nhà nước vênh)."
+  "ghi_chu_anh_xa": "ÁNH XẠ «đơn vị xưa → tỉnh ngày nay» (thêm 2026-08-25). Mỗi mục có `tinh_nay[]` sẽ được tô lên đúng những polygon tỉnh đó trong lớp «Vùng đơn vị hành chính xưa». 🔴 ĐÂY KHÔNG PHẢI ĐƯỜNG BIÊN XƯA. Đường vẽ ra là đường biên tỉnh NGÀY NAY; lời khẳng định duy nhất là «đơn vị xưa này phủ lên đất của những tỉnh nay đó», và lời đó phải có `nguon_anh_xa[]` riêng — nguồn của mục chỉ chứng minh đơn vị có thật, không chứng minh phạm vi.  ⚠️ CHƯA TRA ĐƯỢC, ĐỪNG ĐOÁN: quận Giao Chỉ (nguồn chỉ ghi «vùng Bắc Bộ», không liệt kê được ra tỉnh); 11/13 thừa tuyên Hồng Đức (chính sử chép TÊN và LỴ SỞ, không chép phạm vi); 22/31 tỉnh Minh Mệnh. ⚠️ TỈNH TUYÊN QUANG 1831 — HAI NGUỒN NHÀ NƯỚC VÊNH NHAU, chưa đối chiếu xong nên chưa tô: Báo Tuyên Quang loạt «700 năm danh xưng Tuyên Quang» có chỗ chép tỉnh này gồm cả Hà Giang cùng vài huyện của Yên Bái và Cao Bằng, có chỗ lại chỉ chép phủ Yên Bình với 2 huyện Hàm Yên, Sơn Dương và châu Chiêm Hoá. ── ĐỢT 2026-08-26: +6 tỉnh Minh Mệnh (Bắc Ninh · Vĩnh Long · An Giang · Định Tường · Biên Hoà · Bình Thuận). Cách tra ĐỔI: không đi tìm một bảng đối chiếu đủ 31 tỉnh (không tồn tại), mà vào CỔNG TTĐT của từng tỉnh — mục «Lịch sử hình thành» của họ chép rõ tỉnh mình tách ra từ đâu, năm nào, theo nghị định nào. 🔴 QUY TẮC MỚI TỰ ĐẶT: một tỉnh ngày nay chỉ được gán cho MỘT đơn vị xưa trong cùng thời kỳ. Tô hai lần thì bản đồ chồng màu và nói hai điều trái nhau. Chỗ nguồn có nhắc phần đất chia sẻ (Bạc Liêu, Bình Thuận, Đồng Tháp, Long An) đều ghi vào nguon_anh_xa chứ không tô. ── ĐỢT 2026-08-25 (sóng 2): +15 đơn vị Minh Mệnh qua cổng tỉnh/TTXVN/Cục Lưu trữ (9 Bắc Kỳ tra 6 được, 10 Trung Kỳ tra đủ 10 — trong đó Hà Nội=HN+Hà Nam, Hải Dương=HD+HP, Nam Định=NĐ+TB, Quảng Nam=QN+ĐN). Phân xử tô chồng: Thái Bình tô cho Nam Định (phần lớn), phủ Tiên Hưng của Hưng Yên chỉ ghi chú; Hoà Bình (1 huyện Lạc Sơn từ Ninh Bình) và Quảng Ninh (dải Yên Tử từ Hải Dương) là đất chia sẻ — ghi vào nguon_anh_xa, không tô. Minh Mệnh còn thiếu: Cao Bằng, Lạng Sơn (nguồn chỉ chép phủ/châu, không chép tỉnh nay; baolangson.vn chặn fetch 403), Sơn Tây (chỉ chắc phần Vĩnh Phúc — chưa đủ), Tuyên Quang (vênh nguồn, xem ghi_chu mục). ── ĐỢT 2026-08-25 (sóng 3 — Hồng Đức + Bắc thuộc): +11 thừa tuyên 1490 (đủ 13/13 có ánh xạ) + quận Giao Chỉ (cand.vn liệt kê 10 huyện → 10 tỉnh — gỡ chốt «vùng Bắc Bộ»). Phương pháp chiều-ngược hiệu quả: bài «danh xưng/lịch sử tỉnh X» chép «X ngày nay thời Lê thuộc thừa tuyên Y» — gom từng tỉnh dựng được ánh xạ cả thời kỳ. Phân xử tô chồng 1490: Phú Thọ→Sơn Tây (baocaovien chép thẳng, 1428-1891) · Yên Bái→Hưng Hoá · Tuyên Quang→TT Tuyên Quang · Cao Bằng→Ninh Sóc; các phần chia sẻ (Yên Bình/Lục Yên, Bảo Lâm/Bảo Lạc, Yên Tử, phủ Tân Bình-Quảng Bình của Thuận Hoá) ghi vào nguon_anh_xa, không tô. Còn thiếu thật sự: Sơn Tây phần Vĩnh Phúc/Hà Nội (mọi vết dẫn về Wikipedia) · Thuận Hoá phần Quảng Bình (cổng tỉnh lỗi 500) · Tĩnh Hải quân (chỉ có tên 12 châu) · Chu Diên/Hà Nam (hai nguồn nhà nước vênh)."
 }

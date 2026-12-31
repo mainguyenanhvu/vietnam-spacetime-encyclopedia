@@ -82,7 +82,12 @@ for (const it of items) {
   if (!KY.has(it.ky_id)) hong(w, `ky_id "${it.ky_id}" không khớp thời kỳ nào trong PERIODS của main.ts`);
   else demKy[it.ky_id] = (demKy[it.ky_id] ?? 0) + 1;
 
-  if (typeof it.lat !== "number" || typeof it.lon !== "number") hong(w, "lat/lon phải là số");
+  // Lỵ sở chưa tra được thì để null, với điều kiện đã có vùng tô: tên đơn vị đặt giữa vùng và
+  // bản đồ không vẽ chấm lỵ sở. Không có cả hai thì mục không hiện được ở đâu.
+  if (it.lat === null && it.lon === null) {
+    if (!it.tinh_nay?.length) hong(w, "không có toạ độ lỵ sở và cũng không có tinh_nay[]");
+    if (it.do_tin_cay === "cao") hong(w, "chưa tra được lỵ sở thì do_tin_cay không thể là «cao»");
+  } else if (typeof it.lat !== "number" || typeof it.lon !== "number") hong(w, "lat/lon phải là số");
   else if (it.lat < 5 || it.lat > 26 || it.lon < 100 || it.lon > 120)
     hong(w, `toạ độ (${it.lat}, ${it.lon}) nằm ngoài khung Đông Dương — nhiều khả năng đảo kinh/vĩ độ`);
 

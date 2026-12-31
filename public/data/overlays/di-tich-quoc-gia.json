@@ -1,6 +1,6 @@
 {
   "ghi_chu": "Di tích cấp quốc gia (đền/chùa/thành/hang/khảo cổ) ở các tỉnh mỏng dữ liệu, thu thập 2026-07-23. Nguồn cổng nhà nước (dsvh.gov.vn, báo Đảng tỉnh). Đã gỡ ATK Chợ Đồn + Chiến thắng Chương Thiện (trùng di-tich-qgdb). Đền thờ Bác Hồ Lương Tâm gắn cách mạng — có thể tách sang di-tich-cach-mang khi duyệt.",
-  "ngay_cap_nhat": "2026-09-23",
+  "ngay_cap_nhat": "2026-12-31",
   "sources": [
     "Cục Di sản văn hóa (dsvh.gov.vn)",
     "Báo Đảng các tỉnh",
@@ -4229,11 +4229,14 @@
       "dia_diem": "Khu vực Bàu Tháp, thôn Liễu Cốc Thượng, nay xã Kim Thái, thành phố Huế",
       "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
-      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia 1994 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1994; số quyết định: 921/QĐ/BT ngày 20/7/1994 hoặc 2754-QĐ/BT ngày 15/10/1994",
       "nguon": [
         "Báo Công an Nhân dân — Di tích quốc gia tháp đôi Liễu Cốc hơn 1.000 năm tuổi chậm được trùng tu — https://cand.com.vn/Tieu-diem-van-hoa/di-tich-quoc-gia-thap-doi-lieu-coc-hon-1-000-nam-tuoi-cham-duoc-trung-tu-bao-ton-vi-sao--i804408/",
-        "Phòng VH&TT thị xã Hương Trà — Di tích Tháp đôi Liễu Cốc — https://vhtthuongtra.gov.vn/vi/news/bao-ton-va-phat-huy-cac-di-tich-vh-ls/di-tich-thap-doi-lieu-coc-108.html"
-      ]
+        "Phòng VH&TT thị xã Hương Trà — Di tích Tháp đôi Liễu Cốc — https://vhtthuongtra.gov.vn/vi/news/bao-ton-va-phat-huy-cac-di-tich-vh-ls/di-tich-thap-doi-lieu-coc-108.html",
+        "Người Hà Nội — https://nguoihanoi.vn/khai-quat-khao-co-di-tich-thap-doi-lieu-coc-giai-doan-2-o-hue-90634.html",
+        "tuongtac.hue.gov.vn — https://tuongtac.hue.gov.vn/phan-anh/hoi-ve-cac-van-de-thap-doi-lieu-coc-a169958.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích kiến trúc nghệ thuật cấp quốc gia 1994 — chưa xác minh được số quyết định»."
     },
     {
       "id": "dinh-van-xa",
@@ -4262,11 +4265,11 @@
       "dia_diem": "Xã Hương Thọ, thành phố Huế",
       "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
-      "xep_hang": "Di tích cấp quốc gia — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích cấp quốc gia — chưa tra được số và ngày quyết định",
       "nguon": [
         "Báo Dân trí — Một xã ở Thừa Thiên Huế có 9 lăng chúa Nguyễn — https://dantri.com.vn/thoi-su/mot-xa-o-thua-thien-hue-co-9-lang-chua-nguyen-20240530004315944.htm"
       ],
-      "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «Danh sách gốc ghi nhầm đơn vị «Kim Long» — vị trí thực tế xã Hương Thọ.»]"
+      "ghi_chu_bien_tap": "[Chuyển từ mo_ta: «Danh sách gốc ghi nhầm đơn vị «Kim Long» — vị trí thực tế xã Hương Thọ.»] Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia — chưa xác minh được số quyết định»."
     },
     {
       "id": "den-dinh-suot",
@@ -4282,7 +4285,7 @@
       "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — QĐ 68/QĐ-BT ngày 29/1/1993",
       "nguon": [
         "Cổng TTĐT phường Lê Thanh Nghị, TP Hải Phòng — Giới thiệu tổng quan về Đình - Đền Sượt — https://lethanhnghi.haiphong.gov.vn/van-hoa-du-lich/gioi-thieu-tong-quan-ve-dinh-den-suot-880300",
-        "Danh mục di tích tỉnh Hải Dương (blog tổng hợp, kèm số QĐ) — https://chilinhquetoi.com/Van-hien-xu-dong/danh-muc-cac-di-tich-danh-thang-le-hoi-bao-vat-quoc-gia-da-xep-hang-tren-dia-ban-tinh-hai-duong-1872.html"
+        "Báo Hải Phòng — https://baohaiphong.vn/den-suot-mo-cua-don-khach-sau-khi-hoan-thanh-trung-tu-noi-tu-559592.html"
       ]
     },
     {
@@ -4313,11 +4316,12 @@
       "dia_diem": "Thôn Khuê Liễu, phường Tân Hưng, TP Hải Phòng (nguyên TP Hải Dương, tỉnh Hải Dương)",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích cấp quốc gia 1992 — chưa xác minh được số quyết định",
-      "ghi_chu_bien_tap": "Năm 1992 từ nguồn thứ cấp; cần đối chiếu dsvh.gov.vn lấy số QĐ.",
+      "xep_hang": "Di tích cấp quốc gia — năm xếp hạng chưa thống nhất (1974 hoặc 1992)",
+      "ghi_chu_bien_tap": "Năm 1992 từ nguồn thứ cấp; cần đối chiếu dsvh.gov.vn lấy số QĐ. Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia 1992 — chưa xác minh được số quyết định».",
       "nguon": [
         "HĐND tỉnh Hải Dương — Khai hội truyền thống Tổ đình Đống Cao — https://hdnd.haiduong.gov.vn/phong-tuc---le-hoi/khai-hoi-truyen-thong-to-dinh-dong-cao-n1049.html",
-        "Danh mục di tích tỉnh Hải Dương (blog tổng hợp, kèm số QĐ) — https://chilinhquetoi.com/Van-hien-xu-dong/danh-muc-cac-di-tich-danh-thang-le-hoi-bao-vat-quoc-gia-da-xep-hang-tren-dia-ban-tinh-hai-duong-1872.html"
+        "Danh mục di tích tỉnh Hải Dương (blog tổng hợp, kèm số QĐ) — https://chilinhquetoi.com/Van-hien-xu-dong/danh-muc-cac-di-tich-danh-thang-le-hoi-bao-vat-quoc-gia-da-xep-hang-tren-dia-ban-tinh-hai-duong-1872.html",
+        "baohaiphong.vn — https://baohaiphong.vn/chua-dong-cao-ninh-giang-duoc-xep-hang-di-tich-quoc-gia-tu-nam-1974-xuong-cap-nghiem-trong-396862.html"
       ]
     },
     {
@@ -4349,10 +4353,12 @@
       "dia_diem": "Số 50 phố Lý Quốc Sư, phường Hoàn Kiếm (Hàng Trống cũ), Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá kiến trúc cấp quốc gia 1995 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1995",
       "nguon": [
-        "Báo Hànộimới — Chùa Lý Quốc Sư — https://nhipsonghanoi.hanoimoi.vn/chua-ly-quoc-su-627601.html"
-      ]
+        "Báo Hànộimới — Chùa Lý Quốc Sư — https://nhipsonghanoi.hanoimoi.vn/chua-ly-quoc-su-627601.html",
+        "Người Hà Nội — https://nguoihanoi.vn/chua-ly-trieu-quoc-su-quan-hoan-kiem-76484.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá kiến trúc cấp quốc gia 1995 — chưa xác minh được số quyết định»."
     },
     {
       "id": "den-phu-ung-ha-noi",
@@ -4365,10 +4371,11 @@
       "dia_diem": "Số 25 phố Lý Quốc Sư, phường Hoàn Kiếm, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử kiến trúc cấp quốc gia 1988 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử, kiến trúc cấp quốc gia — xếp hạng năm 1988",
       "nguon": [
         "Tạp chí Người Hà Nội — Đền Phù Ủng (quận Hoàn Kiếm) — https://nguoihanoi.vn/den-phu-ung-quan-hoan-kiem-71835.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử kiến trúc cấp quốc gia 1988 — chưa xác minh được số quyết định»."
     },
     {
       "id": "dinh-nam-huong",
@@ -4381,10 +4388,12 @@
       "dia_diem": "Cạnh khu tưởng niệm vua Lê, mặt phố Hàng Trống, phường Hoàn Kiếm, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia 1995 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — quyết định ngày 16/1/1995, chưa tra được số quyết định",
       "nguon": [
-        "VOV — Đình Nam Hương, ngôi đình cổ hàng trăm năm tuổi giữa Thủ đô — https://vov.vn/van-hoa/di-san/dinh-nam-huong-ngoi-dinh-co-hang-tram-nam-tuoi-giua-thu-do-post960282.vov"
-      ]
+        "VOV — Đình Nam Hương, ngôi đình cổ hàng trăm năm tuổi giữa Thủ đô — https://vov.vn/van-hoa/di-san/dinh-nam-huong-ngoi-dinh-co-hang-tram-nam-tuoi-giua-thu-do-post960282.vov",
+        "Báo Tin tức — https://baotintuc.vn/gan-bien-cong-trinh-tu-bo-ton-tao-dinh-nam-huong-tai-pho-co-ha-noi-post1073125.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia 1995 — chưa xác minh được số quyết định»."
     },
     {
       "id": "den-ba-kieu",
@@ -4414,10 +4423,11 @@
       "dia_diem": "Số 73 phố Đường Thành, phường Cửa Nam (Cửa Đông cũ), Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia 1996 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử - văn hóa cấp quốc gia — xếp hạng năm 1996",
       "nguon": [
         "Báo Hànộimới — Chùa Kim Cổ — https://nhipsonghanoi.hanoimoi.vn/chua-kim-co-627610.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia 1996 — chưa xác minh được số quyết định»."
     },
     {
       "id": "hoi-quan-phuc-kien",
@@ -4462,10 +4472,12 @@
       "dia_diem": "Số 8 ngõ Tạm Thương, phường Hoàn Kiếm (Hàng Gai cũ), Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử kiến trúc nghệ thuật cấp quốc gia 1995 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng ngày 16/1/1995, chưa tra được số quyết định",
       "nguon": [
-        "Tạp chí Người Hà Nội — Đình Yên Thái (quận Hoàn Kiếm) — https://nguoihanoi.vn/dinh-yen-thai-quan-hoan-kiem-74817.html"
-      ]
+        "Tạp chí Người Hà Nội — Đình Yên Thái (quận Hoàn Kiếm) — https://nguoihanoi.vn/dinh-yen-thai-quan-hoan-kiem-74817.html",
+        "Báo Tin tức — https://baotintuc.vn/ky-niem-30-nam-dinh-yen-thai-duoc-cong-nhan-la-di-tich-lich-su-van-hoa-cap-quoc-gia-post981449.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử kiến trúc nghệ thuật cấp quốc gia 1995 — chưa xác minh được số quyết định»."
     },
     {
       "id": "dinh-den-vu-thach",
@@ -4512,10 +4524,12 @@
       "dia_diem": "Số 203 phố Đội Cấn, phường Ngọc Hà, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia 1989 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia — Quyết định 1570/VH-QĐ ngày 5/9/1989",
       "nguon": [
-        "Tạp chí Người Hà Nội — Chùa Bát Tháp (quận Ba Đình) — https://nguoihanoi.vn/chua-bat-thap-quan-ba-dinh-74872.html"
-      ]
+        "Tạp chí Người Hà Nội — Chùa Bát Tháp (quận Ba Đình) — https://nguoihanoi.vn/chua-bat-thap-quan-ba-dinh-74872.html",
+        "Phật giáo Hà Nội — https://phatgiaohanoi.vn/chua-bat-thap-ba-dinh.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích kiến trúc nghệ thuật cấp quốc gia 1989 — chưa xác minh được số quyết định»."
     },
     {
       "id": "dinh-ngoc-ha",
@@ -4528,10 +4542,11 @@
       "dia_diem": "Ngõ 158 phố Ngọc Hà, phường Ngọc Hà, Hà Nội",
       "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử kiến trúc nghệ thuật cấp quốc gia 1992 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng ngày 15/02/1992, chưa tra được số quyết định",
       "nguon": [
         "Báo Hànộimới — Đình Ngọc Hà — https://nhipsonghanoi.hanoimoi.vn/dinh-ngoc-ha-627589.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử kiến trúc nghệ thuật cấp quốc gia 1992 — chưa xác minh được số quyết định»."
     },
     {
       "id": "chua-kim-son-giang-vo",
@@ -4544,10 +4559,12 @@
       "dia_diem": "Góc phố Kim Mã – Giang Văn Minh, phường Giảng Võ, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia 1985 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử - văn hóa cấp quốc gia — xếp hạng năm 1985",
       "nguon": [
-        "Sở Văn hoá Thể thao Hà Nội — Chùa Kim Sơn – Di tích lịch sử văn hoá độc đáo giữa lòng Thủ đô — https://sovhtt.hanoi.gov.vn/chua-kim-son-di-tich-lich-su-van-hoa-doc-dao-giua-long-thu-do/"
-      ]
+        "Sở Văn hoá Thể thao Hà Nội — Chùa Kim Sơn – Di tích lịch sử văn hoá độc đáo giữa lòng Thủ đô — https://sovhtt.hanoi.gov.vn/chua-kim-son-di-tich-lich-su-van-hoa-doc-dao-giua-long-thu-do/",
+        "giangvo.hanoi.gov.vn — https://giangvo.hanoi.gov.vn/thong-tin-cong-khai/chua-kim-son-di-tich-lich-su-va-cong-trinh-kien-truc-phat-giao-dac-sac-giua-long-ha-noi-2808260220185613682.htm"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia 1985 — chưa xác minh được số quyết định»."
     },
     {
       "id": "dinh-giang-vo",
@@ -4560,10 +4577,12 @@
       "dia_diem": "Ngõ 612 phố Đê La Thành, phường Giảng Võ, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử kiến trúc cấp quốc gia 1994 — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích lịch sử - văn hóa cấp quốc gia — công nhận ngày 20/7/1994, chưa tra được số quyết định",
       "nguon": [
-        "Tạp chí Người Hà Nội — Đình Giảng Võ — https://nguoihanoi.vn/dinh-giang-vo-65900.html"
-      ]
+        "Tạp chí Người Hà Nội — Đình Giảng Võ — https://nguoihanoi.vn/dinh-giang-vo-65900.html",
+        "vietnamnet.vn — https://vietnamnet.vn/du-an-dinh-lang-giang-vo-vuong-5-ho-dan-chua-the-di-doi-2201540.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử kiến trúc cấp quốc gia 1994 — chưa xác minh được số quyết định»."
     },
     {
       "id": "dinh-den-chua-hoa-ma",
@@ -4609,26 +4628,12 @@
       "dia_diem": "Số 151 phố Bà Triệu, phường Hai Bà Trưng (Lê Đại Hành cũ), Hà Nội",
       "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
-      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia, xếp hạng 02/03/1990 cùng đình Phụ Khánh liền kề — chưa xác minh được số quyết định",
+      "xep_hang": "Di tích kiến trúc - nghệ thuật cấp quốc gia — xếp hạng năm 1990",
       "nguon": [
-        "Cổng TTĐT quận Hai Bà Trưng — Di tích kiến trúc - nghệ thuật Chùa Chân Tiên — https://360ditich.haibatrung.hanoi.gov.vn/vi/vtour/details/di-tich-kien-truc-nghe-thuat-chua-chan-tien-8"
-      ]
-    },
-    {
-      "id": "cum-chua-thien-quang-quang-hoa-phap-hoa",
-      "ten": "Cụm chùa Thiền Quang – Quang Hoa – Pháp Hoa",
-      "lon": 105.8457655,
-      "lat": 21.0184311,
-      "loai": "danh-thang",
-      "nam_hien_thi": "Di tích thắng cảnh QG 1989",
-      "mo_ta": "Ba ngôi chùa liền kề trên bán đảo phía tây hồ Thiền Quang, lưu bia đá khắc năm 1882.",
-      "dia_diem": "Bán đảo phía Tây hồ Thiền Quang, phường Hai Bà Trưng (Nguyễn Du cũ), Hà Nội",
-      "do_tin_cay_toa_do": "trung",
-      "trang_thai": "draft",
-      "xep_hang": "Di tích thắng cảnh cấp quốc gia 1989 — chưa xác minh được số quyết định",
-      "nguon": [
-        "Sở Văn hoá Thể thao Hà Nội — Cụm di tích chùa Quang Hoa – Thiền Quang – Pháp Hoa — https://sovhtt.hanoi.gov.vn/cum-di-tich-chua-quang-hoa-thien-quang-phap-hoa-diem-du-lich-van-hoa-tam-linh/"
-      ]
+        "Cổng TTĐT quận Hai Bà Trưng — Di tích kiến trúc - nghệ thuật Chùa Chân Tiên — https://360ditich.haibatrung.hanoi.gov.vn/vi/vtour/details/di-tich-kien-truc-nghe-thuat-chua-chan-tien-8",
+        "Nhịp sống Hà Nội — https://nhipsonghanoi.hanoimoi.vn/chua-chan-tien-627654.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích kiến trúc nghệ thuật cấp quốc gia, xếp hạng 02/03/1990 cùng đình Phụ Khánh liền kề — chưa xác minh được số quyết định»."
     },
     {
       "id": "hoi-quan-nghia-an",
@@ -4722,8 +4727,8 @@
       "dia_diem": "Số 7 Lý Chính Thắng, phường Xuân Hòa (Quận 3 cũ), TP. Hồ Chí Minh",
       "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia — công nhận năm 1988, số quyết định chưa xác minh được",
-      "ghi_chu_bien_tap": "OSM xác nhận Phở Bình thuộc phường Xuân Hòa — đơn vị trong checklist gốc ĐÚNG, gỡ nghi vấn của agent.",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — công nhận năm 1988",
+      "ghi_chu_bien_tap": "OSM xác nhận Phở Bình thuộc phường Xuân Hòa — đơn vị trong checklist gốc ĐÚNG, gỡ nghi vấn của agent. Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia — công nhận năm 1988, số quyết định chưa xác minh được».",
       "nguon": [
         "Thành uỷ TP.HCM (thanhuytphcm.vn) — Phở Bình – tiệm phở trứ danh từng là Sở chỉ huy tiền phương Phân khu 6 — https://www.thanhuytphcm.vn/tin-tuc/-video-pho-binh-%E2%80%93-tiem-pho-tru-danh-tung-la-so-chi-huy-tien-phuong-phan-khu-6-%C3%B0ac-khu-sai-gon-1491911751"
       ]
@@ -4739,10 +4744,12 @@
       "dia_diem": "Số 51/10/14 đường Cao Thắng, Quận 3 cũ, TP. Hồ Chí Minh — toạ độ mức đường phố",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia — QĐ 1288-VH/QĐ ngày 16/11/1988 (trang nguồn in «1998», 3 di tích cùng đợt đều ghi 1988 — nghi lỗi đánh máy của nguồn, chưa tự chọn)",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — Quyết định 1288-VH/QĐ ngày 16/11/1988",
       "nguon": [
-        "Trung tâm Bảo tồn và Phát huy giá trị di tích LSVH TP.HCM (đơn vị nhà nước trực thuộc Sở VHTT) — Cơ sở Ban Tuyên huấn Xứ uỷ Nam Bộ — https://trungtambaotonditichtphcm.com/Hoat-dong-trung-tam/10023/CO-SO-BAN-TUYEN-HUAN-XU-UY-NAM-BO.aspx"
-      ]
+        "Trung tâm Bảo tồn và Phát huy giá trị di tích LSVH TP.HCM (đơn vị nhà nước trực thuộc Sở VHTT) — Cơ sở Ban Tuyên huấn Xứ uỷ Nam Bộ — https://trungtambaotonditichtphcm.com/Hoat-dong-trung-tam/10023/CO-SO-BAN-TUYEN-HUAN-XU-UY-NAM-BO.aspx",
+        "trungtambaotonditich.tphcm.gov.vn — https://trungtambaotonditich.tphcm.gov.vn/di-tich/chi-tiet?id=3baecd33-6601-4fa5-b968-f4ad5e22f415"
+      ],
+      "ghi_chu_bien_tap": ", 3 di tích cùng đợt đều ghi 1988 — nghi lỗi đánh máy của nguồn, chưa tự chọn)». Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia — Quyết định 1288-VH/QĐ ngày 16/11/1988 (trang nguồn in năm 1998; ba di tích khác cùng số quyết định đều ghi 1988)»."
     },
     {
       "id": "noi-nguyen-tat-thanh-o-truoc-khi-ra-di",
@@ -4766,15 +4773,16 @@
       "lon": 106.5648,
       "lat": 20.5657,
       "loai": "cach-mang",
-      "nam_hien_thi": "Di tích QG 1988",
+      "nam_hien_thi": "Di tích QG",
       "mo_ta": "Khu lưu niệm và lăng mộ Nguyễn Đức Cảnh (1908–1932), một trong những đảng viên đầu tiên và người tham gia sáng lập Đảng, quê tại đây. Lăng xây 1958, khu lưu niệm dựng 1980 trên nền đất tổ tiên 1.600 m²; hài cốt ông được đưa về an táng năm 2007.",
       "dia_diem": "Xã Thái Thụy (nguyên thị trấn Diêm Điền, huyện Thái Thụy), tỉnh Hưng Yên (nguyên tỉnh Thái Bình)",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia — công nhận 1988, số quyết định chưa xác minh được",
-      "ghi_chu_bien_tap": "Cổng thaithuy.hungyen.gov.vn lỗi TLS máy chủ — đã xác minh nội dung qua proxy đọc (tiền lệ Đào Công Soạn).",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — danh mục di tích của tỉnh ghi Quyết định 235-VH/QĐ ngày 12/12/1986; cổng xã Thái Thụy ghi năm 1988",
+      "ghi_chu_bien_tap": "Cổng thaithuy.hungyen.gov.vn lỗi TLS máy chủ — đã xác minh nội dung qua proxy đọc (tiền lệ Đào Công Soạn). Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia — công nhận 1988, số quyết định chưa xác minh được».",
       "nguon": [
-        "Cổng TTĐT xã Thái Thụy, tỉnh Hưng Yên — Khu lưu niệm đồng chí Nguyễn Đức Cảnh — https://thaithuy.hungyen.gov.vn/khu-luu-niem-dong-chi-nguyen-duc-canh-c263.html"
+        "Cổng TTĐT xã Thái Thụy, tỉnh Hưng Yên — Khu lưu niệm đồng chí Nguyễn Đức Cảnh — https://thaithuy.hungyen.gov.vn/khu-luu-niem-dong-chi-nguyen-duc-canh-c263.html",
+        "myhao.hungyen.gov.vn — https://myhao.hungyen.gov.vn/updload_ubt/userfiles/files/PH%E1%BB%A4%20L%E1%BB%A4C%20S%E1%BB%90%20III_%20DANH%20M%E1%BB%A4C%20DT%20QU%E1%BB%90C%20GIA%20%28K%C3%A8m%20theo%20Q%C4%90%29.pdf"
       ]
     },
     {
@@ -4804,10 +4812,12 @@
       "dia_diem": "Xã Tiền Hải (nguyên xã Vũ Lăng, huyện Tiền Hải), tỉnh Hưng Yên (nguyên tỉnh Thái Bình)",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia — công nhận 1993, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — Quyết định 2015 QĐ/BT ngày 16/12/1993",
       "nguon": [
-        "Báo Tin tức (TTXVN) — Mả Bụt, di tích Quốc gia cần được bảo tồn — https://baotintuc.vn/doi-song-van-hoa/ma-but-di-tich-quoc-gia-can-duoc-bao-ton-20160829063824855.htm"
-      ]
+        "Báo Tin tức (TTXVN) — Mả Bụt, di tích Quốc gia cần được bảo tồn — https://baotintuc.vn/doi-song-van-hoa/ma-but-di-tich-quoc-gia-can-duoc-bao-ton-20160829063824855.htm",
+        "myhao.hungyen.gov.vn — https://myhao.hungyen.gov.vn/updload_ubt/userfiles/files/PH%E1%BB%A4%20L%E1%BB%A4C%20S%E1%BB%90%20III_%20DANH%20M%E1%BB%A4C%20DT%20QU%E1%BB%90C%20GIA%20%28K%C3%A8m%20theo%20Q%C4%90%29.pdf"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia — công nhận 1993, số quyết định chưa xác minh được»."
     },
     {
       "id": "bia-ma-nhai-con-cuong",
@@ -4820,10 +4830,13 @@
       "dia_diem": "Núi Thành Nam, thôn Tiến Thành (xã Chi Khê cũ), xã Con Cuông, tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia — xếp hạng tháng 8/2011, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — xếp hạng năm 2011; số quyết định: 2369/QĐ-BVHTTDL (2/8/2011) hoặc 2124/QĐ-BVHTTDL (12/7/2011)",
       "nguon": [
-        "Cổng TTĐT huyện Con Cuông — Di tích lịch sử cấp Quốc gia Bia Ma Nhai — https://concuong.nghean.gov.vn/van-hoa-lich-su/di-tich-lich-su-cap-quoc-gia-bia-ma-nhai-thien-hung-ca-sang-mai-495925"
-      ]
+        "Cổng TTĐT huyện Con Cuông — Di tích lịch sử cấp Quốc gia Bia Ma Nhai — https://concuong.nghean.gov.vn/van-hoa-lich-su/di-tich-lich-su-cap-quoc-gia-bia-ma-nhai-thien-hung-ca-sang-mai-495925",
+        "giadinh.suckhoedoisong.vn — https://giadinh.suckhoedoisong.vn/van-bia-doc-dao-tren-nui-da-tai-nghe-an-172250404151708278.htm",
+        "vanvn.vn — https://vanvn.vn/bia-ma-nhai-ngu-che-nhung-gia-tri-doc-dao-doc-ban-va-giai-phap-bao-ton"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia — xếp hạng tháng 8/2011, số quyết định chưa xác minh được»."
     },
     {
       "id": "nha-ong-vi-van-khang",
@@ -4831,15 +4844,17 @@
       "lon": 104.9464775,
       "lat": 18.9411605,
       "loai": "cach-mang",
-      "nam_hien_thi": "Chi bộ Đảng đầu tiên miền Tây Nghệ An 14/4/1931 — Di tích QG",
+      "nam_hien_thi": "Chi bộ Đảng đầu tiên miền Tây Nghệ An 14/4/1931 — Thuộc Di tích QG đặc biệt 2025",
       "mo_ta": "Nhà sàn ông Vi Văn Khang tại bản Thái Hòa — nơi các đảng viên đầu tiên miền Tây Nghệ An tuyên thệ trước cờ Đảng ngày 14/4/1931, thành lập chi bộ Đảng đầu tiên vùng dân tộc thiểu số Con Cuông.",
       "dia_diem": "Bản Thái Hòa, xã Môn Sơn, tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cách mạng cấp quốc gia — số quyết định chưa xác minh được",
+      "xep_hang": "Thuộc Di tích quốc gia đặc biệt Xô viết Nghệ Tĩnh — Quyết định 1959/QĐ-TTg ngày 11/9/2025",
       "nguon": [
-        "Dân tộc và Phát triển (VietNamNet) — Điều đặc biệt ở Môn Sơn — https://dantocphattrien.vietnamnet.vn/dieu-dac-biet-o-mon-son-54784.html"
-      ]
+        "Dân tộc và Phát triển (VietNamNet) — Điều đặc biệt ở Môn Sơn — https://dantocphattrien.vietnamnet.vn/dieu-dac-biet-o-mon-son-54784.html",
+        "monson.nghean.gov.vn — https://monson.nghean.gov.vn/thong-tin-tuyen-truyen/nha-cu-vi-van-khang-duoc-cong-nhan-di-tich-quoc-gia-dac-biet-973047"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cách mạng cấp quốc gia — số quyết định chưa xác minh được»."
     },
     {
       "id": "den-tho-mo-ngo-tri-hoa",
@@ -4884,10 +4899,12 @@
       "dia_diem": "Xã Diễn Minh/Diễn Bình cũ (nay xã Minh Châu), tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — công nhận 1994, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, danh thắng cấp quốc gia — Quyết định 3211-QĐ/BT ngày 12/12/1994",
       "nguon": [
-        "Báo Văn hoá (Bộ VHTTDL) — Di tích quốc gia lèn Hai Vai bị đào bới nham nhở — https://baovanhoa.vn/di-san/di-tich-quoc-gia-len-hai-vai-dien-chau-nghe-an-bi-dao-boi-nham-nho%C2%A0ubnd-xa-minh-chau-cho-phep-xam-pham-di-tich-18872.html"
-      ]
+        "Báo Văn hoá (Bộ VHTTDL) — Di tích quốc gia lèn Hai Vai bị đào bới nham nhở — https://baovanhoa.vn/di-san/di-tich-quoc-gia-len-hai-vai-dien-chau-nghe-an-bi-dao-boi-nham-nho%C2%A0ubnd-xa-minh-chau-cho-phep-xam-pham-di-tich-18872.html",
+        "truyenhinhnghean.vn — https://www.truyenhinhnghean.vn/phap-luat/202403/huyen-dien-chau-ket-luan-kiem-tra-viec-khai-thac-dat-da-trai-phep-tai-chan-len-hai-vai-0ab2601/"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia — công nhận 1994, số quyết định chưa xác minh được»."
     },
     {
       "id": "den-chua-bui-ngoa",
@@ -4900,10 +4917,12 @@
       "dia_diem": "Làng Bùi Ngọa, xã Hưng Trung cũ (nay xã Yên Trung), tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích cấp quốc gia — công nhận 2000, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử - văn hóa — xếp hạng năm 1998 (đền) và năm 2000 (chùa); chưa tra được số quyết định",
       "nguon": [
-        "Báo Nghệ An — Chiêm ngưỡng những pho tượng cổ đặc sắc ở chùa Bùi Ngọa — https://baonghean.vn/chiem-nguong-nhung-pho-tuong-co-dac-sac-o-chua-bui-ngoa-10285144.html"
-      ]
+        "Báo Nghệ An — Chiêm ngưỡng những pho tượng cổ đặc sắc ở chùa Bùi Ngọa — https://baonghean.vn/chiem-nguong-nhung-pho-tuong-co-dac-sac-o-chua-bui-ngoa-10285144.html",
+        "Cổng du lịch Nghệ An — https://visitnghean.gov.vn/diem-tham-quan/cum-di-tich-den-chua-bui-ngoa"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia — công nhận 2000, số quyết định chưa xác minh được»."
     },
     {
       "id": "den-tho-hoang-nghia-luong",
@@ -4932,10 +4951,12 @@
       "dia_diem": "Xóm 1 Phú Sơn (làng Phúc Mỹ cũ), xã Lam Thành, tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — công nhận 1991, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử - văn hóa cấp quốc gia — Quyết định 457/QĐVH ngày 25/3/1991",
       "nguon": [
-        "Báo Công an Nghệ An (congan.nghean.gov.vn) — Khu di tích nhà ông Hoàng Viện: Nơi ghi dấu lịch sử — http://congan.nghean.gov.vn/van-hoa-giao-duc/201508/khu-di-tich-nha-ong-hoang-vien-noi-ghi-dau-lich-su-632148/"
-      ]
+        "Báo Công an Nghệ An (congan.nghean.gov.vn) — Khu di tích nhà ông Hoàng Viện: Nơi ghi dấu lịch sử — http://congan.nghean.gov.vn/van-hoa-giao-duc/201508/khu-di-tich-nha-ong-hoang-vien-noi-ghi-dau-lich-su-632148/",
+        "Báo Nghệ An — https://baonghean.vn/nha-ong-hoang-vien-noi-hoat-dong-cua-xu-uy-trung-10053257.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia — công nhận 1991, số quyết định chưa xác minh được»."
     },
     {
       "id": "nui-lam-thanh",
@@ -4964,10 +4985,11 @@
       "dia_diem": "Xóm Châu Nhân 9, xã Lam Thành, tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia — công nhận 2008, số quyết định chưa xác minh được",
-      "ghi_chu_bien_tap": "Checklist ghi «Đền Rặm», cổng xã ghi «Đền Rậm» — cùng một di tích.",
+      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia — Quyết định 75/QĐ-BVHTTDL ngày 22/08/2008",
+      "ghi_chu_bien_tap": "Checklist ghi «Đền Rặm», cổng xã ghi «Đền Rậm» — cùng một di tích. Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích kiến trúc nghệ thuật cấp quốc gia — công nhận 2008, số quyết định chưa xác minh được».",
       "nguon": [
-        "Cổng TTĐT xã Lam Thành — Đền Rậm - Di sản kiến trúc nghệ thuật — https://lamthanh.nghean.gov.vn/du-lich/den-ram-di-san-kien-truc-nghe-thuat-diem-den-tam-linh-cua-xa-lam-thanh-nghe-an-1008183"
+        "Cổng TTĐT xã Lam Thành — Đền Rậm - Di sản kiến trúc nghệ thuật — https://lamthanh.nghean.gov.vn/du-lich/den-ram-di-san-kien-truc-nghe-thuat-diem-den-tam-linh-cua-xa-lam-thanh-nghe-an-1008183",
+        "banquanlyditichnghean.gov.vn — https://banquanlyditichnghean.gov.vn/relics/57"
       ]
     },
     {
@@ -4981,10 +5003,12 @@
       "dia_diem": "Xã Hùng Tiến cũ (nay xã Kim Liên), tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia — quyết định ngày 21/12/2017, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — Quyết định 5383/QĐ-BVHTTDL (tháng 12/2017)",
       "nguon": [
-        "Tạp chí Văn hoá và Phát triển — Di tích Lịch sử Quốc gia Mộ và Đền thờ Lê Đức Tuy — https://vanhoavaphattrien.vn/di-tich-lich-su-quoc-gia-mo-va-den-tho-le-duc-tuy-cong-trinh-kien-truc-nghe-thuat-doc-dao-thoi-hau-le-a28768.html"
-      ]
+        "Tạp chí Văn hoá và Phát triển — Di tích Lịch sử Quốc gia Mộ và Đền thờ Lê Đức Tuy — https://vanhoavaphattrien.vn/di-tich-lich-su-quoc-gia-mo-va-den-tho-le-duc-tuy-cong-trinh-kien-truc-nghe-thuat-doc-dao-thoi-hau-le-a28768.html",
+        "Cục Di sản văn hóa — https://dsvh.gov.vn/bo-truong-bo-van-hoa,-the-thao-va-du-lich-quyet-dinh-xep-hang-23-di-tich-quoc-gia-1493"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia — quyết định ngày 21/12/2017, số quyết định chưa xác minh được»."
     },
     {
       "id": "nui-thien-nhan-thanh-luc-nien",
@@ -4997,11 +5021,12 @@
       "dia_diem": "Xã Nam Kim cũ (nay xã Thiên Nhẫn), tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử danh thắng cấp quốc gia — xếp hạng ngày 28/4/1962, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử - danh thắng cấp quốc gia — Quyết định 313-VH/VP ngày 28/4/1962",
       "nguon": [
-        "Báo Pháp luật Việt Nam — Hai thành cổ bị «lãng quên» tại Nghệ An — https://baophapluat.vn/hai-thanh-co-bi-lang-quen-tai-nghe-an-post393174.html"
+        "Báo Pháp luật Việt Nam — Hai thành cổ bị «lãng quên» tại Nghệ An — https://baophapluat.vn/hai-thanh-co-bi-lang-quen-tai-nghe-an-post393174.html",
+        "Báo Nghệ An — https://baonghean.vn/dau-lang-buon-duoi-chan-nui-thien-nhan-10269503.html"
       ],
-      "ghi_chu_bien_tap": "Số quyết định ứng viên «313-VH/VP ngày 28/4/1962» đến từ một bản tóm tắt tìm kiếm, chưa mở được văn bản gốc nên đã gỡ khỏi phần hiển thị; giữ lại đây để lượt sau tra tiếp. Cùng đợt xếp hạng đầu tiên năm 1962 còn có Núi Lam Thành. ── Hai bản ghi khác trong cùng lớp vẫn hiển thị số quyết định này cho đúng ngày 28/4/1962: nui-lam-thanh ghi «QĐ 313/VH-VP» và nui-quyet-phuong-hoang-trung-do ghi «QĐ 313 VH/VP» — một quyết định phủ nhiều di tích, giống cách QĐ 1288-VH/QĐ phủ nhiều di tích ở TP Hồ Chí Minh. Chưa mở được văn bản gốc để xác nhận số 313 cho bất kỳ bản nào trong ba, nên mục này để trống số; hai mục kia giữ nguyên vì không thuộc phạm vi lần dọn này. Một lượt tra văn bản 1962 sẽ chốt được cả ba, đồng thời thống nhất ba cách viết đang khác nhau (313-VH/VP · 313/VH-VP · 313 VH/VP)."
+      "ghi_chu_bien_tap": "Số quyết định ứng viên «313-VH/VP ngày 28/4/1962» đến từ một bản tóm tắt tìm kiếm, chưa mở được văn bản gốc nên đã gỡ khỏi phần hiển thị; giữ lại đây để lượt sau tra tiếp. Cùng đợt xếp hạng đầu tiên năm 1962 còn có Núi Lam Thành. ── Hai bản ghi khác trong cùng lớp vẫn hiển thị số quyết định này cho đúng ngày 28/4/1962: nui-lam-thanh ghi «QĐ 313/VH-VP» và nui-quyet-phuong-hoang-trung-do ghi «QĐ 313 VH/VP» — một quyết định phủ nhiều di tích, giống cách QĐ 1288-VH/QĐ phủ nhiều di tích ở TP Hồ Chí Minh. Chưa mở được văn bản gốc để xác nhận số 313 cho bất kỳ bản nào trong ba, nên mục này để trống số; hai mục kia giữ nguyên vì không thuộc phạm vi lần dọn này. Một lượt tra văn bản 1962 sẽ chốt được cả ba, đồng thời thống nhất ba cách viết đang khác nhau (313-VH/VP · 313/VH-VP · 313 VH/VP). Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử danh thắng cấp quốc gia — xếp hạng ngày 28/4/1962, số quyết định chưa xác minh được»."
     },
     {
       "id": "mo-nguyen-thiep-la-son-phu-tu",
@@ -5030,10 +5055,11 @@
       "dia_diem": "Làng Kim Khê Trung, xã Kim Khê cũ (nay xã Nghi Hoa), tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — số quyết định chưa xác minh được",
+      "xep_hang": "Di tích lịch sử - văn hóa cấp quốc gia — Quyết định 95/1998/QĐ-BVHTT ngày 24/01/1998",
       "nguon": [
         "Cổng TTĐT xã Nghi Hoa — Di tích lịch sử văn hoá cấp quốc gia Đình Chợ Xâm — http://nghihoa.nghiloc.nghean.gov.vn/index.php/du-lich-dia-phuong/cho-quan-nghi-hoa-88.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia — số quyết định chưa xác minh được»."
     },
     {
       "id": "nha-tho-hoang-khanh-quynh-doi",
@@ -5153,16 +5179,18 @@
       "lon": 107.3771,
       "lat": 16.47944,
       "loai": "cach-mang",
-      "nam_hien_thi": "Di tích QG 2010",
+      "nam_hien_thi": "Xếp hạng di tích năm 2010",
       "mo_ta": "Nơi đặt Sở Ấn loát Tài chính Trung Bộ — cơ sở in bạc Cụ Hồ phục vụ kháng chiến từ năm 1946, đặt tại thôn Hiền Sĩ bên sông Bồ.",
       "dia_diem": "Thôn Hiền Sĩ, xã Phong Sơn cũ (nay phường Phong Thái), TP Huế",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử quốc gia — công bố tháng 8/2010, số QĐ chưa xác minh được",
+      "xep_hang": "Các nguồn ghi khác nhau về cấp: Báo Hà Tĩnh ghi di tích lịch sử quốc gia (tháng 8/2010); Huế Ngày Mới ghi Quyết định 156/QĐ-UBND ngày 20/1/2010 của UBND tỉnh Thừa Thiên Huế",
       "nguon": [
         "Báo Hà Tĩnh — https://baohatinh.vn/dia-diem-so-an-loat-tai-chinh-trung-bo-duoc-cong-nhan-di-tich-lich-su-quoc-gia-post74417.html",
-        "Cổng Phong Điền cũ — https://phongdien.thuathienhue.gov.vn/di-tich-lich-su-van-hoa/di-tich-lich-su-dia-diem-in-bac-tai-chinh-cu-ho-nam-1946.html"
-      ]
+        "Cổng Phong Điền cũ — https://phongdien.thuathienhue.gov.vn/di-tich-lich-su-van-hoa/di-tich-lich-su-dia-diem-in-bac-tai-chinh-cu-ho-nam-1946.html",
+        "huengaymoi.com — https://huengaymoi.com/Lich-su/Co-so-in-bac-Cu-Ho-o-Hue-Noi-khoi-nguon-cua-nen-tai-chinh-doc-lap"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử quốc gia — công bố tháng 8/2010, chưa tra được số quyết định»."
     },
     {
       "id": "chua-giac-luong",
@@ -5191,10 +5219,12 @@
       "dia_diem": "Làng Bùi Ngọa, xã Hưng Trung cũ (nay xã Yên Trung), huyện Hưng Nguyên cũ, tỉnh Nghệ An",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử cấp quốc gia năm 1991 (kho ghi QĐ 1549/QĐ 30/9/1991 — chưa đối chiếu được văn bản gốc)",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — Quyết định 1549/QĐ ngày 30/9/1991",
       "nguon": [
-        "Báo Nghệ An — https://baonghean.vn/net-co-kinh-hang-tram-nam-cua-den-tho-quan-cong-dinh-bat-tuy-10286965.html"
-      ]
+        "Báo Nghệ An — https://baonghean.vn/net-co-kinh-hang-tram-nam-cua-den-tho-quan-cong-dinh-bat-tuy-10286965.html",
+        "Cổng du lịch Nghệ An — https://visitnghean.gov.vn/diem-tham-quan/den-tho-dinh-bat-tuy"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia năm 1991 — chưa tra được số quyết định»."
     },
     {
       "id": "den-than-quynh-doi",
@@ -5288,10 +5318,12 @@
       "dia_diem": "Trại Đại Yên, phường Ngọc Hà (203 Đội Cấn), Ba Đình, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật quốc gia — xếp hạng 27/12/1990, số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng ngày 27/12/1990, chưa tra được số quyết định",
       "nguon": [
-        "nguoihanoi.vn — https://nguoihanoi.vn/dinh-dai-yen-ba-dinh-68870.html"
-      ]
+        "nguoihanoi.vn — https://nguoihanoi.vn/dinh-dai-yen-ba-dinh-68870.html",
+        "Hà Nội mới — https://hanoimoi.vn/le-gan-bien-cong-trinh-di-tich-dinh-dai-yen-gin-giu-gia-tri-di-san-phat-huy-suc-manh-nhan-dan-1234082.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử, kiến trúc nghệ thuật quốc gia — xếp hạng 27/12/1990, chưa tra được số quyết định»."
     },
     {
       "id": "dinh-kim-ma",
@@ -5304,10 +5336,11 @@
       "dia_diem": "61 Kim Mã, phường Kim Mã cũ, Ba Đình, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật quốc gia — xếp hạng năm 1990, số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1990",
       "nguon": [
         "nguoihanoi.vn — https://nguoihanoi.vn/dinh-kim-ma-quan-ba-dinh-69181.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử, kiến trúc nghệ thuật quốc gia — xếp hạng năm 1990, chưa tra được số quyết định»."
     },
     {
       "id": "dinh-kim-ngan",
@@ -5320,10 +5353,12 @@
       "dia_diem": "42-44 Hàng Bạc, phường Hoàn Kiếm, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích kiến trúc nghệ thuật quốc gia — xếp hạng tháng 10/2012, số QĐ chưa xác minh được",
+      "xep_hang": "Di tích kiến trúc nghệ thuật cấp quốc gia — xếp hạng cuối năm 2012; di tích lịch sử tháng 3/2013",
       "nguon": [
-        "Hànộimới — https://hanoimoi.vn/dinh-kim-ngan-va-cau-chuyen-nhung-nguoi-tho-kim-hoan-pho-co-ha-thanh-416838.html"
-      ]
+        "Hànộimới — https://hanoimoi.vn/dinh-kim-ngan-va-cau-chuyen-nhung-nguoi-tho-kim-hoan-pho-co-ha-thanh-416838.html",
+        "hanoi.qdnd.vn — https://hanoi.qdnd.vn/van-hoa-the-thao/gia-tri-lich-su-va-net-van-hoa-dac-sac-cua-dinh-kim-ngan-476262"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích kiến trúc nghệ thuật quốc gia — xếp hạng tháng 10/2012, chưa tra được số quyết định»."
     },
     {
       "id": "den-lieu-giai",
@@ -5331,16 +5366,18 @@
       "lon": 105.8151,
       "lat": 21.0315,
       "loai": "lich-su",
-      "nam_hien_thi": "Di tích QG 2002",
+      "nam_hien_thi": "Di tích QG 1990",
       "mo_ta": "Đền thờ Hoàng Lệ Mật, Thánh Mẫu và Thủy Tinh Phu Nhân — gắn với tích Thập Tam Trại phía tây Thăng Long. Là hồ sơ xếp hạng riêng, khác với Đình Liễu Giai (cụm 10 Liễu Giai, di tích cấp thành phố năm 2002, thờ Hoàng Phúc Trung); dân gian và trang du lịch thường gọi gộp «Đền - Đình Liễu Giai».",
       "dia_diem": "Ngõ 345 Đội Cấn, phường Liễu Giai cũ, Ba Đình, Hà Nội",
       "do_tin_cay_toa_do": "trung",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1990, số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng ngày 27/12/1990, chưa tra được số quyết định",
       "nguon": [
         "nguoihanoi.vn — https://nguoihanoi.vn/den-lieu-giai-quan-ba-dinh-70266.html",
-        "Cổng TTĐT phường Ngọc Hà — https://ngocha.hanoi.gov.vn/di-tich-lich-su-va-le-hoi-truyen-thong/dinh-den-lieu-giai-2802250628154257178.htm"
-      ]
+        "Cổng TTĐT phường Ngọc Hà — https://ngocha.hanoi.gov.vn/di-tich-lich-su-va-le-hoi-truyen-thong/dinh-den-lieu-giai-2802250628154257178.htm",
+        "ngocha.hanoi.gov.vn — https://ngocha.hanoi.gov.vn/tin-tuc-su-kien/danh-thuc-mach-nguon-di-san-vung-dat-thap-tam-trai-tu-cum-di-tich-dinh-den-lieu-giai-2802261215094247846.htm"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử, kiến trúc nghệ thuật quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1990, chưa tra được số quyết định»."
     },
     {
       "id": "dinh-ngoc-uyen",
@@ -5398,7 +5435,7 @@
       "loai": "lich-su",
       "nam_hien_thi": "Di tích QG 1999",
       "mo_ta": "Miếu thờ 4 vị thần, trong đó có Nguyễn Minh Biện — nhạc phụ của Triệu Tổ Tĩnh Hoàng đế Nguyễn Kim, ông ngoại chúa Nguyễn Hoàng. Lưu nhiều cổ vật thế kỷ 18.",
-      "dia_diem": "Xã Ngọc Sơn (nguyên huyện Tứ Kỳ, chuyển TP Hải Dương 2019; kho ghi phường Tân Hưng 2025), nay TP Hải Phòng",
+      "dia_diem": "Xã Ngọc Sơn (nguyên huyện Tứ Kỳ, chuyển về TP Hải Dương năm 2019), nay thuộc TP Hải Phòng",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
       "xep_hang": "Di tích cấp quốc gia — QĐ 05/1999-QĐ-BVHTT ngày 12/02/1999",
@@ -5497,10 +5534,11 @@
       "dia_diem": "Thôn Khuê Bích, phường Trần Liễu (nguyên xã Thượng Quận, thị xã Kinh Môn), TP Hải Phòng",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích cấp quốc gia — kho ghi QĐ 921 QĐ/BT 20/7/1994; cổng phường Trần Liễu ghi năm 1995 — hai nguồn vênh, trình bày cả hai",
+      "xep_hang": "Di tích lịch sử - văn hóa cấp quốc gia — năm xếp hạng chưa thống nhất (1994 hoặc 1995)",
       "nguon": [
         "Cổng TTĐT phường Trần Liễu, TP Hải Phòng — https://tranlieu.haiphong.gov.vn/di-san-van-hoa-78115/dinh-chua-khue-bich-quan-the-di-tich-quoc-gia-luu-giu-nhieu-co-vat-quy-841661"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia — Quyết định 921 QĐ/BT ngày 20/7/1994; cổng phường Trần Liễu ghi năm 1995»."
     },
     {
       "id": "dinh-noi-hop",
@@ -5558,7 +5596,7 @@
       "loai": "cach-mang",
       "nam_hien_thi": "Di tích QG 1999",
       "mo_ta": "Đình dựng thời Lê Trung hưng (thế kỷ 17), khuôn viên 2.500 m². Tháng 9/1945 là nơi tập hợp quần chúng 5 làng lập chính quyền cách mạng; tháng 2/1952 làm căn cứ du kích địa phương.",
-      "dia_diem": "Xã Quang Thành, thị xã Kinh Môn cũ (nay TP Hải Phòng; kho ghi xã Nam An Phụ 2025 — cần rà)",
+      "dia_diem": "Xã Quang Thành, thị xã Kinh Môn cũ, nay thuộc TP Hải Phòng",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
       "xep_hang": "Di tích cấp quốc gia — QĐ 05/1999-QĐ-BVHTT ngày 12/02/1999",
@@ -5657,10 +5695,11 @@
       "dia_diem": "Làng Thụy Lôi, xã Thụy Lâm cũ (nay xã Thư Lâm), Hà Nội",
       "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — số QĐ chưa xác minh được; thuộc cụm Đền Sái",
+      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — chưa tra được số quyết định; thuộc cụm Đền Sái",
       "nguon": [
         "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/1"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước 2026-12-31: «Di tích lịch sử văn hoá cấp quốc gia — số QĐ chưa xác minh được; thuộc cụm Đền Sái»."
     },
     {
       "id": "dinh-xuan-non",
@@ -5673,10 +5712,12 @@
       "dia_diem": "Xã Xuân Nộn cũ (nay xã Thư Lâm), Hà Nội",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1996",
       "nguon": [
-        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/2"
-      ]
+        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/2",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-xuan-non-huyen-dong-anh-74783.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia — chưa tra được số quyết định»."
     },
     {
       "id": "dinh-lo-khe-lien-ha",
@@ -5689,10 +5730,12 @@
       "dia_diem": "Thôn Lỗ Khê, xã Liên Hà cũ (nay xã Thư Lâm), Hà Nội",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia (cùng cụm Nhà thờ Ca Công) — số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1989 (cùng Nhà thờ Ca Công)",
       "nguon": [
-        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/2"
-      ]
+        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/2",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-lo-khe-nha-tho-ca-cong-huyen-dong-anh-70323.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia (cùng cụm Nhà thờ Ca Công) — chưa tra được số quyết định»."
     },
     {
       "id": "nha-tho-ca-cong-lo-khe",
@@ -5705,10 +5748,12 @@
       "dia_diem": "Thôn Lỗ Khê, xã Liên Hà cũ (nay xã Thư Lâm), Hà Nội",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Xếp hạng cùng cụm với Đình Lỗ Khê — số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1989 (cùng Đình Lỗ Khê)",
       "nguon": [
-        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/2"
-      ]
+        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/2",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-lo-khe-nha-tho-ca-cong-huyen-dong-anh-70323.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia, xếp hạng cùng cụm với đình Lỗ Khê — chưa tra được số quyết định»."
     },
     {
       "id": "dinh-chua-huong-tram",
@@ -5721,10 +5766,12 @@
       "dia_diem": "Thôn Hương Trầm, xã Thụy Lâm cũ (nay xã Thư Lâm), Hà Nội",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — số QĐ chưa xác minh được (single source)",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1993",
       "nguon": [
-        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/3"
-      ]
+        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/3",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-chua-huong-tram-huyen-dong-anh-69121.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia — chưa tra được số quyết định»."
     },
     {
       "id": "dinh-manh-tan",
@@ -5737,10 +5784,11 @@
       "dia_diem": "Thôn Mạnh Tân, xã Thụy Lâm cũ (nay xã Thư Lâm), Hà Nội",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — số QĐ chưa xác minh được (single source)",
+      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — chưa tra được số quyết định",
       "nguon": [
         "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/3"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước 2026-12-31: «Di tích lịch sử văn hoá cấp quốc gia — số QĐ chưa xác minh được (single source)»."
     },
     {
       "id": "dinh-chua-thiet-ung",
@@ -5753,10 +5801,12 @@
       "dia_diem": "Thôn Thiết Úng, xã Vân Hà cũ (nay xã Thư Lâm), Hà Nội",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích lịch sử văn hoá cấp quốc gia — số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1996",
       "nguon": [
-        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/1"
-      ]
+        "Cổng UBND xã Đông Anh (donganh360.vn) — https://donganh360.vn/danh-muc-di-tich/di-tich-lich-su-cap-quoc-gia/1",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-chua-thiet-ung-huyen-dong-anh-74147.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử văn hoá cấp quốc gia — chưa tra được số quyết định»."
     },
     {
       "id": "dien-ngoc-hoang",
@@ -5834,10 +5884,12 @@
       "dia_diem": "Phố Hai Bà Trưng (đoạn ngã tư Hàng Tiện – Bà Triệu), TP Nam Định cũ, tỉnh Ninh Bình",
       "do_tin_cay_toa_do": "thap",
       "trang_thai": "draft",
-      "xep_hang": "Di tích cấp quốc gia năm 1979 — số QĐ chưa xác minh được",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — xếp hạng năm 1979",
       "nguon": [
-        "Báo Nam Định (qua proxy) — https://baonamdinh.vn/channel/5093/201310/nam-dinh-manh-dat-con-nguoi-cua-hang-an-uong-duoi-ham-2279378/"
-      ]
+        "Báo Nam Định (qua proxy) — https://baonamdinh.vn/channel/5093/201310/nam-dinh-manh-dat-con-nguoi-cua-hang-an-uong-duoi-ham-2279378/",
+        "vietnamplus.vn — https://www.vietnamplus.vn/di-tich-lich-su-o-nam-dinh-co-nguy-co-bi-xoa-so-post59316.vnp"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia năm 1979 — chưa tra được số quyết định»."
     },
     {
       "id": "den-sai",
@@ -6540,11 +6592,12 @@
       "dia_diem": "Tân Phú Tây cũ (nay xã Phước Mỹ Trung), huyện Mỏ Cày Bắc, tỉnh Bến Tre — trải 2 xã, 14 hầm bí mật và 16 hầm nổi",
       "do_tin_cay_toa_do": "cao",
       "trang_thai": "draft",
-      "xep_hang": "Di tích cấp quốc gia — công nhận ngày 23/12/1995, số quyết định chưa xác minh được",
+      "xep_hang": "Di tích cấp quốc gia — công nhận ngày 23/12/1995, chưa tra được số quyết định",
       "nguon": [
-        "baodongkhoi.vn — https://baodongkhoi.vn/dau-an-di-tich-can-cu-khu-uy-sai-gon-gia-dinh-18042025-a145354.html"
+        "baodongkhoi.vn — https://baodongkhoi.vn/dau-an-di-tich-can-cu-khu-uy-sai-gon-gia-dinh-18042025-a145354.html",
+        "dulichvn.org.vn — https://www.dulichvn.org.vn/index.php/item/17117"
       ],
-      "ghi_chu_bien_tap": "Một nguồn gọi nhầm đây là di tích quốc gia ĐẶC BIỆT — sai; Bến Tre chỉ có 2 di tích QGĐB (Đồng Khởi Bến Tre và mộ Nguyễn Đình Chiểu). Giữ đúng cấp quốc gia thường. ── Số quyết định trước đây lấy từ một bản tóm tắt tìm kiếm, chưa mở được văn bản gốc nên không đưa vào phần hiển thị. Một nguồn xếp mục này vào «di tích quốc gia đặc biệt» là sai: Bến Tre chỉ có hai di tích quốc gia đặc biệt là Đồng Khởi và mộ Nguyễn Đình Chiểu."
+      "ghi_chu_bien_tap": "Một nguồn gọi nhầm đây là di tích quốc gia ĐẶC BIỆT — sai; Bến Tre chỉ có 2 di tích QGĐB (Đồng Khởi Bến Tre và mộ Nguyễn Đình Chiểu). Giữ đúng cấp quốc gia thường. ── Số quyết định trước đây lấy từ một bản tóm tắt tìm kiếm, chưa mở được văn bản gốc nên không đưa vào phần hiển thị. Một nguồn xếp mục này vào «di tích quốc gia đặc biệt» là sai: Bến Tre chỉ có hai di tích quốc gia đặc biệt là Đồng Khởi và mộ Nguyễn Đình Chiểu. Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia — công nhận ngày 23/12/1995, số quyết định chưa xác minh được»."
     },
     {
       "id": "chua-phat-lon-rach-gia",
@@ -7175,15 +7228,17 @@
       "lat": 21.11009,
       "mo_ta": "Cụm đình – chùa (Cảnh Phúc tự) – miếu thờ Thành hoàng Nguyễn Hiền (Trạng nguyên đầu tiên triều Trần, đỗ 1247) và công chúa Tiên Dung. Đình dựng thời Lê, trùng tu 1853, còn 20 đạo sắc phong 1652–1924.",
       "dia_diem": "Thôn Lại Đà, xã Đông Hội cũ (nay xã Đông Anh), Hà Nội",
-      "xep_hang": "QG 1989, số QĐ chưa rõ",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1989",
       "do_tin_cay_toa_do": "thap",
       "phuong_phap_toa_do": "tam-xa",
       "ma_xa": "00454",
       "don_vi_neo": "Xã Đông Anh, Hà Nội",
       "trang_thai": "draft",
       "nguon": [
-        "[WF-gov] Sở VHTT Hà Nội — https://sovhtt.hanoi.gov.vn/doc-dao-di-tich-quoc-gia-dinh-lai-da/"
-      ]
+        "[WF-gov] Sở VHTT Hà Nội — https://sovhtt.hanoi.gov.vn/doc-dao-di-tich-quoc-gia-dinh-lai-da/",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-chua-mieu-lai-da-huyen-dong-anh-70219.html"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia, xếp hạng năm 1989 — chưa tra được số quyết định»."
     },
     {
       "id": "dinh-chua-dong-tru",
@@ -7192,7 +7247,7 @@
       "lat": 21.11009,
       "mo_ta": "Cụm đình - chùa bên bờ sông Đuống, trùng tu theo kiến trúc gốc năm 2006; gắn với bến đò Đông Trù thời kháng chiến, nay là vị trí cầu Đông Trù.",
       "dia_diem": "Thôn Đông Trù, xã Đông Hội cũ (nay xã Đông Anh), Hà Nội",
-      "xep_hang": "QG 1995, số QĐ chưa rõ",
+      "xep_hang": "Di tích lịch sử, kiến trúc nghệ thuật cấp quốc gia — xếp hạng năm 1995",
       "do_tin_cay_toa_do": "thap",
       "phuong_phap_toa_do": "tam-xa",
       "ma_xa": "00454",
@@ -7200,7 +7255,8 @@
       "trang_thai": "draft",
       "nguon": [
         "[WF] nguoihanoi.vn — https://nguoihanoi.vn/dinh-chua-dong-tru-68481.html"
-      ]
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích cấp quốc gia, xếp hạng năm 1995 — chưa tra được số quyết định»."
     },
     {
       "id": "dinh-den-hoi-phu-chua-a-phai",
@@ -7659,15 +7715,17 @@
       "loai": "lich-su",
       "mo_ta": "Kỷ niệm chiến dịch Bình Giã mở màn 2/12/1964 — liên kết chéo battle Bình Giã (DB có).",
       "dia_diem": "TT Ngãi Giao cũ (nay xã Ngãi Giao) — tượng đài ở Ngãi Giao, KHÔNG phải xã Bình Giã mới",
-      "xep_hang": "Lịch sử QG — QĐ 2754-QĐ/BT 15/10/1994 (⚠️ CÙNG số+ngày điện Ngọc Hoàng HCM — QĐ đợt lần nữa; số từ search chưa fetch)",
+      "xep_hang": "Di tích lịch sử cấp quốc gia — Quyết định 2754-QĐ/BT ngày 15/10/1994",
       "do_tin_cay_toa_do": "thap",
       "phuong_phap_toa_do": "tam-xa",
       "ma_xa": "26575",
       "don_vi_neo": "Xã Ngãi Giao, Hồ Chí Minh",
       "trang_thai": "draft",
       "nguon": [
-        "[WF-gov] baotangbrvt — https://www.baotangbrvt.org.vn/tinh-ba-ria-vung-tau-voi-cong-tac-trung-tu-ton-tao-va-phat-huy-gia-tri-di-tich-lich-su-chien-thang-binh-gia/"
-      ]
+        "[WF-gov] baotangbrvt — https://www.baotangbrvt.org.vn/tinh-ba-ria-vung-tau-voi-cong-tac-trung-tu-ton-tao-va-phat-huy-gia-tri-di-tich-lich-su-chien-thang-binh-gia/",
+        "thbinhgia.hcm.edu.vn — https://thbinhgia.hcm.edu.vn/gioi-thieu/gioi-thieu-chien-thang-binh-gia/ctmb/23268/382208"
+      ],
+      "ghi_chu_bien_tap": "Trường xep_hang trước lần đối chiếu 2026-12-31 (đợt 2): «Di tích lịch sử cấp quốc gia — chưa tra được số quyết định»."
     },
     {
       "id": "dinh-bich-doai",
@@ -12786,6 +12844,2556 @@
       "nguon": [
         "Một làng vườn đẹp như phim ở Thái Bình, từ đường họ Nguyễn Kim cổ kính, dân thờ một bà Vương phi — https://danviet.vn/lang-co-thai-binh-dep-nhu-phim-tu-duong-ho-nguyen-kim-co-kinh-dan-tho-mot-ba-vuong-phi-20231121224447393-d1130474.html",
         "Từ Vân cổ tự - Ngôi chùa thiêng của miền quê lúa Thái Bình | Báo Pháp Luật Việt Nam — https://baophapluat.vn/tu-van-co-tu-ngoi-chua-thieng-cua-mien-que-lua-thai-binh-post351842.html"
+      ]
+    },
+    {
+      "id": "chua-ho-quoc-thanh-luong",
+      "ten": "Chùa Hộ Quốc (An Khánh tự)",
+      "lon": 105.86734,
+      "lat": 20.99806,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích quốc gia 1990",
+      "mo_ta": "Chùa Hộ Quốc tọa lạc tại số 6, ngõ 130 đường Nguyễn Khoái. Tên Hộ Quốc tự được đặt dưới thời Lê Trung Hưng để ghi nhận công lao của nhà chùa. Chùa còn lưu giữ 34 pho tượng Phật bằng gỗ mít mang phong cách nghệ thuật thời Hậu Lê và thời Nguyễn. Chùa được công nhận là di tích kiến trúc nghệ thuật cấp quốc gia năm 1990.",
+      "dia_diem": "Số 6, ngõ 130 đường Nguyễn Khoái, phường Vĩnh Tuy, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00283",
+      "don_vi_neo": "Phường Vĩnh Tuy, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1990",
+      "nguon": [
+        "Trang 360 di tích phường Hai Bà Trưng — https://360ditich.haibatrung.hanoi.gov.vn/vi/place/details/di-tich-kien-truc-nghe-thuat-chua-ho-quoc-6"
+      ]
+    },
+    {
+      "id": "dinh-den-chua-dong-thien",
+      "ten": "Đình - đền - chùa Đông Thiên",
+      "lon": 105.88266,
+      "lat": 20.99063,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng thời Lê Thánh Tông (tương truyền) — Di tích quốc gia 1990",
+      "mo_ta": "Theo ngọc phả của Vĩnh Tuy, đình và đền Đông Thiên được xây dựng từ đời vua Lê Thánh Tông (1443–1497). Đình, đền, chùa Đông Thiên được Bộ Văn hóa và Thông tin xếp hạng di tích kiến trúc nghệ thuật năm 1990. Đình và đền Đông Thiên là địa điểm tổ chức lễ hội truyền thống của phường Vĩnh Hưng.",
+      "dia_diem": "Đông Thiên, phường Vĩnh Hưng, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00301",
+      "don_vi_neo": "Phường Vĩnh Hưng, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1990",
+      "nguon": [
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-den-chua-dong-thien-quan-hoang-mai-68961.html",
+        "Hànộimới — https://hanoimoi.vn/khai-hoi-truyen-thong-tai-nhieu-dinh-den-thuoc-phuong-vinh-hung-739721.html"
+      ]
+    },
+    {
+      "id": "dinh-hoang-mai-chua-nga-my",
+      "ten": "Đình Hoàng Mai - chùa Nga My",
+      "lon": 105.85367,
+      "lat": 20.98935,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích quốc gia 1994",
+      "mo_ta": "Đình Hoàng Mai và chùa Nga My nằm trên khu đất cao, quay hướng Nam, ngôi chùa nằm sát bên đình. Theo thần phả, sắc phong và truyền thuyết địa phương, đình được xây dựng để thờ danh tướng Trần Khát Chân. Đình Hoàng Mai và chùa Nga My được xếp hạng di tích quốc gia tại Quyết định số 226-VH/QĐ ngày 5/2/1994.",
+      "dia_diem": "Hoàng Mai, phường Tương Mai, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00322",
+      "don_vi_neo": "Phường Tương Mai, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 226-VH/QĐ, 5/2/1994",
+      "nguon": [
+        "Cục Di sản văn hóa — https://dsvh.gov.vn/dinh-hoang-mai-chua-nga-my-thanh-pho-ha-noi-22276",
+        "Cổng Thông tin điện tử Thành phố Hà Nội — https://hanoi.gov.vn/tin-dia-phuong/phuong-tuong-mai-tiep-xuc-cu-tri-truoc-ky-hop-cuoi-nam-2025-4251203155247887.htm"
+      ]
+    },
+    {
+      "id": "dinh-nghe-mai-dong",
+      "ten": "Đình và nghè Mai Động",
+      "lon": 105.85367,
+      "lat": 20.98935,
+      "loai": "lich-su",
+      "nam_hien_thi": "Thờ tướng Tam Trinh — Di tích quốc gia 1980",
+      "mo_ta": "Đình và nghè Mai Động thờ Đô úy Tam Trinh, vị tướng thời Hai Bà Trưng được nhân dân suy tôn làm Thành hoàng làng và là ông tổ của lò vật Mai Động. Tương truyền nền đình trước kia là nơi học trò của ông luyện tập võ nghệ. Đình và nghè được Bộ Văn hóa và Thông tin xếp hạng di tích lịch sử, kiến trúc nghệ thuật năm 1980.",
+      "dia_diem": "Mai Động, phường Tương Mai, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00322",
+      "don_vi_neo": "Phường Tương Mai, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1980",
+      "nguon": [
+        "Cổng Thông tin điện tử phường Tương Mai — https://tuongmai.hanoi.gov.vn/van-hoa-xa-hoi/phuong-tuong-mai-khai-mac-le-hoi-vat-truyen-thong-dinh-mai-dong-xuan-binh-ngo-2026-2828260223101805525.htm",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-nghe-mai-dong-66087.html"
+      ]
+    },
+    {
+      "id": "chua-thien-phuc-dinh-cong",
+      "ten": "Chùa Thiên Phúc (Định Công)",
+      "lon": 105.8249,
+      "lat": 20.97688,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích quốc gia 1994",
+      "mo_ta": "Chùa Thiên Phúc, tên chữ là Thiên Phúc tự, nằm ở thôn Định Công Thượng. Theo truyền thuyết và văn bia năm Nhâm Thìn (1832), chùa đã được xây dựng từ rất lâu đời. Chùa được Bộ Văn hóa và Thông tin xếp hạng di tích kiến trúc nghệ thuật năm 1994.",
+      "dia_diem": "Thôn Định Công Thượng, phường Định Công, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00316",
+      "don_vi_neo": "Phường Định Công, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1994",
+      "nguon": [
+        "Người Hà Nội — https://nguoihanoi.vn/chua-thien-phuc-quan-hoang-mai-76793.html",
+        "HanoiOnline — https://hanoionline.vn/phuong-dinh-cong-nhung-thong-tin-chi-tiet-sau-sap-xep-344240.htm"
+      ]
+    },
+    {
+      "id": "dinh-dinh-cong-ha-chua-lien-hoa",
+      "ten": "Đình, đền, chùa Định Công Hạ",
+      "lon": 105.8249,
+      "lat": 20.97688,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1996",
+      "mo_ta": "Đình Định Công Hạ thờ Công Sơ làm Thành hoàng làng; đền thờ Phương Nghi hoàng hậu, được coi là người sinh ra ông. Đình còn thờ Đoàn Thượng làm Thành hoàng thứ hai. Đình, đền và chùa Định Công Hạ được xếp hạng di tích lịch sử cấp quốc gia năm 1996.",
+      "dia_diem": "Định Công Hạ, phường Định Công, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00316",
+      "don_vi_neo": "Phường Định Công, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1996",
+      "nguon": [
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-den-chua-dinh-cong-ha-hoang-mai-68915.html",
+        "HanoiOnline — https://hanoionline.vn/phuong-dinh-cong-nhung-thong-tin-chi-tiet-sau-sap-xep-344240.htm"
+      ]
+    },
+    {
+      "id": "chua-tu-ky",
+      "ten": "Chùa Tứ Kỳ (Linh Tiên tự)",
+      "lon": 105.83169,
+      "lat": 20.96149,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Có trước năm 1687 — Di tích quốc gia 1995",
+      "mo_ta": "Chùa Tứ Kỳ có tên chữ là Linh Tiên tự, được gọi theo địa danh thôn Tứ Kỳ. Bia hậu niên hiệu Chính Hòa 8 (1687) cho thấy chùa đã có từ trước đó và được tu sửa lớn vào năm này. Chùa còn lưu giữ bộ tượng tròn 22 pho, tấm bia hậu năm 1687 và một quả chuông đồng niên hiệu Thiệu Trị. Chùa được Bộ Văn hóa và Thông tin xếp hạng di tích kiến trúc nghệ thuật năm 1995.",
+      "dia_diem": "Thôn Tứ Kỳ, phường Hoàng Liệt, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00337",
+      "don_vi_neo": "Phường Hoàng Liệt, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1995",
+      "nguon": [
+        "Người Hà Nội — https://nguoihanoi.vn/chua-tu-ky-quan-hoang-mai-76903.html",
+        "Bảo tàng Lịch sử Quốc gia — https://baotanglichsu.vn/vi/Articles/1001/73413/bao-vat-quoc-gia-cay-huong-chua-tu-ky.html"
+      ]
+    },
+    {
+      "id": "dinh-chua-nam-du-ha",
+      "ten": "Đình - chùa Nam Dư Hạ",
+      "lon": 105.86182,
+      "lat": 20.97458,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích quốc gia 1991",
+      "mo_ta": "Đình Nam Dư Hạ thờ ba vị thần, trong đó có Thái úy Nguyễn Xí, khai quốc công thần nhà Lê. Đình còn lưu giữ nhiều đồ thờ mang dấu ấn nghệ thuật thế kỷ XIX. Đình và chùa Nam Dư Hạ được Bộ Văn hóa và Thông tin xếp hạng di tích kiến trúc nghệ thuật năm 1991. Dự án tu bổ, tôn tạo đình được khánh thành tại phường Hoàng Mai.",
+      "dia_diem": "Nam Dư Hạ, phường Hoàng Mai, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00331",
+      "don_vi_neo": "Phường Hoàng Mai, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1991",
+      "nguon": [
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-chua-nam-du-ha-quan-hoang-mai-71417.html",
+        "Cổng Thông tin điện tử Thành phố Hà Nội — https://hanoi.gov.vn/tin-dia-phuong/phuong-hoang-mai-khanh-thanh-du-an-tu-bo-ton-tao-di-tich-dinh-nam-du-ha-4251022163830244.htm"
+      ]
+    },
+    {
+      "id": "chua-sac-tu-truong-tho",
+      "ten": "Chùa Sắc tứ Trường Thọ",
+      "lon": 106.68276,
+      "lat": 10.82131,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng năm 1720 — Di tích quốc gia 2000",
+      "mo_ta": "Chùa Sắc tứ Trường Thọ được xây dựng năm 1720 và là một trong những ngôi chùa cổ của vùng Sài Gòn - Gia Định. Năm 1870, vua Tự Đức sắc phong chùa là Sắc tứ Trường Thọ. Chùa còn nhiều di vật có giá trị, trong đó có hai tấm biển sắc tứ, tượng Phật A Di Đà bằng gỗ mít và bộ tượng Di Đà Tam Tôn. Chùa được xếp hạng di tích quốc gia tại Quyết định số 06/2000/QĐ-BVHTT ngày 13/4/2000.",
+      "dia_diem": "Đường Phan Văn Trị, Phường 7, quận Gò Vấp cũ (nay phường Hạnh Thông), TP Hồ Chí Minh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26890",
+      "don_vi_neo": "Phường Hạnh Thông, Hồ Chí Minh",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 06/2000/QĐ-BVHTT, 13/4/2000",
+      "nguon": [
+        "Sở Văn hóa và Thể thao TP Hồ Chí Minh — https://svhtt.hochiminhcity.gov.vn/tin-chi-tiet/-/chi-tiet/danh-sach-cac-cong-trinh-%C4%91ia-%C4%91iem-%C4%91a-%C4%91uoc-quyet-%C4%91inh-xep-hang-di-tich-tren-%C4%91ia-ban-thanh-pho-ho-chi-minh-tinh-%C4%91en-het-thang-10-nam-2022--21236-1.html",
+        "VnExpress — https://vnexpress.net/hon-21-ty-dong-tu-bo-chua-300-tuoi-o-sai-gon-4278466.html",
+        "Chính sách pháp luật - Cổng Thông tin điện tử Chính phủ — https://xaydungchinhsach.chinhphu.vn/nghi-quyet-1278-nq-ubtvqh15-sap-xep-don-vi-hanh-chinh-cap-xa-cua-thanh-pho-ho-chi-minh-119241122153826282.htm"
+      ]
+    },
+    {
+      "id": "dinh-vi-khe",
+      "ten": "Đình làng Vị Khê",
+      "lon": 106.21345,
+      "lat": 20.40399,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 2026",
+      "mo_ta": "Đình Vị Khê tọa lạc tại tổ dân phố Vị Khê, làng nghề trồng hoa, cây cảnh. Lễ hội của làng tưởng nhớ Thành hoàng Hổ Mang đại vương và ông tổ nghề Tô Trung Từ. Đình được xếp hạng di tích quốc gia theo Quyết định số 325/QĐ-BVHTTDL ngày 12/2/2026 và đón Bằng xếp hạng ngày 28/2/2026.",
+      "dia_diem": "Tổ dân phố Vị Khê, phường Vị Khê, Ninh Bình",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "13972",
+      "don_vi_neo": "Phường Vị Khê, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 325/QĐ-BVHTTDL, 12/2/2026",
+      "nguon": [
+        "Báo Công luận — https://congluan.vn/ninh-binh-dinh-vi-khe-don-nhan-bang-di-tich-lich-su-quoc-gia-post334500.html",
+        "Báo Ninh Bình — https://baoninhbinh.org.vn/le-don-nhan-bang-xep-hang-di-tich-lich-su-cap-quoc-gia-va-khai-mac-le-hoi-truye-260228133053194.html"
+      ]
+    },
+    {
+      "id": "dai-ky-niem-bien-hoa",
+      "ten": "Đài Kỷ niệm Biên Hòa",
+      "lon": 106.83475,
+      "lat": 10.93805,
+      "loai": "lich-su",
+      "nam_hien_thi": "Khánh thành năm 1923 — Di tích quốc gia 1988",
+      "mo_ta": "Đài Kỷ niệm do chính quyền thuộc địa Pháp xây dựng, khánh thành năm 1923, ban đầu có tên Đài Kỷ niệm người Việt trận vong. Bia đá tại đài còn khắc tên một số thanh niên đã không trở về sau khi sang Pháp tham chiến. Di tích được xếp hạng cấp quốc gia theo Quyết định số 1288/VH-QĐ ngày 16/11/1988.",
+      "dia_diem": "Công viên giao lộ Nguyễn Ái Quốc - 30/4, phường Trấn Biên, Đồng Nai",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26041",
+      "don_vi_neo": "Phường Trấn Biên, Đồng Nai",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 1288/VH-QĐ, 16/11/1988",
+      "nguon": [
+        "Cổng Thông tin điện tử tỉnh Đồng Nai — https://dongnai.gov.vn/vi/news/Di-tich-Danh-lam-Thang-canh/di-tich-dai-ky-niem-51368.html",
+        "Phụ lục phân cấp di tích tỉnh Đồng Nai — https://dongnai.gov.vn/uploads/binhphuoc/news/2026_01/pl-phan-cap.pdf"
+      ]
+    },
+    {
+      "id": "dinh-an-hoa-ben-go",
+      "ten": "Đình An Hòa (Bến Gỗ)",
+      "lon": 106.86654,
+      "lat": 10.88098,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng năm 1792 — Di tích quốc gia 1989",
+      "mo_ta": "Đình An Hòa xưa thuộc làng Bến Gỗ, nằm bên tả ngạn sông Đồng Nai. Đình được nhân dân dựng năm 1792, ban đầu là một ngôi miếu nhỏ thờ Thành hoàng bổn cảnh. Đình được xếp hạng di tích kiến trúc nghệ thuật cấp quốc gia theo Quyết định số 100/VH-QĐ ngày 21/1/1989.",
+      "dia_diem": "Khu phố 1, phường Long Hưng, Đồng Nai",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26380",
+      "don_vi_neo": "Phường Long Hưng, Đồng Nai",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 100/VH-QĐ, 21/1/1989",
+      "nguon": [
+        "Cổng Thông tin điện tử phường Long Hưng — https://longhung.dongnai.gov.vn/vi/news/van-hoa-xa-hoi/le-ky-yen-tai-di-tich-lich-su-van-hoa-dinh-an-hoa-phuong-long-hung-206.html",
+        "Báo điện tử Đảng Cộng sản Việt Nam — https://dangcongsan.org.vn/dongnai/tin-tuc-hoat-dong/-video-dinh-an-hoa-dau-an-xua-cua-lang-ben-go.html"
+      ]
+    },
+    {
+      "id": "nha-luu-niem-luong-van-tri",
+      "ten": "Nhà lưu niệm đồng chí Lương Văn Tri",
+      "lon": 106.56458,
+      "lat": 21.94616,
+      "loai": "lich-su",
+      "nam_hien_thi": "Đồng chí Lương Văn Tri (1910–1941)",
+      "mo_ta": "Nhà lưu niệm tại thôn Bản Hẻo là di tích lịch sử quốc gia tưởng nhớ đồng chí Lương Văn Tri (1910–1941), lãnh đạo tiền bối của Đảng. Năm 1941, đồng chí được giao làm Chỉ huy trưởng Đội du kích Bắc Sơn. Đồng chí hy sinh ngày 29/9/1941 trong nhà tù của thực dân Pháp ở Cao Bằng.",
+      "dia_diem": "Thôn Bản Hẻo, xã Điềm He, Lạng Sơn",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "06280",
+      "don_vi_neo": "Xã Điềm He, Lạng Sơn",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia",
+      "nguon": [
+        "Sở Văn hóa, Thể thao và Du lịch Lạng Sơn — https://sovhtt.langson.gov.vn/tin-tuc-su-kien/tin-hoat-dong/hop-hoi-dong-danh-gia-kien-truc-sau-ha-giai-di-tich-nha-luu-niem-dong-chi-luong-van-tri.html",
+        "Báo Pháp luật Việt Nam — https://baophapluat.vn/dang-huong-dang-hoa-ky-niem-116-nam-ngay-sinh-dong-chi-luong-van-tri.html"
+      ]
+    },
+    {
+      "id": "cum-tu-tran-lang-son",
+      "ten": "Cụm đền Cửa Đông, Cửa Tây, Cửa Nam, Cửa Bắc (Xứ Lạng tứ trấn)",
+      "lon": 106.72612,
+      "lat": 21.82716,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 2013",
+      "mo_ta": "Xứ Lạng tứ trấn gồm bốn ngôi đền Cửa Đông, Cửa Tây, Cửa Nam và Cửa Bắc, ứng với bốn cổng của thành cổ Lạng Sơn. Đền Cửa Đông thờ thần Bạch Đế, còn đền Cửa Tây thờ Mẫu và Đức Thánh Trần. Cả bốn đền được xếp hạng di tích lịch sử quốc gia năm 2013.",
+      "dia_diem": "Bốn phía thành cổ Lạng Sơn, phường Lương Văn Tri, Lạng Sơn",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "05983",
+      "don_vi_neo": "Phường Lương Văn Tri, Lạng Sơn",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 2013",
+      "nguon": [
+        "Trang thông tin điện tử phường Lương Văn Tri — https://luongvantri.langson.gov.vn/gioi-thieu/cac-di-tich-danh-lam-thang-canh?isFeatured=1"
+      ]
+    },
+    {
+      "id": "hang-tham-khuong",
+      "ten": "Hang Thẩm Khương",
+      "lon": 103.30648,
+      "lat": 21.53883,
+      "loai": "khao-co",
+      "nam_hien_thi": "Di chỉ cư trú của người nguyên thủy — Di tích quốc gia 2014",
+      "mo_ta": "Hang Thẩm Khương (còn viết là Thẳm Khương) nằm trong vùng cao nguyên đá vôi Tây Bắc, dài 25 m, nơi rộng nhất 6 m. Đây là một di tích khảo cổ, di chỉ cư trú của người nguyên thủy. Hang được xếp hạng di tích cấp quốc gia ngày 10/3/2014.",
+      "dia_diem": "Xã Chiềng Đông cũ, huyện Tuần Giáo (nay xã Búng Lao), Điện Biên",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "03301",
+      "don_vi_neo": "Xã Búng Lao, Điện Biên",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 10/3/2014",
+      "nguon": [
+        "Bảo tàng Lịch sử Quốc gia — https://baotanglichsu.vn/vi/Articles/1508/52099/djien-bien-co-them-hai-di-tich-lich-su-cap-quoc-gia.html"
+      ]
+    },
+    {
+      "id": "cum-tuyen-than-cua-ong",
+      "ten": "Cụm di tích lịch sử Cầu Poóc-tích số 1, trận địa pháo cao xạ và hầm chỉ huy Tuyển than Cửa Ông",
+      "lon": 107.33661,
+      "lat": 21.02267,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1997",
+      "mo_ta": "Cụm di tích gồm cầu trục Poóc-tích số 1, trận địa pháo cao xạ 37 mm và hầm chỉ huy số 1 của Công ty Tuyển than Cửa Ông. Cầu trục do Pháp thiết kế, chế tạo và đưa vào sử dụng từ ngày 1/1/1928, đến nay vẫn được khai thác. Cụm di tích được xếp hạng di tích quốc gia năm 1997.",
+      "dia_diem": "Xí nghiệp Tuyển than Cửa Ông, phường Cửa Ông, Quảng Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "06781",
+      "don_vi_neo": "Phường Cửa Ông, Quảng Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1997",
+      "nguon": [
+        "Báo Quảng Ninh — https://baoquangninh.vn/cum-di-tich-lich-su-gan-voi-truyen-thong-tho-mo-o-cua-ong-post2290706.html"
+      ]
+    },
+    {
+      "id": "chua-phuc-son-hai-trung",
+      "ten": "Chùa Phúc Sơn (chùa Trung)",
+      "lon": 106.28313,
+      "lat": 20.20148,
+      "loai": "lich-su",
+      "nam_hien_thi": "Xây dựng từ năm 1902 — Di tích quốc gia 1996",
+      "mo_ta": "Chùa Phúc Sơn Hải Trung được xây dựng từ năm 1902 và gắn với công cuộc khai hoang lấn biển. Trong cách mạng và kháng chiến, chùa là nơi tập trung quần chúng tham gia cướp chính quyền và là cơ sở hoạt động của cán bộ. Chùa đón Bằng di tích lịch sử văn hóa cấp quốc gia năm 1996.",
+      "dia_diem": "Hải Trung (cũ), xã Hải Hậu, Ninh Bình",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "14215",
+      "don_vi_neo": "Xã Hải Hậu, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1996",
+      "nguon": [
+        "Trang thông tin điện tử xã Hải Hậu — https://haihau.ninhbinh.gov.vn/tin-trong-xa/khai-mac-le-hoi-truyen-thong-chua-phuc-son-hai-trung-xa-hai-hau-nam-2026-ky-niem-30-nam-don-nhan-451162"
+      ]
+    },
+    {
+      "id": "nha-tho-tien-hien-an-hai-thoai-ngoc-hau",
+      "ten": "Nhà thờ Tiền hiền làng An Hải và Thoại Ngọc Hầu",
+      "lon": 108.23669,
+      "lat": 16.06886,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 2007",
+      "mo_ta": "Nhà thờ là nơi tế tự Tiền hiền làng An Hải và Thoại Ngọc Hầu Nguyễn Văn Thoại (sinh năm 1761), người con của quê hương An Hải. Ông từng giữ chức Trấn thủ trấn Vĩnh Thanh và chỉ huy đào kênh Thoại Hà, kênh Vĩnh Tế. Di tích được công nhận cấp quốc gia theo Quyết định số 06/2007/QĐ-BVHTTDL ngày 27/8/2007.",
+      "dia_diem": "Số 15 đường Hà Thị Thân, phường An Hải, Đà Nẵng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "20275",
+      "don_vi_neo": "Phường An Hải, Đà Nẵng",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 06/2007/QĐ-BVHTTDL, 27/8/2007",
+      "nguon": [
+        "Cổng Thông tin điện tử phường An Hải — https://anhai.danang.gov.vn/chi-tiet-tin/group/119/nid/2214/ky-niem-197-nam-ngay-mat-danh-than-thoai-ngoc-hau--nguyen-van-thoai-1829-2-26--phuong-an-hai-tu-bo-sua-chua-nha-tho-tien-hien-lang-an-hai-va-thoai-ngoc-hau",
+        "Cổng Thông tin điện tử phường An Hải — https://anhai.danang.gov.vn/chi-tiet-tin/group/119/nid/2212/nha-tho-tien-hien-lang-an-hai-va-thoai-ngoc-hau"
+      ]
+    },
+    {
+      "id": "dinh-quy-duong",
+      "ten": "Đình Quý Dương",
+      "lon": 106.21135,
+      "lat": 20.93124,
+      "loai": "lich-su",
+      "nam_hien_thi": "Dựng thời Lê — Di tích quốc gia 1993",
+      "mo_ta": "Đình Quý Dương được xây dựng từ thời Lê, thờ Thành hoàng làng Ngũ Lang Đại vương. Theo địa chí huyện Cẩm Giàng và truyền thuyết địa phương, ông là vị tướng có công giúp Hai Bà Trưng đánh quân Tô Định. Đình được công nhận di tích lịch sử - văn hóa quốc gia năm 1993.",
+      "dia_diem": "Thôn Quý Dương, xã Tân Trường cũ, huyện Cẩm Giàng (nay xã Mao Điền), Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10930",
+      "don_vi_neo": "Xã Mao Điền, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1993",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/doc-dao-dinh-quy-duong-195554.html"
+      ]
+    },
+    {
+      "id": "thac-lua",
+      "ten": "Thác Lụa",
+      "lon": 105.16919,
+      "lat": 22.10126,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh lam thắng cảnh quốc gia",
+      "mo_ta": "Thác Lụa nằm trong rừng đặc dụng thuộc thôn Thác Lụa, là dòng thác chảy từ núi Cham Chu xuống, dài khoảng 20 km với ba tầng chính là Tát Cao, Tát Vóc và Tát Lụa. Tầng Thác Lụa cao hơn 20 m, rộng hơn 5 m, phía sau có một hang núi gắn với nhiều truyền thuyết. Thác được xếp hạng danh lam thắng cảnh quốc gia tại Quyết định số 5397/QĐ-BVHTTDL.",
+      "dia_diem": "Thôn Thác Lụa, xã Yên Nguyên (xã Hòa Phú cũ, huyện Chiêm Hóa), Tuyên Quang",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "02365",
+      "don_vi_neo": "Xã Yên Nguyên, Tuyên Quang",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 5397/QĐ-BVHTTDL",
+      "nguon": [
+        "Cổng Thông tin điện tử xã Yên Nguyên — https://yennguyen.tuyenquang.gov.vn/vi/tin-bai/thac-lua-diem-du-lich-sinh-thai-hap-dan?type=NEWS&id=150037",
+        "Cục Di sản văn hóa — https://dsvh.gov.vn/bo-truong-bo-van-hoa,-the-thao-va-du-lich-quyet-dinh-xep-hang-23-di-tich-quoc-gia-1493"
+      ]
+    },
+    {
+      "id": "khu-luu-niem-le-hong-phong",
+      "ten": "Khu lưu niệm Tổng Bí thư Lê Hồng Phong",
+      "lon": 105.60801,
+      "lat": 18.61863,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1990",
+      "mo_ta": "Khu lưu niệm Tổng Bí thư Lê Hồng Phong là nơi lưu giữ những dấu ấn thời niên thiếu, quá trình trưởng thành và tham gia hoạt động cách mạng của đồng chí. Đồng chí Lê Hồng Phong, tên thật là Lê Huy Doãn, sinh ngày 6/9/1902 tại làng Đông, tổng Thông Lãng. Ngày 13/3/1990, Bộ Văn hóa xếp hạng Khu lưu niệm là di tích lịch sử - văn hóa quốc gia tại Quyết định số 218/QĐ-VH.",
+      "dia_diem": "Xóm 10, xã Hưng Thông cũ (nay thuộc xã Hưng Nguyên Nam), tỉnh Nghệ An",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "18028",
+      "don_vi_neo": "Xã Hưng Nguyên Nam, Nghệ An",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 218/QĐ-VH, 13/3/1990",
+      "nguon": [
+        "Cổng du lịch Nghệ An — https://visitnghean.gov.vn/diem-tham-quan/khu-luu-niem-dong-chi-le-hong-phong",
+        "Chính sách pháp luật - Cổng Thông tin điện tử Chính phủ (Nghị quyết 1243/NQ-UBTVQH15) — https://xaydungchinhsach.chinhphu.vn/nghi-quyet-1243-nq-ubtvqh-sap-xep-don-vi-hanh-chinh-tinh-nghe-an-11924110306185815.htm",
+        "Nghị quyết 1678/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1678-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-nghe-an-nam-2025-119250616202221533.htm"
+      ]
+    },
+    {
+      "id": "mieu-hoe-thi-tan-tien",
+      "ten": "Miếu Hòe Thị",
+      "lon": 106.42739,
+      "lat": 20.59682,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng đầu thế kỷ XVII — Di tích quốc gia 1989",
+      "mo_ta": "Miếu Hòe Thị ở thôn Đông Hòe là nơi thờ Tướng công Trần Khánh Dư, vị tướng thời Trần. Miếu được xây dựng từ đầu thế kỷ XVII và có bức tường hoa làm từ những viên gạch có hoa văn hiếm gặp. Miếu được Nhà nước xếp hạng di tích lịch sử - văn hóa cấp quốc gia ngày 21/1/1989.",
+      "dia_diem": "Thôn Đông Hòe, xã Tân Tiến, tỉnh Hưng Yên",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "12583",
+      "don_vi_neo": "Xã Tân Tiến, Hưng Yên",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 21/1/1989",
+      "nguon": [
+        "Cổng thông tin xã Tân Tiến, tỉnh Hưng Yên — https://tantien.hungyen.gov.vn/khai-mac-le-hoi-truyen-thong-mieu-hoe-thi-c21382.html",
+        "Cổng thông tin xã Tân Tiến, tỉnh Hưng Yên — https://tantien.hungyen.gov.vn/khai-mac-le-hoi-truyen-thong-mieu-hoe-thi-c2138.html"
+      ]
+    },
+    {
+      "id": "phu-tho-lang-mo-dien-khanh-vuong",
+      "ten": "Phủ thờ và lăng mộ Diên Khánh Vương",
+      "lon": 107.60383,
+      "lat": 16.43743,
+      "loai": "lich-su",
+      "nam_hien_thi": "Phủ thờ lập năm 1817 — Di tích quốc gia",
+      "mo_ta": "Phủ thờ Diên Khánh Vương được lập năm 1817 tại làng Vân Thê; năm 1857, vua Tự Đức ban sắc cho cải kiến lên làng Vĩ Dạ. Phủ thờ hiện ở số 228 đường Nguyễn Sinh Cung, phường Vỹ Dạ, là kiểu nhà vườn truyền thống; lăng mộ ở khu vực 5, nay thuộc phường An Cựu. Phủ thờ và lăng mộ là di tích lịch sử quốc gia.",
+      "dia_diem": "Lăng mộ tại khu vực 5, phường An Cựu; phủ thờ tại số 228 đường Nguyễn Sinh Cung, phường Vỹ Dạ, thành phố Huế",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "19815",
+      "don_vi_neo": "Phường An Cựu, Huế",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia",
+      "nguon": [
+        "Khám phá Huế — https://khamphahue.com.vn/Du-lich/Chi-tiet/tid/Phu-tho-va-lang-mo-Dien-Khanh-Vuong.html/pid/14130/cid/63",
+        "Báo Thanh Niên — https://thanhnien.vn/phu-tho-lang-mo-ngai-dien-khanh-vuong-bi-xam-hai-185250916193759066.htm"
+      ]
+    },
+    {
+      "id": "chua-bach-hao",
+      "ten": "Chùa Hào Xá (chùa Bạch Hào)",
+      "lon": 106.43861,
+      "lat": 20.88557,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng từ thời Lý — Di tích quốc gia 1993",
+      "mo_ta": "Chùa Hào Xá được xây dựng từ thời Lý và tiếp tục khởi dựng vào thời Trần. Chùa thờ Phật, Phật hoàng Trần Nhân Tông và ba vị cư sĩ được tôn làm thành hoàng là Nguyễn Danh Nguyên, Nguyễn Danh Quang, Lý Đình Khuê. Chùa được xếp hạng di tích quốc gia năm 1993; năm 2015, lễ hội chùa Hào Xá được ghi danh là di sản văn hóa phi vật thể quốc gia.",
+      "dia_diem": "Xã Thanh Tân cũ (nay thuộc xã Thanh Hà), thành phố Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10813",
+      "don_vi_neo": "Xã Thanh Hà, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1993",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/can-som-tu-bo-chua-hao-xa-thanh-ha-400179.html",
+        "Nghị quyết 1669/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1669-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-hai-phong-nam-2025-119250616193209667.htm"
+      ]
+    },
+    {
+      "id": "dinh-thach-loi",
+      "ten": "Đình Thạch Lỗi",
+      "lon": 106.21025,
+      "lat": 20.96872,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Tương truyền dựng thế kỷ XVII — Di tích quốc gia 1996",
+      "mo_ta": "Đình Thạch Lỗi ở làng Thạch Lỗi, theo các cụ cao niên, được dựng từ thế kỷ XVII trên nền một ngôi miếu cổ. Đình thờ hai vị thành hoàng là tướng quân Lý Quốc Bảo, người có công giúp vua Lý Nam Đế đánh giặc, và phu nhân Vũ Thị Hương. Công trình có kiểu đình đôi với hai lớp mái trong và ngoài. Năm 1996, đình được công nhận là di tích lịch sử văn hóa cấp quốc gia.",
+      "dia_diem": "Làng Thạch Lỗi, xã Cẩm Giang, thành phố Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10888",
+      "don_vi_neo": "Xã Cẩm Giang, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1996",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/dinh-thach-loi-dau-an-van-hoa-lang-que-xu-dong-525479.html"
+      ]
+    },
+    {
+      "id": "dinh-chua-ho-lao",
+      "ten": "Đình, chùa Hổ Lao",
+      "lon": 106.52086,
+      "lat": 21.15329,
+      "loai": "lich-su",
+      "nam_hien_thi": "Thành lập Đệ tứ chiến khu 8/6/1945 — Di tích quốc gia 2001",
+      "mo_ta": "Đình, chùa Hổ Lao là căn cứ hoạt động của nghĩa quân cách mạng thời kỳ tiền khởi nghĩa. Ngày 8/6/1945, tại sân đình Hổ Lao, Ban Chỉ huy quân khởi nghĩa tuyên bố thành lập Đệ tứ chiến khu, còn gọi là Chiến khu Đông Triều hay Chiến khu Trần Hưng Đạo. Năm 2001, đình - chùa Hổ Lao được xếp hạng di tích lịch sử, văn hóa cấp quốc gia.",
+      "dia_diem": "Thôn Hổ Lao, phường An Sinh, tỉnh Quảng Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "07090",
+      "don_vi_neo": "Phường An Sinh, Quảng Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 2001",
+      "nguon": [
+        "Đảng Cộng sản Việt Nam - Trang tin Quảng Ninh — https://dangcongsan.org.vn/quangninh/tin-tuc-hoat-dong/nhung-dinh-chua-gan-voi-cach-mang-thang-tam-o-quang-ninh.html",
+        "Báo Quảng Ninh — https://baoquangninh.vn/dinh-chua-ho-lao-noi-thanh-lap-de-tu-chien-khu-post2206282.html"
+      ]
+    },
+    {
+      "id": "nha-tho-mo-vu-duy-thanh",
+      "ten": "Nhà thờ và lăng mộ Vũ Duy Thanh",
+      "lon": 106.05319,
+      "lat": 20.19292,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1993",
+      "mo_ta": "Lăng mộ Vũ Duy Thanh, nơi an táng ông, nằm ở cuối làng Vân Bòng. Ông đỗ Bảng nhãn năm 1851 dưới triều vua Tự Đức và mất ngày 9 tháng 5 năm 1859. Năm 1993, lăng mộ cùng nhà thờ Vũ Duy Thanh được công nhận là di tích lịch sử cấp quốc gia.",
+      "dia_diem": "Làng Vân Bòng, xã Khánh Hải cũ (nay thuộc xã Yên Khánh), tỉnh Ninh Bình",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "14560",
+      "don_vi_neo": "Xã Yên Khánh, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1993",
+      "nguon": [
+        "Du lịch Ninh Bình — https://dulichninhbinh.com.vn/item/2646",
+        "Nghị quyết 1674/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1674-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-ninh-binh-nam-2025-119250616203223135.htm"
+      ]
+    },
+    {
+      "id": "don-gieng-nuoc",
+      "ten": "Đồn nhà máy nước (đồn Giếng Nước)",
+      "lon": 107.09612,
+      "lat": 10.36688,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1992",
+      "mo_ta": "Di tích Đồn nhà máy nước, di tích lịch sử ở đường 30/4, phường 9 cũ của thành phố Vũng Tàu, được xếp hạng tại Quyết định số 983VH/QĐ ngày 4/8/1992. Bảo tàng tỉnh Bà Rịa - Vũng Tàu ghi di tích này trong danh mục cấp quốc gia năm 1992 với tên Đồn ngã tư Giếng Nước.",
+      "dia_diem": "Đường 30/4, phường 9 cũ, thành phố Vũng Tàu (nay thuộc phường Tam Thắng, TP Hồ Chí Minh)",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26526",
+      "don_vi_neo": "Phường Tam Thắng, Hồ Chí Minh",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 983VH/QĐ, 4/8/1992",
+      "nguon": [
+        "Danh mục di tích của Trung tâm Bảo tồn di tích quốc gia Côn Đảo — https://trungtambaotonditichquocgiacondao.vn/wp-content/uploads/2025/01/Trien-khai-Quyet-dinh-so-3508QD-UBND.pdf",
+        "Bảo tàng tỉnh Bà Rịa - Vũng Tàu — https://www.baotangbrvt.org.vn/danh-muc-di-tich-da-xep-hang/",
+        "Nghị quyết 1685/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1685-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ho-chi-minh-nam-2025-119250616211341304.htm"
+      ]
+    },
+    {
+      "id": "chua-tien-dam-da",
+      "ten": "Quần thể chùa Tiên - động Phú Lão",
+      "lon": 105.71119,
+      "lat": 20.57247,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Di tích quốc gia 1989",
+      "mo_ta": "Chùa Tiên và hệ thống hang động Phú Lão nằm ở sườn núi phía tây dãy Hương Tích, gồm chùa, đền, đình và nhiều động liên hoàn như động Tiên, đền Mẫu, Tam Tòa. Ngày 30/9/1989, Bộ Văn hóa - Thông tin cấp bằng công nhận di tích lịch sử - văn hóa cho chùa Tiên - động Phú Lão. Ngày 1/11/2011, Quyết định số 3527/QĐ-BVHTTDL xếp hạng quần thể hang động khu vực chùa Tiên là di tích quốc gia.",
+      "dia_diem": "Xã An Nghĩa, tỉnh Phú Thọ",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "05395",
+      "don_vi_neo": "Xã An Nghĩa, Phú Thọ",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 30/9/1989; QĐ 3527/QĐ-BVHTTDL, 1/11/2011",
+      "nguon": [
+        "Trang thông tin du lịch Phú Thọ — https://dulichphutho.gov.vn/diemden/quan-the-du-lich-chua-tien-dong-phu-lao"
+      ]
+    },
+    {
+      "id": "dong-hoa-tien",
+      "ten": "Động Hoa Tiên",
+      "lon": 105.19065,
+      "lat": 20.70981,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng quốc gia",
+      "mo_ta": "Động Hoa Tiên nằm ở lưng chừng núi đá vôi Bưa Dâm, còn gọi là núi Bà, thuộc địa phận xóm Ngòi. Trong động có cột nhũ lớn chống tới vòm động. Động Hoa Tiên được gọi là thắng cảnh quốc gia.",
+      "dia_diem": "Xóm Ngòi, vùng Ngòi Hoa (nay thuộc xã Mường Hoa), tỉnh Phú Thọ",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "05134",
+      "don_vi_neo": "Xã Mường Hoa, Phú Thọ",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia",
+      "nguon": [
+        "Cục Du lịch Quốc gia Việt Nam — https://vietnamtourism.gov.vn/post/42059",
+        "Nghị quyết 1676/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1676-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-phu-tho-nam-2025-119250616204317326.htm"
+      ]
+    },
+    {
+      "id": "dinh-lang-set",
+      "ten": "Đình làng Sét",
+      "lon": 105.689,
+      "lat": 19.98805,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích quốc gia",
+      "mo_ta": "Đình làng Sét ở thôn Sét, xã Định Hải cũ, nay thuộc xã Định Tân, là di tích lịch sử cấp quốc gia. Thôn Sét trước đây có tên là làng Đa Lộc, được hình thành từ khoảng thế kỷ XIV - XV.",
+      "dia_diem": "Thôn Sét, xã Định Hải cũ (nay thuộc xã Định Tân), tỉnh Thanh Hóa",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "15457",
+      "don_vi_neo": "Xã Định Tân, Thanh Hóa",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia",
+      "nguon": [
+        "Văn hóa và Đời sống (Báo Thanh Hóa) — https://vhds.baothanhhoa.vn/ve-dinh-hai-tham-di-tich-lich-su-cap-quoc-gia-dinh-lang-set-22375.htm",
+        "Nghị quyết 1686/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1686-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-thanh-hoa-nam-2025-119250616210727025.htm"
+      ]
+    },
+    {
+      "id": "ruong-bac-thang-sa-pa-muong-hoa",
+      "ten": "Ruộng bậc thang Sa Pa (thung lũng Mường Hoa)",
+      "lon": 103.86183,
+      "lat": 22.27716,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng quốc gia 2013",
+      "mo_ta": "Danh thắng Quốc gia ruộng bậc thang Sa Pa nằm ở thung lũng Mường Hoa. Ruộng bậc thang được hình thành qua quá trình canh tác từ hàng trăm năm trước của đồng bào các dân tộc thiểu số, trong đó có người Dao, Hmông và Hà Nhì. Năm 2013, ruộng bậc thang ở Sa Pa trở thành Danh thắng Quốc gia.",
+      "dia_diem": "Thung lũng Mường Hoa, xã Tả Van, tỉnh Lào Cai",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "03037",
+      "don_vi_neo": "Xã Tả Van, Lào Cai",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 2013",
+      "nguon": [
+        "Báo Lào Cai — https://baolaocai.vn/ky-niem-10-nam-ruong-bac-thang-sa-pa-tro-thanh-danh-thang-quoc-gia-post375516.html",
+        "Nghị quyết 1673/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1673-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-lao-cai-nam-2025-119250616214156071.htm"
+      ]
+    },
+    {
+      "id": "bia-chu-quyen-truong-sa",
+      "ten": "Bia chủ quyền quần đảo Trường Sa tại đảo Song Tử Tây và đảo Nam Yết",
+      "lon": 114.33,
+      "lat": 11.42,
+      "loai": "lich-su",
+      "nam_hien_thi": "Dựng năm 1956 — Di tích quốc gia 2014",
+      "mo_ta": "Bia chủ quyền tại đảo Song Tử Tây và đảo Nam Yết được xây dựng từ năm 1956 nhằm khẳng định chủ quyền của Việt Nam tại Biển Đông, là hai bia cũ nhất còn được bảo tồn ở quần đảo Trường Sa. Tháng 11/2011, Ủy ban nhân dân tỉnh Khánh Hòa xếp hạng bia là di tích lịch sử cấp tỉnh. Năm 2014, Bộ Văn hóa, Thể thao và Du lịch xếp hạng di tích lịch sử cấp quốc gia; Bảo tàng Lịch sử quốc gia ghi ngày 13/6, Báo Điện tử Chính phủ ghi ngày 17/6. Điểm trên bản đồ đặt ở đảo Song Tử Tây.",
+      "dia_diem": "Đảo Song Tử Tây và đảo Nam Yết, quần đảo Trường Sa, đặc khu Trường Sa, tỉnh Khánh Hòa",
+      "do_tin_cay_toa_do": "trung",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — Bộ Văn hóa, Thể thao và Du lịch quyết định năm 2014 (nguồn ghi ngày 13/6 và 17/6); cấp tỉnh tháng 11/2011",
+      "nguon": [
+        "Bảo tàng Lịch sử quốc gia — https://baotanglichsu.vn/VI/Articles/3091/16631/cong-bo-bia-chu-quyen-quan-djao-truong-sa-la-di-tich-lich-su-cap-quoc-gia.html",
+        "Báo Điện tử Chính phủ — https://baochinhphu.vn/bia-chu-quyen-tro-thanh-di-tich-lich-su-cap-quoc-gia-102165721.htm"
+      ]
+    },
+    {
+      "id": "chua-bao-dong-lang-mo-tran-dinh-an",
+      "ten": "Chùa Bảo Đông (chùa Bình Trung) và nhà bia Trần Đình Ân",
+      "lon": 107.08609,
+      "lat": 16.92542,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích quốc gia",
+      "mo_ta": "Chùa Bình Trung, còn gọi là chùa Bảo Đông, được xây dựng tại vị trí của một khu đền tháp Chăm lớn ở làng Hà Trung. Thế kỷ XV, cư dân Đại Việt vào làng đã dùng đền tháp bằng đá làm nơi thờ Phật; đến năm 1703, Tham chánh Trần Đình Ân từ chức về làng tu đạo tại đây. Nhà bia trước sân chùa đặt bia đá ghi bài thơ và bài tự do chúa Nguyễn Phúc Chu đề tặng ông. Chùa được công nhận là di tích lịch sử văn hóa và kiến trúc nghệ thuật cấp quốc gia.",
+      "dia_diem": "Làng Hà Trung, xã Gio Châu cũ (nay thuộc xã Gio Linh), tỉnh Quảng Trị",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "19495",
+      "don_vi_neo": "Xã Gio Linh, Quảng Trị",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia",
+      "nguon": [
+        "Tạp chí Ngày Nay — https://ngaynay.vn/phatgiao/chua-binh-trung-ngoi-chua-nam-ben-phe-tich-cham-co-post155688.html",
+        "Nghị quyết 1281/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/nghi-quyet-1281-nq-ubtvqh15-sap-xep-don-vi-hanh-chinh-tinh-quang-tri-119241123182042495.htm",
+        "Nghị quyết 1680/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1680-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-quang-tri-nam-2025-119250616205443422.htm"
+      ]
+    },
+    {
+      "id": "ben-nghieng",
+      "ten": "Bến Nghiêng",
+      "lon": 106.77856,
+      "lat": 20.71195,
+      "loai": "lich-su",
+      "nam_hien_thi": "Sự kiện 15/5/1955 — Di tích quốc gia 2009",
+      "mo_ta": "Ngày 15/5/1955, tại Bến Nghiêng, những người lính Pháp cuối cùng xuống tàu rút khỏi Việt Nam, đánh dấu miền Bắc hoàn toàn giải phóng. Mặt bến dốc thoai thoải khoảng 3 đến 5 độ để xe tăng đổ bộ nên nhân dân gọi là bến Nghiêng. Ngày 22/1/2009, Bộ Văn hóa, Thể thao và Du lịch ban hành Quyết định số 321 xếp hạng di tích lịch sử Bến Nghiêng là di tích quốc gia.",
+      "dia_diem": "Bến Nghiêng, phường Vạn Hương cũ (nay thuộc phường Đồ Sơn), thành phố Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "11455",
+      "don_vi_neo": "Phường Đồ Sơn, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ số 321, 22/1/2009",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/hao-hung-chung-tich-ben-nghieng-512880.html",
+        "Đảng Cộng sản Việt Nam - Trang tin Hải Phòng — https://dangcongsan.org.vn/haiphong/tin-tuc-hoat-dong/phuong-do-son-to-chuc-chuong-trinh-di-bo-hanh-trinh-ket-noi-di-san-huong-ung-ngay-van-hoa-viet-nam-24-11.html",
+        "Nghị quyết 1669/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1669-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-hai-phong-nam-2025-119250616193209667.htm"
+      ]
+    },
+    {
+      "id": "rung-thong-dong-son",
+      "ten": "Địa điểm lịch sử và thắng cảnh Rừng Thông",
+      "lon": 105.69433,
+      "lat": 19.81529,
+      "loai": "lich-su",
+      "nam_hien_thi": "Bác Hồ về thăm 20/2/1947 — Di tích quốc gia 1989",
+      "mo_ta": "Rừng Thông là nơi Bác Hồ dừng chân đầu tiên khi về thăm Thanh Hóa ngày 20/2/1947; tại đây Người căn dặn: Thanh Hóa phải trở nên một tỉnh kiểu mẫu. Núi có tên Rừng Thông từ khi thực dân Pháp cho thầu trồng thông năm 1919. Ngày 6/11/1989, Bộ Văn hóa công nhận Địa điểm lịch sử và thắng cảnh Rừng Thông là di tích lịch sử cấp quốc gia.",
+      "dia_diem": "Thị trấn Rừng Thông cũ (nay phường Đông Sơn), tỉnh Thanh Hóa",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "16378",
+      "don_vi_neo": "Phường Đông Sơn, Thanh Hóa",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 6/11/1989",
+      "nguon": [
+        "Cơ sở dữ liệu Du lịch Việt Nam — https://csdl.vietnamtourism.gov.vn/dest/?item=1235",
+        "Báo Dân trí — https://dantri.com.vn/thoi-su/tu-loi-can-dan-cua-bac-tinh-thanh-hoa-giu-gin-suc-manh-doan-ket-20261225104143998.htm"
+      ]
+    },
+    {
+      "id": "lang-ba-vu",
+      "ten": "Lăng Bà Vú (Lăng Nhũ Mẫu)",
+      "lon": 109.13931,
+      "lat": 12.50873,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng đầu thế kỷ XIX — Di tích quốc gia",
+      "mo_ta": "Lăng Bà Vú, còn gọi là Lăng Nhũ Mẫu, là nơi chôn cất người phụ nữ đã giúp chúa Nguyễn Phúc Ánh qua cơn hoạn nạn lúc giao tranh với nhà Tây Sơn. Công trình kiến trúc lăng tẩm được xây dựng vào đầu thế kỷ XIX, gồm khu lăng mộ, sân làm lễ và một hồ sen phía trước. Lăng được xếp hạng di tích kiến trúc nghệ thuật cấp quốc gia.",
+      "dia_diem": "Tổ 9, phường Ninh Hiệp cũ (nay phường Ninh Hòa), tỉnh Khánh Hòa",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "22528",
+      "don_vi_neo": "Phường Ninh Hoà, Khánh Hòa",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia",
+      "nguon": [
+        "Bản đồ di sản văn hóa Khánh Hòa — https://bddt.disanvanhoa.khanhhoa.vn/di-san-van-hoa/lang-ba-vu",
+        "Báo Khánh Hòa — https://baokhanhhoa.vn/khanh-hoa-350-nam/200304/lang-ba-vu-o-ninh-hoa-1820447/",
+        "Nghị quyết 1667/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1667-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-khanh-hoa-nam-2025-119250616200424907.htm"
+      ]
+    },
+    {
+      "id": "lo-gom-go-sanh",
+      "ten": "Cụm lò gốm cổ Gò Sành",
+      "lon": 109.07525,
+      "lat": 13.8433,
+      "loai": "khao-co",
+      "nam_hien_thi": "Thế kỷ XIII–XV — Di tích quốc gia 1998",
+      "mo_ta": "Cụm lò gốm cổ Gò Sành ở thôn Phụ Quang gồm lò Cây Quăng và lò Cây Mận. Di tích lò Cây Mận có niên đại cuối thế kỷ XIII - XV, là một trong những trung tâm sản xuất gốm lớn, giữ vai trò quan trọng trong đời sống kinh tế - xã hội Champa. Cụm di tích được xếp hạng cấp quốc gia năm 1998.",
+      "dia_diem": "Thôn Phụ Quang, phường Nhơn Hòa cũ (nay phường An Nhơn Nam), tỉnh Gia Lai",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "21943",
+      "don_vi_neo": "Phường An Nhơn Nam, Gia Lai",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1998",
+      "nguon": [
+        "Báo Tuổi Trẻ — https://tuoitre.vn/di-tich-quoc-gia-thanh-noi-chan-vit-20200422111721556.htm",
+        "Nghị quyết 1664/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1664-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-gia-lai-nam-2025-119250616194200895.htm"
+      ]
+    },
+    {
+      "id": "nui-langbiang",
+      "ten": "Núi Lang Biang",
+      "lon": 108.40241,
+      "lat": 12.05638,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng quốc gia",
+      "mo_ta": "Núi Lang Biang là danh thắng quốc gia trên địa bàn huyện Lạc Dương cũ. Đây cũng là vùng lõi của Khu dự trữ sinh quyển thế giới Lang Biang, khu dự trữ sinh quyển đầu tiên của Tây Nguyên.",
+      "dia_diem": "Huyện Lạc Dương cũ (nay phường Lang Biang - Đà Lạt), tỉnh Lâm Đồng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "24846",
+      "don_vi_neo": "Phường Lang Biang - Đà Lạt, Lâm Đồng",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia",
+      "nguon": [
+        "Phường Lang Biang - Đà Lạt — https://langbiang.lamdong.gov.vn/dieu-kien-tu-nhien/dieu-kien-tu-nhien-phuong-langbiang-da-lat-939917",
+        "Nghị quyết 1671/NQ-UBTVQH15 — https://baolamdong.vn/toan-van-nghi-quyet-so-1671-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-lam-dong-nam-2025-255777.html"
+      ]
+    },
+    {
+      "id": "khu-can-cu-khang-chien-dak-lak",
+      "ten": "Khu căn cứ kháng chiến tỉnh Đắk Lắk (1965 - 1975)",
+      "lon": 108.54573,
+      "lat": 12.5333,
+      "loai": "lich-su",
+      "nam_hien_thi": "1965–1975 — Di tích quốc gia 2017",
+      "mo_ta": "Trong kháng chiến chống Mỹ, Khu căn cứ là nơi đứng chân của Tỉnh ủy Đắk Lắk cùng các cơ quan, ban, ngành trong tỉnh và là đầu mối của nhiều tuyến hành lang thuộc đường hành lang chiến lược. Đại hội Đảng bộ tỉnh Đắk Lắk các lần thứ III (7/1966), IV (4/1969) và V (10/1971) được tổ chức tại đây. Ngày 9/3/2017, Bộ Văn hóa, Thể thao và Du lịch xếp hạng di tích quốc gia tại Quyết định số 822/QĐ-BVHTTDL.",
+      "dia_diem": "Các xã Cư Pui và Yang Mao, tỉnh Đắk Lắk (neo tại buôn Đắk Tuôr, xã Cư Pui)",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "24478",
+      "don_vi_neo": "Xã Cư Pui, Đắk Lắk",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 822/QĐ-BVHTTDL, 9/3/2017",
+      "nguon": [
+        "Bảo tàng Đắk Lắk — https://daklakmuseum.vn/tin-tuc-su-kien/bai-viet/di-tich-lich-su-khu-can-cu--khang-chien-tinh-dak-lak-1965--1975",
+        "Nghị quyết 1660/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1660-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-dak-lak-nam-2025-119250616215112462.htm"
+      ]
+    },
+    {
+      "id": "thac-drai-yong",
+      "ten": "Thác Drai Yông",
+      "lon": 107.97222,
+      "lat": 12.86693,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng quốc gia 2017",
+      "mo_ta": "Thác Drai Yông thuộc địa bàn hai xã Ea M’Droh và Ea Nuôl, nằm ở trung nguồn suối Ea Tul. Drai Yông có nghĩa là thác đòn dông hay thác nước đổ mạnh. Ngày 9/3/2017, Bộ Văn hóa, Thể thao và Du lịch xếp hạng thác là di tích danh lam thắng cảnh quốc gia.",
+      "dia_diem": "Suối Ea Tul, địa bàn xã Ea M’Droh và xã Ea Nuôl, tỉnh Đắk Lắk",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "24286",
+      "don_vi_neo": "Xã Ea M'Droh, Đắk Lắk",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 9/3/2017",
+      "nguon": [
+        "Bảo tàng Đắk Lắk — https://daklakmuseum.vn/tin-tuc-su-kien/bai-viet/thac-drai-yong",
+        "Cổng du lịch Đắk Lắk — http://dulichdaklak.gov.vn/di-tich-danh-lam-thang-canh-quoc-gia-thac-drai-yong-6009.html"
+      ]
+    },
+    {
+      "id": "chien-thang-duong-7-song-bo",
+      "ten": "Di tích Chiến thắng Đường 7 - Sông Bờ",
+      "lon": 108.45346,
+      "lat": 13.2951,
+      "loai": "lich-su",
+      "nam_hien_thi": "Tháng 3/1975 — Di tích quốc gia 2001",
+      "mo_ta": "Di tích Chiến thắng Đường 7 - Sông Bờ nằm trên quốc lộ 25, gắn với Chiến dịch Tây Nguyên năm 1975. Tại đây, Sư đoàn 320 làm chủ lực cùng bộ đội địa phương Gia Lai và Đắk Lắk truy kích, đập tan cuộc rút chạy của Quân đoàn 2 quân đội Sài Gòn khỏi Tây Nguyên vào tháng 3/1975. Di tích được xếp hạng cấp quốc gia theo Quyết định số 53/QĐ-BVHTT ngày 28/12/2001.",
+      "dia_diem": "Quốc lộ 25, vùng tiếp giáp phường Sông Bờ và xã Ia Sao cũ (nay phường Ayun Pa và xã Ia Sao), tỉnh Gia Lai",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "24073",
+      "don_vi_neo": "Xã Ia Sao, Gia Lai",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 53/QĐ-BVHTT, 28/12/2001",
+      "nguon": [
+        "Cổng thông tin xã Ia Sao — https://iasao.gialai.gov.vn/trang-chu/du-li-ch",
+        "Báo Gia Lai — https://baogialai.com.vn/phat-huy-gia-tri-di-tich-chien-thang-duong-7-song-bo-post142365.html",
+        "Nghị quyết 1664/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1664-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-gia-lai-nam-2025-119250616194200895.htm"
+      ]
+    },
+    {
+      "id": "dac-uy-an-nam-csd-hau-giang",
+      "ten": "Cơ quan Đặc ủy An Nam Cộng sản Đảng Hậu Giang",
+      "lon": 105.74943,
+      "lat": 10.07201,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1991",
+      "mo_ta": "Đặc ủy Hậu Giang là tổ chức cấp Liên Tỉnh ủy đầu tiên ở miền Hậu Giang, có nhiệm vụ lãnh đạo phong trào cách mạng và xây dựng tổ chức Đảng trong toàn miền. Ngày 25/1/1991, Bộ Văn hóa - Thông tin công nhận cơ quan Đặc ủy An Nam Cộng sản Đảng Hậu Giang là di tích lịch sử cấp quốc gia.",
+      "dia_diem": "Phường Bình Thủy, thành phố Cần Thơ",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "31168",
+      "don_vi_neo": "Phường Bình Thuỷ, Cần Thơ",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 25/1/1991",
+      "nguon": [
+        "Cổng thông tin phường Bình Thủy, TP Cần Thơ — https://binhthuy.cantho.gov.vn/van-hoa-xa-hoi/lanh-dao-cac-phuong-vieng-di-tich-dac-uy-an-nam-cong-san-dang-nhan-ky-niem-96-nam-ngay-thanh-lap-327282",
+        "Nghị quyết 1668/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1668-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-can-tho-nam-2025-119250616191340674.htm"
+      ]
+    },
+    {
+      "id": "chua-long-quang",
+      "ten": "Chùa Long Quang (Tổ đình Long Quang)",
+      "lon": 105.72544,
+      "lat": 10.04345,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Khai sơn năm 1824 — Di tích quốc gia 1993",
+      "mo_ta": "Theo Thượng tọa Thích Bình Tâm, Trưởng Ban Quản trị Tổ đình, chùa Long Quang do Hòa thượng Liễu Huệ - Thiện Quyền khai sơn năm Minh Mạng thứ 5 (1824); năm 1875, chùa đổi tên thành Long Quang tự. Chùa lưu giữ 50 pho tượng bằng gỗ, trong đó có bộ tượng Thập Bát La Hán. Năm 1993, chùa được công nhận là di tích lịch sử văn hóa cấp quốc gia.",
+      "dia_diem": "Phường Long Hòa cũ (nay phường Long Tuyền), thành phố Cần Thơ",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "31183",
+      "don_vi_neo": "Phường Long Tuyền, Cần Thơ",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1993",
+      "nguon": [
+        "Báo Cần Thơ — https://baocantho.com.vn/2-the-ky-chua-long-quang-a176041.html",
+        "Báo An Giang — https://tintucmientay.baoangiang.com.vn/chua-long-quang-so-huu-bo-tuong-18-vi-la-han-quy-hiem-a474475.html",
+        "Nghị quyết 1668/NQ-UBTVQH15 — https://xaydungchinhsach.chinhphu.vn/print/toan-van-nghi-quyet-so-1668-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-can-tho-nam-2025-119250616191340674.htm"
+      ]
+    },
+    {
+      "id": "don-long-khot",
+      "ten": "Khu vực Đồn Long Khốt",
+      "lon": 105.83282,
+      "lat": 10.83425,
+      "loai": "lich-su",
+      "nam_hien_thi": "1978 — Di tích quốc gia 2019",
+      "mo_ta": "Suốt 43 ngày đêm, từ ngày 14/1 đến ngày 27/2/1978, quân và dân ta đã chiến đấu kiên cường tại khu vực Đồn biên phòng Long Khốt để giữ yên lãnh thổ Tổ quốc trong cuộc chiến tranh bảo vệ biên giới Tây Nam. Năm 1997, đồn được xếp hạng di tích cấp tỉnh. Ngày 17/5/2019, Bộ Văn hóa, Thể thao và Du lịch xếp hạng di tích quốc gia tại Quyết định số 1792/QĐ-BVHTTDL.",
+      "dia_diem": "Ấp Trung Chánh, xã Tuyên Bình, tỉnh Tây Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "27775",
+      "don_vi_neo": "Xã Tuyên Bình, Tây Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — QĐ 1792/QĐ-BVHTTDL, 17/5/2019",
+      "nguon": [
+        "Cổng du lịch Tây Ninh — https://dulich.tayninh.gov.vn/tin-tuc/di-tich-lich-su-khu-vuc-don-long-khot-1640",
+        "Báo Tây Ninh — https://baotayninh.vn/cong-bo-quyet-dinh-don-nhan-bang-di-tich-lich-su-quoc-gia-khu-vuc-don-long-khot-33466.html",
+        "Báo Tây Ninh — https://baotayninh.vn/tuyen-binh-lam-dep-khu-di-tich-quoc-gia-don-long-khot-146741.html"
+      ]
+    },
+    {
+      "id": "can-cu-binh-thanh",
+      "ten": "Khu di tích lịch sử Cách mạng tỉnh (căn cứ Bình Thành)",
+      "lon": 106.18894,
+      "lat": 10.76906,
+      "loai": "lich-su",
+      "nam_hien_thi": "Kháng chiến chống Mỹ — Di tích quốc gia 1998",
+      "mo_ta": "Khu vực giồng Ông Bạn là nơi Tỉnh ủy Long An và các cơ quan trực thuộc chọn làm căn cứ hoạt động lâu nhất để lãnh đạo nhân dân kháng chiến chống đế quốc Mỹ. Khu di tích lịch sử Cách mạng tỉnh, rộng gần 100 ha, được Bộ Văn hóa - Thông tin xếp hạng di tích lịch sử cấp quốc gia năm 1998.",
+      "dia_diem": "Giồng Ông Bạn, ấp Mướp Xanh, xã Bình Thành, tỉnh Tây Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "27868",
+      "don_vi_neo": "Xã Bình Thành, Tây Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Quốc gia — 1998",
+      "nguon": [
+        "Báo Tây Ninh — https://baotayninh.vn/ve-vung-dat-sang-mai-tam-chu-vang-156600.html"
+      ]
+    },
+    {
+      "id": "br-nha-tron",
+      "ten": "Nhà Tròn Bà Rịa",
+      "lon": 107.18164,
+      "lat": 10.49248,
+      "loai": "lich-su",
+      "nam_hien_thi": "Đầu thế kỷ XX — Di tích quốc gia 1987",
+      "mo_ta": "Nhà Tròn là tháp nước do thực dân Pháp xây dựng từ đầu thế kỷ XX để cấp nước cho bộ máy cai trị tại địa phương. Năm 1945, sau khi đảo chính Pháp, phát xít Nhật đặt dưới tháp một hệ thống loa báo động gồm 6 chiếc. Ngày 1-5-1975, một cuộc mít tinh mừng toàn thắng với hàng vạn người tham gia diễn ra tại đây.",
+      "dia_diem": "Đường Cách Mạng Tháng Tám, phường Bà Rịa, TP Hồ Chí Minh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26560",
+      "don_vi_neo": "Phường Bà Rịa, Hồ Chí Minh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1987",
+      "nguon": [
+        "Báo Quân đội nhân dân — https://qdnd.vn/80-nam-cach-mang-thang-tam-va-quoc-khanh-2-9/nho-tieng-coi-tam-tu-di-tich-tram-nam-842616",
+        "Báo Mực Tím — https://muctim.tuoitre.vn/nha-tron-bieu-tuong-binh-yen-giua-long-ba-ria-10125081215402122.htm",
+        "Bảo tàng Bà Rịa - Vũng Tàu — https://www.baotangbrvt.org.vn/danh-muc-di-tich-da-xep-hang/"
+      ]
+    },
+    {
+      "id": "khu-can-cu-nui-dinh",
+      "ten": "Khu căn cứ cách mạng Núi Dinh",
+      "lon": 107.10327,
+      "lat": 10.51179,
+      "loai": "lich-su",
+      "nam_hien_thi": "Căn cứ kháng chiến — Di tích quốc gia 1995",
+      "mo_ta": "Căn cứ trên Núi Dinh là nơi bảo toàn lực lượng của Thị ủy, Thị đội Vũng Tàu và Thành đoàn Sài Gòn – Gia Định trong gần một phần tư thế kỷ. Trên núi có hơn 100 ngôi chùa, nơi từng nuôi giấu cán bộ, chiến sĩ trong hai cuộc kháng chiến. Trang bảo tàng ghi quyết định công nhận năm 1995; bảng danh mục của cùng bảo tàng ghi năm xếp hạng 1993.",
+      "dia_diem": "Núi Dinh, trải trên các phường Tân Hải, Long Hương và xã, phường Châu Pha, TP Hồ Chí Minh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26710",
+      "don_vi_neo": "Phường Tân Hải, Hồ Chí Minh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 65 QĐ/BT, 16/1/1995",
+      "nguon": [
+        "Bảo tàng Bà Rịa - Vũng Tàu — https://www.baotangbrvt.org.vn/di-tich-lich-su-van-hoa-nui-dinh/",
+        "VietnamPlus — https://www.vietnamplus.vn/nui-dinh-diem-den-du-lich-sinh-thai-hap-dan-cua-vung-dong-nam-bo-post1111476.vnp",
+        "Báo Sài Gòn Giải Phóng — https://www.sggp.org.vn/phuong-tan-hai-dua-du-luon-vao-khai-thac-du-lich-nui-dinh-post888643.html",
+        "Bảo tàng Bà Rịa - Vũng Tàu (danh mục) — https://www.baotangbrvt.org.vn/danh-muc-di-tich-da-xep-hang/"
+      ]
+    },
+    {
+      "id": "tru-so-uy-ban-viet-minh-vung-tau",
+      "ten": "Trụ sở Ủy ban Việt Minh Vũng Tàu (Nhà truyền thống cách mạng Vũng Tàu)",
+      "lon": 107.0756,
+      "lat": 10.35648,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1991",
+      "mo_ta": "Ngôi nhà số 1 đường Ba Cu từng là trụ sở của Ủy ban Việt Minh tại Vũng Tàu, nay là Nhà truyền thống cách mạng Vũng Tàu. Công trình mang kiến trúc Pháp và được công nhận là di tích lịch sử cách mạng năm 1991.",
+      "dia_diem": "Số 1 đường Ba Cu, phường Vũng Tàu, TP Hồ Chí Minh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26506",
+      "don_vi_neo": "Phường Vũng Tàu, Hồ Chí Minh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1991",
+      "nguon": [
+        "Báo Sài Gòn Giải Phóng — https://www.sggp.org.vn/thap-sang-vung-di-san-phia-dong-tphcm-post856239.html",
+        "Bảo tàng Bà Rịa - Vũng Tàu (danh mục) — https://www.baotangbrvt.org.vn/danh-muc-di-tich-da-xep-hang/"
+      ]
+    },
+    {
+      "id": "nha-ong-truong-quang-vinh",
+      "ten": "Nhà ông Trương Quang Vinh (nhà số 18/5)",
+      "lon": 107.09612,
+      "lat": 10.36688,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 1991",
+      "mo_ta": "Di tích lịch sử cách mạng nhà số 18/5, tức nhà ông Trương Quang Vinh, ở số 36/29 đường Nguyễn An Ninh. Di tích được xếp hạng cấp quốc gia theo Quyết định số 457/QĐ ngày 25/3/1991. Theo Trung tâm Bảo tồn di tích quốc gia Côn Đảo, di tích đã sập hoàn toàn trong cơn bão số 6 năm 2006 và mất dấu tích gốc.",
+      "dia_diem": "Số 36/29 đường Nguyễn An Ninh, phường Tam Thắng, TP Hồ Chí Minh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26526",
+      "don_vi_neo": "Phường Tam Thắng, Hồ Chí Minh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 457/QĐ, 25/3/1991",
+      "nguon": [
+        "Trung tâm Bảo tồn di tích quốc gia Côn Đảo — https://trungtambaotonditichquocgiacondao.vn/wp-content/uploads/2025/01/Trien-khai-Quyet-dinh-so-3508QD-UBND.pdf",
+        "Bảo tàng Bà Rịa - Vũng Tàu (danh mục) — https://www.baotangbrvt.org.vn/danh-muc-di-tich-da-xep-hang/"
+      ]
+    },
+    {
+      "id": "nha-tuong-niem-le-duc-tho",
+      "ten": "Nhà tưởng niệm đồng chí Lê Đức Thọ",
+      "lon": 106.18893,
+      "lat": 20.37838,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 2025",
+      "mo_ta": "Nhà tưởng niệm được xây trên mảnh đất nơi đồng chí Lê Đức Thọ sinh ra và lớn lên, khởi công nhân kỷ niệm 100 năm ngày sinh đồng chí. Trong kháng chiến chống thực dân Pháp, nơi đây là địa điểm hoạt động bí mật và nuôi giấu cán bộ cách mạng. Công trình trưng bày tư liệu, hình ảnh và hiện vật về quá trình hoạt động cách mạng của đồng chí.",
+      "dia_diem": "Thôn Địch Lễ, phường Hồng Quang, tỉnh Ninh Bình",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "13984",
+      "don_vi_neo": "Phường Hồng Quang, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 3237/QĐ-BVHTTDL, 09/9/2025",
+      "nguon": [
+        "Cục Di sản văn hóa — https://dsvh.gov.vn/nha-tuong-niem-dong-chi-le-duc-tho-22301"
+      ]
+    },
+    {
+      "id": "mieu-roc-tan-tien",
+      "ten": "Miếu Rọc",
+      "lon": 106.42739,
+      "lat": 20.59682,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 2006",
+      "mo_ta": "Miếu thờ Thần tướng Cao Chấu Đại vương, người có công phò vua Lý Nam Đế chống giặc Lương. Năm 1914, dưới triều vua Duy Tân, miếu được triều đình cho phép dân làng Rọc tôn tạo theo phong cách kiến trúc thời Nguyễn. Công trình đại tu được khánh thành ngày 18/01/2026.",
+      "dia_diem": "Thôn Bình Minh, xã Tân Tiến, tỉnh Hưng Yên",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "12583",
+      "don_vi_neo": "Xã Tân Tiến, Hưng Yên",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2006",
+      "nguon": [
+        "Cổng thông tin điện tử xã Tân Tiến, tỉnh Hưng Yên — https://tantien.hungyen.gov.vn/hoan-thanh-trung-tu-di-tich-lich-su-cap-quoc-gia-mieu-roc-c2247.html"
+      ]
+    },
+    {
+      "id": "chua-du-hang",
+      "ten": "Chùa Dư Hàng (Phúc Lâm tự)",
+      "lon": 106.68442,
+      "lat": 20.84078,
+      "loai": "lich-su",
+      "nam_hien_thi": "Thời Tiền Lê — Di tích quốc gia 1986",
+      "mo_ta": "Theo bia ký của chùa, chùa có nguồn gốc từ thời Tiền Lê (980-1009). Năm 1672, sư cụ Nguyễn Đình Sách tậu ruộng đất, mở rộng chùa với gác chuông, nhà thờ tổ và nhà tăng. Chùa được công nhận di tích lịch sử văn hóa quốc gia năm 1986.",
+      "dia_diem": "Phố Chùa Hàng, phường Lê Chân, TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "11383",
+      "don_vi_neo": "Phường Lê Chân, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1986",
+      "nguon": [
+        "Báo Lao Động — https://laodong.vn/du-lich/kham-pha/co-tu-nghin-nam-linh-thieng-bac-nhat-hai-phong-1645537.html"
+      ]
+    },
+    {
+      "id": "dia-dao-suoi-linh",
+      "ten": "Địa đạo Suối Linh",
+      "lon": 107.04101,
+      "lat": 11.21689,
+      "loai": "lich-su",
+      "nam_hien_thi": "1962–1967 — Di tích quốc gia 1999",
+      "mo_ta": "Địa đạo Suối Linh tồn tại trong giai đoạn 1962-1967, thuộc Lâm trường Hiếu Liêm cũ, nay do Khu Bảo tồn quản lý. Di tích gắn với những chiến sĩ thông tin khu Đông Nam Bộ trong kháng chiến chống Mỹ. Di tích được xếp hạng cấp quốc gia năm 1999.",
+      "dia_diem": "Rừng Khu Bảo tồn Thiên nhiên - Văn hóa Đồng Nai, xã Trị An, tỉnh Đồng Nai",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "26170",
+      "don_vi_neo": "Phường Trị An, Đồng Nai",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 61/QĐ-BVHTT, 13/9/1999",
+      "nguon": [
+        "Cổng thông tin điện tử tỉnh Đồng Nai — https://dongnai.gov.vn/vi/wcag/Chuong-trinh-Ke-hoach-phat-trien-KTXH/tu-sua-cap-thiet-4-mieng-ham-di-tich-dia-dao-suoi-linh-6962.html",
+        "Báo Đồng Nai — https://baodongnai.com.vn/hao-khi-chien-khu-d-29213.html"
+      ]
+    },
+    {
+      "id": "mo-nha-tho-3-tien-si-ho-tran",
+      "ten": "Mộ và nhà thờ ba vị Tiến sĩ họ Trần Điền Trì (Trần Thọ, Trần Cảnh, Trần Tiến)",
+      "lon": 106.32807,
+      "lat": 21.03192,
+      "loai": "lich-su",
+      "nam_hien_thi": "Nhà thờ dựng 1718 — Di tích quốc gia 2020",
+      "mo_ta": "Nhà thờ họ Trần Điền Trì là nơi thờ ba vị Tiến sĩ Trần Thọ, Trần Cảnh, Trần Tiến thời Lê và cụ Thượng tổ họ Trần. Nhà thờ được xây năm 1718 trên nền nhà của các Tiến sĩ Trần Thọ, Trần Cảnh, tại trung tâm thôn Trực Trì. Di tích còn lưu giữ 33 đạo sắc phong và cuốn Niên phả lục.",
+      "dia_diem": "Thôn Trực Trì, xã Quốc Tuấn cũ, huyện Nam Sách cũ (nay thuộc xã Trần Phú), TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10633",
+      "don_vi_neo": "Xã Trần Phú, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 31/QĐ-BVHTTDL, 07/01/2020",
+      "nguon": [
+        "Cục Di sản văn hóa — https://dsvh.gov.vn/mo-va-nha-tho-ba-vi-tien-si-tran-tho-tran-canh-tran-tien-ho-tran-dien-tri-tinh-hai-duong-22033"
+      ]
+    },
+    {
+      "id": "dinh-luu-khe",
+      "ten": "Đình Lưu Khê",
+      "lon": 106.8251,
+      "lat": 20.86007,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng 1822 — Di tích quốc gia 1995",
+      "mo_ta": "Đình được dựng bắc nóc năm 1822, thờ Hưng Đạo Đại Vương Trần Quốc Tuấn và phối thờ hai Tiên công Đỗ Độ, Đào Bá Lệ. Hai vị Tiên công có công chiêu mộ dân cư về vùng bãi bồi sông Bạch Đằng, quai đê lấn biển, lập nên xã Lương Quy xưa. Đình được công nhận là di tích kiến trúc nghệ thuật quốc gia năm 1995.",
+      "dia_diem": "Khu phố Liên Hòa 6, phường Liên Hòa, tỉnh Quảng Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "07180",
+      "don_vi_neo": "Phường Liên Hoà, Quảng Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 65/QĐ-BVHTT, 16/01/1995",
+      "nguon": [
+        "VOV — https://vov.vn/du-lich/tet-ve-ngoi-dinh-hon-200-tuoi-o-quang-ninh-post1270167.vov",
+        "Báo Quảng Ninh — https://baoquangninh.vn/phuong-lien-hoa-dong-tho-du-an-bao-quan-tu-bo-di-tich-dinh-luu-khe-post3432584.html"
+      ]
+    },
+    {
+      "id": "dong-chua-ban-long",
+      "ten": "Chùa và động Bàn Long",
+      "lon": 105.95568,
+      "lat": 20.26292,
+      "loai": "lich-su",
+      "nam_hien_thi": "Thời Đinh - Tiền Lê — Di tích quốc gia 1994",
+      "mo_ta": "Chùa thờ Phật nằm trong một hang động ở núi Đại Tượng, tương truyền có từ thời Đinh - Tiền Lê. Bia khắc trên vách núi vào thế kỷ XVI ghi vị trí chùa ở làng Khê Đầu. Năm 1947, chùa là nơi đặt công binh xưởng K1 Tô Hiệu và kho vũ khí của Trung đoàn 34 Tất Thắng.",
+      "dia_diem": "Núi Đại Tượng, thôn Khê Đầu Thượng, phường Hoa Lư, tỉnh Ninh Bình",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "14329",
+      "don_vi_neo": "Phường Hoa Lư, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1994",
+      "nguon": [
+        "Báo Lao Động — https://laodong.vn/van-hoa-giai-tri/ngoi-chua-co-trong-hang-dong-tai-ninh-binh-1644885.ldo"
+      ]
+    },
+    {
+      "id": "dinh-lang-gao",
+      "ten": "Đình Làng Gạo",
+      "lon": 105.91171,
+      "lat": 20.07402,
+      "loai": "lich-su",
+      "nam_hien_thi": "Thời Lê Trung Hưng — Di tích quốc gia 1993",
+      "mo_ta": "Đình thờ Tô Đại Liêu tôn thần và Thái úy Tô Hiến Thành, được khởi dựng từ thời Lê Trung Hưng. Đình xây theo kiểu chữ Tam, khung chủ yếu làm từ gỗ lim. Đình được công nhận là di tích lịch sử cấp quốc gia năm 1993.",
+      "dia_diem": "Tổ dân phố Đoài Thôn, phường Bỉm Sơn, tỉnh Thanh Hóa",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "14812",
+      "don_vi_neo": "Phường Bỉm Sơn, Thanh Hóa",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1993",
+      "nguon": [
+        "Cổng thông tin điện tử Bỉm Sơn — https://bimson.thanhhoa.gov.vn/van-hoa-xa-hoi/le-hoi-dinh-lang-gao-nam-2026-675809",
+        "Văn nghệ (vanvn.vn) — https://vanvn.vn/dinh-lang-gao-noi-hoi-tu-hon-cot-van-hoa-xu-thanh"
+      ]
+    },
+    {
+      "id": "chua-thap-vinh-bao-tu",
+      "ten": "Chùa Tháp (Vĩnh Báo tự)",
+      "lon": 106.00511,
+      "lat": 20.16196,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Thế kỷ X — Di tích quốc gia 1994",
+      "mo_ta": "Quần thể gồm chùa thờ Phật, đền thờ danh tướng nhà Đinh Đinh Điền và phu nhân, cùng miếu thờ thủy thần. Theo cổng thông tin huyện Yên Mô, chùa tháp được Đinh Điền lập vào thế kỷ X. Phía sau đền có ngôi tháp cao 8 m xây bằng gạch cổ, dân chúng quen gọi là chùa Tháp.",
+      "dia_diem": "Thôn Yên Liêu Hạ, xã Khánh Thịnh cũ, huyện Yên Mô cũ (nay thuộc xã Yên Mô), tỉnh Ninh Bình",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "14701",
+      "don_vi_neo": "Xã Yên Mô, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1994",
+      "nguon": [
+        "Cổng thông tin điện tử huyện Yên Mô — https://yenmo.ninhbinh.gov.vn/di-tich-lich-su-chua-thap-xa-khanh-thinh-xep-hang-di-tich-lich-su-cap-quoc-gia-nam-1994-2052.html",
+        "Du lịch Ninh Bình — https://dulichninhbinh.com.vn/item/2706",
+        "Báo Thanh tra (sáp nhập xã) — https://thanhtra.com.vn/xa-hoi-C5ACF42DB/ninh-binh-giam-1-don-vi-hanh-chinh-cap-huyen-va-18-don-vi-hanh-chinh-cap-xa-sau-sap-xep-ec053f792.html"
+      ]
+    },
+    {
+      "id": "hang-chua-ta",
+      "ten": "Hang động Chua Ta",
+      "lon": 103.04292,
+      "lat": 21.1723,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Phát hiện 2010 — Danh thắng quốc gia 2015",
+      "mo_ta": "Hang động Chua Ta nằm ở bản Na Côm, được người dân phát hiện vào năm 2010. Hang nằm trong quần thể núi đá vôi có thảm thực vật phong phú, lòng hang rộng và còn giữ vẻ đẹp hoang sơ. Năm 2015, hang được xếp hạng di tích danh lam thắng cảnh cấp quốc gia.",
+      "dia_diem": "Bản Na Côm, xã Hẹ Muông cũ (nay thuộc xã Núa Ngam), tỉnh Điện Biên",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "03358",
+      "don_vi_neo": "Xã Núa Ngam, Điện Biên",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2015",
+      "nguon": [
+        "Báo Đà Nẵng — https://baodanang.vn/kham-pha-ve-dep-hang-dong-chua-ta-dien-bien-3232869.html"
+      ]
+    },
+    {
+      "id": "hang-ha-cho",
+      "ten": "Hang động Há Chớ",
+      "lon": 103.49449,
+      "lat": 21.71949,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng quốc gia 2015",
+      "mo_ta": "Hang nằm trong dãy núi đá vôi cao khoảng 1.000 m, sâu hơn 500 m, uốn theo hình chữ S và chia làm 3 khoang chính. Trong những năm 1950 - 1953, hang là một trong những cơ sở hoạt động cách mạng của bộ đội và nhân dân xã Pú Nhung.",
+      "dia_diem": "Bản Đề Chia C, xã Pú Nhung, tỉnh Điện Biên",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "03260",
+      "don_vi_neo": "Xã Pú Nhung, Điện Biên",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 1344/QĐ-BVHTTDL, 24/4/2015",
+      "nguon": [
+        "Ban Quản lý di tích, Sở Văn hóa, Thể thao và Du lịch Điện Biên — http://bqldt.svhttdl.dienbien.gov.vn/portal/pages/2021-7-28/Hang-Dong-Ha-Cho-thuoc-xa-Pu-Nhung-huyen-Tuan-Giaopi5xi0y7ph3r.aspx"
+      ]
+    },
+    {
+      "id": "thach-dong",
+      "ten": "Thạch Động (Thạch Động thôn vân)",
+      "lon": 104.49652,
+      "lat": 10.40498,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Hà Tiên thập cảnh — Danh thắng quốc gia 1989",
+      "mo_ta": "Thạch Động là khối đá vôi lớn có lòng rỗng, một trong mười cảnh đẹp Hà Tiên được Mạc Thiên Tích đề vịnh năm 1736 với tên Thạch Động Thôn Vân. Trong động có chùa Tiên Sơn. Nơi đây còn ghi dấu cuộc thảm sát 130 người do quân Pôn Pốt gây ra.",
+      "dia_diem": "Quốc lộ 80, phường Mỹ Đức cũ (nay thuộc phường Hà Tiên), tỉnh An Giang",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "30769",
+      "don_vi_neo": "Phường Hà Tiên, An Giang",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — công nhận ngày 21/1/1989",
+      "nguon": [
+        "Tư liệu di tích đăng trên Tuổi Trẻ — https://sso.tuoitre.vn/su-kien/binh-chon-diem-den/thong-tin-dia-diem/di-tich-thang-canh-thach-dong.pdf"
+      ]
+    },
+    {
+      "id": "dinh-ha-thuong",
+      "ten": "Đình làng Hà Thượng",
+      "lon": 107.08609,
+      "lat": 16.92542,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Dựng 1690 — Di tích quốc gia 1991",
+      "mo_ta": "Theo tài liệu lưu trữ, đình làng Hà Thượng được xây dựng năm Chính Hòa thứ 11 (1690) và được đại trùng tu năm 1903. Khuôn viên gồm một tòa đại đình và bốn ngôi miếu. Đình được công nhận là di tích quốc gia năm 1991.",
+      "dia_diem": "Làng Hà Thượng, thị trấn Gio Linh cũ (nay thuộc xã Gio Linh), tỉnh Quảng Trị",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "19495",
+      "don_vi_neo": "Xã Gio Linh, Quảng Trị",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1991",
+      "nguon": [
+        "Dân Việt — https://danviet.vn/dinh-lang-ha-thuong-tuoi-doi-333-nam-noi-tro-ve-cua-hang-ngan-con-dan-20231009172828643-d1122589.html"
+      ]
+    },
+    {
+      "id": "tru-so-cp-cmlt-mien-nam",
+      "ten": "Trụ sở Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam",
+      "lon": 106.94895,
+      "lat": 16.75175,
+      "loai": "lich-su",
+      "nam_hien_thi": "Hoàn thành 1973 — Di tích quốc gia 1991",
+      "mo_ta": "Sau Hiệp định Paris năm 1973, Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam chọn Cam Lộ làm nơi đặt trụ sở. Công trình được hoàn thành đúng dịp 6/6/1973. Trong hai năm 1973 - 1975, Chính phủ đã đón 49 đoàn khách quốc tế và đại sứ các nước đến trình quốc thư.",
+      "dia_diem": "Thị trấn Cam Lộ cũ (nay thuộc xã Cam Lộ), tỉnh Quảng Trị",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "19597",
+      "don_vi_neo": "Xã Cam Lộ, Quảng Trị",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — xếp hạng ngày 25/1/1991",
+      "nguon": [
+        "Báo Điện tử Chính phủ — https://baochinhphu.vn/ky-niem-50-nam-ra-mat-tru-so-chinh-phu-cach-mang-lam-thoi-cong-hoa-mien-nam-viet-nam-102230605191747346.htm",
+        "Đại Đoàn Kết — https://daidoanket.vn/tham-khu-di-tich-tru-so-chinh-phu-cach-mang-lam-thoi-cong-hoa-mien-nam-viet-nam-10253559.html"
+      ]
+    },
+    {
+      "id": "ruong-bac-thang-hoang-su-phi",
+      "ten": "Ruộng bậc thang Hoàng Su Phì",
+      "lon": 104.65891,
+      "lat": 22.60542,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Hơn 300 năm khai khẩn — Danh thắng quốc gia 2012",
+      "mo_ta": "Ruộng bậc thang Hoàng Su Phì được các cộng đồng La Chí, Dao, Nùng cùng nhiều dân tộc khác khai khẩn và truyền nối hơn 300 năm. Năm 2012, ruộng bậc thang tại sáu xã Bản Phùng, Bản Luốc, Sán Sả Hồ, Hồ Thầu, Nậm Ty và Thông Nguyên được xếp hạng danh thắng quốc gia. Phạm vi di tích được mở rộng năm 2023.",
+      "dia_diem": "Khu vực huyện Hoàng Su Phì cũ (6 xã xếp hạng đợt đầu: Bản Phùng, Bản Luốc, Sán Sả Hồ, Hồ Thầu, Nậm Ty, Thông Nguyên), tỉnh Tuyên Quang; điểm neo tại xã Hồ Thầu",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "01084",
+      "don_vi_neo": "Xã Hồ Thầu, Tuyên Quang",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2012, mở rộng năm 2023",
+      "nguon": [
+        "Cổng NSSC Tuyên Quang — https://tuyenquang.nssc.gov.vn/ruong-bac-thang-hoang-su-phi",
+        "Cổng Du lịch quốc gia (govietnam.travel) — https://govietnam.travel/destination/hoang-su-phi-rice-terraces"
+      ]
+    },
+    {
+      "id": "den-tho-tran-khat-chan-vinh-loc",
+      "ten": "Đền thờ Thượng tướng quân Trần Khát Chân",
+      "lon": 105.63954,
+      "lat": 20.05209,
+      "loai": "lich-su",
+      "nam_hien_thi": "Cuối thế kỷ XV - đầu thế kỷ XVI — Di tích quốc gia 2001",
+      "mo_ta": "Đền ở chân núi Đốn Sơn được coi là nơi thờ chính Thượng tướng quân Trần Khát Chân, người bị xử tử tại đây năm 1399. Nhân dân địa phương lập đền vào khoảng cuối thế kỷ XV, đầu thế kỷ XVI và tôn ông làm thành hoàng. Đền được xếp hạng di tích lịch sử cấp quốc gia năm 2001.",
+      "dia_diem": "Chân núi Đốn Sơn, xã Vĩnh Thành cũ (nay thuộc xã Vĩnh Lộc), tỉnh Thanh Hóa",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "15349",
+      "don_vi_neo": "Xã Vĩnh Lộc, Thanh Hóa",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 51/2001/QĐ-BVHTT, 27/12/2001",
+      "nguon": [
+        "Báo Mới (đăng lại bài báo) — https://baomoi.com/ngoi-den-cua-thuong-tuong-quan-tran-khat-chan-truoc-yeu-cau-trung-tu-c54408850.epi"
+      ]
+    },
+    {
+      "id": "den-cay-vai",
+      "ten": "Đền Cây Vải (Trà Sơn miếu)",
+      "lon": 105.91171,
+      "lat": 20.07402,
+      "loai": "lich-su",
+      "nam_hien_thi": "Khởi dựng 1060 — Di tích quốc gia 1993",
+      "mo_ta": "Theo tư liệu địa phương, đền Cây Vải được khởi dựng năm 1060 dưới thời vua Lý Thánh Tông và được xây dựng lại dưới thời vua Thiệu Trị. Năm 1993, đền cùng đồi Ông Đùng được công nhận là di tích lịch sử - văn hóa cấp quốc gia.",
+      "dia_diem": "Phường Lam Sơn cũ (nay thuộc phường Bỉm Sơn), tỉnh Thanh Hóa",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "14812",
+      "don_vi_neo": "Phường Bỉm Sơn, Thanh Hóa",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1993",
+      "nguon": [
+        "Báo Văn Hóa — https://old.baovanhoa.vn/van-hoa/den-cay-vai-luu-giu-nhieu-lop-tram-tich-lich-su-217003.html"
+      ]
+    },
+    {
+      "id": "bao-tang-kien-giang-dinh-tran-nhue",
+      "ten": "Nhà Bảo tàng Kiên Giang",
+      "lon": 105.10027,
+      "lat": 9.99098,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Xây 1911 - 1920 — Di tích quốc gia 1990",
+      "mo_ta": "Tòa nhà vốn là dinh thự của một địa chủ, được xây dựng năm 1911 và khánh thành năm 1920 với diện tích khoảng 2.000 m². Thợ xây và thợ mộc được mời từ Sài Gòn - Gia Định, thợ chạm khắc là thợ giỏi miền Bắc. Công trình được xếp hạng di tích kiến trúc nghệ thuật cấp quốc gia năm 1990.",
+      "dia_diem": "27 Nguyễn Văn Trỗi, phường Vĩnh Thanh Vân cũ (nay thuộc phường Rạch Giá), tỉnh An Giang",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "30742",
+      "don_vi_neo": "Phường Rạch Giá, An Giang",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1990",
+      "nguon": [
+        "Báo ảnh Việt Nam (TTXVN) — https://vietnam.vnanet.vn/vietnamese/tin-tuc/bao-tang-kien-giang-%E2%80%93-noi-luu-giu-dau-an-van-hoa-ban-dia-216444.html"
+      ]
+    },
+    {
+      "id": "den-lu-giang",
+      "ten": "Đền Lư Giang (đền Lừ)",
+      "lon": 105.85367,
+      "lat": 20.98935,
+      "loai": "lich-su",
+      "nam_hien_thi": "Thời Lê sơ — Xếp hạng 1994",
+      "mo_ta": "Đền nằm bên sông Lừ, được xây dựng từ thời Lê sơ. Trong đền thờ ba vị nhân thần có công với đất nước và một nữ thần của tín ngưỡng dân gian; hội đền tổ chức vào tháng ba và tháng tám âm lịch. Di tích được xếp hạng năm 1994.",
+      "dia_diem": "Bên sông Lừ, làng Thanh Mai cũ, phường Tương Mai, TP. Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00322",
+      "don_vi_neo": "Phường Tương Mai, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1994 (một nguồn khác ghi do UBND TP. Hà Nội công nhận)",
+      "nguon": [
+        "Văn hóa và Hội nhập — https://vanhoavahoinhap.com/den-lu-giang-ngoi-den-gan-lien-voi-lich-su-thoi-le-so-a325.html",
+        "Người Hà Nội — https://nguoihanoi.vn/den-lu-giang-66125.html",
+        "Quốc phòng Thủ đô — http://quocphongthudo.vn/van-hoa-xa-hoi/den-lu-giang-khong-gian-van-hoa-thang-long-ngan-nam-tuoi.html"
+      ]
+    },
+    {
+      "id": "mieu-gan",
+      "ten": "Miếu Gàn (Xá Can cổ miếu)",
+      "lon": 105.83169,
+      "lat": 20.96149,
+      "loai": "lich-su",
+      "nam_hien_thi": "Thế kỷ XVIII — Di tích quốc gia 1993",
+      "mo_ta": "Miếu được xây dựng từ thế kỷ XVIII ở phía nam hồ Linh Đàm, xưa thuộc làng Bằng Liệt B. Miếu thờ Bảo Ninh Vương, vị thần được truyền tụng là có công giúp dân chống hạn. Di tích được xếp hạng là di tích lịch sử kiến trúc nghệ thuật quốc gia năm 1993.",
+      "dia_diem": "Phố Linh Đường, phía nam hồ Linh Đàm, phường Hoàng Liệt, TP. Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00337",
+      "don_vi_neo": "Phường Hoàng Liệt, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — xếp hạng ngày 11/9/1993",
+      "nguon": [
+        "Cổng Thành ủy Hà Nội — https://thanhuyhanoi.vn/tin-tuc/kinh-te-van-hoa-xa-hoi/trang-trong-le-hoi-truyen-thong-mieu-gan-lan-toa-gia-tri-van-hoa-vung-dat-hoang-liet-50032320.html",
+        "Quốc phòng Thủ đô — https://quocphongthudo.vn/van-hoa-xa-hoi/mieu-gan-va-cau-chuyen-cam-dong-tinh-thay-tro.html"
+      ]
+    },
+    {
+      "id": "dinh-mieu-dinh-cong-thuong",
+      "ten": "Đình, đền Định Công Thượng",
+      "lon": 105.8249,
+      "lat": 20.97688,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Khoảng thế kỷ XVII — Di tích quốc gia 1994",
+      "mo_ta": "Đình Định Công Thượng được xây dựng vào khoảng thế kỷ XVII, thờ Hoàng Công và Đoàn Thượng. Đền sát bên đình thờ ba vị tổ nghề kim hoàn của làng. Năm 1994, đình và đền được xếp hạng di tích kiến trúc nghệ thuật quốc gia.",
+      "dia_diem": "Ngõ 305 phố Bùi Xương Trạch, làng Định Công Thượng, phường Định Công, TP. Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00316",
+      "don_vi_neo": "Phường Định Công, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — xếp hạng ngày 20/7/1994",
+      "nguon": [
+        "Thương hiệu và Pháp luật — https://thuonghieuvaphapluat.vn/tung-bung-le-hoi-truyen-thong-dinh-lang-dinh-cong-d12307.html",
+        "Người Hà Nội — https://nguoihanoi.vn/dinh-den-dinh-cong-thuong-hoang-mai-68914.html",
+        "Sức khỏe và Môi trường — https://suckhoemoitruong.com.vn/hoi-lang-dinh-cong-2026-gin-giu-net-tinh-hoa-va-uom-mam-the-he-tuong-lai-28843.html"
+      ]
+    },
+    {
+      "id": "dinh-chua-nam-du-thuong",
+      "ten": "Đình, chùa Nam Dư Thượng",
+      "lon": 105.88266,
+      "lat": 20.99063,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Chùa dựng 1621",
+      "mo_ta": "Đình và chùa Nam Dư Thượng thờ hai vị thành hoàng là Minh Hoa An Quốc Đại Vương và Đương Thống Đại Vương cùng hai vị phu nhân. Theo bia đá tại chùa, chùa được xây dựng năm 1621, đầu thời Lê Trung Hưng. Cụm đình - chùa được công nhận là di tích lịch sử và kiến trúc - nghệ thuật.",
+      "dia_diem": "Làng Nam Dư Thượng, phường Vĩnh Hưng, TP. Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00301",
+      "don_vi_neo": "Phường Vĩnh Hưng, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 138-QĐ (Bộ Văn hóa - Thông tin)",
+      "nguon": [
+        "Người Đưa Tin — https://tv.nguoiduatin.vn/an-toan-van-minh-tai-le-hoi-dinh-chua-nam-du-thuong-ha-noi-p10476.html",
+        "Văn bản QĐ 138-QĐ (lsu.vn) — https://lsu.vn/van-ban/quyet-dinh-138-qd-bo-van-hoa-thong-tin-va-the-thao"
+      ]
+    },
+    {
+      "id": "den-tho-dang-huyen-thong",
+      "ten": "Đền thờ nghệ nhân gốm Đặng Huyền Thông",
+      "lon": 106.29549,
+      "lat": 20.99158,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích quốc gia 2004",
+      "mo_ta": "Đền thờ Đặng Huyền Thông, nghệ nhân gốm sứ thế kỷ XVI, nằm cạnh triền đê sông Thái Bình ở thôn Hùng Thắng. Công trình dựng theo lối tiền nhất, hậu đinh, gồm 5 gian tiền tế, 3 gian trung từ và hậu cung. Đền được xếp hạng di tích lịch sử cấp quốc gia năm 2004.",
+      "dia_diem": "Thôn Hùng Thắng, xã Thái Tân, TP. Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10642",
+      "don_vi_neo": "Xã Thái Tân, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2004",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/ve-thai-tan-tham-den-tho-ong-to-gom-chu-dau-dang-huyen-thong-539486.html",
+        "Báo Hải Phòng (2019) — https://baohaiphong.vn/som-co-bien-chi-dan-vao-den-tho-dang-huyen-thong-253425.html"
+      ]
+    },
+    {
+      "id": "cay-lim-gieng-rung",
+      "ten": "Hai cây lim Giếng Rừng",
+      "lon": 106.8248,
+      "lat": 20.93933,
+      "loai": "lich-su",
+      "nam_hien_thi": "Cây khoảng 700 tuổi — Di tích quốc gia",
+      "mo_ta": "Hai cây lim cổ dưới chân núi Tiên Sơn được xác định khoảng 700 tuổi, là dấu tích của khu rừng mà quân dân nhà Trần lấy gỗ dựng trận địa cọc trong chiến thắng Bạch Đằng năm 1288. Hai cây lim được công nhận di tích cấp quốc gia và thuộc cụm di tích chiến thắng Bạch Đằng.",
+      "dia_diem": "Chân núi Tiên Sơn, phường Quảng Yên, tỉnh Quảng Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "07132",
+      "don_vi_neo": "Phường Quảng Yên, Quảng Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1988 (một nguồn khác ghi 1998)",
+      "nguon": [
+        "VnExpress — https://vnexpress.net/hai-cay-lim-chung-tich-ve-chien-thang-bach-dang-3351763.html",
+        "Báo Công an Nhân dân — https://cand.vn/ky-bi-chuyen-ve-hai-cay-lim-co-thu-tai-gieng-rung-post380779.html"
+      ]
+    },
+    {
+      "id": "den-ca-nhan-thanh",
+      "ten": "Đền Cả",
+      "lon": 105.48264,
+      "lat": 19.00154,
+      "loai": "lich-su",
+      "nam_hien_thi": "Cuối thời Lê — Di tích quốc gia 2006",
+      "mo_ta": "Đền được nhân dân xây dựng vào cuối thời Lê để thờ Cao Sơn - Cao Các, Tứ vị Thánh nương, Hoàng Tá Thốn cùng các vị thành hoàng có công khai khẩn đất đai, lập làng. Trong kháng chiến chống Pháp, đền là nơi đóng xưởng sản xuất vũ khí của Liên khu 4. Đền được công nhận là di tích quốc gia năm 2006.",
+      "dia_diem": "Xóm Trung Thuận, xã Nhân Thành cũ (nay thuộc xã Yên Thành), tỉnh Nghệ An",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "17506",
+      "don_vi_neo": "Xã Yên Thành, Nghệ An",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — bằng công nhận ngày 26/1/2006",
+      "nguon": [
+        "VietnamNet — https://vietnamnet.vn/dien-mao-moi-cua-di-tich-lich-su-quoc-gia-den-ca-2487626.html",
+        "Cổng du lịch Nghệ An (visitnghean.gov.vn) — https://visitnghean.gov.vn/diem-tham-quan/den-ca"
+      ]
+    },
+    {
+      "id": "don-ca-phan-ba-vanh",
+      "ten": "Đồn Cả - Phan Bá Vành",
+      "lon": 106.38694,
+      "lat": 20.36694,
+      "loai": "lich-su",
+      "nam_hien_thi": "Căn cứ khởi nghĩa đầu thế kỷ XIX — Di tích quốc gia 1990",
+      "mo_ta": "Đồn Cả là một căn cứ quan trọng trong hệ thống phòng thủ của nghĩa quân Phan Bá Vành, thủ lĩnh một trong những cuộc khởi nghĩa nông dân lớn nhất ở Bắc Bộ đầu thế kỷ XIX. Nhân dân địa phương lập đền thờ ngay trên nền đồn để tưởng nhớ thủ lĩnh và các nghĩa sĩ. Di tích được công nhận cấp quốc gia năm 1990.",
+      "dia_diem": "Làng Nguyệt Lâm, xã Hồng Vũ, tỉnh Hưng Yên",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "13159",
+      "don_vi_neo": "Xã Hồng Vũ, Hưng Yên",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1990",
+      "nguon": [
+        "Văn nghệ (vanvn.vn) — https://vanvn.vn/don-ca-phan-ba-vanh-tuong-nho-vi-thu-linh-nong-dan"
+      ]
+    },
+    {
+      "id": "chien-khu-quynh-luu",
+      "ten": "Khu căn cứ cách mạng Quỳnh Lưu (chiến khu Quỳnh Lưu)",
+      "lon": 105.81515,
+      "lat": 20.24049,
+      "loai": "lich-su",
+      "nam_hien_thi": "Chiến khu thành lập 3/2/1945",
+      "mo_ta": "Ngày 3/2/1945, chiến khu Quỳnh Lưu được thành lập, trở thành căn cứ cách mạng của Xứ ủy Bắc Kỳ. Vùng căn cứ còn nhiều địa danh gắn với thời kỳ này như Lũ Phong, Đồi Dâu, đền Sầy, đình Ác. Khu căn cứ được xếp hạng di tích lịch sử cấp quốc gia.",
+      "dia_diem": "Vùng Quỳnh Lưu (huyện Nho Quan cũ), xã Quỳnh Lưu, tỉnh Ninh Bình; điểm neo tại xã Quỳnh Lưu",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "14452",
+      "don_vi_neo": "Xã Quỳnh Lưu, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — chưa rõ số và ngày quyết định",
+      "nguon": [
+        "Tràng An Danh Thắng — http://trangandanhthang.vn/khu-can-cu-cach-mang-quynh-luu/",
+        "Tạp chí Công nhân và Công đoàn (tcnnld.vn) — https://tcnnld.vn/news/detail/75262/Chien-khu-Quynh-Luu-Tu-cai-noi-phong-trao-cach-mang-den-trach-nhiem-gin-giu-di-san-lich-su.html"
+      ]
+    },
+    {
+      "id": "cum-ngo-xa-chuong-son",
+      "ten": "Cụm di tích đình - chùa Ngô Xá, chùa Nề và phế tích tháp Chương Sơn",
+      "lon": 105.99431,
+      "lat": 20.39299,
+      "loai": "khao-co",
+      "nam_hien_thi": "Thời Lý (thế kỷ XI - XII)",
+      "mo_ta": "Cụm di tích gồm đình - chùa Ngô Xá, chùa Nề và phế tích tháp Chương Sơn, được công nhận là di tích cấp quốc gia. Chùa Ngô Xá, tên chữ là Phi Lai tự, khởi dựng từ thời vua Lý Nhân Tông, đang lưu giữ pho tượng Phật A Di Đà bằng đá thời Lý được công nhận là bảo vật quốc gia.",
+      "dia_diem": "Chân núi Chương Sơn, xã Yên Lợi cũ (nay thuộc xã Tân Minh), tỉnh Ninh Bình",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "13807",
+      "don_vi_neo": "Xã Tân Minh, Ninh Bình",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — chưa rõ số và ngày quyết định",
+      "nguon": [
+        "Báo Lao Động — https://laodong.vn/photo/di-tich-quoc-gia-xuong-cap-nhieu-nam-o-nam-dinh-1308350.ldo",
+        "Báo Lâm Đồng — https://baolamdong.vn/ninh-binh-kham-pha-chua-co-ngo-xa-va-bao-vat-nghin-nam-tuoi-duoi-chan-nui-chuong-son-419738.html",
+        "Cục Di sản văn hóa — https://dsvh.gov.vn/tuong-phat-3054"
+      ]
+    },
+    {
+      "id": "truong-ky-nghe-thuc-hanh",
+      "ten": "Trường Kỹ nghệ Thực hành Huế",
+      "lon": 107.58377,
+      "lat": 16.45558,
+      "loai": "lich-su",
+      "nam_hien_thi": "Phong trào học sinh 1925 - 1926",
+      "mo_ta": "Trường Kỹ nghệ Thực hành Huế gắn với phong trào đấu tranh của học sinh từ những năm 1925 - 1926, khi trong trường xuất hiện tổ chức Thanh niên Cách mạng Đồng chí Hội. Tháng 3/1926, học sinh trường bãi khóa chống chính sách cai trị của thực dân Pháp, buộc Khâm sứ phải thay đổi Hiệu trưởng và cải thiện chế độ học tập, sinh hoạt. Trường được xếp hạng di tích lịch sử cấp quốc gia.",
+      "dia_diem": "Đường Nguyễn Huệ, phường Vĩnh Ninh cũ (nay thuộc phường Thuận Hóa), TP. Huế",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "19789",
+      "don_vi_neo": "Phường Thuận Hoá, Huế",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 866/QĐ, 20/5/1991",
+      "nguon": [
+        "Khám phá Huế — https://khamphahue.com.vn/Van-hoa/Chi-tiet/tid/Di-tich-lich-su-Truong-Ky-Nghe-Thuc-hanh-Hue.html/pid/15084/cid/147",
+        "Khám phá Huế (danh mục di tích) — https://khamphahue.com.vn/Van-hoa/Chi-tiet/tid/Di-tich-lich-su/cid/147"
+      ]
+    },
+    {
+      "id": "dinh-chua-kim-quan",
+      "ten": "Đình, chùa Kim Quan",
+      "lon": 106.21025,
+      "lat": 20.96872,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Chùa dựng thời Lê — Di tích quốc gia 1992",
+      "mo_ta": "Chùa Kim Quan, còn có tên Bát Dương Tự, được xây dựng từ thời Lê và trùng tu năm 1932 theo kiến trúc thời Nguyễn. Trong kháng chiến chống Pháp, chùa là một cơ sở kháng chiến của địa phương. Khu di tích chùa và đình Kim Quan được xếp hạng cấp quốc gia năm 1992.",
+      "dia_diem": "Khu Kim Quan, thị trấn Cẩm Giang cũ (nay thuộc xã Cẩm Giang), TP. Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10888",
+      "don_vi_neo": "Xã Cẩm Giang, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1992",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/ngoi-chua-tung-la-co-so-khang-chien-o-cam-giang-395060.html"
+      ]
+    },
+    {
+      "id": "dinh-chua-chau-khe",
+      "ten": "Đình, chùa Châu Khê",
+      "lon": 106.17143,
+      "lat": 20.8725,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Đình dựng thời Lê",
+      "mo_ta": "Đình Châu Khê được xây dựng vào thời Lê, thờ thành hoàng làng là Đại tướng quân Phạm Sỹ; chùa của làng có tên chữ Sùng Ân. Châu Khê là làng nghề chế tác vàng bạc lâu đời, hằng năm mở lễ hội xuân và giỗ tổ nghề tại cụm di tích đình, chùa.",
+      "dia_diem": "Thôn Châu Khê, xã Thúc Kháng cũ (nay thuộc xã Đường An), TP. Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10972",
+      "don_vi_neo": "Xã Đường An, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — chưa rõ số và ngày quyết định",
+      "nguon": [
+        "Báo Hải Phòng (đình xuống cấp) — https://baohaiphong.vn/dinh-chau-khe-xuong-cap-150869.html",
+        "Báo Hải Phòng (giỗ tổ nghề) — https://baohaiphong.vn/gio-to-lang-nghe-vang-bac-hon-500-nam-tuoi-chau-khe-374102.html",
+        "Báo Nhân Dân — https://nhandan.vn/doc-dao-lang-nghe-vang-bac-chau-khe-post791372.html",
+        "Tạp chí Nghiên cứu Phật học — https://tapchinghiencuuphathoc.vn/qua-trinh-tiep-noi-mang-mach-chua-huong-tich-tai-chua-sung-an-chau-khe-qua-tu-lieu-van-bia-han-nom.html"
+      ]
+    },
+    {
+      "id": "bia-chua-long-thu",
+      "ten": "Bia chùa Long Thủ (chùa An Long)",
+      "lon": 108.21821,
+      "lat": 16.07619,
+      "loai": "lich-su",
+      "nam_hien_thi": "Bia dựng 1657 — Di tích quốc gia 1992",
+      "mo_ta": "Bia chùa Long Thủ được dựng năm 1657 dưới triều vua Lê Thần Tông, làm từ sa thạch màu xám, cao 1,25 m, hiện đặt tại chùa An Long bên cạnh Bảo tàng Điêu khắc Chăm. Năm 1992, bia được công nhận là di tích lịch sử cấp quốc gia.",
+      "dia_diem": "Chùa An Long, đầu đường 2 Tháng 9, phường Bình Hiên cũ (nay thuộc phường Hải Châu), TP. Đà Nẵng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "20242",
+      "don_vi_neo": "Phường Hải Châu, Đà Nẵng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — quyết định ngày 02/12/1992",
+      "nguon": [
+        "Du lịch Đà Nẵng (visitdanang.travel) — https://visitdanang.travel/vi/bia-chua-long-thu",
+        "Sở Nội vụ Đà Nẵng — https://noivu.danang.gov.vn/chi-tiet-tin-tuc?dinhdanh=155029",
+        "Trang tin Hải Châu (sáp nhập phường 2024) — https://ttsnc-haichau.vn/tin-tuc-su-kien/quan-hai-chau-cong-bo-sap-nhap-phuong-dieu-dong-va-bo-nhiem-mot-so-can-bo-chu-chot.html"
+      ]
+    },
+    {
+      "id": "don-dien-chi-ne",
+      "ten": "Di tích Nhà máy in tiền tại đồn điền Chi Nê",
+      "lon": 105.71119,
+      "lat": 20.57247,
+      "loai": "lich-su",
+      "nam_hien_thi": "Hoạt động 1946 - 1947 — Di tích quốc gia 2007",
+      "mo_ta": "Khu di tích Nhà máy in tiền tại đồn điền Chi Nê (1946 - 1947) lưu giữ những dấu ấn đầu tiên của ngành Tài chính Việt Nam Dân chủ Cộng hòa. Di tích được xếp hạng cấp quốc gia năm 2007.",
+      "dia_diem": "Đồn điền Chi Nê, huyện Lạc Thủy cũ (nay thuộc xã An Nghĩa), tỉnh Phú Thọ",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "05395",
+      "don_vi_neo": "Xã An Nghĩa, Phú Thọ",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2007",
+      "nguon": [
+        "Báo điện tử Đảng Cộng sản Việt Nam (Phú Thọ) — https://dangcongsan.org.vn/phutho/tin-tuc-hoat-dong/di-tich-lich-su-nha-may-in-tien-dia-chi-do-giao-duc-long-yeu-nuoc.html"
+      ]
+    },
+    {
+      "id": "dong-nui-niem",
+      "ten": "Quần thể hang động Núi Niệm (đền Niệm)",
+      "lon": 105.71119,
+      "lat": 20.57247,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng quốc gia, đón bằng 2014",
+      "mo_ta": "Quần thể hang động Núi Niệm được công nhận là di tích danh lam thắng cảnh cấp quốc gia; lễ đón bằng tổ chức ngày 23/2/2014. Đền Niệm thuộc Làng Chùa, lưng dựa núi Niệm, mặt hướng đông nam.",
+      "dia_diem": "Làng Chùa, xã Phú Thành cũ (nay thuộc xã An Nghĩa), tỉnh Phú Thọ",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "05395",
+      "don_vi_neo": "Xã An Nghĩa, Phú Thọ",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — đón bằng công nhận ngày 23/2/2014",
+      "nguon": [
+        "Trang Chùa Tiên Hòa Bình — https://chuatienhoabinh.com.vn/le-don-bang-cong-nhan-di-tich-cap-quoc-gia-danh-lam-thang-canh-hang-dong-nui-niem-xa-phu-thanh_n58026_g718.aspx",
+        "Thái Bình Dương (thaibinhduong.vn) — https://thaibinhduong.vn/tin-tuc/tin-tham-khao/huyen-lac-thuy-dia-chi-van-hoa-du-lich-tiem-nang"
+      ]
+    },
+    {
+      "id": "chien-thang-giong-thi-dam-go-quan-cung",
+      "ten": "Địa điểm chiến thắng Giồng Thị Đam - Gò Quản Cung",
+      "lon": 105.5338,
+      "lat": 10.8239,
+      "loai": "lich-su",
+      "nam_hien_thi": "Trận đánh 26/9/1959 — Di tích quốc gia 2004",
+      "mo_ta": "Ngày 26/9/1959, Tiểu đoàn 502 của tỉnh Kiến Phong đánh thắng trận phục kích vận động trên đồng nước tại Giồng Thị Đam - Gò Quản Cung, bẻ gãy cuộc hành quân cấp trung đoàn của đối phương. Địa điểm được xếp hạng di tích lịch sử quốc gia năm 2004.",
+      "dia_diem": "Giồng Thị Đam - Gò Quản Cung, huyện Tân Hồng cũ (nay thuộc xã An Phước), tỉnh Đồng Tháp",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "29944",
+      "don_vi_neo": "Xã An Phước, Đồng Tháp",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 02/2004/QĐ-BVHTT, 09/01/2004",
+      "nguon": [
+        "Bảo tàng Đồng Tháp — https://baotang.dongthap.gov.vn/he-thong-trung-bay/di-tich-lich-su-chien-thang-giong-thi-dam-go-quan-cung-120.html",
+        "QĐ 02/2004/QĐ-BVHTT (vbpl.vn) — https://vbpl.vn/en/van-ban/chi-tiet/quyet-dinh-so-02-2004-qd-bvhtt-ve-viec-xep-hang-di-tich-quoc-gia--80459"
+      ]
+    },
+    {
+      "id": "cum-luu-niem-yersin",
+      "ten": "Quần thể di tích lưu niệm bác sĩ Alexandre Yersin",
+      "lon": 109.0427,
+      "lat": 12.14564,
+      "loai": "lich-su",
+      "nam_hien_thi": "Bác sĩ A. Yersin (1863 - 1943) — Di tích quốc gia 1990",
+      "mo_ta": "Quần thể gồm thư viện A. Yersin trong Viện Pasteur Nha Trang, chùa Linh Sơn Pháp Ấn, khu mộ ở Suối Dầu và nhà làm việc của ông tại Hòn Bà. Ngày 28/9/1990, di tích lưu niệm Alexandre Yersin được xếp hạng quốc gia, gồm thư viện Viện Pasteur ở Nha Trang, chùa Linh Sơn và mộ của ông. Năm 1895, Yersin lập một phòng thí nghiệm ở Nha Trang, nay là Viện Pasteur Nha Trang.",
+      "dia_diem": "Khu mộ và chùa Linh Sơn tại xã Suối Dầu; thư viện tại Viện Pasteur, phường Nha Trang; tỉnh Khánh Hòa; điểm neo tại xã Suối Dầu",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "22708",
+      "don_vi_neo": "Xã Suối Dầu, Khánh Hòa",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 993/QĐ-BVHTT, 28/9/1990",
+      "nguon": [
+        "Cổng du lịch số Khánh Hòa — https://dulichso.khanhhoa.gov.vn/article/quan-the-di-tich-luu-niem-nha-bac-hoc-alexandre-jon-emile-yersin-7df",
+        "Báo Khánh Hòa — https://baokhanhhoa.vn/van-hoa/202408/ban-khoan-loi-don-ve-di-nguyen-duoc-chon-nam-sap-cua-bac-si-ayersin-80e2380"
+      ]
+    },
+    {
+      "id": "phu-duong-ninh-hoa",
+      "ten": "Phủ đường Ninh Hòa",
+      "lon": 109.13931,
+      "lat": 12.50873,
+      "loai": "lich-su",
+      "nam_hien_thi": "Trụ sở từ 1820, xây lại 1831 — Di tích quốc gia 2000",
+      "mo_ta": "Phủ đường Ninh Hòa từng là trụ sở hành chính cấp huyện, sau đó là cấp phủ; công trình được xây dựng lại quy mô hơn vào năm Minh Mệnh thứ 12 (1831). Nơi đây gắn với sự kiện đấu tranh ngày 16/7/1930 và cuộc khởi nghĩa giành chính quyền tháng 8/1945. Phủ đường được xếp hạng di tích lịch sử - văn hóa quốc gia năm 2000.",
+      "dia_diem": "Trong khuôn viên UBND phường Ninh Hòa, tỉnh Khánh Hòa",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "22528",
+      "don_vi_neo": "Phường Ninh Hoà, Khánh Hòa",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 16/2000/QĐ-BVHTT, 21/8/2000",
+      "nguon": [
+        "Cổng du lịch số Khánh Hòa — https://dulichso.khanhhoa.gov.vn/article/phu-duong-ninh-hoa-fdf",
+        "Ban Tuyên giáo và Dân vận Tỉnh ủy Khánh Hòa — https://btgdvtukhanhhoa.vn/lich-su-dang/dau-an-ngay-tong-khoi-nghia-qua-cac-chung-tich-lich-su"
+      ]
+    },
+    {
+      "id": "can-cu-nui-ba",
+      "ten": "Khu căn cứ cách mạng Núi Bà",
+      "lon": 109.22798,
+      "lat": 14.02305,
+      "loai": "lich-su",
+      "nam_hien_thi": "Căn cứ kháng chiến chống Mỹ — Di tích quốc gia 1994",
+      "mo_ta": "Núi Bà là dãy núi liền khoảnh có địa hình hiểm trở và nhiều hang hốc tự nhiên, được chọn làm căn cứ địa cách mạng Khu Đông trong kháng chiến chống Mỹ. Khu căn cứ được xếp hạng di tích lịch sử và thắng cảnh quốc gia năm 1994 với 22 điểm di tích.",
+      "dia_diem": "Dãy Núi Bà, trải trên các xã Cát Tiến, Đề Gi, Hòa Hội và Ngô Mây, tỉnh Gia Lai; điểm neo tại xã Cát Tiến",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "21880",
+      "don_vi_neo": "Xã Cát Tiến, Gia Lai",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia (lịch sử và thắng cảnh) — năm 1994",
+      "nguon": [
+        "Bảo tàng tỉnh Gia Lai — https://baotangtinhgialai.vn/khu-can-cu-cach-mang-nui-ba"
+      ]
+    },
+    {
+      "id": "thac-gougah",
+      "ten": "Thác Gougah (đang được đề nghị hủy xếp hạng)",
+      "lon": 108.36118,
+      "lat": 11.67882,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng quốc gia 2000 — đang xét hủy xếp hạng",
+      "mo_ta": "Thác Gougah (còn gọi thác Ổ Gà) được công nhận là danh lam thắng cảnh cấp quốc gia từ năm 2000, diện tích khoanh vùng bảo vệ hơn 129 ha. Tháng 6/2026, UBND tỉnh Lâm Đồng lập hội đồng thẩm định hồ sơ đề nghị hủy bỏ quyết định xếp hạng do cảnh quan và dòng chảy tự nhiên thay đổi đáng kể.",
+      "dia_diem": "Xã Đức Trọng, tỉnh Lâm Đồng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "24958",
+      "don_vi_neo": "Xã Đức Trọng, Lâm Đồng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2000; tỉnh đang đề nghị hủy xếp hạng (6/2026)",
+      "nguon": [
+        "VOV — https://vov.vn/van-hoa/de-nghi-huy-xep-hang-danh-thang-quoc-gia-thac-gougah-lam-dong-post1305246.vov"
+      ]
+    },
+    {
+      "id": "thac-thuy-tien",
+      "ten": "Thác Thủy Tiên (thác Ba Tầng)",
+      "lon": 108.43086,
+      "lat": 12.92757,
+      "loai": "danh-thang",
+      "nam_hien_thi": "Danh thắng cấp quốc gia",
+      "mo_ta": "Thác Thủy Tiên gồm ba tầng nên còn được gọi là thác Ba Tầng, hai bên bờ có những vách đá dựng đứng. Thác được xếp hạng di tích danh lam thắng cảnh cấp quốc gia.",
+      "dia_diem": "Xã Phú Xuân, tỉnh Đắk Lắk",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "24364",
+      "don_vi_neo": "Xã Phú Xuân, Đắk Lắk",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — chưa rõ số và ngày quyết định",
+      "nguon": [
+        "Báo Đắk Lắk — https://baodaklak.vn/multimedia/emagazine/202205/emagazineky-vi-nhung-thac-nuoc-noi-dai-ngan-734316e",
+        "Cổng thông tin xã Phú Xuân — https://phuxuan.daklak.gov.vn/xa-phu-xuan-kiem-tra-khao-sat-thuc-dia-thac-thuy-tien-chuan-bi-phuong-an-khai-thac-phuc-vu-du-khach-dip-tet-nam-2027-11623.html"
+      ]
+    },
+    {
+      "id": "chien-thang-dak-po",
+      "ten": "Di tích chiến thắng Đak Pơ",
+      "lon": 108.50759,
+      "lat": 13.96868,
+      "loai": "lich-su",
+      "nam_hien_thi": "Trận đánh 24/6/1954 — Di tích quốc gia 2001",
+      "mo_ta": "Ngày 24/6/1954, Trung đoàn 96 thuộc Liên khu V phối hợp với Đại đội 78 của Trung đoàn 120 và du kích địa phương phục kích trên đường 19, đánh tan Binh đoàn cơ động 100 của Pháp. Địa điểm được công nhận là di tích lịch sử - văn hóa năm 2001.",
+      "dia_diem": "Trên quốc lộ 19, xã An Thành cũ (nay thuộc xã Đak Pơ), tỉnh Gia Lai",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "23995",
+      "don_vi_neo": "Xã Đak Pơ, Gia Lai",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 53/2001/QĐ-BVHTT, 28/12/2001",
+      "nguon": [
+        "Cổng thông tin điện tử tỉnh Gia Lai — https://gialai.gov.vn/du-khach/di-tich-lich-su-van-hoa/di-tich-chien-thang-dak-po.html",
+        "Báo Gia Lai — https://baogialai.com.vn/nhieu-hoat-dong-ky-niem-72-nam-chien-thang-dak-po-post590691.html"
+      ]
+    },
+    {
+      "id": "chua-hoi-linh",
+      "ten": "Chùa Hội Linh (Hội Linh Cổ Tự)",
+      "lon": 105.74943,
+      "lat": 10.07201,
+      "loai": "lich-su",
+      "nam_hien_thi": "Khởi lập 1907 — Di tích quốc gia 1993",
+      "mo_ta": "Chùa Hội Linh được khởi lập năm 1907, theo dòng Thiền Lâm Tế. Trụ trì, Hòa thượng Thích Pháp Thân, là liệt sĩ hy sinh trong kháng chiến chống Mỹ, và chùa được tặng Huy chương Kháng chiến hạng Nhất. Năm 1993, chùa được công nhận là di tích lịch sử văn hóa cấp quốc gia.",
+      "dia_diem": "Đường Cách mạng Tháng Tám, phường Bình Thủy, TP. Cần Thơ",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "31168",
+      "don_vi_neo": "Phường Bình Thuỷ, Cần Thơ",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1993",
+      "nguon": [
+        "Báo Quân đội Nhân dân — https://qdnd.vn/van-hoa/doi-song/tham-ngoi-chua-co-vi-tru-tri-duoc-cong-nhan-liet-si-o-can-tho-1026729",
+        "Báo Cần Thơ — https://baocantho.com.vn/chua-hoi-linh-mot-di-tich-lich-su-van-hoa-quoc-gia-a20440.html"
+      ]
+    },
+    {
+      "id": "can-cu-xu-uy-nam-bo",
+      "ten": "Căn cứ Xứ ủy và Ủy ban Hành chính - Kháng chiến Nam Bộ",
+      "lon": 105.96041,
+      "lat": 10.63386,
+      "loai": "lich-su",
+      "nam_hien_thi": "Hoạt động 1946 - 1949 — Di tích quốc gia 2007",
+      "mo_ta": "Căn cứ thuộc vùng Đồng Tháp Mười là nơi Xứ ủy và Ủy ban Hành chính - Kháng chiến Nam Bộ hoạt động trong những năm 1946 - 1949; đồng chí Lê Duẩn từng làm việc tại đây. Di tích được xếp hạng di tích lịch sử cấp quốc gia năm 2007.",
+      "dia_diem": "Xã Nhơn Hòa Lập, tỉnh Tây Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "27838",
+      "don_vi_neo": "Xã Nhơn Hoà Lập, Tây Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 42/2007/QĐ-BVHTT, 03/8/2007",
+      "nguon": [
+        "Công báo tỉnh Tây Ninh — https://congbao.tayninh.gov.vn/laws/detail/39-2025-QD-UBND-78489?download=1",
+        "Báo Tây Ninh — https://baotayninh.vn/ve-tham-can-cu-dia-cach-mang-xu-uy-nam-bo-21078.html"
+      ]
+    },
+    {
+      "id": "khu-luu-niem-nguyen-huu-tho",
+      "ten": "Khu lưu niệm Luật sư Nguyễn Hữu Thọ",
+      "lon": 106.48311,
+      "lat": 10.66172,
+      "loai": "lich-su",
+      "nam_hien_thi": "Xếp hạng 2015",
+      "mo_ta": "Khu lưu niệm tưởng nhớ Luật sư Nguyễn Hữu Thọ (sinh ngày 10/7/1910), người từng giữ các trọng trách Chủ tịch Ủy ban Trung ương Mặt trận Dân tộc Giải phóng miền Nam Việt Nam, Quyền Chủ tịch nước và Chủ tịch Quốc hội. Khu lưu niệm được xếp hạng di tích quốc gia tháng 6/2015.",
+      "dia_diem": "Khu phố 2, thị trấn Bến Lức cũ (nay thuộc xã Bến Lức), tỉnh Tây Ninh",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "27991",
+      "don_vi_neo": "Xã Bến Lức, Tây Ninh",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — tháng 6/2015",
+      "nguon": [
+        "Báo Tây Ninh — https://baotayninh.vn/ben-luc-hon-2-ty-dong-duy-tu-nang-cap-cong-trinh-khu-luu-niem-luat-su-nguyen-huu-tho-97188.html",
+        "Báo Thanh tra — https://thanhtra.com.vn/an-sinh-AFA9C5670/xa-ben-luc-tay-ninh-khanh-thanh-nhieu-cong-trinh-nhan-ky-niem-30-nam-ngay-mat-luat-su-nguyen-huu-tho-9132967e6.html"
+      ]
+    },
+    {
+      "id": "den-ghenh",
+      "ten": "Đền Ghênh (thờ Hoàng thái hậu Ỷ Lan)",
+      "lon": 105.99734,
+      "lat": 20.96956,
+      "loai": "lich-su",
+      "nam_hien_thi": "Khởi dựng 1115 — Di tích quốc gia 1993",
+      "mo_ta": "Đền Ghênh ở thôn Ngọc Quỳnh thờ Linh Nhân Hoàng thái hậu Ỷ Lan, được khởi dựng từ năm 1115 trên quê hương của bà. Đền được công nhận là di tích cấp quốc gia năm 1993.",
+      "dia_diem": "Thôn Ngọc Quỳnh, xã Như Quỳnh, tỉnh Hưng Yên",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "12004",
+      "don_vi_neo": "Xã Như Quỳnh, Hưng Yên",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1993",
+      "nguon": [
+        "Du lịch Hưng Yên — https://hungyentourism.com.vn/le-hoi-den-ghenh-tuong-nho-hoang-thai-hau-y-lan-c2293.html",
+        "Báo Hưng Yên — https://baohungyen.vn/xa-nhu-quynh-gin-giu-hon-cot-di-san-boi-dap-nguon-luc-phat-trien-3196177.html"
+      ]
+    },
+    {
+      "id": "dinh-van-xa-chua-phuc-thang",
+      "ten": "Đình Văn Xá – Chùa Phúc Thắng",
+      "lon": 106.38173,
+      "lat": 20.94718,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 2001",
+      "mo_ta": "Cụm di tích đình và chùa tại tổ dân phố Văn Xá, được xếp hạng cấp quốc gia năm 2001.",
+      "dia_diem": "Tổ dân phố Văn Xá, phường Ái Quốc, TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10660",
+      "don_vi_neo": "Phường Ái Quốc, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2001",
+      "nguon": [
+        "Cổng TTĐT phường Ái Quốc — https://aiquoc.haiphong.gov.vn/trang-chu-66859/dinh-van-xa-noi-luu-giu-gia-tri-truyen-thong-823917",
+        "Báo Hải Phòng — https://baohaiphong.vn/co-kinh-dinh-chua-van-xa-tp-hai-duong-383744.html"
+      ]
+    },
+    {
+      "id": "dinh-chi-linh",
+      "ten": "Đình Chí Linh",
+      "lon": 106.31888,
+      "lat": 21.10308,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1995",
+      "mo_ta": "Đình cổ tại xã Nhân Huệ cũ, được công nhận di tích cấp quốc gia năm 1995.",
+      "dia_diem": "Phường Chí Linh (xã Nhân Huệ cũ), TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10546",
+      "don_vi_neo": "Phường Chí Linh, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1995",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/dinh-chi-linh-keu-cuu-311087.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1669-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-hai-phong-nam-2025-119250616193209667.htm"
+      ],
+      "ghi_chu_bien_tap": "Lệch niên đại xếp hạng: Danh mục cũ của dự án ghi ngày 28/4/1994, lệch với Báo Hải Phòng."
+    },
+    {
+      "id": "den-gom-chi-linh",
+      "ten": "Đền Gốm",
+      "lon": 106.31888,
+      "lat": 21.10308,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1994",
+      "mo_ta": "Đền thờ Nhân Huệ vương Trần Khánh Dư, được xếp hạng di tích lịch sử cấp quốc gia năm 1994.",
+      "dia_diem": "Tổ dân phố Ninh Giàng, phường Chí Linh, TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10546",
+      "don_vi_neo": "Phường Chí Linh, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1994",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/tuong-niem-686-nam-ngay-mat-nhan-hue-vuong-tran-khanh-du-va-khai-hoi-den-gom-522652.html",
+        "Cổng TTĐT phường Chí Linh — https://chilinh.haiphong.gov.vn/tin-tuc-su-kien/phuong-chi-linh-to-chuc-le-hoi-truyen-thong-den-gom-nam-2025-787693"
+      ]
+    },
+    {
+      "id": "chua-linh-quang-phu-thai",
+      "ten": "Chùa Linh Quang (tháp Cửu phẩm liên hoa)",
+      "lon": 106.50466,
+      "lat": 20.95936,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 2001",
+      "mo_ta": "Chùa tại thôn Lương Xá có tháp Cửu phẩm liên hoa, được xếp hạng di tích kiến trúc nghệ thuật năm 2001.",
+      "dia_diem": "Thôn Lương Xá, xã Phú Thái, TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10750",
+      "don_vi_neo": "Xã Phú Thái, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 04/QĐ-BVHTT, 19/1/2001",
+      "nguon": [
+        "Cổng TTĐT xã Phú Thái — https://phuthai.haiphong.gov.vn/tin-tuc-su-kien/thap-cuu-pham-lien-hoa-chua-linh-quang-la-cong-trinh-kien-truc-ton-giao-co-chat-lieu-gach-da-doc-966485"
+      ]
+    },
+    {
+      "id": "chua-khanh-quang",
+      "ten": "Chùa Khánh Quang (chùa Gạo)",
+      "lon": 106.50156,
+      "lat": 20.92917,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Khởi dựng cuối thế kỷ XVIII — Di tích cấp quốc gia 2002",
+      "mo_ta": "Chùa có tháp Cửu phẩm liên hoa bằng đá, được xếp hạng di tích kiến trúc nghệ thuật cấp quốc gia năm 2002.",
+      "dia_diem": "Thôn Thiên Đông, xã An Thành (xã Kim Tân cũ), TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10792",
+      "don_vi_neo": "Xã An Thành, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2002",
+      "nguon": [
+        "Báo Tin tức — https://baotintuc.vn/hai-duong-quan-tam-ton-tao-khuon-vien-di-tich-cuu-pham-lien-hoa-bang-da-post787046.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1669-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-hai-phong-nam-2025-119250616193209667.htm"
+      ]
+    },
+    {
+      "id": "dinh-kien-lao",
+      "ten": "Đình Kiên Lao",
+      "lon": 106.51381,
+      "lat": 20.88495,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1995",
+      "mo_ta": "Đình làng Kiên Lao, được công nhận di tích lịch sử cấp quốc gia năm 1995; đình có lễ hội truyền thống.",
+      "dia_diem": "Xã Kim Thành (xã Đại Đức cũ), TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10804",
+      "don_vi_neo": "Xã Kim Thành, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1995",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/doc-dao-le-hoi-dinh-kien-lao-138650.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1669-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-hai-phong-nam-2025-119250616193209667.htm"
+      ]
+    },
+    {
+      "id": "dinh-chua-an-thuy",
+      "ten": "Đình – Chùa An Thủy",
+      "lon": 106.56821,
+      "lat": 20.95664,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1994",
+      "mo_ta": "Cụm đình, chùa gắn với việc thờ Phạm Tụng và Phạm Luận, được công nhận di tích cấp quốc gia năm 1994.",
+      "dia_diem": "Khu dân cư An Thủy (phường Hiến Thành cũ), phường Nguyễn Đại Năng, TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10744",
+      "don_vi_neo": "Phường Nguyễn Đại Năng, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — 12/2/1994",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/co-kinh-dinh-chua-an-thuy-140133.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1669-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-hai-phong-nam-2025-119250616193209667.htm"
+      ]
+    },
+    {
+      "id": "dinh-hue-tri",
+      "ten": "Đình Huề Trì",
+      "lon": 106.49153,
+      "lat": 21.00133,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia",
+      "mo_ta": "Đình cổ ở phường Trần Liễu, được xếp hạng di tích lịch sử - văn hóa cấp quốc gia. Hai nguồn ghi năm xếp hạng khác nhau: 1974 và 1984.",
+      "dia_diem": "Phường Trần Liễu, TP Hải Phòng",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "10729",
+      "don_vi_neo": "Phường Trần Liễu, Hải Phòng",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia",
+      "nguon": [
+        "Báo Hải Phòng — https://baohaiphong.vn/doc-dao-ngoi-dinh-co-o-phuong-tran-lieu-525757.html"
+      ]
+    },
+    {
+      "id": "dinh-tan-khai-chua-thai-cam",
+      "ten": "Đình Tân Khai – Chùa Thái Cam",
+      "lon": 105.85045,
+      "lat": 21.03203,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1990",
+      "mo_ta": "Cụm di tích đình và chùa trong khu phố cổ, được công nhận di tích quốc gia năm 1990.",
+      "dia_diem": "Phố Hàng Vải – Hàng Gà, phường Hoàn Kiếm (phường Hàng Bồ cũ), Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00070",
+      "don_vi_neo": "Phường Hoàn Kiếm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1990",
+      "nguon": [
+        "Báo Hànộimới — https://nhipsonghanoi.hanoimoi.vn/dinh-tan-khai-khoang-lang-giua-pho-phuong-627673.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+      ]
+    },
+    {
+      "id": "den-huong-tuong-ma-may",
+      "ten": "Đền Hương Tượng",
+      "lon": 105.85045,
+      "lat": 21.03203,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 2007",
+      "mo_ta": "Đền thờ danh nhân Nguyễn Trung Ngạn, được Bộ Văn hoá và Thông tin xếp hạng năm 2007.",
+      "dia_diem": "64 phố Mã Mây, phường Hoàn Kiếm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00070",
+      "don_vi_neo": "Phường Hoàn Kiếm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 2007",
+      "nguon": [
+        "Báo Công an nhân dân — https://cand.vn/pho-co-ha-thanh-va-nhung-dieu-ky-la-post804704.html",
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/den-huong-tuong-66792.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+      ],
+      "ghi_chu_bien_tap": "Lệch niên đại xếp hạng: Danh mục cũ của dự án ghi ngày 26/02/2008."
+    },
+    {
+      "id": "chua-cau-dong-dinh-duc-mon",
+      "ten": "Chùa Cầu Đông – Đình Đức Môn",
+      "lon": 105.85045,
+      "lat": 21.03203,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1989",
+      "mo_ta": "Cụm di tích chùa Cầu Đông (Đông Môn tự) và đình Đức Môn, được xếp hạng cấp quốc gia năm 1989.",
+      "dia_diem": "38B phố Hàng Đường, phường Hoàn Kiếm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00070",
+      "don_vi_neo": "Phường Hoàn Kiếm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1989",
+      "nguon": [
+        "Báo Hànộimới — https://nhipsonghanoi.hanoimoi.vn/chua-cau-dong-660937.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+      ]
+    },
+    {
+      "id": "dinh-dong-lac-hang-dao",
+      "ten": "Đình Đồng Lạc",
+      "lon": 105.85045,
+      "lat": 21.03203,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 2004",
+      "mo_ta": "Đình trên phố Hàng Đào, được xếp hạng di sản cấp quốc gia năm 2004, dùng làm nơi trưng bày sản phẩm thủ công.",
+      "dia_diem": "38 phố Hàng Đào, phường Hoàn Kiếm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00070",
+      "don_vi_neo": "Phường Hoàn Kiếm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2004",
+      "nguon": [
+        "Báo Thanh Niên — https://thanhnien.vn/dinh-dong-lac-diem-den-cho-du-khach-viet-nam-va-quoc-te-1851377674.htm",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+      ]
+    },
+    {
+      "id": "dinh-tu-thi-yen-thai",
+      "ten": "Đình Tú Thị",
+      "lon": 105.85045,
+      "lat": 21.03203,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia",
+      "mo_ta": "Đình thờ ông tổ nghề thêu Lê Công Hành, là di tích kiến trúc nghệ thuật quốc gia. Chưa xác định được năm xếp hạng.",
+      "dia_diem": "2A phố Yên Thái, phường Hoàn Kiếm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00070",
+      "don_vi_neo": "Phường Hoàn Kiếm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia",
+      "nguon": [
+        "Báo Quân đội nhân dân — https://qdnd.vn/van-hoa/doi-song/nghe-theu-giua-long-pho-co-1067620"
+      ]
+    },
+    {
+      "id": "dinh-ha-lo-lien-ha",
+      "ten": "Đình Hà Lỗ",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1989",
+      "mo_ta": "Đình làng Hà Lỗ, được Bộ Văn hoá và Thông tin xếp hạng di tích kiến trúc nghệ thuật năm 1989.",
+      "dia_diem": "Thôn Hà Lỗ, xã Thư Lâm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1989",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/dinh-ha-lo-67493.html",
+        "Thăng Long (Cổng TTĐT Chính phủ) — https://thanglong.chinhphu.vn/kiem-tra-san-xuat-dau-xuan-nong-dan-khan-truong-gieo-cay-vu-xuan-2026-10326021918401231.htm"
+      ]
+    },
+    {
+      "id": "dinh-ha-huong-lien-ha",
+      "ten": "Đình Hà Hương",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1989",
+      "mo_ta": "Đình làng Hà Hương, được xếp hạng di tích cấp quốc gia năm 1989; công trình tu bổ khánh thành tháng 2/2026.",
+      "dia_diem": "Thôn Hà Hương, xã Thư Lâm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1989",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/dinh-ha-huong-5534.html",
+        "Cổng TTĐT xã Thư Lâm — https://thulam.hanoi.gov.vn/tin-tuc-hoat-dong-khu-dan-cu/le-khanh-thanh-cong-trinh-tu-bo-ton-tao-di-tich-dinh-ha-huong-xa-thu-lam-thanh-pho-ha-noi-2846260202222212255.htm"
+      ]
+    },
+    {
+      "id": "nghe-chau-phong-lien-ha",
+      "ten": "Nghè Châu Phong",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia",
+      "mo_ta": "Công trình kiến trúc tín ngưỡng tại thôn Châu Phong, xếp hạng cấp quốc gia. Cổng xã Thư Lâm ghi năm 2004, Tạp chí Người Hà Nội ghi năm 2003.",
+      "dia_diem": "Thôn Châu Phong, xã Thư Lâm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — 2004 (Tạp chí Người Hà Nội ghi 2003)",
+      "nguon": [
+        "Cổng TTĐT xã Thư Lâm — https://thulam.hanoi.gov.vn/du-lich-thu-lam/gioi-thieu-khu-di-tich-lich-su-kien-truc-nghe-thuat-cap-quoc-gia-nam-2004-nghe-chau-phong-thon-chau-phong-xa-thu-lam-2846260914102722792.htm"
+      ]
+    },
+    {
+      "id": "dinh-chua-dao-thuc",
+      "ten": "Đình – Chùa Đào Thục",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1995",
+      "mo_ta": "Cụm đình, chùa làng Đào Thục, được Bộ Văn hoá và Thông tin xếp hạng năm 1995.",
+      "dia_diem": "Thôn Đào Thục, xã Thư Lâm (xã Thụy Lâm cũ), Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1995",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/dinh-chua-dao-thuc-huyen-dong-anh-68906.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+      ]
+    },
+    {
+      "id": "nha-tho-nguyen-thuc-van-diem",
+      "ten": "Nhà thờ Nguyễn Thực",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1993",
+      "mo_ta": "Nhà thờ Nguyễn Thực tại Vân Điềm, được Bộ Văn hoá và Thông tin xếp hạng di tích lịch sử năm 1993.",
+      "dia_diem": "Thôn Vân Điềm, xã Thư Lâm (xã Vân Hà cũ), Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1993",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/nha-tho-nguyen-thuc-huyen-dong-anh-71484.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+      ]
+    },
+    {
+      "id": "dinh-van-diem",
+      "ten": "Đình Vân Điềm",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 2006",
+      "mo_ta": "Đình làng Vân Điềm, được xếp hạng di tích quốc gia năm 2006.",
+      "dia_diem": "Thôn Vân Điềm, xã Thư Lâm (xã Vân Hà cũ), Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 2006",
+      "nguon": [
+        "Tạp chí Văn hóa và Phát triển — https://vanhoavaphattrien.vn/buoc-dau-tim-hieu-ve-cac-vi-thanh-than-phung-tho-tai-dinh-lang-van-diem-a19295.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
+      ]
+    },
+    {
+      "id": "dinh-lo-giao-viet-hung",
+      "ten": "Đình Lỗ Giao",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1998",
+      "mo_ta": "Đình thờ ba vị Thành hoàng Cao Sơn, Quý Minh và Ả Nương, được Bộ Văn hoá và Thông tin xếp hạng năm 1998.",
+      "dia_diem": "Thôn Lỗ Giao, xã Thư Lâm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1998",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/dinh-lo-giao-huyen-dong-anh-70268.html",
+        "Cổng TTĐT xã Thư Lâm — https://thulam.hanoi.gov.vn/tin-tuc-hoat-dong-khu-dan-cu/khai-mac-le-hoi-dinh-lo-giao-nam-2026-2846260920172133509.htm"
+      ]
+    },
+    {
+      "id": "dinh-kim-tien-xuan-non",
+      "ten": "Đình Kim Tiên",
+      "lon": 105.88785,
+      "lat": 21.16479,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1998",
+      "mo_ta": "Đình làng Kim Tiên, được xếp hạng di tích lịch sử - văn hóa cấp quốc gia năm 1998.",
+      "dia_diem": "Thôn Kim Tiên, xã Thư Lâm, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00475",
+      "don_vi_neo": "Xã Thư Lâm, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1998",
+      "nguon": [
+        "Cổng TTĐT xã Thư Lâm — https://thulam.hanoi.gov.vn/tin-tuc-hoat-dong-khu-dan-cu/thon-kim-tien-to-chuc-le-khanh-thanh-cong-trinh-tu-bo-ton-tao-di-tich-lich-su-van-hoa-dinh-kim-tien-2846260119204636564.htm"
+      ]
+    },
+    {
+      "id": "chua-thien-nien-tay-ho",
+      "ten": "Chùa Thiên Niên",
+      "lon": 105.82022,
+      "lat": 21.05797,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1992",
+      "mo_ta": "Chùa làng Trích Sài ven Hồ Tây, được Bộ Văn hoá và Thông tin xếp hạng di tích kiến trúc nghệ thuật năm 1992.",
+      "dia_diem": "Làng Trích Sài, phường Tây Hồ, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00103",
+      "don_vi_neo": "Phường Tây Hồ, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1992",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/chua-thien-nien-quan-tay-ho-76790.html",
+        "Hanoionline — https://hanoionline.vn/kham-pha-tay-ho-diem-hen-du-lich-van-hoa-sinh-thai-va-sang-tao-246261203211540353.htm"
+      ]
+    },
+    {
+      "id": "chua-sai-tinh-lau",
+      "ten": "Chùa Sải (Thanh Lâu tự, Tĩnh Lâu tự)",
+      "lon": 105.82022,
+      "lat": 21.05797,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1996",
+      "mo_ta": "Chùa làng Hồ Khẩu, tên Nôm là chùa Sải, được công nhận di tích kiến trúc nghệ thuật quốc gia năm 1996.",
+      "dia_diem": "Làng Hồ Khẩu, phường Tây Hồ, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00103",
+      "don_vi_neo": "Phường Tây Hồ, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 1460-QĐ/VH, 28/6/1996",
+      "nguon": [
+        "Cục Di sản văn hóa — http://dsvh.gov.vn/chua-thanh-lau-thanh-pho-ha-noi-22145",
+        "Hanoionline — https://hanoionline.vn/kham-pha-tay-ho-diem-hen-du-lich-van-hoa-sinh-thai-va-sang-tao-246261203211540353.htm"
+      ]
+    },
+    {
+      "id": "dinh-chua-quang-ba",
+      "ten": "Đình – Chùa Quảng Bá",
+      "lon": 105.82022,
+      "lat": 21.05797,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1991",
+      "mo_ta": "Đình và chùa làng Quảng Bá, xếp hạng năm 1991.",
+      "dia_diem": "Làng Quảng Bá, phường Tây Hồ, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00103",
+      "don_vi_neo": "Phường Tây Hồ, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1991",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/dinh-quang-ba-66103.html",
+        "Phật giáo Hà Nội — https://phatgiaohanoi.vn/chua-quang-ba-tay-ho.html",
+        "Cổng TTĐT phường Tây Hồ — https://tayho.hanoi.gov.vn/van-hoa-xa-hoi/phuong-tay-ho-gan-ket-bao-ton-di-san-voi-thuc-tien-co-so-khoi-day-nguon-luc-phat-trien-van-hoa-thu-do-2697261123205917582.htm"
+      ],
+      "ghi_chu_bien_tap": "Lệch niên đại xếp hạng: Danh mục cũ của dự án ghi năm 1992."
+    },
+    {
+      "id": "chua-bao-thap-ta-thanh-oai",
+      "ten": "Chùa Bảo Tháp",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1992",
+      "mo_ta": "Chùa tại thôn Thượng Phúc, được công nhận di tích cấp quốc gia năm 1992.",
+      "dia_diem": "Thôn Thượng Phúc, xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1992",
+      "nguon": [
+        "Báo An ninh Thủ đô — https://anninhthudo.vn/yeu-cau-dinh-chi-xay-dung-cong-trinh-chua-duoc-cap-phep-tai-di-tich-chua-bao-thap-xa-dai-thanh-post645946.antd"
+      ],
+      "ghi_chu_bien_tap": "Lệch niên đại xếp hạng: Danh mục cũ của dự án ghi năm 1990."
+    },
+    {
+      "id": "dinh-chua-nhan-hoa-phuc-lam",
+      "ten": "Đình Nhân Hòa – Chùa Phúc Lâm",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1992",
+      "mo_ta": "Cụm đình Nhân Hòa và chùa Phúc Lâm, được Bộ Văn hóa, Thông tin và Thể thao xếp hạng di tích kiến trúc nghệ thuật năm 1992.",
+      "dia_diem": "Thôn Nhân Hòa, xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — QĐ 490-QĐ, 22/4/1992",
+      "nguon": [
+        "Quyết định 490-QĐ (bản đăng trên lsu.vn) — https://lsu.vn/van-ban/quyet-dinh-490-qd-bo-van-hoa-thong-tin-va-the-thao",
+        "Tạp chí Sức khỏe và Môi trường — https://suckhoemoitruong.com.vn/chua-nhan-hoa-noi-hoi-tu-hon-thieng-va-tin-nguong-lang-que-dai-thanh-ha-noi-27688.html"
+      ]
+    },
+    {
+      "id": "dinh-hoa-xa-ta-thanh-oai",
+      "ten": "Đình Hoa Xá và Minh Ngự lâu",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1994",
+      "mo_ta": "Đình Hoa Xá và Minh Ngự lâu thờ Lê Hoàn (Đại Hành Hoàng đế) cùng Đô Hồ phu nhân. Hai công trình thuộc cùng một di tích, được Bộ Văn hoá và Thông tin xếp hạng năm 1994.",
+      "dia_diem": "Thôn Tả Thanh Oai (làng Tó), xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1994",
+      "nguon": [
+        "Cổng TTĐT xã Đại Thanh — https://daithanh.hanoi.gov.vn/tin-tuc-su-kien/xa-dai-thanh-to-chuc-le-khoi-cong-tu-bo-ton-tao-05-di-tich-lich-su-tren-dia-ban-xa-2768260601153156776.htm"
+      ]
+    },
+    {
+      "id": "dinh-sieu-quan-ta-thanh-oai",
+      "ten": "Đình Siêu Quần",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1994",
+      "mo_ta": "Đình thờ Trịnh Khả và tiến sĩ Nguyễn Phục, được Bộ Văn hoá và Thông tin xếp hạng di tích kiến trúc nghệ thuật năm 1994.",
+      "dia_diem": "Thôn Siêu Quần, xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1994",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/dinh-sieu-quan-chua-linh-ung-66002.html",
+        "Cổng TTĐT xã Đại Thanh — https://daithanh.hanoi.gov.vn/tin-tuc-su-kien/xa-dai-thanh-to-chuc-le-khoi-cong-tu-bo-ton-tao-05-di-tich-lich-su-tren-dia-ban-xa-2768260601153156776.htm"
+      ]
+    },
+    {
+      "id": "dinh-huynh-cung-tam-hiep",
+      "ten": "Đình Huỳnh Cung và văn chỉ Chu Văn An",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1993",
+      "mo_ta": "Di tích gắn với thầy giáo Chu Văn An, được Bộ Văn hoá và Thông tin xếp hạng năm 1993.",
+      "dia_diem": "Thôn Huỳnh Cung, xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1993",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/dinh-huynh-cung-va-van-chi-chu-van-an-huyen-thanh-tri-69060.html",
+        "Báo Hànộimới — https://hanoimoi.vn/den-huynh-cung-tho-chu-van-an-bao-gio-dung-lai-39485.html",
+        "Cổng TTĐT xã Đại Thanh — https://daithanh.hanoi.gov.vn/gioi-thieu/gioi-thieu-ve-xa-dai-thanh-2768250627091521902.htm"
+      ]
+    },
+    {
+      "id": "dinh-yen-nguu-tam-hiep",
+      "ten": "Đình Yên Ngưu",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "lich-su",
+      "nam_hien_thi": "Di tích cấp quốc gia 1995",
+      "mo_ta": "Đình làng Yên Ngưu thờ Nguyễn Bồ và Nguyễn Bặc, được xếp hạng di tích cấp quốc gia năm 1995.",
+      "dia_diem": "Làng Yên Ngưu, xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1995",
+      "nguon": [
+        "Cổng TTĐT xã Đại Thanh — https://daithanh.hanoi.gov.vn/gioi-thieu/dinh-yen-nguu-di-tich-lich-su-cap-quoc-gia-2768250625183646231.htm",
+        "Cổng TTĐT xã Đại Thanh — https://daithanh.hanoi.gov.vn/gioi-thieu/gioi-thieu-ve-xa-dai-thanh-2768250627091521902.htm"
+      ]
+    },
+    {
+      "id": "chua-hung-long-yen-nguu",
+      "ten": "Chùa Hưng Long (chùa Ngâu)",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1995",
+      "mo_ta": "Chùa Yên Ngưu, tên chữ Hưng Long tự, tên nôm chùa Ngâu, được xếp hạng di tích cấp quốc gia năm 1995.",
+      "dia_diem": "Làng Yên Ngưu, xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1995",
+      "nguon": [
+        "Báo Đại đoàn kết — https://daidoanket.vn/tam-hiep-dat-van-hien-ngan-doi-10294104.html",
+        "Cổng TTĐT xã Đại Thanh — https://daithanh.hanoi.gov.vn/gioi-thieu/gioi-thieu-ve-xa-dai-thanh-2768250627091521902.htm"
+      ]
+    },
+    {
+      "id": "dinh-vinh-ninh-vinh-quynh",
+      "ten": "Đình Vĩnh Ninh (đình Bà Tía)",
+      "lon": 105.81442,
+      "lat": 20.93707,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Xây dựng 1812 — Di tích cấp quốc gia 1980",
+      "mo_ta": "Đình xây năm 1812, thờ ba vị Thành hoàng, trong đó có Bà Tía; được xếp hạng di tích cấp quốc gia năm 1980.",
+      "dia_diem": "Thôn Vĩnh Ninh, xã Đại Thanh, Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00664",
+      "don_vi_neo": "Xã Đại Thanh, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — năm 1980",
+      "nguon": [
+        "Báo Hànộimới — https://hanoimoi.vn/xa-dai-thanh-thuc-day-chuyen-doi-so-trong-linh-vuc-van-hoa-xa-hoi-1762653.html"
+      ],
+      "ghi_chu_bien_tap": "Lệch niên đại xếp hạng: Danh mục cũ của dự án còn nêu năm 1989."
+    },
+    {
+      "id": "chua-tien-linh-van-phuc",
+      "ten": "Chùa Tiên Linh",
+      "lon": 105.88378,
+      "lat": 20.91983,
+      "loai": "kien-truc",
+      "nam_hien_thi": "Di tích cấp quốc gia 1992",
+      "mo_ta": "Chùa tại xã Vạn Phúc cũ, được Bộ Văn hoá và Thông tin xếp hạng di tích lịch sử, kiến trúc nghệ thuật năm 1992.",
+      "dia_diem": "Xã Nam Phù (xã Vạn Phúc cũ), Hà Nội",
+      "do_tin_cay_toa_do": "thap",
+      "phuong_phap_toa_do": "tam-xa",
+      "ma_xa": "00685",
+      "don_vi_neo": "Xã Nam Phù, Hà Nội",
+      "trang_thai": "draft",
+      "xep_hang": "Cấp quốc gia — Bộ Văn hoá và Thông tin xếp hạng năm 1992",
+      "nguon": [
+        "Tạp chí Người Hà Nội — https://nguoihanoi.vn/chua-tien-linh-huyen-thanh-tri-76789.html",
+        "Cổng TTĐT Chính phủ (nghị quyết sắp xếp đơn vị hành chính) — https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1656-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ha-noi-nam-2025-119250616192433872.htm"
       ]
     }
   ]
