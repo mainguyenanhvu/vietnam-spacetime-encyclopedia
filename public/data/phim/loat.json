@@ -1,0 +1,234 @@
+{
+ "ghi_chu": "Thứ tự xem của các loạt phim sa bàn: mỗi loạt gồm các trận trong kho theo trình tự thời gian. Loạt không liệt kê hết mọi trận của giai đoạn. scripts/validate_loat_phim.mjs kiểm mã trận và thứ tự năm.",
+ "sources": [
+  "Mốc thời gian và nguồn của từng trận nằm trong từng tệp của thư mục public/data/battles, trường nguon"
+ ],
+ "ngay_cap_nhat": "2026-12-30",
+ "items": [
+  {
+   "id": "bac-thuoc",
+   "ten": "Một nghìn năm giành độc lập",
+   "phim": [
+    "khoi-nghia-hai-ba-trung-40",
+    "khoi-nghia-ba-trieu-248",
+    "ly-bi-542",
+    "tran-ho-dien-triet-545",
+    "trieu-quang-phuc-da-trach-546",
+    "ly-tu-tien-dinh-kien-687",
+    "khoi-nghia-mai-thuc-loan-713",
+    "phung-hung-766",
+    "khoi-nghia-duong-thanh-819",
+    "khuc-thua-du-gianh-quyen-tu-chu-905",
+    "duong-dinh-nghe-khoi-phuc-tu-chu-931",
+    "bach-dang-938"
+   ]
+  },
+  {
+   "id": "chong-tong",
+   "ten": "Kháng chiến chống Tống",
+   "phim": [
+    "bach-dang-981",
+    "ung-chau-1075",
+    "nhu-nguyet-1077"
+   ]
+  },
+  {
+   "id": "nguyen-mong",
+   "ten": "Ba lần kháng chiến chống quân Nguyên Mông",
+   "phim": [
+    "binh-le-nguyen-1258",
+    "dong-bo-dau-1258",
+    "hoi-nghi-binh-than-1282",
+    "tay-ket-1285",
+    "ham-tu-chuong-duong-1285",
+    "van-kiep-1285",
+    "van-don-1288",
+    "bach-dang-1288"
+   ]
+  },
+  {
+   "id": "dai-viet-chiem-thanh",
+   "ten": "Đại Việt và Chiêm Thành cuối thời Trần",
+   "phim": [
+    "che-bong-nga-danh-thang-long-1371",
+    "tran-do-ban-1377",
+    "che-bong-nga-danh-thang-long-1377",
+    "che-bong-nga-danh-thang-long-1378",
+    "che-bong-nga-danh-thang-long-1383",
+    "che-bong-nga-tu-tran-1390"
+   ]
+  },
+  {
+   "id": "lam-son",
+   "ten": "Khởi nghĩa Lam Sơn",
+   "phim": [
+    "hoi-the-lung-nhai-1416",
+    "khoi-nghia-lam-son-dung-co-1418",
+    "tran-bo-dang-1424",
+    "kha-luu-bo-ai-1424",
+    "giai-phong-nghe-an-dien-chau-tan-binh-thuan-hoa-1425",
+    "tot-dong-chuc-dong-1426",
+    "vay-thanh-dong-quan-1427",
+    "chi-lang-1427"
+   ]
+  },
+  {
+   "id": "trinh-nguyen",
+   "ten": "Trịnh – Nguyễn phân tranh",
+   "phim": [
+    "tran-nhat-le-1627",
+    "chua-nguyen-chiem-nam-bo-chinh-1630",
+    "tran-nhat-le-luy-thay-1633",
+    "luy-truong-duc-song-gianh-1648",
+    "chua-nguyen-bac-tien-nghe-an-1655-1660",
+    "tran-ninh-nhat-le-1672"
+   ]
+  },
+  {
+   "id": "tay-son",
+   "ten": "Phong trào Tây Sơn",
+   "phim": [
+    "tay-son-diet-chua-nguyen-gia-dinh-1777",
+    "rach-gam-xoai-mut-1785",
+    "tran-phu-xuan-1786",
+    "nguyen-hue-diet-trinh-1786",
+    "ngoc-hoi-dong-da-1789"
+   ]
+  },
+  {
+   "id": "chong-phap-nam-ky",
+   "ten": "Chống Pháp ở Đà Nẵng và Nam Kỳ",
+   "phim": [
+    "tran-da-nang-1858",
+    "tran-thanh-gia-dinh-1859",
+    "dai-don-chi-hoa-1861",
+    "tran-dinh-tuong-my-tho-1861",
+    "tran-nhat-tao-1861",
+    "tran-thanh-bien-hoa-1861",
+    "khoi-nghia-truong-dinh-go-cong",
+    "tran-thanh-vinh-long-1867",
+    "nguyen-trung-truc-danh-don-kien-giang-1868"
+   ]
+  },
+  {
+   "id": "bac-ky-can-vuong",
+   "ten": "Bắc Kỳ kháng Pháp và phong trào Cần Vương",
+   "phim": [
+    "tran-thanh-ha-noi-1873",
+    "tran-cau-giay-1873",
+    "tran-thanh-ha-noi-1882",
+    "tran-cau-giay-1883",
+    "tran-thuan-an-1883",
+    "yen-the-1884",
+    "kinh-thanh-hue-that-thu-1885",
+    "tan-so-can-vuong-1885",
+    "huong-khe-1885",
+    "hung-linh-1885",
+    "ba-dinh-1886"
+   ]
+  },
+  {
+   "id": "cach-mang-thang-tam",
+   "ten": "Đường tới Cách mạng tháng Tám",
+   "phim": [
+    "khoi-nghia-yen-bai-1930",
+    "xo-viet-nghe-tinh-1930",
+    "khoi-nghia-bac-son-1940",
+    "nam-ky-khoi-nghia-1940",
+    "phai-khat-na-ngan-1944",
+    "khoi-nghia-ba-to-1945",
+    "gianh-chinh-quyen-ha-noi-1945",
+    "gianh-chinh-quyen-hue-23-8-1945",
+    "gianh-chinh-quyen-sai-gon-25-8-1945"
+   ]
+  },
+  {
+   "id": "chong-phap-1945-1954",
+   "ten": "Kháng chiến chống thực dân Pháp 1945 – 1954",
+   "phim": [
+    "nam-bo-khang-chien-1945",
+    "60-ngay-dem-ha-noi-1946-1947",
+    "viet-bac-thu-dong-1947",
+    "chien-dich-bien-gioi-thu-dong-1950",
+    "chien-dich-tran-hung-dao-trung-du-1950",
+    "chien-dich-hoang-hoa-tham-duong-18-1951",
+    "chien-dich-quang-trung-ha-nam-ninh-1951",
+    "hoa-binh-1951-1952",
+    "tay-bac-1952",
+    "chien-dich-thuong-lao-1953",
+    "dien-bien-phu-1954"
+   ]
+  },
+  {
+   "id": "chong-my-1960-1972",
+   "ten": "Kháng chiến chống Mỹ, cứu nước 1960 – 1972",
+   "phim": [
+    "dong-khoi-ben-tre-1960",
+    "tran-ap-bac-1963",
+    "binh-gia-1964",
+    "chien-thang-ba-gia-1965",
+    "dong-xoai-1965",
+    "nui-thanh-1965",
+    "tran-van-tuong-1965",
+    "chien-dich-plei-me-ia-drang-1965",
+    "danh-bai-hanh-quan-junction-city-1967",
+    "duong-9-khe-sanh-1968",
+    "tong-tien-cong-mau-than-1968-sai-gon",
+    "mau-than-hue-1968",
+    "duong-9-nam-lao-1971",
+    "81-ngay-dem-thanh-co-quang-tri-1972"
+   ]
+  },
+  {
+   "id": "bau-troi",
+   "ten": "Bảo vệ bầu trời miền Bắc",
+   "phim": [
+    "chien-thang-tran-dau-hai-quan-1964",
+    "chien-thang-tran-dau-khong-quan-ham-rong-1965",
+    "bao-ve-cau-long-bien-1965-1972",
+    "tieu-doan-ten-lua-59-b52-dau-tien-1972",
+    "tieu-doan-ten-lua-77-ban-roi-b52-1972",
+    "tieu-doan-ten-lua-57-ha-2-b52-1972",
+    "ha-noi-dien-bien-phu-tren-khong-1972"
+   ]
+  },
+  {
+   "id": "mua-xuan-1975",
+   "ten": "Mùa Xuân 1975",
+   "phim": [
+    "chien-dich-duong-14-phuoc-long-1974-1975",
+    "tran-duc-lap-1975",
+    "chien-dich-buon-ma-thuot-1975",
+    "truy-kich-duong-7-1975",
+    "hue-da-nang-1975",
+    "chien-dich-xuan-loc-1975",
+    "giai-phong-truong-sa-1975",
+    "tran-cau-rach-chiec-1975",
+    "chien-dich-hcm-1975",
+    "giai-phong-phu-quoc-tho-chu-1975"
+   ]
+  },
+  {
+   "id": "bien-gioi",
+   "ten": "Bảo vệ biên giới 1977 – 1989",
+   "phim": [
+    "bien-gioi-tay-nam-1978-1979",
+    "chien-dau-bao-ve-bien-gioi-tay-ninh-1977",
+    "tham-sat-ba-chuc-1978",
+    "bien-gioi-phia-bac-1979",
+    "tran-po-hen-1979",
+    "binh-do-400-lang-son-1981",
+    "mat-tran-vi-xuyen-1984-1989"
+   ]
+  },
+  {
+   "id": "bien-dao",
+   "ten": "Bảo vệ Hoàng Sa và Trường Sa",
+   "phim": [
+    "hai-chien-hoang-sa-1974",
+    "giai-phong-truong-sa-1975",
+    "gac-ma-1988"
+   ]
+  }
+ ]
+}

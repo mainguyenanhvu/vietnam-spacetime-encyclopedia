@@ -35,7 +35,7 @@
         { "tu": "sông Như Nguyệt", "nghia": "tên cũ của một đoạn sông Cầu, nơi diễn ra trận quyết chiến giữa quân Lý và quân Tống năm 1077, nay thuộc địa phận Bắc Ninh." }
       ],
       "trang_thai": "draft",
-      "sources": [
+      "nguon": [
         "Báo Pháp Luật TP.HCM (chuyên trang PLO thuộc Báo Tuổi Trẻ, Cơ quan Báo và Phát thanh, Truyền hình TP.HCM) — https://tuoitre.vn/plo/nhung-ban-dich-bai-tho-nam-quoc-son-ha-post362458.html"
       ],
       "ghi_chu_bien_tap": "Nguyên văn 4 câu lấy đúng theo bản dịch số 3 (Trần Trọng Kim) trong bài tổng hợp 5 bản dịch của Báo Pháp Luật TP.HCM/Tuổi Trẻ, lấy bằng công cụ render trang thật (không qua bản tóm tắt WebSearch) để tránh sai một chữ giữa các bản dịch rất giống nhau — bản dịch số 1 (Hợp tuyển thơ văn Việt Nam 1976) và bản SGK hiện hành (Lê Thước–Nam Trân) chỉ khác nhau vài chữ so với bản Trần Trọng Kim, dễ lẫn nếu chép từ trí nhớ. Đã đối chiếu năm mất Trần Trọng Kim (1883–1953) ngay trong bài báo. Bài báo còn dẫn 4 bản dịch khác (Hợp tuyển thơ văn Việt Nam 1976, Hoa Bằng mất 1977, Ngô Linh Ngọc mất 2004, Lê Thước mất 1975 – Nam Trân mất 1967) — không đưa các bản này vào nguyen_van để tránh lẫn dị bản trong một mục, chỉ nhắc đến trong loi_binh."
@@ -86,7 +86,7 @@
         { "tu": "hát nói", "nghia": "thể thơ dân tộc kết hợp lời thơ và nhạc, thịnh hành trong nghệ thuật ca trù thế kỷ 19, không gò bó số câu số chữ như thơ Đường luật." }
       ],
       "trang_thai": "draft",
-      "sources": [
+      "nguon": [
         "Khoa Ngữ văn, Trường Đại học Sư phạm Hà Nội (đăng lại bài nghiên cứu của Tạp chí Văn hoá Nghệ An) — http://nguvan.hnue.edu.vn/DesktopModules/News.Display/Print.aspx?bai-viet=bai-ca-ngat-nguong-cua-nguyen-cong-tru-tu-van-ban-den-huong-tiep-can-352"
       ],
       "ghi_chu_bien_tap": "Trang nguvan.hnue.edu.vn đăng lại một bài nghiên cứu văn bản học (tác giả đối chiếu 4 dị bản Nôm: Gia phả tập biên, bản Lê Thước, bản Đỗ Trọng Huề–Đỗ Bằng Đoàn, bản Thái Kim Đỉnh, biện giải từng câu chữ khác nhau giữa các bản). Tôi lấy đúng 19 dòng ở mục '2. Hướng tiếp cận Bài ca ngất ngưởng' — đây là bản văn bản học đã được chính tác giả bài nghiên cứu hiệu khảo và chọn phương án cuối cùng, không phải tôi tự chọn giữa các dị bản. Chỉ chép phần trích nguyên văn bài thơ (in nghiêng, tách riêng khỏi lời bình trong bản gốc), không chép phần phân tích, biện giải văn bản của tác giả bài nghiên cứu. Đã có mục GIỚI THIỆU ngắn cùng tên (id: bai-ca-ngat-nguong) tại gioi-thieu-tac-pham.json, trang_thai reviewed, không kèm nguyên văn — mục này đặt id khác (thêm hậu tố -toan-van) để tránh trùng id toàn kho, đúng quy ước đã dùng ở toan-van-su-thi.json. Một điểm đáng chú ý khi soát: bản tóm tắt WebSearch ban đầu (không phải trang đã mở) cho ra một dị bản có câu 14 'Khen chê phơi phới ngọn đông phong' và câu 17 'Chẳng Trái, Nhạc cũng vào phường Hàn, Phú' cùng câu kết 'Trong triều ai ngất ngưởng như ông!' — khác hẳn bản đã hiệu khảo trong bài nghiên cứu (câu 14 'phẩy phẩy', câu 17 'Chẳng Hàn, Nhạc cũng phường Mai Phúc', câu kết 'Đời, ai ngất ngưởng như ông.'). Bài nghiên cứu còn giải thích rõ lý do bác bỏ đúng biến thể 'Trong triều' mà WebSearch đưa ra. Không dùng bản WebSearch, chỉ ghi theo bản đã mở trang thật."
@@ -157,7 +157,7 @@
         { "tu": "ông Đào", "nghia": "Đào Tiềm (Đào Uyên Minh), danh sĩ đời Tấn (Trung Quốc), từ quan về ở ẩn — được nhắc đến như một tấm gương tiết tháo." }
       ],
       "trang_thai": "draft",
-      "sources": [
+      "nguon": [
         "Khoa Khoa học Cơ bản, Trường Đại học Khoa học — Đại học Thái Nguyên (Thu vịnh) — https://khcb.tnus.edu.vn/chi-tiet/4034-Binh-giang-bai-tho-Thu-vinh-Nguyen-Khuyen",
         "Khoa Khoa học Cơ bản, Trường Đại học Khoa học — Đại học Thái Nguyên (Thu điếu) — https://khcb.tnus.edu.vn/chi-tiet/4036-Phan-tich-bai-tho-Thu-dieu-Nguyen-Khuyen",
         "Khoa Khoa học Cơ bản, Trường Đại học Khoa học — Đại học Thái Nguyên (Thu ẩm) — https://khcb.tnus.edu.vn/chi-tiet/4035-Phan-tich-bai-Thu-am-Nguyen-Khuyen"

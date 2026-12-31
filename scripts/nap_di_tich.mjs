@@ -56,10 +56,14 @@ const namXH = (xh) => {
 };
 
 const payload = JSON.parse(readFileSync(payloadPath, "utf8"));
-const arr = Array.isArray(payload) ? payload : payload.xac_minh_xong || payload.len_ban_do || [];
+const arr = Array.isArray(payload) ? payload : payload.xac_minh_xong || payload.items || payload.len_ban_do || [];
 const nhan = { "di-tich-quoc-gia": [], "di-tich-cap-tinh": [] };
 const loaiBo = [];
-for (const it of arr) {
+const tamXa = new Map(JSON.parse(readFileSync(ROOT + "/docs/research/tam-xa-2025.json", "utf8")).don_vi.map((d) => [d.ma, d]));
+for (const goc of arr) {
+  // Mục chỉ biết xã: đặt ở tâm xã, kèm các trường validate_tam_xa.mjs đòi.
+  const xa = typeof goc.lon !== "number" ? tamXa.get(String(goc.ma_xa ?? "")) : undefined;
+  const it = xa && !xa.khong_neo ? { ...goc, lon: xa.lon, lat: xa.lat, do_tin_cay: "thap" } : goc;
   const id = (it.id || it.id_goi_y || "").trim();
   const vi = `${id || "?"} (${it.ten})`;
   const nguonOk = Array.isArray(it.nguon) && it.nguon.some((n) => /^\[WF/.test(n));
@@ -83,8 +87,10 @@ for (const it of arr) {
     mo_ta: it.mo_ta || "",
     dia_diem: it.dia_diem || "",
     do_tin_cay_toa_do: it.do_tin_cay || "trung",
+    ...(xa && { phuong_phap_toa_do: "tam-xa", ma_xa: xa.ma, don_vi_neo: `${xa.ten_day_du}, ${it.tinh}` }),
+    ...(it.ghi_chu_dich && { ghi_chu_dich: it.ghi_chu_dich }),
     trang_thai: "draft",
-    xep_hang: it.xep_hang || "chưa xác minh được",
+    ...(it.xep_hang && { xep_hang: it.xep_hang }),
     nguon: it.nguon.map((n) => n.replace(/^\[WF[^\]]*\]\s*/, "").replace(/^\[WS[^\]]*\]\s*/, "")),
   });
 }

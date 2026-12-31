@@ -790,7 +790,7 @@
       "id": "ham-nui-vung",
       "ten": "Hầm Núi Vung",
       "lon": 108.95,
-      "lat": 11.40,
+      "lat": 11.4,
       "loai": "ham",
       "nam_hien_thi": "thông hầm 3/7/2023",
       "mo_ta": "Hầm đường bộ trên cao tốc Cam Lâm – Vĩnh Hảo, tại xã Nhị Hà, huyện Thuận Nam, tỉnh Ninh Thuận, thi công theo phương pháp NATM (Áo). Chiều dài hơn 2,2 km, là hầm xuyên núi dài nhất trong sáu công trình hầm trên toàn tuyến cao tốc Bắc – Nam phía Đông giai đoạn 2017–2020, xếp sau các hầm Hải Vân, Đèo Cả, Cù Mông về chiều dài hầm đường bộ cả nước. Lễ thông hầm tổ chức ngày 3/7/2023. Một dự án mở rộng thêm ống hầm thứ hai (tổng vốn hơn 1.140 tỷ đồng) đang được chuẩn bị, dự kiến hoàn thành năm 2026–2027 để nâng tuyến từ 4 lên 6 làn xe.",
@@ -801,7 +801,6 @@
         "Báo Nhân Dân — Ninh Thuận: Thông hầm Núi Vung trên tuyến cao tốc Cam Lâm-Vĩnh Hảo — https://nhandan.vn/ninh-thuan-thong-ham-nui-vung-tren-tuyen-cao-toc-cam-lam-vinh-hao-post760604.html",
         "Đài Tiếng nói Việt Nam (vov.gov.vn) — Mở rộng hầm Núi Vung trên cao tốc Cam Lâm - Vĩnh Hảo — https://vov.gov.vn/mo-rong-ham-nui-vung-tren-cao-toc-cam-lam-vinh-hao-dtnew-1127344"
       ],
-      "ghi_chu_bien_tap": "Mục này thay cho mục cũ 'Cao tốc Bắc – Nam phía Đông giai đoạn 1' — điều phối viên yêu cầu gỡ vì đó là một tuyến nhiều đoạn qua nhiều tỉnh, không phù hợp overlay điểm của lớp này. Đã neo lại vào hầm Núi Vung, một công trình điểm có thật, đã kiểm tra kỹ lưỡng và nêu rõ hai nguồn: nhandan.vn (vị trí, chiều dài, ngày thông hầm) và vov.gov.vn (xác nhận là hầm dài nhất trong 6 hầm của tuyến giai đoạn 1, dự án mở rộng và vốn đầu tư). Hai nguồn cho số chiều dài hơi lệch (2,2km vs 2,25km) — đã ghi 'hơn 2,2 km' để không chọn hẳn một số. Toạ độ ước lượng theo vị trí xã Nhị Hà trên bản đồ chung, chưa geocode chính xác cửa hầm.",
       "ghi_chu_bien_tap": "Đây là mục ghi lại thời điểm hoàn thành toàn tuyến giai đoạn 1, không phải một công trình điểm đơn lẻ; toạ độ đặt ước lượng ở khu vực Bắc Trung Bộ nơi có đoạn thông xe cuối cùng — chủ dự án cân nhắc có phù hợp với loại overlay điểm của lớp này không, hay nên bỏ khỏi lớp vì tuyến quá dài."
     },
     {
@@ -899,7 +898,244 @@
         "Báo Điện tử Chính phủ — Sân bay Cam Ranh — https://baochinhphu.vn/san-bay-cam-ranh.html"
       ],
       "ghi_chu_bien_tap": "Tự soát phát hiện lỗi nghiêm trọng nhất đợt này: bản nháp đầu ghi 'khánh thành nhà ga quốc tế 30/6/2018, kiến trúc tổ chim yến, giải Bạc Kiến trúc Quốc gia, vốn 3.735 tỷ, 8 triệu khách/năm vào 2030, năm 2024 đón 4,3 triệu khách 27.000 chuyến' — toàn bộ khối này lấy từ một tóm tắt WebSearch (vietnamnet.vn) chứ KHÔNG phải từ trang baokhanhhoa.vn đã thật sự mở, dù mo_ta cũ lại ghi baokhanhhoa.vn là nguồn — một trường hợp gán nhầm nguồn. Đã viết lại toàn bộ mo_ta chỉ dựa trên hai trang đã mở thật (baokhanhhoa.vn nói về toàn cảng, baochinhphu.vn xác nhận khoản đầu tư ~3.700 tỷ và mục tiêu 2,5 triệu khách/năm 2020 cho hạng mục nhà ga quốc tế), đổi tên mục từ 'nhà ga quốc tế' sang cả cảng hàng không cho khớp với dữ kiện thật có."
+    },
+    {
+      "id": "cau-duong-sat-binh-loi",
+      "ten": "Cầu đường sắt Bình Lợi (cũ)",
+      "lon": 106.708245,
+      "lat": 10.8245,
+      "loai": "cau",
+      "nam_hien_thi": "1902 – tháo dỡ 2020, giữ lại 2 nhịp",
+      "mo_ta": "Cầu đường sắt Bình Lợi xây năm 1902 là cầu đường sắt đầu tiên vượt sông Sài Gòn. Cầu dài 276 m, gồm 6 nhịp, tĩnh không thông thuyền chỉ 1,8 m. Năm 2020, sau khi có cầu mới, bốn nhịp được tháo dỡ. Hai nhịp phía Thủ Đức và tháp canh được giữ lại để bảo tồn, sau đó được chuyển cho Thành phố Hồ Chí Minh quản lý.",
+      "dia_diem": "Sông Sài Gòn, giữa quận Bình Thạnh và Thủ Đức cũ, Thành phố Hồ Chí Minh",
+      "do_tin_cay_toa_do": "trung",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Tuổi Trẻ — Tháo cầu sắt Bình Lợi 118 tuổi, giữ lại 2 nhịp để bảo tồn — https://tuoitre.vn/thao-cau-sat-binh-loi-118-tuoi-giu-lai-2-nhip-de-bao-ton-20200508115210897.htm",
+        "Báo Tin tức (TTXVN) — Tháo dỡ cầu sắt Bình Lợi cũ 118 tuổi vượt sông Sài Gòn — https://baotintuc.vn/thao-do-cau-sat-binh-loi-118-tuoi-vuot-song-sai-gon-post1045647.html",
+        "Báo Đầu tư — Điều chuyển 2 nhịp cầu đường sắt Bình Lợi cho UBND TP.HCM để quản lý, bảo tồn — https://baodautu.vn/dieu-chuyen-2-nhip-cau-duong-sat-binh-loi-cho-ubnd-tp-hcm-de-quan-ly-bao-ton-d225575.html"
+      ],
+      "ghi_chu_bien_tap": "Điểm OSM là cầu đường bộ Bình Lợi cạnh cầu đường sắt."
+    },
+    {
+      "id": "cau-thang-long",
+      "ten": "Cầu Thăng Long",
+      "lon": 105.786793,
+      "lat": 21.101236,
+      "loai": "cau",
+      "nam_hien_thi": "1974–1985",
+      "mo_ta": "Cầu Thăng Long bắc qua sông Hồng ở Hà Nội, khởi công năm 1974 với sự giúp đỡ của Liên Xô và hoàn thành năm 1985. Cầu có hai tầng, dùng chung cho đường sắt và đường bộ. Phần đường ô tô dài 3,1 km, phần đường sắt dài 5,5 km. Theo VnExpress, vào khoảng năm 2000 đây là cầu kim loại lớn nhất Việt Nam. Mặt cầu về sau được gia cố bằng bê tông siêu tính năng.",
+      "dia_diem": "Hà Nội",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "VnExpress — Diện mạo 9 cầu bắc qua sông Hồng — https://vnexpress.net/dien-mao-9-cau-bac-qua-song-hong-4800203.html",
+        "VnExpress — Nỗi buồn sau 15 năm đi cầu Thăng Long — https://vnexpress.net/noi-buon-sau-15-nam-di-cau-thang-long-2238360.html"
+      ]
+    },
+    {
+      "id": "cau-my-thuan-2",
+      "ten": "Cầu Mỹ Thuận 2",
+      "lon": 105.907024,
+      "lat": 10.276475,
+      "loai": "cau",
+      "nam_hien_thi": "Khánh thành 24/12/2023",
+      "mo_ta": "Cầu Mỹ Thuận 2 bắc qua sông Tiền, cách cầu Mỹ Thuận khoảng 350 m về thượng lưu, trên tuyến cao tốc Thành phố Hồ Chí Minh – Cần Thơ. Cầu khánh thành ngày 24/12/2023. Theo Báo Thanh Niên, đây là cầu dây văng đầu tiên do kỹ sư Việt Nam thiết kế và xây dựng. Cầu dài gần 2 km, 6 làn xe, nhịp chính 350 m, hai trụ tháp cao hơn 120 m.",
+      "dia_diem": "Tiền Giang – Vĩnh Long; nay thuộc hai tỉnh Đồng Tháp và Vĩnh Long",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Thanh Niên — Khánh thành cầu Mỹ Thuận 2, cầu dây văng đầu tiên do kỹ sư Việt Nam thiết kế — https://thanhnien.vn/khanh-thanh-cau-my-thuan-2-cau-day-vang-dau-tien-do-ky-su-viet-nam-thiet-ke-185231224093941899.htm",
+        "Báo Đồng Tháp — Điểm đặc biệt của cầu Mỹ Thuận 2, cầu dây văng đầu tiên do người Việt làm — https://baodongthap.vn/diem-dac-biet-cua-cau-my-thuan-2-cau-day-vang-dau-tien-do-nguoi-viet-lam-a18095.html"
+      ]
+    },
+    {
+      "id": "cau-thuan-phuoc",
+      "ten": "Cầu Thuận Phước",
+      "lon": 108.220597,
+      "lat": 16.095142,
+      "loai": "cau",
+      "nam_hien_thi": "Khánh thành 2009",
+      "mo_ta": "Cầu Thuận Phước bắc qua cửa sông Hàn ở Đà Nẵng, khánh thành năm 2009 với tổng mức đầu tư khoảng 1.000 tỷ đồng. Đây là cầu treo dây võng ba nhịp liên tục, dài 1.856 m, rộng 18 m với 4 làn xe, hai trụ tháp cao 80 m. Theo Báo Tiền Phong, tính đến tháng 10/2019, đây là cầu treo dây võng dài nhất Việt Nam.",
+      "dia_diem": "Đà Nẵng",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Tiền Phong — Cận cảnh cầu dây võng 1.000 tỷ dài nhất Việt Nam phải thay mặt đường — https://tienphong.vn/can-canh-cau-day-vong-1000-ty-dai-nhat-viet-nam-phai-thay-mat-duong-post1145168.tpo"
+      ]
+    },
+    {
+      "id": "cau-ba-son",
+      "ten": "Cầu Ba Son (cầu Thủ Thiêm 2)",
+      "lon": 106.708506,
+      "lat": 10.780405,
+      "loai": "cau",
+      "nam_hien_thi": "Khánh thành 28/4/2022",
+      "mo_ta": "Cầu Ba Son, còn gọi là cầu Thủ Thiêm 2, bắc qua sông Sài Gòn, nối trung tâm quận 1 cũ với khu đô thị mới Thủ Thiêm. Cầu được khánh thành ngày 28/4/2022. Tổng chiều dài công trình là 1,465 km, tổng mức đầu tư hơn 3.951 tỷ đồng theo hình thức BT.",
+      "dia_diem": "Thành phố Hồ Chí Minh",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Điện tử Chính phủ — Cầu Thủ Thiêm 2 hoàn thành biểu tượng mới trên sông Sài Gòn — https://baochinhphu.vn/xuyen-ngay-dem-le-tet-xuyen-covid-19-hoan-thanh-cau-thu-thiem-2-bieu-tuong-kien-truc-moi-tren-song-sai-gon-102220428111556425.htm",
+        "Báo Tuổi Trẻ — Chuyện chưa kể xây cầu Thủ Thiêm, Ba Son — https://tuoitre.vn/chuyen-chua-ke-xay-cau-thu-thiem-ba-son-100261209101556405.htm"
+      ]
+    },
+    {
+      "id": "cau-vinh-thinh",
+      "ten": "Cầu Vĩnh Thịnh",
+      "lon": 105.493557,
+      "lat": 21.175547,
+      "loai": "cau",
+      "nam_hien_thi": "2011 – 8/6/2014",
+      "mo_ta": "Cầu Vĩnh Thịnh bắc qua sông Hồng trên Quốc lộ 2C, nối Sơn Tây (Hà Nội) với Vĩnh Tường (Vĩnh Phúc cũ). Cầu khởi công tháng 12/2011, khánh thành ngày 8/6/2014, vốn đầu tư trên 137 triệu USD, chủ yếu là vốn ODA Hàn Quốc. Cầu dài 4.480 m, cả đường dẫn là 5.487 m, 4 làn xe. Khi khánh thành, báo chí ghi đây là cầu vượt sông dài nhất Việt Nam.",
+      "dia_diem": "Sơn Tây, Hà Nội – Vĩnh Thịnh, Phú Thọ (trước là Vĩnh Phúc)",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Thời báo Ngân hàng — Khánh thành cầu Vĩnh Thịnh - cây cầu dài nhất Việt Nam — https://thoibaonganhang.vn/khanh-thanh-cau-vinh-thinh-cay-cau-dai-nhat-viet-nam-8171.html",
+        "Báo Dân trí — 10 công trình để đời làm thay đổi diện mạo Hà Nội — https://dantri.com.vn/kinh-doanh/10-cong-trinh-de-doi-lam-thay-doi-dien-mao-ha-noi-1425314125.htm"
+      ]
+    },
+    {
+      "id": "cau-ham-luong",
+      "ten": "Cầu Hàm Luông",
+      "lon": 106.333384,
+      "lat": 10.234386,
+      "loai": "cau",
+      "nam_hien_thi": "Khánh thành 24/4/2010",
+      "mo_ta": "Cầu Hàm Luông bắc qua sông Hàm Luông trên Quốc lộ 60, nối thành phố Bến Tre cũ với huyện Mỏ Cày Bắc, khánh thành ngày 24/4/2010. Cầu dùng nhịp đúc hẫng cân bằng 150 m, lần đầu áp dụng ở Việt Nam. Theo Báo Điện tử Chính phủ, vào thời điểm đó đây là cầu có khẩu độ lớn nhất do đội ngũ trong nước tự thiết kế và thi công.",
+      "dia_diem": "Bến Tre; nay thuộc tỉnh Vĩnh Long",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Điện tử Chính phủ — Cầu Hàm Luông: Tạo diện mạo mới cho Bến Tre — https://baochinhphu.vn/cau-ham-luong-tao-dien-mao-moi-cho-ben-tre-10233086.htm"
+      ]
+    },
+    {
+      "id": "san-van-dong-my-dinh",
+      "ten": "Sân vận động Quốc gia Mỹ Đình",
+      "lon": 105.765867,
+      "lat": 21.019768,
+      "loai": "ha-tang-khac",
+      "nam_hien_thi": "Khánh thành 2/9/2003",
+      "mo_ta": "Sân vận động Quốc gia Mỹ Đình khánh thành ngày 2/9/2003 để phục vụ SEA Games 22. Sân chính có 40.192 chỗ ngồi, kinh phí xây dựng khoảng 53 triệu USD. Khi khánh thành, đây là công trình thể thao quy mô và hiện đại nhất Việt Nam theo VnExpress.",
+      "dia_diem": "Mỹ Đình, Hà Nội; nay là phường Từ Liêm, thành phố Hà Nội",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "VnExpress — Khánh thành sân vận động quốc gia Mỹ Đình — https://vnexpress.net/khanh-thanh-san-van-dong-quoc-gia-my-dinh-1081251.html",
+        "VnExpress — 25 năm thăng trầm của sân Mỹ Đình — https://vnexpress.net/25-nam-thang-tram-cua-san-my-dinh-5161103.html"
+      ]
+    },
+    {
+      "id": "bitexco-financial-tower",
+      "ten": "Tháp tài chính Bitexco",
+      "lon": 106.704463,
+      "lat": 10.771863,
+      "loai": "ha-tang-khac",
+      "nam_hien_thi": "2007–2010",
+      "mo_ta": "Bitexco Financial Tower ở trung tâm Thành phố Hồ Chí Minh được xây từ tháng 6/2007 và khánh thành tháng 10/2010. Tháp cao 262,5 m, có 68 tầng nổi và 3 tầng hầm. Tháp từng là toà nhà cao nhất thành phố trước khi bị Landmark 81 vượt qua.",
+      "dia_diem": "Quận 1; nay là phường Sài Gòn, Thành phố Hồ Chí Minh",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "VnExpress — Những tòa nhà chọc trời ở ba miền đất nước — https://vnexpress.net/nhung-toa-nha-choc-troi-o-ba-mien-dat-nuoc-4929435.html"
+      ]
+    },
+    {
+      "id": "landmark-72",
+      "ten": "Landmark 72",
+      "lon": 105.783586,
+      "lat": 21.017353,
+      "loai": "ha-tang-khac",
+      "nam_hien_thi": "2007–2011",
+      "mo_ta": "Landmark 72 nằm sát đường Vành đai 3, Hà Nội, khởi công năm 2007 và hoàn thành bốn năm sau, do Keangnam Enterprises (Hàn Quốc) đầu tư ban đầu. Tháp thương mại cao 72 tầng, 350 m, kèm hai toà chung cư 48 tầng. Tính đến tháng 8/2025, đây là toà nhà cao nhất Hà Nội và cao thứ hai Việt Nam theo VnExpress.",
+      "dia_diem": "Đường Phạm Hùng, phường Yên Hòa, thành phố Hà Nội",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "VnExpress — Những tòa nhà chọc trời ở ba miền đất nước — https://vnexpress.net/nhung-toa-nha-choc-troi-o-ba-mien-dat-nuoc-4929435.html"
+      ]
+    },
+    {
+      "id": "nha-quoc-hoi",
+      "ten": "Nhà Quốc hội (Hội trường Ba Đình mới)",
+      "lon": 105.837521,
+      "lat": 21.03712,
+      "loai": "ha-tang-khac",
+      "nam_hien_thi": "Đưa vào sử dụng 10/2014",
+      "mo_ta": "Nhà Quốc hội ở khu trung tâm chính trị Ba Đình là trụ sở của Quốc hội. Ngày 6/10/2014, Uỷ ban Thường vụ Quốc hội họp phiên đầu tiên tại đây. Ngày 20/10/2014, kỳ họp thứ tám Quốc hội khoá XIII là kỳ họp đầu tiên tại toà nhà. Thủ tướng Chính phủ khi đó đánh giá đây là công trình công sở quy mô lớn nhất kể từ khi thống nhất đất nước.",
+      "dia_diem": "Số 1 đường Độc Lập, phường Ba Đình, thành phố Hà Nội",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Nhân Dân — Khai mạc trọng thể kỳ họp thứ tám, Quốc hội khóa XIII — https://nhandan.vn/khai-mac-trong-the-ky-hop-thu-tam-quoc-hoi-khoa-xiii-post216154.html",
+        "Báo Công an Nhân dân — Hiển hiện quá khứ, lịch sử và hiện đại — https://cand.vn/hien-hien-qua-khu-lich-su-va-hien-dai-ghi-truoc-ngay-khanh-thanh-toa-nha-quoc-hoi-post277072.html",
+        "Báo Quân đội nhân dân — Nhà Quốc hội trong ngày đầu đón đại biểu dự họp — https://www.qdnd.vn/chinh-tri/tin-tuc/nha-quoc-hoi-trong-ngay-dau-don-dai-bieu-du-hop-327233"
+      ]
+    },
+    {
+      "id": "thuy-dien-thac-ba",
+      "ten": "Nhà máy Thủy điện Thác Bà",
+      "lon": 105.02233,
+      "lat": 21.748152,
+      "loai": "thuy-dien",
+      "nam_hien_thi": "1964 – 5/10/1971",
+      "mo_ta": "Nhà máy Thủy điện Thác Bà được khởi công ngày 19/8/1964 và khánh thành ngày 5/10/1971. Theo Báo Quân đội nhân dân, đây là nhà máy thủy điện đầu tiên được xây dựng ở miền Bắc xã hội chủ nghĩa, với sự giúp đỡ khoa học – kỹ thuật của Liên Xô.",
+      "dia_diem": "Yên Bái; nay là xã Thác Bà, tỉnh Lào Cai",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Quân đội nhân dân — Ngày 5-10-1971: Khánh thành Nhà máy thủy điện Thác Bà — https://qdnd.vn/tu-lieu-ho-so/ngay-nay-nam-xua/ngay-5-10-1971-khanh-thanh-nha-may-thuy-dien-thac-ba-706079"
+      ]
+    },
+    {
+      "id": "cong-trinh-thuy-loi-ho-dau-tieng",
+      "ten": "Công trình thủy lợi hồ Dầu Tiếng",
+      "lon": 106.384984,
+      "lat": 11.459395,
+      "loai": "ha-tang-khac",
+      "nam_hien_thi": "1981–1985",
+      "mo_ta": "Hồ Dầu Tiếng khởi công ngày 29/4/1981 và mở nước tưới ngày 10/1/1985. Hồ có diện tích mặt nước khoảng 27.000 ha, dung tích hơn 1,5 tỷ m³, hệ thống kênh dài hơn 2.000 km. Theo Báo Nhân Dân (12/2025), đây là công trình thủy lợi lớn nhất Đông Nam Á và là công trình quan trọng liên quan đến an ninh quốc gia.",
+      "dia_diem": "Tây Ninh, Bình Dương cũ và Bình Phước cũ; nay thuộc Tây Ninh và Thành phố Hồ Chí Minh",
+      "do_tin_cay_toa_do": "trung",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Nhân Dân — Hồ Dầu Tiếng, công trình thủy lợi giữ vai trò chiến lược — https://nhandan.vn/ho-dau-tieng-cong-trinh-thuy-loi-giu-vai-tro-chien-luoc-trong-bao-dam-an-ninh-nguon-nuoc-post933441.html",
+        "Công ty Khai thác Thủy lợi miền Nam — 40 năm thăng trầm cùng hệ thống thuỷ lợi Dầu Tiếng — https://thuyloimiennam.vn/vi/tin-tuc/thong-tin-su-kien/40-nam-thang-tram-cung-he-thong-thuy-loi-dau-tieng"
+      ],
+      "ghi_chu_bien_tap": "Điểm OSM của hồ chứa. Địa bàn hành chính của lòng hồ cần đối chiếu."
+    },
+    {
+      "id": "cang-hkqt-phu-quoc",
+      "ten": "Cảng hàng không quốc tế Phú Quốc",
+      "lon": 103.992153,
+      "lat": 10.172708,
+      "loai": "ha-tang-khac",
+      "nam_hien_thi": "Khánh thành 15/12/2012",
+      "mo_ta": "Cảng hàng không quốc tế Phú Quốc tại Dương Tơ được khánh thành ngày 15/12/2012. Đường băng dài 3.000 m, rộng 45 m.",
+      "dia_diem": "Huyện Phú Quốc, tỉnh Kiên Giang; nay là đặc khu Phú Quốc, tỉnh An Giang",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "Báo Tuổi Trẻ — Khánh thành sân bay quốc tế Phú Quốc — https://tuoitre.vn/khanh-thanh-san-bay-quoc-te-phu-quoc-525101.htm"
+      ]
+    },
+    {
+      "id": "cau-kinh-bach-long",
+      "ten": "Cầu kính Bạch Long",
+      "lon": 104.569749,
+      "lat": 20.849385,
+      "loai": "cau",
+      "nam_hien_thi": "Guinness công nhận 28/5/2022",
+      "mo_ta": "Cầu kính đi bộ Bạch Long ở Mộc Châu dài 632 m. Ngày 28/5/2022, Tổ chức Kỷ lục Guinness thế giới trao chứng nhận đây là cầu kính đi bộ dài nhất thế giới tại thời điểm đó. Kỷ lục trước thuộc về một cầu ở Trung Quốc dài 526 m.",
+      "dia_diem": "Mộc Châu, tỉnh Sơn La; nay là phường Mộc Châu, tỉnh Sơn La",
+      "do_tin_cay_toa_do": "cao",
+      "trang_thai": "reviewed",
+      "nguon": [
+        "VnExpress — Cầu kính Mộc Châu được công nhận kỷ lục Guinness — https://vnexpress.net/cau-kinh-moc-chau-duoc-cong-nhan-ky-luc-guinness-4469002.html"
+      ]
     }
   ],
-  "ngay_cap_nhat": "2026-08-27"
+  "ngay_cap_nhat": "2026-12-30"
 }

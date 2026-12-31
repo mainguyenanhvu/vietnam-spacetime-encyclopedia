@@ -33,7 +33,7 @@ Ngoài ba tầng là **`hinh_hoc`** — `boundaries/` và `geo/`, 6 file / 263 m
 }
 ```
 
-**`nguon` là tên duy nhất.** Không còn `sources`. Không còn `nguon_chinh`. Không còn `nguon` kiểu chuỗi.
+**Cấp mục dùng `nguon[]`, cấp tệp dùng `sources[]`.** Không còn `nguon_chinh`, không còn `sources` ở cấp mục (cổng `scripts/validate_ten_truong.mjs`, 2026-12-31).
 
 Khuôn mỗi phần tử: `"Tên nguồn — https://url"` — dấu gạch ngang dài `—` có khoảng trắng hai bên. Đây là khuôn schema, không phải văn xuôi, nên quy tắc "tránh em-dash" không áp dụng ở đây.
 
@@ -144,10 +144,10 @@ Kiểm kê tìm thấy **26 giá trị `id`** và **34 giá trị `slug`** dùng
 
 `boundaries/*.geojson` có **hai tiểu schema trộn trong `properties`**:
 
-- 87–93% feature (tỉnh/thành): khoá tiếng Việt **có dấu cách** — `"Tỉnh thành mới"`, `"Tỉnh thành cũ"`, `"GRDP 2024 (tỷ VND)"`, `"Thu ngân sách 2024 (tỷ VND)"`, `"Diện tích (km2)"`, `"Dân số"`, `"ĐVHC cấp xã"`, `"TT hành chính"`.
+- 87–93% feature (tỉnh/thành): snake_case từ 2026-12-31 — `ten_tinh`, `ten_tinh_cu`, `trung_tam_hanh_chinh`, `grdp_2024_ty_vnd`, `thu_ngan_sach_2024_ty_vnd`, `dien_tich_km2`, `dan_so`, `so_dvhc_cap_xa`.
 - 7–13% feature (đảo, quần đảo chủ quyền): snake_case — `ten`, `loai`, `chu_quyen`, `thuoc_tinh_34`, `thuoc_tinh_63`.
 
-Khoá có dấu cách không dùng trực tiếp làm tên thuộc tính JS hay tên cột SQL được. **Đích**: đổi sang snake_case, giữ nhãn hiển thị tiếng Việt trong bảng nhãn riêng.
+Khoá có dấu cách hoặc có dấu tiếng Việt bị cổng `scripts/validate_ten_truong.mjs` chặn; nhãn hiển thị nằm ở mã giao diện.
 
 🔴 **Bất biến khi đụng vào các file này**: cả ba file đều phải giữ đủ 5 feature chủ quyền — **Hoàng Sa, Trường Sa, Thổ Chu, Bạch Long Vĩ, Phú Quý**. `scripts/audit_sovereignty.mjs` gác việc này và CI chạy nó như bước riêng, bắt buộc.
 
@@ -178,11 +178,11 @@ node scripts/build_entries_index.mjs
 Làm theo thứ tự. Mỗi bước chạy `npm run validate` trước khi sang bước sau.
 
 1. **Chỉ mục** — `catalog.json` + `entries-index.json` + cổng gác. *(đang làm)*
-2. **Thống nhất tên trường nguồn** — `sources` → `nguon` ở 6 file `literature/`; `nguon_chinh` → `nguon` ở 2 file overlay; `nguon` chuỗi → mảng ở `games/` và `streets/`.
+2. **Thống nhất tên trường nguồn** *(xong 2026-12-31)* — `sources` → `nguon` ở 6 file `literature/`; `nguon_chinh` → `nguon` ở 2 file overlay; `nguon` chuỗi → mảng ở `games/` và `streets/`.
 3. **Thống nhất khái niệm bị đặt nhiều tên** — `muc_do_tin_cay` → `do_tin_cay_toa_do`; `cap_nhat` → `ngay_cap_nhat`; `tinh` / `tinh_34` → `lien_quan_tinh[]`.
 4. **Ép kiểu** — `nam_hien_thi` về chuỗi ở `to-nghe-danh-than.json` (14 mục).
 5. **Bổ sung trường lõi thiếu** — `id` cho `di-tich-qgdb`, `unesco`, `bao-vat-quoc-gia`. `unesco.json` lệch nặng nhất, thiếu 6 trường lõi.
-6. **Khoá GeoJSON** → snake_case, kèm bảng nhãn hiển thị.
+6. **Khoá GeoJSON** *(xong 2026-12-31)* → snake_case, kèm bảng nhãn hiển thị.
 7. **Wrapper thống nhất** — `items[]` cho mọi file dạng danh sách. Ngoại lệ giữ nguyên: `features` (chuẩn GeoJSON), 4 mảng song song của `games/olympia-questions.json` (bốn vòng thi là bốn tập khác nhau, không phải một danh sách).
 
 Bước 2–6 đụng dữ liệu thật. Theo quy tắc dự án: agent viết ra scratchpad, main hợp nhất sau dry-run đối chiếu chéo. Không agent nào ghi thẳng vào `public/data/`.

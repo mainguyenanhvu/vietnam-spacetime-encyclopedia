@@ -42,6 +42,6 @@ Chính Uỷ ban Biên giới quốc gia nêu giới hạn của bộ văn kiện
 
 ## 4. Điều sách này KHÔNG có
 
-Đây là ấn phẩm phổ biến 39 trang, **không có phụ lục toàn văn công ước**. Muốn nguyên văn Điều 2 / Điều 3 vẫn phải tìm nguồn khác (Công báo Pháp 1887, *British and Foreign State Papers*, De Clercq Tome 17 — bản quét CCITTFax, cần OCR).
+Đây là ấn phẩm phổ biến 39 trang, **không có phụ lục toàn văn công ước**. Nguyên văn đã đọc 2026-12-31 trong De Clercq, tập XVII, trang 387–389: văn bản chỉ đánh số hai khoản 1° và 2°, không có Điều 3; đoạn về Quảng Đông, đảo Trà Cổ và kinh tuyến 105°43′ Paris ở khoản 2°, trang 387 (`docs/research/dot-2026-12-31/cong-uoc-1887.json`).
 
 Nhưng theo mục 2, **nguyên văn cũng không cứu được độ chính xác**: vấn đề nằm ở chỗ mốc giới gốc vốn không có toạ độ, chứ không phải ở chỗ ta chưa đọc được lời văn.

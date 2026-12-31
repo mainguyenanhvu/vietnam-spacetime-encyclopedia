@@ -1,23 +1,23 @@
 {
   "ghi_chu": "Sinh bởi scripts/build_tinh_trang.mjs — ĐỪNG sửa tay.",
   "tong": {
-    "tep": 417,
-    "muc": 8590,
-    "nguon_muc": 7351,
+    "tep": 422,
+    "muc": 9083,
+    "nguon_muc": 7832,
     "nguon_tep": 675,
-    "giai_thich": 564,
-    "nhap": 2598
+    "giai_thich": 576,
+    "nhap": 2918
   },
   "mien": [
     {
       "id": "overlays",
       "ten": "Lớp phủ trên bản đồ",
-      "tep": 35,
-      "muc": 4219,
-      "nguon_muc": 4204,
+      "tep": 36,
+      "muc": 4586,
+      "nguon_muc": 4571,
       "nguon_tep": 15,
       "giai_thich": 0,
-      "nhap": 1729
+      "nhap": 2049
     },
     {
       "id": "literature",
@@ -33,8 +33,8 @@
       "id": "media",
       "ten": "Bản đồ cổ, ảnh, thư mục bản đồ",
       "tep": 6,
-      "muc": 865,
-      "nguon_muc": 698,
+      "muc": 913,
+      "nguon_muc": 746,
       "nguon_tep": 17,
       "giai_thich": 150,
       "nhap": 0
@@ -43,8 +43,8 @@
       "id": "figures",
       "ten": "Nhân vật theo tỉnh và bổ sung",
       "tep": 3,
-      "muc": 631,
-      "nguon_muc": 631,
+      "muc": 632,
+      "nguon_muc": 632,
       "nguon_tep": 0,
       "giai_thich": 0,
       "nhap": 323
@@ -53,8 +53,8 @@
       "id": "timeline",
       "ten": "Dòng thời gian, niên hiệu, sự kiện",
       "tep": 6,
-      "muc": 572,
-      "nguon_muc": 426,
+      "muc": 581,
+      "nguon_muc": 435,
       "nguon_tep": 146,
       "giai_thich": 0,
       "nhap": 84
@@ -72,9 +72,9 @@
     {
       "id": "battles",
       "ten": "Sa đồ trận đánh",
-      "tep": 291,
-      "muc": 291,
-      "nguon_muc": 290,
+      "tep": 292,
+      "muc": 292,
+      "nguon_muc": 291,
       "nguon_tep": 0,
       "giai_thich": 1,
       "nhap": 290
@@ -107,6 +107,16 @@
       "nguon_muc": 0,
       "nguon_tep": 0,
       "giai_thich": 121,
+      "nhap": 0
+    },
+    {
+      "id": "trang-phuc",
+      "ten": "Trang phục 54 dân tộc",
+      "tep": 1,
+      "muc": 54,
+      "nguon_muc": 54,
+      "nguon_tep": 0,
+      "giai_thich": 0,
       "nhap": 0
     },
     {
@@ -150,6 +160,16 @@
       "nhap": 0
     },
     {
+      "id": "vi-sao",
+      "ten": "Câu hỏi «Vì sao?»",
+      "tep": 1,
+      "muc": 12,
+      "nguon_muc": 0,
+      "nguon_tep": 0,
+      "giai_thich": 12,
+      "nhap": 0
+    },
+    {
       "id": "story",
       "ten": "Truyện thiếu nhi",
       "tep": 1,
@@ -160,6 +180,16 @@
       "nhap": 0
     },
     {
+      "id": "phim",
+      "ten": "Quân phục, khí tài trong phim sa bàn",
+      "tep": 2,
+      "muc": 2,
+      "nguon_muc": 1,
+      "nguon_tep": 0,
+      "giai_thich": 1,
+      "nhap": 0
+    },
+    {
       "id": "battles-dia-hinh",
       "ten": "Địa hình thật cho phim sa bàn",
       "tep": 1,
@@ -167,16 +197,6 @@
       "nguon_muc": 1,
       "nguon_tep": 0,
       "giai_thich": 0,
-      "nhap": 0
-    },
-    {
-      "id": "phim",
-      "ten": "Quân phục, khí tài trong phim sa bàn",
-      "tep": 1,
-      "muc": 1,
-      "nguon_muc": 0,
-      "nguon_tep": 0,
-      "giai_thich": 1,
       "nhap": 0
     }
   ],
@@ -235,10 +255,15 @@
       "tep": "story/chapters.json",
       "muc": 5,
       "giai_thich": "Truyện sáng tác cho thiếu nhi, có nhân vật hư cấu."
+    },
+    {
+      "tep": "vi-sao/vi-sao.json",
+      "muc": 12,
+      "giai_thich": "Nguồn ghi ở từng bước của câu hỏi, hiện ngay dưới bước đó."
     }
   ],
   "ban_do": {
-    "hien_anh": 89,
-    "cho_doc": 73
+    "hien_anh": 137,
+    "cho_doc": 25
   }
 }
