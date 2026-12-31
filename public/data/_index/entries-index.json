@@ -1,7 +1,7 @@
 {
   "sinh_luc": {
-    "tong_muc": 9083,
-    "tong_co_toa_do": 4814,
+    "tong_muc": 9079,
+    "tong_co_toa_do": 4810,
     "so_nhom_trung_ten": 945,
     "so_cap_trung_toa_do": 2381,
     "ngay_sinh": "2026-12-31"
@@ -70546,19 +70546,6 @@
       "trang_thai": "draft"
     },
     {
-      "id": "go-o-moi",
-      "slug": null,
-      "ten": "Gò Ô Môi",
-      "ten_chuan": "go o moi",
-      "file": "overlays/di-tich-cap-tinh.json",
-      "mien": "overlays",
-      "loai": "lich-su",
-      "lat": 10.72721,
-      "lon": 106.7467,
-      "so_nguon": 1,
-      "trang_thai": "draft"
-    },
-    {
       "id": "den-tho-nguyen-anh-thu",
       "slug": null,
       "ten": "Đền thờ Nguyễn Ảnh Thủ",
@@ -70819,16 +70806,29 @@
       "trang_thai": "draft"
     },
     {
-      "id": "tu-duong-nguyen-kim-nho",
+      "id": "den-ngoc-lam",
       "slug": null,
-      "ten": "Từ đường Nguyễn Kim Nho",
-      "ten_chuan": "tu duong nguyen kim nho",
+      "ten": "Đền Ngọc Lâm (thờ Thánh Thiên công chúa)",
+      "ten_chuan": "den ngoc lam tho thanh thien cong chua",
       "file": "overlays/di-tich-cap-tinh.json",
       "mien": "overlays",
       "loai": "lich-su",
-      "lat": 20.42351,
-      "lon": 106.2424,
-      "so_nguon": 2,
+      "lat": 21.29953,
+      "lon": 106.1693,
+      "so_nguon": 1,
+      "trang_thai": "draft"
+    },
+    {
+      "id": "dong-thien-long-yen-thuy",
+      "slug": null,
+      "ten": "Động Thiên Long",
+      "ten_chuan": "dong thien long",
+      "file": "overlays/di-tich-cap-tinh.json",
+      "mien": "overlays",
+      "loai": "lich-su",
+      "lat": 20.47425,
+      "lon": 105.60911,
+      "so_nguon": 1,
       "trang_thai": "draft"
     },
     {
@@ -80413,19 +80413,6 @@
       "trang_thai": "draft"
     },
     {
-      "id": "dinh-quy-duong",
-      "slug": null,
-      "ten": "Đình Quý Dương (đình Mỏ)",
-      "ten_chuan": "dinh quy duong dinh mo",
-      "file": "overlays/di-tich-quoc-gia.json",
-      "mien": "overlays",
-      "loai": "lich-su",
-      "lat": 20.93124,
-      "lon": 106.21135,
-      "so_nguon": 1,
-      "trang_thai": "draft"
-    },
-    {
       "id": "dinh-van-nien",
       "slug": null,
       "ten": "Đình Vạn Niên",
@@ -80682,19 +80669,6 @@
       "loai": "lich-su",
       "lat": 10.21672,
       "lon": 106.45667,
-      "so_nguon": 1,
-      "trang_thai": "draft"
-    },
-    {
-      "id": "thach-dong",
-      "slug": null,
-      "ten": "Thạch Động (Thạch Động thôn vân)",
-      "ten_chuan": "thach dong thach dong thon van",
-      "file": "overlays/di-tich-quoc-gia.json",
-      "mien": "overlays",
-      "loai": "lich-su",
-      "lat": 10.40498,
-      "lon": 104.49652,
       "so_nguon": 1,
       "trang_thai": "draft"
     },
@@ -81388,19 +81362,6 @@
       "trang_thai": "draft"
     },
     {
-      "id": "dong-thien-long-yen-thuy",
-      "slug": null,
-      "ten": "Động Thiên Long",
-      "ten_chuan": "dong thien long",
-      "file": "overlays/di-tich-quoc-gia.json",
-      "mien": "overlays",
-      "loai": "lich-su",
-      "lat": 20.47425,
-      "lon": 105.60911,
-      "so_nguon": 2,
-      "trang_thai": "draft"
-    },
-    {
       "id": "lang-mo-to-nghe-duc-dong-hue",
       "slug": null,
       "ten": "Mộ và nhà thờ ông tổ nghề đúc đồng Huế",
@@ -82051,32 +82012,6 @@
       "trang_thai": "draft"
     },
     {
-      "id": "den-ghenh",
-      "slug": null,
-      "ten": "Đền Ghênh (thờ Nguyên phi Ỷ Lan)",
-      "ten_chuan": "den ghenh tho nguyen phi y lan",
-      "file": "overlays/di-tich-quoc-gia.json",
-      "mien": "overlays",
-      "loai": "cach-mang",
-      "lat": 20.96956,
-      "lon": 105.99734,
-      "so_nguon": 1,
-      "trang_thai": "draft"
-    },
-    {
-      "id": "den-ngoc-lam",
-      "slug": null,
-      "ten": "Đền Ngọc Lâm (thờ Thánh Thiên công chúa)",
-      "ten_chuan": "den ngoc lam tho thanh thien cong chua",
-      "file": "overlays/di-tich-quoc-gia.json",
-      "mien": "overlays",
-      "loai": "lich-su",
-      "lat": 21.29953,
-      "lon": 106.1693,
-      "so_nguon": 2,
-      "trang_thai": "draft"
-    },
-    {
       "id": "dinh-chua-san",
       "slug": null,
       "ten": "Đình và chùa Sàn",
@@ -82320,7 +82255,7 @@
       "loai": "khao-co",
       "lat": 20.57247,
       "lon": 105.71119,
-      "so_nguon": 3,
+      "so_nguon": 2,
       "trang_thai": "draft"
     },
     {
@@ -82372,6 +82307,19 @@
       "loai": "kien-truc-nghe-thuat",
       "lat": 10.79417,
       "lon": 106.67299,
+      "so_nguon": 2,
+      "trang_thai": "draft"
+    },
+    {
+      "id": "tu-duong-nguyen-kim-nho",
+      "slug": null,
+      "ten": "Từ đường Nguyễn Kim Nho",
+      "ten_chuan": "tu duong nguyen kim nho",
+      "file": "overlays/di-tich-quoc-gia.json",
+      "mien": "overlays",
+      "loai": "lich-su",
+      "lat": 20.42351,
+      "lon": 106.2424,
       "so_nguon": 2,
       "trang_thai": "draft"
     },
@@ -147571,6 +147519,19 @@
     {
       "a": {
         "file": "overlays/di-tich-cap-tinh.json",
+        "id": "dinh-chua-bach-tinh",
+        "ten": "Đình chùa Bách Tính"
+      },
+      "b": {
+        "file": "overlays/di-tich-quoc-gia.json",
+        "id": "tu-duong-nguyen-kim-nho",
+        "ten": "Từ đường Nguyễn Kim Nho"
+      },
+      "khoang_cach_m": 0
+    },
+    {
+      "a": {
+        "file": "overlays/di-tich-cap-tinh.json",
         "id": "cum-di-tich-bao-tang-dong-thap-co-so-2",
         "ten": "Cụm di tích dinh Cò Tây, nhà thầy thuốc Lư và nhà biệt giam"
       },
@@ -147604,19 +147565,6 @@
         "file": "overlays/di-tich-quoc-gia.json",
         "id": "chua-bao-quoc-hue",
         "ten": "Chùa Báo Quốc"
-      },
-      "khoang_cach_m": 0
-    },
-    {
-      "a": {
-        "file": "overlays/di-tich-cap-tinh.json",
-        "id": "tu-duong-nguyen-kim-nho",
-        "ten": "Từ đường Nguyễn Kim Nho"
-      },
-      "b": {
-        "file": "overlays/di-tich-quoc-gia.json",
-        "id": "dinh-den-bong-dien",
-        "ten": "Đình, đền Bổng Điền"
       },
       "khoang_cach_m": 0
     },

@@ -26,10 +26,10 @@ const docMoc = (raw: unknown) =>
 const MOI: [string, [string, string, string, string][]][] = [
   ["2026-12-31", [
     ["vi-sao", "", "Vì sao?", "12 câu hỏi lịch sử, mỗi câu trả lời trong sáu hoặc bảy bước có bản đồ, nguồn và câu kiểm tra."],
-    ["vi-sao", "nguon-khac", "Sử liệu ghi khác nhau", "59 mục có nguồn ghi khác nhau về ngày tháng, con số, tên gọi hoặc địa điểm; trang nêu từng cách ghi."],
+    ["vi-sao", "nguon-khac", "Sử liệu ghi khác nhau", "57 mục có nguồn ghi khác nhau về ngày tháng, con số, tên gọi hoặc địa điểm; trang nêu từng cách ghi."],
     ["phim", "", "Loạt phim và bản một phút", "Phim sa bàn xếp thành 16 loạt theo cuộc chiến, tự mở phim kế tiếp; mỗi trận có thêm bản ngắn khoảng một phút."],
     ["trang-phuc", "", "Trang phục 54 dân tộc", "Hình vẽ trang phục nam và nữ theo tư liệu, mỗi dân tộc ghi nguồn; phần nguồn không nêu màu được vẽ bằng nét gạch."],
-    ["ban-do", "", "Bản đồ", "Ranh giới biến đổi dần khi chuyển thời kỳ; thêm lớp Chợ truyền thống và 320 di tích."],
+    ["ban-do", "", "Bản đồ", "Ranh giới biến đổi dần khi chuyển thời kỳ; thêm lớp Chợ truyền thống và 316 di tích."],
     ["ban-do-xua", "", "Bản đồ xưa", "Thêm 48 tờ, trong đó có bản đồ Đông Dương và bản đồ bờ biển."],
   ]],
   ["2026-12-30", [
