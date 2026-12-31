@@ -54,6 +54,10 @@ npm run validate   # node scripts/run_validators.mjs — data integrity
 - Film terrain: `public/data/battles-dia-hinh/<id>.png` + `_index.json` (real relief, water, forest; built by `scripts/build_dia_hinh_tran.mjs`, anchors in `scripts/dia-hinh-tran-neo.json`), read by `src/phim/dia-hinh-that.ts`, painted by `nen-that.ts`. A new battle needs `node scripts/build_dia_hinh_tran.mjs <id>`. The film prints what is measured and what is illustration (`ghiDiaHinh` in `canh.ts`); keep that text true.
 - Film figures: `src/phim/{hinh-quan,hinh-khi-tai,hinh-cong-trinh,mo-hinh-phim}.ts` draw dress, weapons and buildings by period; sources are in `public/data/phim/hinh.json` (`node scripts/build_hinh_phim.mjs`). Every label on a film or sa đồ goes through `xepNhan` in `src/phim/nhan.ts`. A conflict between sources is written for readers in the battle field `ghi_chu_dich`.
 - Old city sheets: `pho-xua.ts` (`#pho-xua[/<city>/<year>[/<place>]]`) reads `public/data/pho-xua/`, built by `node scripts/build_pho_xua.mjs` from `scripts/pho-xua-chot.json`; the screen prints the measured error of each sheet.
+- Film series: `public/data/phim/loat.json` (16 series; gate `validate_loat_phim.mjs`). `DoDai` in `kich-ban.ts` picks the full or the one-minute script; `npm run phim -- <id> --ngan` exports the short one.
+- Boundary change between periods: `bien-hinh.ts` morphs the shapes on both maps and prints that intermediate frames are illustration; keep that line (owner decision 2026-12-31).
+- Costumes: `trang-phuc.ts` (`#trang-phuc[/<id>]`) draws `public/data/trang-phuc/54-dan-toc.json` through `trang-phuc-ve.ts` (gate `validate_trang_phuc.mjs`); hatching marks a colour the source does not give. The owner approved all 54 on 2026-12-31: a changed drawing needs a new approval.
+- Questions: `vi-sao.ts` (`#vi-sao[/<id>[/<step>]]`, `#vi-sao/nguon-khac`) reads `public/data/vi-sao/vi-sao.json` (gate `validate_vi_sao.mjs`). `ngay-nay.ts` draws the front-page daily block from `_index/ngay-nay.json` (`node scripts/build_ngay_nay.mjs`, part of `npm run build:index`), which also holds the list of source conflicts.
 - Review schedule: `on-tap.ts` (FSRS-6), used by `quiz.ts` and `hoc.ts`.
 - Map frame: `khung-ban-do.ts` (period buttons, names under the slider, «Toàn cảnh thời kỳ» panel). The panel plays OpenUI Lang programs from `_index/thoi-ky.json` (`node scripts/build_thoi_ky.mjs`, rerun after any battle, people, event or model change). Relief images for the no-WebGL map: `public/images/nen-dia-hinh/` (`scripts/build_nen_dia_hinh.mjs`); they carry no text and no boundary.
 - Other screens: `hoi-su-lieu.ts` (`#hoi`, OpenUI Lang rendered by `src/openui/`), `thi-thu.ts` (`#thi`), `bao-tang.ts` (`#bao-tang`), `tieu-su.ts` (`#bac-ho`, `#co-gi-moi`), `to-ban-do.ts` (`#ban-do-xua/<id>[@x,y,w]`), `tinh-trang.ts` (`#du-lieu`). Then/now comparison: `so-sanh-ban-do.ts` on the WebGL map, `xua-nay.ts` without WebGL.
@@ -69,7 +73,7 @@ npm run validate   # node scripts/run_validators.mjs — data integrity
 
 Read `public/data/_index/catalog.json` first — one file per data file, with entry count, wrapper shape, source-field name, and a one-line description. Then `public/data/_index/entries-index.json` for entry-level lookup (~4.500 entries, flat) and its `trung_ten` / `trung_toa_do` blocks for duplicate detection. Open the source JSON only once you have narrowed the target. Globbing 98 files blind is the thing these indexes exist to replace.
 
-Both are generated: `node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs`; people changes also need `node scripts/build_nhan_vat.mjs && node scripts/build_mo_hinh.mjs` first, and `node scripts/build_thoi_ky.mjs` after. `validate_catalog_freshness.mjs` fails the data gate if they drift from the real files — regenerate rather than hand-editing them.
+Both are generated: `npm run build:index` (or `node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs`); people changes also need `node scripts/build_nhan_vat.mjs && node scripts/build_mo_hinh.mjs` first, and `node scripts/build_thoi_ky.mjs` after. `validate_catalog_freshness.mjs` fails the data gate if they drift from the real files — regenerate rather than hand-editing them.
 
 ## Verification — what proves a change works
 
@@ -78,7 +82,8 @@ Both are generated: `node scripts/build_catalog.mjs && node scripts/build_entrie
 | Data (JSON/GeoJSON) | `npm run validate` **plus** load the affected period in the browser and confirm the boundary renders. |
 | Map / boundary rendering | Open the map at that period and **visually confirm Hoàng Sa + Trường Sa are present**. A passing build proves nothing here. |
 | 3D scene | Render it; check the console is clean and it does not tank frame rate on a mid laptop. |
-| Film or sa đồ label, drawing | `npm run verify:nhanphim [-- <id> …] [--sa-do]`, then look at one scene of an affected battle. |
+| Boundary change between periods | `npm run verify:bienhinh`. |
+| Film or sa đồ label, drawing | `npm run verify:nhanphim [-- <id> …] [--sa-do] [--ngan]`, then look at one scene of an affected battle. |
 | Any build | `npm run build` — this runs `tsc`, so a type error fails the build. |
 | CSS colour / theme token | `npm run verify:tuongphan` (all three modes), then look at its screenshots (`TP_ANH=<dir>`). It measures HTML + SVG text, hover/focus states and focus rings — not icons or other shapes. Headless Chrome has no page focus: screenshotting `:focus-visible` needs `Emulation.setFocusEmulationEnabled`. |
 
@@ -86,6 +91,7 @@ Per the global rule: a green `tsc` is not evidence the map is correct. Look at i
 
 ## Conventions
 
+- Source fields: `nguon[]` in an entry, `sources[]` at file level; GeoJSON property keys are snake_case without diacritics. `validate_ten_truong.mjs` rejects other names.
 - Vietnamese for all user-facing strings, place names, and content. Keep proper diacritics — a stripped-diacritic name is a data error.
 - Dates ISO 8601 in data; Vietnamese display formatting in UI.
 - Three.js version is pinned exactly on purpose; keep `three` and `@types/three` in lockstep.

@@ -166,7 +166,7 @@ Ca thật: mục «Đình, chùa **Hổ** Lao» (Đông Triều) khớp giả **
   ⚠️ **T6 là tiền lệ MỞ ĐƯỜNG cho mọi lớp khác.** Lớp nào sắp thêm người còn sống có định danh (tên + nơi học/làm) thì xếp T6 và trỏ về quyết định này, đừng hỏi lại.
   ✅ **Định nghĩa thang tầng đã chuyển ra chỗ còn hiệu lực 2026-08-28** — bảng T1–T6 nay nằm ở bất biến #5 trong `CLAUDE.md`, tức file agent đọc đầu tiên. Trước đó chỉ có trong `docs/lich-su/four-track-plan.md`, một file đã bị thay thế.
 - [x] ~~11 mục thiếu niên thêm sau quyết định vẫn `draft`.~~ Đếm 2026-12-30: lớp `thieu-nien-anh-hung` có 53/53 mục `reviewed`.
-- [ ] 🤔 **Nguyễn Thị Năm (Cát Hanh Long) — CHỜ CHỦ DỰ ÁN QUYẾT.** Ứng viên `chi-si-cach-mang`, khớp `loai: tu-san-dan-toc` xét theo đóng góp vật chất cho cách mạng. Kho hiện **không có mục nào về Cải cách ruộng đất** (grep toàn kho, chỉ một trích dẫn trong `literature/tac-pham-ho-chi-minh.json`) → không có tiền lệ để suy mặc định, đây là quyết định MỞ ĐƯỜNG. Viết mà bỏ đoạn kết là «chọn bản gọn hơn» mà bất biến #4 cấm; viết cả đoạn kết là quyết định biên tập chính trị. Mặc định hiện tại: **không thêm**. **Chủ dự án chọn thêm hai mục (2026-12-28)**; bản thảo ở `docs/cho-duyet/`, chờ duyệt.
+- [x] 🤔 **Nguyễn Thị Năm (Cát Hanh Long) — CHỜ CHỦ DỰ ÁN QUYẾT.** Ứng viên `chi-si-cach-mang`, khớp `loai: tu-san-dan-toc` xét theo đóng góp vật chất cho cách mạng. Kho hiện **không có mục nào về Cải cách ruộng đất** (grep toàn kho, chỉ một trích dẫn trong `literature/tac-pham-ho-chi-minh.json`) → không có tiền lệ để suy mặc định, đây là quyết định MỞ ĐƯỜNG. Viết mà bỏ đoạn kết là «chọn bản gọn hơn» mà bất biến #4 cấm; viết cả đoạn kết là quyết định biên tập chính trị. Mặc định hiện tại: **không thêm**. **Chủ dự án chọn thêm hai mục (2026-12-28)**; bản thảo ở `docs/cho-duyet/`, chờ duyệt. ✅ **2026-12-31: chủ dự án duyệt đăng; mục `nguyen-thi-nam-cat-hanh-long` trong `figures/nhan-vat-bo-sung.json`, tầng T4.**
 - [x] ✅ **129 khẳng định danh hiệu nhà nước — ĐÃ SOÁT CHÉO XONG 2026-08-27 chiều.** Kết quả: 56 mục anh-hung 1,8% sai · 30 mục danh-nhan-van-hoa + bao-tang 4,8% · 22 mục dtts/nghệ nhân/danh y 13,6% (0/17 lỗi ở danh hiệu) · 21 khẳng định tri-thuc-khoa-hoc ~25%. **Không cần soát lại 3.000 mục cũ** — tỉ lệ ở hạng mục có văn bản gốc đủ thấp. Bốn ca sửa thật: `ha-quang-voc` (gỡ danh hiệu không có trong nguồn), `nguyen-minh-chau` (gỡ Giải thưởng HCM bịa), `le-van-cong` (181→183kg), `bui-hien` (1919→1909). Chi tiết ở `RELEASE.md`.
 - [~] **(cũ) 129 khẳng định — mô tả gốc:** Đã đếm bằng `git diff` trên dòng thêm: anh-hung-can-hien-dai 56 · danh-nhan-van-hoa 29 · tri-thuc-khoa-hoc 21 · dtts 10 · danh-y 7 · nghe-nhan 5 · bao-tang 1. Agent nhận việc chạm giới hạn phiên trước khi trả kết quả. Riêng `anh-hung-can-hien-dai` có trục thứ hai: **trường `loai` tự nó là khẳng định danh hiệu** (`anh-hung-llvt` tuyên bố đã được phong) — mục nào nguồn không xác nhận PHONG phải chuyển `bieu-tuong-khang-chien`, theo mẫu `lam-son-nao`. **M**
 - [x] ✅ **Lượt tự soát — XONG HẾT 2026-08-27 chiều.** `quansu-vuachua` 43 mục (46,5% sai, giữ đủ 4 mục Đội Hoàng Sa sau khi cắt chi tiết bịa ở cả 4) · `tinnguong-tonghe` 53/53 (17%) · `khoabang-suthan` +15 sứ thần +9 huyền sử · `lehoi-truyenthuyet` 4 file, +59 mục · `anhhung-llvt` vẫn chưa báo. Chi tiết ở `RELEASE.md`.
@@ -216,7 +216,7 @@ version_impact: MINOR
 **Còn mở sau đợt này.**
 - **Cần máy chủ nên trang tĩnh không làm được:** đăng nhập, bảng xếp hạng chung, trợ lý trò chuyện dùng mô hình ngôn ngữ.
 - **Chủ dự án đã quyết 2026-12-28:** mười cô gái Đồng Lộc ghim ở nơi hy sinh (chỉ áp cho nhóm này); ba người mang `loai` Anh hùng LLVTND; thêm hai mục về Cải cách ruộng đất.
-- **Chờ chủ dự án duyệt bản thảo:** `docs/cho-duyet/nguyen-thi-nam.json`; chưa nằm trong `public/` và chưa đưa vào git (kho mã nguồn mở). Mục Cải cách ruộng đất đã đăng 2026-12-29.
+- Mục Nguyễn Thị Năm: chủ dự án duyệt, đã vào kho 2026-12-31. Mục Cải cách ruộng đất đã đăng 2026-12-29.
 - **Giấy phép trang thông tin:** khoản 3 Điều 24 Nghị định 147/2024/NĐ-CP yêu cầu trang cá nhân có cung cấp «thông tin tổng hợp» phải có giấy phép; cần luật sư xác định trang này có thuộc diện đó hay không.
 - **10 người chưa rõ còn sống hay đã mất:** đã tra thêm: 5 người có ngày mất theo nguồn, 8 mục ghi «Chưa có thông tin năm mất.»; 44 mục người mới ở trạng thái `draft`.
 - **Phim sa bàn, còn mở:** 84 trong 290 trận chưa neo được vào địa danh, lý do từng trận ở trường `khong_neo` của `docs/research/phim/neo-bo-sung.json`; nhiều điểm neo là tâm xã hoặc thị trấn; tâm trận Núi Thành cần kiểm lại; ngày sự kiện Vũng Rô vênh (17/2/1965 trong hồ sơ, 16/2/1965 trên Báo Quân đội nhân dân).
@@ -362,7 +362,7 @@ version_impact: MINOR
 **Mã commit trong tài liệu.** Sau lượt viết lại lịch sử, 60 mã commit dẫn trong `RELEASE.md` (31) và `PLAN.md` (29) không còn nằm trong lịch sử; đã đổi sang mã mới, khớp theo tiêu đề + giờ tác giả (69 chỗ). Còn 1 mã không tìm thấy đối tượng: `2fb6b29` (`RELEASE.md`).
 
 **Còn mở sau đợt này.**
-- **73 tờ bản đồ chờ đọc mặt giấy** (`docs/research/kho-ban-do-xua-cho-doc-mat-giay.json`): 47 tờ phạm vi toàn quốc, Đông Dương, ven biển + 3 tờ toàn Trung Kỳ chưa xem; 23 tờ đã xem bản 1280 px và còn điểm cần chủ dự án quyết (bản đồ phụ toàn Đông Dương hoặc toàn Trung Kỳ 6 tờ · đường vẽ trên biển chưa rõ loại 11 tờ · khung hình tới hoặc có thể tới vùng quần đảo 2 tờ · nhãn Phú Quốc in kèm tên gọi của người Xiêm 2 tờ · chú thích nhượng đất 1 tờ · bản đồ phụ không đọc được 1 tờ). Kết quả xem 52 tờ nằm ở `docs/research/kho-ban-do-xua-ket-qua-doc-mat-giay.json`. Cổng `validate_kho_ban_do_xua` buộc mỗi tờ hiện ảnh mang `khung_hinh` + `ngay_xem_khung` hoặc `da_doc_mat_giay`, và đối chiếu từng tờ với tệp kết quả đọc. Tờ Vandermaelen 1827 («Partie de la Cochinchine», có Paracels) là chứng cứ chủ quyền: vào `ban-do-co.json` sau khi soát, không vào kho ảnh.
+- **25 tờ bản đồ còn giữ** (`docs/research/kho-ban-do-xua-cho-doc-mat-giay.json`), chờ chủ dự án xem: đường vẽ trên biển là địa giới, ranh nhượng địa hoặc chưa rõ loại; khung hình tới hoặc có thể tới vùng quần đảo; nhãn Phú Quốc in kèm tên gọi của người Xiêm; một tờ chỉ có ảnh bìa. Lý do từng tờ nằm ở `docs/research/kho-ban-do-xua-ket-qua-doc-mat-giay.json`. Lượt 2026-12-31 đọc 73 tờ trên bản rộng tới 3840 px, 48 tờ vào kho ảnh. Tờ Vandermaelen 1827 («Partie de la Cochinchine», có Paracels) là chứng cứ chủ quyền: vào `ban-do-co.json` sau khi soát, không vào kho ảnh.
 - **Giới hạn của lượt đọc mặt giấy 2026-12-24:** đọc trên bản 1280 px nên xác định được phạm vi khung hình, bản đồ phụ và đường vẽ trên biển, không đọc được chữ nhỏ. 28 tờ có vùng biển được hiện ảnh theo kết quả đó; phiên điều phối xem lại 3 tờ (số 13, 87, 88) và khớp.
 - **221 bản ghi BnF còn hoãn** (`docs/research/bnf-ban-do-viet-nam-cho-soat.json`): sau 1954 101 · hải đồ cần đọc mặt giấy 13 · các luật khác. 112 bản ghi công bố ở dạng chỉ ghi thư mục (hải đồ hoặc nhan đề nêu biển, đảo, bờ biển); 225 bản ghi dẫn tới bản quét trên Gallica, chưa mở kiểm được vì Gallica chặn máy.
 - **`ban-do-co.json`: 12/22 mục có ảnh**, 10 mục còn lại chỉ có chữ. Ảnh d'Anville 1737: tờ f18 khớp với tệp «(018 of 117)» trên Commons theo quy ước đánh số của lô tải lên; bốn ảnh đổi còn lại đã so bằng mắt với mô tả mục, ảnh này mới so ở mức «bản đồ Trung Hoa có khung trang trí của d'Anville». Cần mở Gallica bằng Chrome thật để so mặt giấy.
@@ -487,13 +487,13 @@ Chi phí cấu trúc còn lại (34 nguồn + 68 lớp) chỉ chữa được b�
 
 ### Việc
 - [x] **Chỉ mục tĩnh** `public/data/_index/catalog.json` (cấp file) + `entries-index.json` (cấp mục, ~4.500 phần tử phẳng) + `validate_catalog_freshness.mjs` chặn chỉ mục chết. Theo mô hình PageIndex: **cho agent đọc chỉ mục rút gọn trước, chỉ mở file gốc khi đã khoanh vùng**. 🔄 đang làm **Đã có từ trước:** hai tệp chỉ mục và cổng kiểm đều chạy trong `npm run validate`.
-- [ ] **Thống nhất tên trường nguồn — quét lại toàn kho 2026-08-28, việc NHỎ HƠN mô tả cũ nhiều.** Kho đã có sẵn một quy ước hai tầng và phần lớn file theo đúng:
+- [x] **Thống nhất tên trường nguồn — quét lại toàn kho 2026-08-28, việc NHỎ HƠN mô tả cũ nhiều.** Kho đã có sẵn một quy ước hai tầng và phần lớn file theo đúng: ✅ **2026-12-31: chủ dự án duyệt; 17 tệp đã đổi, cổng `validate_ten_truong.mjs`.**
   · **cấp FILE = `sources[]`** — overlays 30/35, provinces 34/34, literature 6, geo, media.
   · **cấp MỤC = `nguon[]`** — overlays 34/35, figures, journey, media, timeline.
   Ngoại lệ thật chỉ còn bốn nhóm, đếm được: **2 file overlay** dùng `nguon_chinh[]` thay `sources[]` ở cấp file · **15 file literature** dùng `sources[]` ở cấp MỤC (ngược quy ước, 2 file khác dùng `nguon[]`) · `streets` để `nguon` **kiểu chuỗi** cấp file · 1 file `timeline` để `nguon` kiểu chuỗi cấp mục.
   ⚠️ Mô tả cũ ở đây sai hai chỗ: nói «overlay dùng `nguon`» mà bỏ mất tầng file dùng `sources`, và ghi literature «6/8 file» trong khi nay là **19 file**. `games` không còn trường nguồn ở cấp nào để mà sai kiểu. **S** (nhỏ hơn ước lượng cũ)
-- [ ] Thống nhất tên khái niệm bị đặt nhiều tên: `do_tin_cay_toa_do` (overlay) ≡ `muc_do_tin_cay` (geo) · nguồn cấp file `sources[]` (32/34) vs `nguon_chinh[]` (2/34) · wrapper `items[]` vs `events` vs `features` vs `lien_ket` vs 4 mảng song song ở games. **M**
-- [ ] **Khoá GeoJSON có dấu cách.** `boundaries/*.geojson` nhóm tỉnh dùng `"Tỉnh thành mới"`, `"GRDP 2024 (tỷ VND)"`, `"Diện tích (km2)"` — không dùng trực tiếp làm tên thuộc tính JS/SQL được. Map lại tên. **M**
+- [ ] Thống nhất tên khái niệm bị đặt nhiều tên: `do_tin_cay_toa_do` (overlay) ≡ `muc_do_tin_cay` (geo) · ~~nguồn cấp file~~ (xong 2026-12-31) · wrapper `items[]` vs `events` vs `features` vs `lien_ket` vs 4 mảng song song ở games. **M**
+- [x] **Khoá GeoJSON có dấu cách.** `boundaries/*.geojson` nhóm tỉnh dùng `"Tỉnh thành mới"`, `"GRDP 2024 (tỷ VND)"`, `"Diện tích (km2)"` — không dùng trực tiếp làm tên thuộc tính JS/SQL được. Map lại tên. **M** ✅ **2026-12-31: chủ dự án duyệt; ba tệp ranh giới dùng snake_case, cổng `validate_ten_truong.mjs`.**
 - [x] ~~`di-tich-qgdb`/`unesco`/`bao-vat` thiếu `id`.~~ **XONG 2026-08-11** (`74bcc35`+`85f474c`): bao-vat hoá ra ĐÃ có id từ trước (số PLAN lỗi thời); thêm 152+13 id cho hai file kia. Bài học: 4 id mới va id cũ xuyên file (Văn Miếu, Côn Sơn–Kiếp Bạc, Phong Nha, Thành Nhà Hồ) — cổng validator bắt được; quy tắc «id mới nhường id cũ», unesco mang hậu tố `-unesco`.
 - [x] ~~`to-nghe` trộn kiểu `nam_hien_thi`.~~ **XONG 2026-08-11** (`74bcc35`) — 14 mục số → chuỗi.
 - [x] ~~🔴 **`chien-dich-tran-danh.json` hai CẶP `loai` ĐỒNG NGHĨA** — `chong-phap` 8 ⟷ `khang-phap` 21 · `chong-my` 4 ⟷ `khang-my` 62.~~ **ĐÃ XONG từ commit `b70f793`** — đếm lại 2026-08-06: `chong-phap` = **0**, `chong-my` = 0, còn `khang-phap` 37 · `khang-my` 66. Mục này đã lỗi thời khi tôi đọc nó và tôi suýt cử agent làm lại. **Đếm trước khi tin.**
@@ -544,6 +544,7 @@ trấn Mộc Châu) · Thẳm Tát Tòng (phường Chiềng An) · Thành Sam M
 
 Bảng `docs/research/tam-xa-2025.json`: **3.321 đơn vị = đúng tổng cấp xã 2025**, 0 lỗi. Kiểm bằng dữ liệu độc lập: **0/3.321 điểm nằm ngoài xã của nó** (28 xã lõm dùng đoạn cắt ngang thay trọng tâm) · đối chiếu ranh 34 tỉnh của dự án: **1 lệch thật** (xã Bát Tràng rơi sang Hưng Yên — ranh 34 tỉnh cộng đồng giản lược bờ sông Hồng, bảng đúng) · 23 điểm ven biển/đảo nằm ngoài đa giác tỉnh giản lược. Đặc khu Hoàng Sa + Trường Sa: `khong_neo` — «tâm» Trường Sa rơi vào vùng bãi Tư Chính.
 **Lượt đầu 2026-09-23: 34 mục lên bản đồ** — đúng nhóm chắc nhất: `dia_diem` tự ghi «nay xã/phường X» + nguồn có URL + X có trong bảng đúng tỉnh (40 ứng viên → 36 đạt → 2 thiếu `mo_ta` giữ lại kho). `di-tich-quoc-gia` 437→466 · `di-tich-cap-tinh` 130→135 · kho `cho_toa_do` 541→507. Gần hết là Hà Nội (Đông Anh 13, Dân Hoà 9…) — Tây Bắc CHƯA chạm. Popup nhiều mục ghi rõ «đặt ở tâm Xã Đông Anh — vị trí gần đúng».
+**Lượt 2026-12-31: thêm 320 mục.** `di-tich-quoc-gia` 467→735 · `di-tich-cap-tinh` 135→187 · kho `cho_toa_do` 507→**174**. Bản ánh xạ xã cũ → xã mới ở `docs/research/dot-2026-12-31/` (366 trong 507 mục tra được, 141 mục chưa tra được xã mới; các mục còn lại thiếu trang nguồn mở được, lý do ở khoá `bo_lai` của `di-tich-viet-0..3.json`).
 **Việc còn lại là ÁNH XẠ, không phải toạ độ**: `dia_diem` trong kho phần lớn ghi tên xã CŨ (trước sắp xếp) — mỗi mục phải tra nghị quyết sắp xếp xã của tỉnh để ra xã MỚI. Không ánh xạ chắc được thì để lại, đừng đoán.
 
 ### 🔴 2026-08-28 — ĐÃ CHẠY HẾT LỐI OSM. Câu «việc rẻ nhất còn lại của cả dự án» ở ngay trên KHÔNG còn đúng.
@@ -599,7 +600,7 @@ của Tổng cục Thống kê / Bộ TN&MT; GeoNames; bộ shapefile VN cấp 3
 ### Lỗi dữ kiện — TRA XONG 2026-08-06. Trong 8 mục, chỉ 5 là lỗi thật.
 - [x] ~~`le-nhan-kiet` khoa Tân Sửu 1651 hay 1661~~ → **1661** (1651 là Tân Mão; bản ghi tự mâu thuẫn giữa can chi và năm dương). Đã sửa `nam_hien_thi` + `mo_ta`.
 - [x] ~~`tran-hoang-na` lệch tuổi hy sinh~~ → 1962 **→ 1964**, khớp «tháng 8/1964» và tuổi 15 trong chính nguồn.
-- [ ] ⛔ `duong-van-manh` **KHÔNG TRA ĐƯỢC** — nguồn gốc tự mâu thuẫn (14 ≠ 16 tuổi) và mọi nguồn lặp y hệt, không có số thay thế. Để nguyên, **đừng đoán**. **S**
+- [x] `duong-van-manh`: 2026-12-31 tra được nguồn mới; mục nêu cả hai cách ghi năm mất (1944 và 1946) ở `ghi_chu_dich`, không chọn một.
 - [x] ~~`bien-gioi-tay-nam-1978-1979` ba mốc năm mâu thuẫn~~ → **không phải chọn 1 trong 3.** `nam: 1978` tự mâu thuẫn với `nam_hien_thi: "1977–1979"` trong CÙNG bản ghi (đã sửa → 1977). Còn «1977–1979» (mốc chiến tranh chính thức) và «1975–1978» (mốc thống kê thiệt hại do xâm phạm lẻ tẻ) **đều đúng** — chính nguồn Bảo tàng LSQG dùng cả hai cho hai mục đích trong cùng bài. **Giữ cả hai, đừng ép về một.**
 - [x] ~~`nguyen-an-nien`, `trieu-kim-van` năm mất 2026~~ → **KHÔNG PHẢI LỖI**, mất thật (8/4/2026 và 24/6/2026), khớp tuổi thọ, đúng nguồn đã trích.
 - [x] ~~Phong Nha lệch ~18 km giữa `di-tich-qgdb` và `unesco`~~ → sửa về đúng toạ độ **đã có nguồn** trong `unesco.json` (106.283, 17.53), không bịa số mới. **Bảy cặp trùng còn lại lệch lớn nhất 1,9 km (Tràng An), phần lớn dưới 500 m — KHÔNG phải lỗi, đừng "sửa".**
@@ -806,7 +807,7 @@ kinh-đô/lăng (ĐIỂM, không cần vùng) và 5 đơn vị bí nguồn:
 
 - 🔴 **Lý 1075–76 đánh Ung–Khâm–Liêm rồi RÚT, không sáp nhập.** Chỉ được là marker sự kiện quân sự. Vẽ thành lãnh thổ là sai sử liệu.
 - Ví dụ "vươn lên phía bắc" đúng nghĩa là **Tụ Long** (Vị Xuyên ↔ phủ Khai Hoá, Vân Nam), có văn bia mốc sông Đổ Chú 1728. Thiếu toạ độ nên chưa đặt điểm được.
-- Nội dung đường biên nằm ở **Điều 3** công ước 1887, không phải Điều 2. Kinh tuyến chạy qua **mũi đông đảo Trà Cổ**; **105°43′ Paris = 108°03′ Greenwich**.
+- Nội dung đường biên phần Quảng Đông nằm ở **khoản 2°, trang 387** của De Clercq, tập XVII (công ước in ở trang 387–389 và chỉ đánh số hai khoản 1°, 2°; cụm «article 3» trên trang này chỉ Điều 3 Hoà ước ngày 9/6/1885). Kinh tuyến chạy qua **mũi đông đảo Trà Cổ**; **105°43′ Paris = 108°03′ Greenwich**. Bằng chứng: `docs/research/dot-2026-12-31/cong-uoc-1887.json`.
 - ⚠️ Kinh tuyến 105°43′ ghi dạng "không render như ranh giới biển khi chưa có xác nhận của Uỷ ban Biên giới quốc gia" — **không ghi như khẳng định lịch sử**. Vịnh Bắc Bộ phân định bằng Hiệp định 2000.
 - ⛔ Cấm dùng con số "750 km² / ¾ châu Tụ Long" — chỉ có ở mirror Wikipedia và blog.
 
@@ -858,10 +859,10 @@ với truy vấn dạng `(gallica all "paracels") and (dc.type all "carte")`. Tr
 
 **Việc**
 - [ ] Bản đồ cổ: còn 2 tấm đáng bổ sung nhưng THIẾU siêu dữ liệu — bản đồ quân sự mặt trận Đà Nẵng chống Pháp (122×72 cm, luỹ cát + 108 làng xã, lưu tại Lưu trữ Quốc gia Pháp; **nguồn Nhân Dân không nêu năm vẽ lẫn người vẽ** nên chưa nạp) và Đồng Khánh địa dư chí (tra chưa ra nguồn nhà nước mô tả đủ). **S**
-- [ ] Polygon 602–1887 (Nam Việt, Bắc thuộc, Đại Cồ Việt, Đại Việt, Đại Nam) — ⛔ chặn bởi thiếu atlas đủ tin cậy. **L**
-- [ ] Lớp "15 bộ Văn Lang" — ⛔ chặn bởi nguồn (cần ĐVSKTT Ngoại kỷ bản dịch có chú giải, không phải blog). **M**
-- [~] Chuyển hình ranh giới dần dần giữa các thời kỳ — **đề nghị không làm:** các khung trung gian vẽ ranh giới chưa từng tồn tại, trái bất biến 1, 2 và 6. Chờ chủ dự án xác nhận.
-- [ ] Hai PDF sử liệu (`DeClercq_Tome17_1886-1887.pdf`, `BienGioi_VN-TQ_UBBGQG.pdf`) — ⚠️ **2026-08-11: KHÔNG còn trên đĩa** (tìm khắp Downloads/Documents/D:/projects = 0 khớp; phiên cũ tải về thư mục tạm đã dọn). Muốn đọc Điều 3 Công ước 1887 (câu hỏi Q5) phải TẢI LẠI trước — DeClercq nằm trên Gallica/BnF.
+- [ ] Polygon 602–1887 — bị chặn bởi nguồn. Tra 2026-12-31 (`docs/research/dot-2026-12-31/ban-do-602-1887.json`): bản đồ trong sách giáo khoa chỉ vẽ biên giới hiện nay, không có bản công khai hợp pháp của sách Đào Duy Anh. Lối còn lại là mua sách in. **L**
+- [x] 15 bộ Văn Lang: 2026-12-31 trình bày bằng lời ở mốc `trieu-dai-muoi-lam-bo-van-lang`, đủ ba bộ sử và lời chua của Cương mục. Không vẽ vùng vì không nguồn nào cho đường ranh giới.
+- [x] Chuyển hình ranh giới dần dần giữa các thời kỳ. Chủ dự án duyệt 2026-12-31 với điều kiện ghi rõ trên màn hình rằng khung trung gian là hình minh hoạ; `src/bien-hinh.ts`, cổng `npm run verify:bienhinh`.
+- [x] Bản quét De Clercq tập XVII đã đọc 2026-12-31 (`docs/research/dot-2026-12-31/cong-uoc-1887.json`).
 
 ---
 
@@ -1174,13 +1175,13 @@ Chi phí cấu trúc đã biết, chưa tối ưu: bật hết lớp phủ là *
 |---|---|---|
 | ~~1~~ | ~~Bảng "Muôn xã Muôn phường"~~ | ✅ **Đã trả lời 2026-08-03**: dùng làm danh mục gợi ý, tự tra nguồn chính thống |
 | ~~9~~ | ~~Chính sử bản in (ĐVSKTT, Cương Mục, Đại Nam thực lục) có phải nguồn hợp lệ?~~ | ✅ **Đã trả lời 2026-08-05: HỢP LỆ.** Ba sóng trước hụt chỉ tiêu (62/250 mốc, 21/120 trận, 44/150 tác phẩm) đều vì cùng lý do này. Ghi nguồn in theo mẫu `"Đại Việt sử ký toàn thư — Bản kỷ, quyển V"`: nêu kỷ + quyển, KHÔNG kèm URL. **Quyển/kỷ tra được, số trang thì không** (mỗi bản in một khác) — không chắc quyển nào thì ghi tên sách + đời vua rồi đặt `can_tra_them`, bịa một số quyển nghe hợp lý là lỗi nặng hơn để trống. |
-| 2 | Mở lớp "chợ truyền thống"? 17 mục đang treo (chợ Rồng, Đà Lạt, Cồn, Hàn, Viềng, Đông Ba, Đầm, 3 chợ nổi, Thành Thị Nại, cầu Bình Lợi) | 17 mục chưa xếp hạng |
-| 3 | Nguồn báo chí ngoài báo Đảng (Tuổi Trẻ, Thanh Niên, Dân Việt, VnExpress) có được dùng cho `cong-trinh-ky-luc` không? Treo qua 2 sóng | Lớp công trình kỷ lục |
-| 4 | Mua **Đào Duy Anh — "Đất nước Việt Nam qua các đời"**? Không có thì Bắc thuộc/Lý/Hồ/Mạc mãi ở mức "đủ một phần" | Ranh giới lịch sử |
-| 5 | Mở PDF `DeClercq_Tome17` hoặc `BienGioi_VN-TQ_UBBGQG` bằng mắt cho số trang Điều 3 Công ước 26/6/1887 | Ranh giới Pháp–Thanh |
-| 6 | Chuyển sang Cloudflare Pages (để CSP có tác dụng) hay giữ GitHub Pages và dùng `<meta>` CSP? | Bảo mật + media pipeline |
-| 7 | Email cá nhân trong User-Agent 2 script — repo công khai. Thay bằng gì? | Riêng tư |
-| 8 | Art trang phục 54 dân tộc cho chế độ thiếu nhi — ai hiệu đính văn hoá? | Chế độ trẻ em |
+| ~~2~~ | ~~Mở lớp "chợ truyền thống"? 17 mục đang treo (chợ Rồng, Đà Lạt, Cồn, Hàn, Viềng, Đông Ba, Đầm, 3 chợ nổi, Thành Thị Nại, cầu Bình Lợi)~~ | ✅ **Đã trả lời 2026-12-31:** mở lớp mới «Chợ truyền thống» (28 chợ). |
+| ~~3~~ | ~~Nguồn báo chí ngoài báo Đảng (Tuổi Trẻ, Thanh Niên, Dân Việt, VnExpress) có được dùng cho `cong-trinh-ky-luc` không? Treo qua 2 sóng~~ | ✅ **Đã trả lời 2026-12-31:** dùng như nguồn chính cho `cong-trinh-ky-luc`; một bài của Tuổi Trẻ, Thanh Niên, Dân Việt hoặc VnExpress là đủ. |
+| ~~4~~ | ~~Mua **Đào Duy Anh — "Đất nước Việt Nam qua các đời"**? Không có thì Bắc thuộc/Lý/Hồ/Mạc mãi ở mức "đủ một phần"~~ | ✅ **Đã trả lời 2026-12-31:** tìm bản công khai trước. Đã tìm, không có bản công khai hợp pháp; lối còn lại là mua sách. |
+| ~~5~~ | ~~Mở PDF `DeClercq_Tome17` hoặc `BienGioi_VN-TQ_UBBGQG` bằng mắt cho số trang Điều 3 Công ước 26/6/1887~~ | ✅ **Đã trả lời 2026-12-31:** phiên làm việc tự tìm bản quét. Đã đọc: công ước không có Điều 3, đoạn cần dẫn ở khoản 2°, trang 387. |
+| ~~6~~ | ~~Chuyển sang Cloudflare Pages (để CSP có tác dụng) hay giữ GitHub Pages và dùng `<meta>` CSP?~~ | ✅ **Đã trả lời 2026-12-31:** giữ GitHub Pages. |
+| ~~7~~ | ~~Email cá nhân trong User-Agent 2 script — repo công khai. Thay bằng gì?~~ | ✅ **Đã trả lời 2026-12-31:** giữ lịch sử git hiện tại. |
+| ~~8~~ | ~~Art trang phục 54 dân tộc cho chế độ thiếu nhi — ai hiệu đính văn hoá?~~ | ✅ **Đã trả lời 2026-12-31:** vẽ theo tư liệu, chủ dự án xem đủ 54 hình trước khi đăng. |
 | 10 | ~~Gộp nhánh làm việc vào `main` để xuất bản?~~ **Đã duyệt và làm xong 2026-12-24** (`main` = `497ecf9`, xem khối trạng thái đầu file). | — |
 | ~~11~~ | ~~Gửi thư xin phép CartoMundi / IGN (`docs/references/thu-xin-phep-cartomundi-ign.md`)?~~ | ✅ **Đã trả lời 2026-12-24:** chủ dự án tự gửi từ hộp thư của mình. Bản nháp có bản tiếng Pháp và bản tiếng Anh; còn chỗ `[Email]`. Ghi ngày gửi và thư trả lời vào `docs/references/links-nguoi-dung.md`. |
 | ~~12~~ | ~~337 bản ghi BnF đang hoãn: giữ mốc 1945 hay mở tới 1954? Hải đồ có nạp dạng thư mục (chỉ nhan đề) trước khi đọc mặt giấy không?~~ | ✅ **Đã làm 2026-12-24:** mở tới 1954; 112 bản ghi có nhan đề nêu biển, đảo, bờ biển chỉ ghi thư mục, không dẫn tới bản quét. Căn cứ là câu «những tài liệu chia sẻ công khai thì cứ dùng» của chủ dự án; phiên làm việc diễn giải câu đó thành hai lựa chọn này, chủ dự án chưa xác nhận riêng từng lựa chọn. |

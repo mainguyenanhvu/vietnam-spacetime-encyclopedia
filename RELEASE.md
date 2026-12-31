@@ -8,6 +8,31 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-31 — «Vì sao?» · loạt phim · biến đổi ranh giới · trang phục 54 dân tộc · 320 di tích
+
+**Chủ dự án yêu cầu 2026-12-31:** đăng hồ sơ Nguyễn Thị Năm; chuyển hình ranh giới dần dần; làm phần chưa làm được; hỏi về tên trường nguồn, khoá GeoJSON và câu 2–8; tìm hiểu các kênh lịch sử trên Facebook, TikTok, YouTube để cải thiện trang.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Ranh giới giữa các thời kỳ | đổi tức thời | biến đổi dần trên cả hai bản đồ, kèm dòng ghi rõ khung trung gian là minh hoạ |
+| «Vì sao?» (`#vi-sao`) | chưa có | 12 câu hỏi, 75 bước có bản đồ, nguồn và câu kiểm tra |
+| Sử liệu ghi khác nhau (`#vi-sao/nguon-khac`) | nằm rải trong từng mục | một trang gồm 59 mục |
+| Phim sa bàn | 290 phim rời | 291 phim, 16 loạt, có bản một phút (`npm run phim -- <id> --ngan`) |
+| Trang phục 54 dân tộc (`#trang-phuc`) | chưa có | 54 dân tộc, chủ dự án duyệt cả 54 trước khi đăng |
+| Chợ truyền thống | chưa có lớp | 28 chợ |
+| Di tích | 602 mục ở hai lớp quốc gia và cấp tỉnh | 922 mục; 320 mục mới đặt ở tâm xã, có nhãn «Vị trí gần đúng» |
+| Kho ảnh bản đồ xưa | 77 tờ | 125 tờ, đọc thêm 73 tờ trên bản rộng tới 3840 px |
+| Tên trường nguồn, khoá GeoJSON | nhiều tên, khoá có dấu cách | `nguon` / `sources`, khoá không dấu; cổng `validate_ten_truong.mjs` |
+
+- **Mục Nguyễn Thị Năm** vào kho sau khi chủ dự án duyệt.
+- **Trang đầu** có khối «Ngày này» và hiện vật trong ngày, sinh bởi `build_ngay_nay.mjs`.
+- **Quyết định của chủ dự án** cho câu 2–8: bảng §11 của `PLAN.md`.
+- **Sửa màu chữ:** thẻ trận chưa có sa đồ đạt 4,5:1 sau khi bỏ độ mờ.
+- **Kiểm chứng:** `npm run validate` 33/33 · `npm run build` rc=0 · smoke 17 đạt, 0 hỏng, thêm 5 kịch bản màn lớn đạt · `verify:chuquyen` đạt · `verify:bienhinh` 6/6 · `verify:khunghinh` 18 lượt đạt · `verify:tuongphan` ba chế độ, 0 trượt sau khi sửa · `verify:nhanphim` 291 phim: bản đầy đủ 115.218 khung hình, bản một phút 68.598 khung hình, không có chữ đè nhau.
+- **Tải trang:** lượt smoke đầu phát hiện phép biến đổi ranh giới tải tệp 63 tỉnh (1,16 MB) ngay khi mở trang; nay tệp chỉ tải khi người dùng chạm tới thanh thời gian.
+
+---
+
 ## 2026-12-30 — Phố xưa · phim và sa đồ dựng theo sử liệu · ôn tập theo đường quên
 
 ✅ **Đã đăng trên trang công khai 2026-12-30**: `main` = `1f91b09`; lượt `deploy.yml` 52782838868 đạt. Chrome thật 1536×730: Phố xưa Hà Nội 1936, phim Tiểu đoàn 77 và Bạch Đằng 1288, màn Bản đồ có Hoàng Sa và Trường Sa.
