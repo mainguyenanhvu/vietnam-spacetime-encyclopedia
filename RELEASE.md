@@ -10,6 +10,8 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ## 2026-12-31 — «Vì sao?» · loạt phim · biến đổi ranh giới · trang phục 54 dân tộc · 320 di tích
 
+✅ **Đã đăng trên trang công khai 2026-12-31**: `main` = `ba02f34`; lượt `deploy.yml` 52871289195 đạt. Chrome thật 1536×730: màn Trang phục, màn Bản đồ có Hoàng Sa và Trường Sa.
+
 **Chủ dự án yêu cầu 2026-12-31:** đăng hồ sơ Nguyễn Thị Năm; chuyển hình ranh giới dần dần; làm phần chưa làm được; hỏi về tên trường nguồn, khoá GeoJSON và câu 2–8; tìm hiểu các kênh lịch sử trên Facebook, TikTok, YouTube để cải thiện trang.
 
 | Việc | Trước | Sau |
