@@ -8,6 +8,28 @@ Tổng hợp từ 17 file kế hoạch rời rạc của các phiên 2026-07-17 
 
 ---
 
+## 2026-12-31 (đợt 2) — Tô vùng các triều đại · tờ bản đồ địa hình · 155 di tích · đối chiếu nguồn
+
+**Chủ dự án yêu cầu 2026-12-31:** làm hết việc trong `PLAN.md`, tự làm lại những phần vướng bản quyền, gộp và xoá nhánh cũ, đăng lên trang công khai.
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Đơn vị hành chính xưa | 54 đơn vị | 162 đơn vị, 156 được tô vùng; chọn riêng Lý, Trần, Hồ, Lê sơ, Mạc, Lê trung hưng, 1802–1831, 1838, 1876–1886 |
+| Hoàng Sa, Trường Sa ở các thời kỳ trước 1887 | — | hai quần đảo vẽ ở mọi thời kỳ trên cả hai bản đồ, nhãn được xếp chỗ trước mọi nhãn khác |
+| Bản đồ không WebGL | không có «Đối chiếu», Nam tiến | có cả hai |
+| Tờ bản đồ địa hình | chờ giấy phép CartoMundi | danh mục riêng 802 tờ từ siêu dữ liệu Sudoc và BnF (Licence Ouverte) |
+| Bản đồ cổ | 5 ảnh nhúng từ Gallica | ảnh phạm vi công cộng; 5 mục không có ảnh dùng sơ đồ chữ tự vẽ |
+| Kho ảnh bản đồ xưa | 125 tờ | 131 tờ; 19 tờ giữ lại theo quyết định của chủ dự án |
+| Di tích cấp quốc gia và cấp tỉnh | 917 mục | 1.072 mục |
+
+- **Đối chiếu nguồn:** 92 di tích cập nhật cấp, năm hoặc số quyết định xếp hạng; 46 nhân vật đối chiếu lại, 17 mục sửa lời; 5 trận có dòng nêu nguồn ghi khác nhau; 4 nhân vật nguồn yếu được thêm nguồn.
+- **Toạ độ:** 12 trận dời về tâm xã có trận theo nguồn, nền địa hình phim dựng lại; Chư Tan Kra đặt ở Điểm cao 995; 76 trong 186 điểm thành phần của di tích quốc gia đặc biệt có toạ độ.
+- **Cổng kiểm:** thêm `validate_to_dia_hinh.mjs`; `verify:tuongphan` đo thêm 5 trạng thái. `validate_don_vi_xua.mjs` chấp nhận lỵ sở chưa rõ toạ độ khi đơn vị đã có vùng tô và mức tin cậy khác «cao».
+- **Nhánh git:** xoá 4 nhánh cũ, không nhánh nào có commit ngoài `main`.
+- **Kiểm chứng:** `npm run validate` 34/34 · `npm run build` rc=0 · smoke 17 đạt, 0 hỏng (sau lần sửa CSS cuối, hai lượt chạy trọn bị treo khi máy còn khoảng 2,4 GB bộ nhớ trống; 9 kịch bản đầu đạt ở lượt đó, 8 kịch bản còn lại đạt khi chạy riêng theo nhóm) · `verify:chuquyen` 13/13 thời kỳ và 36 lớp phủ · `verify:bienhinh` đạt · `verify:tuongphan` ba chế độ, 0 trượt · `verify:nhanphim` 17 trận có dữ liệu thay đổi, cả bản đầy đủ, bản một phút và sa đồ, không có chữ đè nhau.
+
+---
+
 ## 2026-12-31 — «Vì sao?» · loạt phim · biến đổi ranh giới · trang phục 54 dân tộc · 316 di tích
 
 ✅ **Đã đăng trên trang công khai 2026-12-31**: `main` = `ba02f34`; lượt `deploy.yml` 52871289195 đạt. Chrome thật 1536×730: màn Trang phục, màn Bản đồ có Hoàng Sa và Trường Sa.
