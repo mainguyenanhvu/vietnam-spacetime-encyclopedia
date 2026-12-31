@@ -332,11 +332,52 @@ html:not(.co-bang-ky) .bdtt-bao {
   }
   #tk-mo {
     top: auto;
-    bottom: calc(var(--thanh-duoi-h) + 0.75rem);
+    bottom: calc(var(--thanh-duoi-h) + 0.75rem + var(--cao-trieu, 0rem));
     left: 0.75rem;
     right: auto;
   }
   #timeline-bar #tk-nut button:not(#tk-chay) {
     display: none;
   }
+}
+
+:root.co-chon-trieu {
+  --cao-trieu: 3.75rem;
+}
+/* Các triều đại trong một thời kỳ dài, đứng ngay trên thanh thời gian. */
+#chon-trieu {
+  position: absolute;
+  bottom: calc(var(--thanh-duoi-h, 64px) + 0.6rem);
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  gap: 0.25rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--vien);
+  border-radius: 1.6rem;
+  background: var(--mat);
+  transform: translateX(-50%);
+}
+#chon-trieu[hidden] {
+  display: none;
+}
+#chon-trieu button {
+  min-height: max(2.75rem, 44px);
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 1.4rem;
+  background: transparent;
+  color: var(--chu);
+  font: 600 var(--co-sm) / 1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+#chon-trieu button:hover {
+  background: var(--mat-2);
+}
+#chon-trieu button[aria-pressed="true"] {
+  background: var(--brand-dam);
+  color: var(--chu-tren-dac);
 }

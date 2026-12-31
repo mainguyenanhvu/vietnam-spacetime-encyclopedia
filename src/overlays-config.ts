@@ -10,6 +10,7 @@
 // của dải cảnh báo toạ độ về `canhBaoToaDo()`.
 import type { ExpressionSpecification } from "maplibre-gl";
 import { dungPopup, escVan, escVanKho } from "./popup-noi-dung";
+import { nutHangMuc } from "./hang-muc-cum";
 import { str, num, oneOf, rec, arr, strs } from "./types/parse";
 import { esc, anhCommonsNho } from "./util/html";
 
@@ -25,23 +26,10 @@ const canhBaoToaDo = (muc: string, doiTuong = "Toạ độ"): string =>
   muc && muc !== "cao" ? `⚠️ ${doiTuong} độ tin cậy ${mucTinCay(muc)} — đang soát` : "";
 
 /**
- * Slug độ tin cậy → chữ đọc được.
- *
- * Dữ liệu ghi bốn cách cho hai mức: `trung` 2.205 · `thap` 827 · `trung-binh`
- * 101 · `thấp` 4 (đếm 2026-08-28, chưa kể 979 mục «cao» không hiện cảnh báo).
- * Ba cách đầu in thẳng ra là tiếng Việt mất dấu trên 3.133 popup. Bảng nằm ở
- * lớp trình bày chứ không sửa dữ liệu: bốn agent đang ghi sống vào
- * `public/data/overlays/`, và dù có chuẩn hoá dữ liệu thì việc gộp hai cách
- * viết của CÙNG một mức vẫn phải làm ở đây.
- *
+ * Slug độ tin cậy → chữ đọc được. Tập giá trị do validate_ten_truong.mjs giữ.
  * Giá trị lạ giữ nguyên — mất chữ thì không ai biết là mất.
  */
-const MUC_TIN_CAY: Record<string, string> = {
-  trung: "trung bình",
-  "trung-binh": "trung bình",
-  thap: "thấp",
-  thấp: "thấp",
-};
+const MUC_TIN_CAY: Record<string, string> = { trung: "trung bình", thap: "thấp" };
 const mucTinCay = (muc: string): string => MUC_TIN_CAY[muc] ?? muc;
 
 /**
@@ -132,6 +120,10 @@ export interface OverlayItem {
     nam_hien_thi: string;
     trung_unesco: boolean;
     nguon: string[];
+    /** Tâm xã, phường của hạng mục (`scripts/neo_diem_thanh_phan.mjs`); null khi chưa neo được. */
+    lon: number | null;
+    lat: number | null;
+    don_vi_neo: string;
   }>;
   /**
    * Nguồn RIÊNG của từng mục.
@@ -233,6 +225,9 @@ export function parseOverlayItem(raw: unknown): OverlayItem {
         nam_hien_thi: str(d.nam_hien_thi),
         trung_unesco: d.trung_unesco === true,
         nguon: strs(d.nguon).filter(Boolean),
+        lon: num(d.lon),
+        lat: num(d.lat),
+        don_vi_neo: str(d.don_vi_neo),
       };
     }),
     // `sources` hay `nguon` tuỳ tệp; và cũng phải qua goSerialize vì mảng lồng
@@ -508,6 +503,7 @@ const khoiDiemThanhPhan = (o: OverlayItem): string => {
       String(o.diem_thanh_phan.length),
     )} hạng mục thuộc cụm di tích này</summary>` +
     `<p class="pu-tp-luu-y">Cả cụm được xếp hạng bằng một quyết định chung. Các hạng mục dưới đây không có quyết định xếp hạng riêng.</p>` +
+    nutHangMuc(o.ten, o.diem_thanh_phan) +
     `<ul>${o.diem_thanh_phan.map(muc).join("")}</ul></details>`
   );
 };

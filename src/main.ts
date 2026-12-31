@@ -38,7 +38,7 @@ import { initMocLichSu, capNhatMoc } from "./moc-lich-su";
 import { doiThoiKy, initKhungBanDo } from "./khung-ban-do";
 import { initDongThoiGian } from "./dong-thoi-gian";
 import { initThuVien, loadLiterature, htmlVanThoTinh } from "./thuvien";
-import { esc } from "./util/html";
+import { anhCommonsNho, esc } from "./util/html";
 import { fetchJson } from "./util/fetch";
 import { str, num, strs, rec, arr, itemsOf } from "./types/parse";
 import {
@@ -83,7 +83,10 @@ import {
   goThayThe,
   mauDangVe,
   chieuThayThe,
+  taiGeoThayThe,
+  vePhuVung,
 } from "./ban-do-thay-the";
+import { noiHangMuc } from "./hang-muc-cum";
 import { chayBienHinh, chuanBi, dungBienHinh, nhomTheoVung, taiLuoi, vienDonVi } from "./bien-hinh";
 import type { LuoiTinh, PhanVung } from "./bien-hinh";
 import type { DiemTrung } from "./ban-do-thay-the";
@@ -158,6 +161,34 @@ const PERIODS: Period[] = [
   { id: "vn-63", ten_nuoc: "CHXHCN Việt Nam", nhan: "Việt Nam · 63 tỉnh (1976–30/6/2025)", kind: "admin", ref: 1 },
   { id: "vn-34", ten_nuoc: "CHXHCN Việt Nam", nhan: "Việt Nam · 34 tỉnh (từ 1/7/2025)", kind: "admin", ref: 2 },
 ];
+
+interface TrieuDai {
+  /** Trùng `ky_id` của đơn vị hành chính xưa. */
+  id: string;
+  ten_nuoc: string;
+  ngan: string;
+  nhan: string;
+}
+/** Các triều đại trong một thời kỳ dài; đơn vị hành chính tô riêng theo từng triều. */
+const TRIEU_DAI: Record<string, TrieuDai[]> = {
+  "dai-viet-1490": [
+    { id: "dai-viet-ly", ten_nuoc: "Đại Việt", ngan: "Lý", nhan: "Đại Việt · nhà Lý (1010–1225)" },
+    { id: "dai-viet-tran", ten_nuoc: "Đại Việt", ngan: "Trần", nhan: "Đại Việt · nhà Trần (1225–1400)" },
+    { id: "dai-viet-ho", ten_nuoc: "Đại Ngu", ngan: "Hồ", nhan: "Đại Ngu · nhà Hồ (1400–1407)" },
+    { id: "dai-viet-1490", ten_nuoc: "Đại Việt", ngan: "Lê sơ", nhan: "Đại Việt · Lê sơ — cương vực ~1490 (Hồng Đức)" },
+    { id: "dai-viet-mac", ten_nuoc: "Đại Việt", ngan: "Mạc", nhan: "Đại Việt · nhà Mạc (1527–1677)" },
+    { id: "dai-viet-le-trung-hung", ten_nuoc: "Đại Việt", ngan: "Lê trung hưng", nhan: "Đại Việt · Lê trung hưng và các chúa Nguyễn (thế kỷ XVI–XVIII)" },
+  ],
+  "dai-nam-1838": [
+    { id: "dai-nam-1802", ten_nuoc: "Việt Nam", ngan: "1802–1831", nhan: "Việt Nam · trấn và dinh thời Gia Long, Minh Mạng (1802–1831)" },
+    { id: "dai-nam-1838", ten_nuoc: "Đại Nam", ngan: "Khoảng 1838", nhan: "Đại Nam · nhà Nguyễn — cương vực ~1838" },
+    { id: "dai-nam-1876", ten_nuoc: "Đại Nam", ngan: "1876–1886", nhan: "Đại Nam · Nam Kỳ năm 1876, Bắc Kỳ năm 1886" },
+  ],
+};
+const trieuDangChon: Record<string, string> = {};
+const trieuCua = (p: Period): TrieuDai | undefined =>
+  TRIEU_DAI[p.id]?.find((t) => t.id === (trieuDangChon[p.id] ?? p.id));
+const kyDonViCua = (p: Period): string => trieuCua(p)?.id ?? p.id;
 
 // Năm mở đầu ĐOẠN RÃNH của từng thời kỳ, dùng để đặt mốc lịch sử vào đúng chỗ
 // trên thanh trượt (xem moc-lich-su.ts).
@@ -909,8 +940,9 @@ interface DonViXua {
   ky_id: string;
   thoi_ky: string;
   ly_so: string;
-  lat: number;
-  lon: number;
+  /** null: chưa tra được lỵ sở, bản đồ chỉ đặt tên giữa vùng tô. */
+  lat: number | null;
+  lon: number | null;
   nay_la: string;
   ghi_chu: string;
   do_tin_cay: string;
@@ -930,8 +962,8 @@ const parseDonViXua = (raw: unknown): DonViXua => {
     ky_id: str(r.ky_id),
     thoi_ky: str(r.thoi_ky),
     ly_so: str(r.ly_so),
-    lat: num(r.lat) ?? 0,
-    lon: num(r.lon) ?? 0,
+    lat: num(r.lat),
+    lon: num(r.lon),
     nay_la: str(r.nay_la),
     ghi_chu: str(r.ghi_chu),
     do_tin_cay: str(r.do_tin_cay),
@@ -980,6 +1012,22 @@ const MAU_CAP_DON_VI: ExpressionSpecification = [
   "#0f766e",
   "thừa tuyên",
   "#b02020",
+  "đạo",
+  "#9a3412",
+  "lộ",
+  "#0e7490",
+  "phủ lộ",
+  "#0e7490",
+  "kinh",
+  "#b45309",
+  "trấn",
+  "#15803d",
+  "châu",
+  "#a21caf",
+  "dinh",
+  "#be123c",
+  "khu vực hành chính",
+  "#4338ca",
   "tỉnh",
   "#1d4ed8",
   "mốc cương vực",
@@ -1136,14 +1184,14 @@ function ensureDonViXua(): Promise<void> {
       type: "geojson",
       data: {
         type: "FeatureCollection",
-        features: data.items.map((it) => ({
-          type: "Feature" as const,
-          properties: { ...it },
-          geometry: {
-            type: "Point" as const,
-            coordinates: tachDiemTrung(it.lon, it.lat),
-          },
-        })),
+        features: [
+          ...data.items.flatMap((it) =>
+            it.lon === null || it.lat === null
+              ? []
+              : [{ type: "Feature" as const, properties: { ...it, co_diem: true }, geometry: { type: "Point" as const, coordinates: tachDiemTrung(it.lon, it.lat) } }],
+          ),
+          ...nhanGiuaVung(vung).map((n) => ({ type: "Feature" as const, properties: n, geometry: { type: "Point" as const, coordinates: [n.lon, n.lat] } })),
+        ],
       },
     });
     map.addLayer(
@@ -1172,8 +1220,8 @@ function ensureDonViXua(): Promise<void> {
           ...textFont(FONT_LABEL),
           "text-field": ["get", "ten"],
           "text-size": ["interpolate", ["linear"], ["zoom"], 4, 10, 8, 13],
-          "text-offset": [0, 1.1],
-          "text-anchor": "top",
+          "text-offset": ["case", ["has", "co_diem"], ["literal", [0, 1.1]], ["literal", [0, 0]]],
+          "text-anchor": ["case", ["has", "co_diem"], "top", "center"],
           "text-max-width": 9,
           "text-optional": true,
         },
@@ -1216,7 +1264,52 @@ function apDonViXua(kyId: string): void {
     "don-vi-xua-diem",
     "don-vi-xua-nhan",
   ])
-    if (map.getLayer(id)) map.setFilter(id, loc as never);
+    if (map.getLayer(id)) map.setFilter(id, (id === "don-vi-xua-diem" ? ["all", ["has", "co_diem"], loc] : loc) as never);
+}
+
+/** Tên đơn vị chưa tra được lỵ sở, đặt giữa vùng tô; toạ độ do build_vung_don_vi_xua.mjs tính. */
+const nhanGiuaVung = (vung: GeoJSON.Feature[]): Array<{ ky_id: string; ten: string; lon: number; lat: number }> =>
+  vung.flatMap((f) => {
+    const p = rec(f.properties);
+    const [lon, lat] = [num(p.nhan_lon), num(p.nhan_lat)];
+    return lon === null || lat === null ? [] : [{ ky_id: str(p.ky_id), ten: str(p.don_vi_ten).replace(/\s*\(.*\)$/, ""), lon, lat }];
+  });
+
+/** Thời kỳ không có lớp tỉnh vẫn phải vẽ hình hai quần đảo và các đảo, cùng với nhãn. */
+function hienDao(hien: boolean): void {
+  if (!coWebGL || !map.getLayer("chu-quyen-labels")) return;
+  if (!map.getSource("chu-quyen-dao")) {
+    if (!hien) return;
+    map.addSource("chu-quyen-dao", { type: "geojson", data: `${import.meta.env.BASE_URL}data/boundaries/vn-63-tinh-truoc-2025.geojson` });
+    map.addLayer({ id: "chu-quyen-dao-nen", type: "fill", source: "chu-quyen-dao", filter: ["has", "loai"], paint: { "fill-color": "#dc2626", "fill-opacity": 0.55 } }, "chu-quyen-labels");
+    map.addLayer({ id: "chu-quyen-dao-vien", type: "line", source: "chu-quyen-dao", filter: ["has", "loai"], paint: { "line-color": "#b91c1c", "line-width": 1.2 } }, "chu-quyen-labels");
+  }
+  for (const l of ["chu-quyen-dao-nen", "chu-quyen-dao-vien"]) map.setLayoutProperty(l, "visibility", hien ? "visible" : "none");
+}
+
+function hienTrieuDai(p: Period): void {
+  const ds = TRIEU_DAI[p.id];
+  let o = document.getElementById("chon-trieu");
+  if (!o) {
+    if (!ds) return;
+    o = document.createElement("div");
+    o.id = "chon-trieu";
+    o.setAttribute("role", "group");
+    o.setAttribute("aria-label", "Chọn triều đại hoặc mốc năm trong thời kỳ");
+    document.getElementById("app")?.append(o);
+    o.addEventListener("click", (e) => {
+      const id = (e.target as Element).closest<HTMLElement>("[data-trieu]")?.dataset.trieu;
+      if (!id) return;
+      trieuDangChon[PERIODS[currentPeriod].id] = id;
+      hinhDangHien = null;
+      setPeriod(currentPeriod);
+      document.querySelector<HTMLElement>(`[data-trieu="${id}"]`)?.focus();
+    });
+  }
+  o.hidden = !ds;
+  document.documentElement.classList.toggle("co-chon-trieu", !!ds);
+  const chon = kyDonViCua(p);
+  o.innerHTML = (ds ?? []).map((t) => `<button type="button" data-trieu="${t.id}" aria-pressed="${t.id === chon}">${esc(t.ngan)}</button>`).join("");
 }
 
 // --- Animation Nam tiến: lộ dần các tỉnh (bản đồ 34 tỉnh) theo mốc sáp nhập ---
@@ -1348,8 +1441,28 @@ function ensureNamTienGeo(): void {
   }
 }
 
+// Cùng các mốc màu với biểu thức `fill-color` của lớp nam-tien-fill ở trên.
+const MAU_NAM_TIEN: [number, string][] = [[0, "#7f1d1d"], [3, "#dc2626"], [6, "#f97316"], [9, "#f59e0b"], [11, "#fde047"]];
+
+async function veNamTienThayThe(): Promise<void> {
+  const geo = await taiGeoThayThe(`${import.meta.env.BASE_URL}${ERAS[2].file}`);
+  // Panel đã đóng trong lúc chờ tệp thì không vẽ lại lớp vừa gỡ.
+  if (document.getElementById("namtien-panel")?.hidden !== false) return;
+  const buocCua = new Map(namTienMoc.flatMap((m) => m.tinh_moi.map((s) => [s, m.buoc] as const)));
+  vePhuVung(
+    "nam-tien",
+    (geo?.features ?? []).flatMap((f) => {
+      const buoc = buocCua.get(slugify(str(f.properties?.ten_tinh)));
+      if (buoc === undefined || buoc > namTienStep) return [];
+      const mau = MAU_NAM_TIEN.filter(([b]) => b <= buoc).pop()?.[1];
+      return [{ hinh: f.geometry, mau, lop: buoc === namTienStep ? "bdtt-phu-moi" : "" }];
+    }),
+  );
+}
+
 function setNamTienStep(step: number): void {
   namTienStep = Math.max(0, Math.min(step, namTienMax()));
+  if (!coWebGL) void veNamTienThayThe();
   const f = ["<=", ["get", "nt_step"], namTienStep];
   for (const id of ["nam-tien-fill", "nam-tien-line"])
     if (map.getLayer(id)) map.setFilter(id, f as never);
@@ -1381,7 +1494,8 @@ function namTienPlay(): void {
   renderNamTienPanel();
 }
 function activateNamTien(on: boolean): void {
-  if (on) ensureNamTienGeo();
+  if (on && coWebGL) ensureNamTienGeo();
+  if (!on && !coWebGL) vePhuVung("nam-tien", []);
   const v = on ? "visible" : "none";
   for (const id of ["nam-tien-fill", "nam-tien-line", "nam-tien-front"])
     if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", v);
@@ -1650,9 +1764,8 @@ map.on("load", () => {
 
   initSongNui();
   initCuongVuc();
-  // Hoạt cảnh Nam tiến tô tỉnh bằng bộ lọc của MapLibre; không có WebGL thì
-  // nút của nó mở ra một bảng điều khiển không điều khiển gì.
-  if (coWebGL) initNamTien();
+  initNamTien();
+  noiHangMuc(map, coWebGL);
   // Nam tiến thêm nút BÊN TRONG map.on("load") — gọi lại để hút nốt vào «Khám phá».
   gomNutTopbar();
   setPeriod(currentPeriod);
@@ -2162,6 +2275,15 @@ function datDoiChieu(eraId: string): void {
   const era = ERAS.find((e) => e.id === eraId);
   if (!era) {
     if (ghi) ghi.textContent = "";
+    if (!coWebGL) vePhuVung("doi-chieu", []);
+    return;
+  }
+  if (ghi) ghi.textContent = `Nét đứt xanh = ranh giới ${era.label}. Nét liền = thời kỳ đang xem.`;
+  if (!coWebGL) {
+    void taiGeoThayThe(`${import.meta.env.BASE_URL}${era.file}`).then((geo) => {
+      const chon = document.querySelector<HTMLSelectElement>("#lc-doi-chieu")?.value;
+      if (chon === eraId) vePhuVung("doi-chieu", (geo?.features ?? []).map((f) => ({ hinh: f.geometry })));
+    });
     return;
   }
   ensureEra(era);
@@ -2185,7 +2307,6 @@ function datDoiChieu(eraId: string): void {
     truocLopNhanDoiChieu(),
   );
   capNhatDoiChieu();
-  if (ghi) ghi.textContent = `Nét đứt xanh = ranh giới ${era.label}. Nét liền = thời kỳ đang xem.`;
 }
 
 // Chọn 1 thời kỳ trong DÒNG THỜI GIAN HỢP NHẤT: hiện đúng lớp địa lý (cương vực
@@ -2199,15 +2320,18 @@ function setPeriod(i: number): void {
   const p = PERIODS[i];
   setEra(p.kind === "admin" ? (p.ref as number) : -1);
   applyCuongVuc(p.kind === "cuongvuc" ? (p.ref as string) : "off");
-  apDonViXua(p.id);
+  apDonViXua(kyDonViCua(p));
+  hienTrieuDai(p);
+  hienDao(p.kind !== "admin");
+  const nhan = trieuCua(p)?.nhan ?? p.nhan;
   const label = document.getElementById("period-label");
-  if (label) label.textContent = p.nhan;
+  if (label) label.textContent = nhan;
   const slider = document.getElementById("timeline") as HTMLInputElement | null;
   if (slider) {
     slider.value = String(i);
     // Trình đọc màn hình đọc thanh trượt là "3 trên 12" — một con số không nói
     // lên điều gì. aria-valuetext thay số bằng chính tên thời kỳ.
-    slider.setAttribute("aria-valuetext", p.nhan);
+    slider.setAttribute("aria-valuetext", nhan);
     // Phần rãnh ĐÃ ĐI QUA tô sáng (xem #timeline::-webkit-slider-runnable-track).
     const het = PERIODS.length - 1;
     slider.style.setProperty("--tien-do", `${het ? (i / het) * 100 : 0}%`);
@@ -2223,7 +2347,7 @@ function setPeriod(i: number): void {
   // Note mốc chỉ bung ra khi NGƯỜI DÙNG đổi thời kỳ. Lúc khởi động setPeriod
   // cũng chạy, mà một hộp tự hiện lên che bản đồ ngay khi mở trang thì phiền.
   // Bảng thời kỳ đang mở thì nó giới thiệu thời kỳ; note mốc chỉ bung khi bấm đúng vạch mốc.
-  capNhatMoc(i, daDoiThoiKy && !document.documentElement.classList.contains("co-bang-ky"));
+  capNhatMoc(i, daDoiThoiKy && truoc !== p && !document.documentElement.classList.contains("co-bang-ky"), nhan);
   doiThoiKy(i);
   void doiHinhThoiKy(truoc, p);
 }
@@ -2252,7 +2376,8 @@ async function phanVungCua(p: Period, l: LuoiTinh): Promise<PhanVung | null> {
     };
   }
   const vung = await layVungXua();
-  const nhom = nhomTheoVung(l, vung, p.id);
+  const ky = kyDonViCua(p);
+  const nhom = nhomTheoVung(l, vung, ky);
   if (!nhom.some(Boolean)) return null;
   const cap = new Map(vung.map((f) => [String(f.properties?.don_vi_id), String(f.properties?.cap)]));
   const mau = coWebGL ? null : new Map(mauDangVe());
@@ -2261,7 +2386,7 @@ async function phanVungCua(p: Period, l: LuoiTinh): Promise<PhanVung | null> {
     return String(MAU_CAP_DON_VI[i > 1 ? i + 1 : MAU_CAP_DON_VI.length - 1]);
   };
   return {
-    id: p.id,
+    id: ky,
     nhom,
     mau: (n) => mau?.get(n) ?? mauCap(n),
     duc: coWebGL ? 0.22 : 0.45,
@@ -2369,7 +2494,9 @@ async function veThoiKyThayThe(p: Period): Promise<void> {
     p.kind === "ten" ? [taiLuoi(), layVungXua(), fetchJson("data/geo/don-vi-hanh-chinh-xua.json", itemsOf(parseDonViXua))] : [null, [], null],
   );
   if (PERIODS[currentPeriod] !== p) return;
-  const vung = tatCa.filter((f) => f.properties?.ky_id === p.id);
+  const ky = kyDonViCua(p);
+  const trieu = trieuCua(p);
+  const vung = tatCa.filter((f) => f.properties?.ky_id === ky);
   const coVung = l !== null && vung.length > 0;
   const era = p.kind === "admin" ? ERAS[p.ref as number] : null;
   const nen = era ?? ERAS[ERAS.length - 1];
@@ -2394,16 +2521,19 @@ async function veThoiKyThayThe(p: Period): Promise<void> {
     vung: coVung
       ? {
           ds: vung,
-          vien: vienDonVi(l, nhomTheoVung(l, vung, p.id)),
-          nhan: (donVi?.items ?? []).filter((x) => x.ky_id === p.id && x.lon !== null && x.lat !== null).map((x) => ({ ten: x.ten, lon: Number(x.lon), lat: Number(x.lat) })),
+          vien: vienDonVi(l, nhomTheoVung(l, vung, ky)),
+          nhan: [
+            ...(donVi?.items ?? []).flatMap((x) => (x.ky_id !== ky || x.lon === null || x.lat === null ? [] : [{ ten: x.ten.replace(/\s*\(.*\)$/, ""), lon: x.lon, lat: x.lat }])),
+            ...nhanGiuaVung(vung),
+          ],
         }
       : null,
     chuThich: era
       ? ""
       : coVung
-      ? `${p.nhan}: màu tô theo đơn vị hành chính xưa, đặt lên ranh giới tỉnh ngày nay. Sử sách không chép đường biên của các đơn vị này.`
+      ? `${trieu?.nhan ?? p.nhan}: vùng tô theo ranh giới tỉnh ngày nay, chỉ gần đúng. Tỉnh chưa tra được nguồn để trống.`
       : `${p.nhan}: thời kỳ này chưa có ranh giới số hoá. Hình nền là lãnh thổ Việt Nam ngày nay, dùng để định vị.`,
-    tenNuoc: p.kind === "ten" ? { ten: p.ten_nuoc, ...(p.id === "dai-nam-1838" ? { lon: 107.3, lat: 15.2 } : { lon: 105.4, lat: 20.9 }) } : null,
+    tenNuoc: p.kind === "ten" ? { ten: trieu?.ten_nuoc ?? p.ten_nuoc, ...(p.id === "dai-nam-1838" ? { lon: 107.3, lat: 15.2 } : { lon: 105.4, lat: 20.9 }) } : null,
     them:
       p.kind === "cuongvuc"
         ? {
@@ -3005,12 +3135,12 @@ function apTuVungTheoCheDo(): void {
 // đây lại là câu KHÔNG được phép hiểu sai. Nên viết hẳn hai bản, giữ nguyên hai
 // điều bắt buộc: đây là phỏng dựng, và nó KHÔNG phải bản đồ chủ quyền.
 const GHI_CHU_CUONG_VUC_NGUOI_LON =
-  "Cương vực cổ là hình phỏng dựng gần đúng, không phải bản đồ chủ quyền. Thời Bắc thuộc, Đại Việt 1490 và Đại Nam 1838, bản đồ tô các đơn vị hành chính xưa lên ranh giới tỉnh ngày nay; các thời kỳ còn lại trước 1887 chỉ ghi tên nước vì chưa có nguồn đủ chính xác để vẽ đường biên.";
+  "Cương vực cổ là hình phỏng dựng gần đúng, không phải bản đồ chủ quyền. Từ Nam Việt đến năm 1886, bản đồ tô các đơn vị hành chính xưa lên ranh giới tỉnh ngày nay; tỉnh chưa tra được nguồn để trống. Văn Lang và Vạn Xuân chỉ ghi tên nước vì chưa có nguồn đủ chính xác.";
 const GHI_CHU_CUONG_VUC: Record<CheDo, string> = {
   "nguoi-lon": GHI_CHU_CUONG_VUC_NGUOI_LON,
   toi: GHI_CHU_CUONG_VUC_NGUOI_LON,
   "tre-em":
-    "Hình nước ta thời xưa chỉ là bản vẽ phỏng đoán cho dễ hình dung, KHÔNG phải bản đồ biên giới chính thức. Có ba thời kỳ được tô màu theo quận, thừa tuyên hoặc tỉnh ngày xưa, đặt lên bản đồ các tỉnh ngày nay. Những thời kỳ khác chỉ ghi tên nước, vì các nhà sử học vẫn đang tìm hiểu đường biên giới thật.",
+    "Hình nước ta thời xưa chỉ là bản vẽ phỏng đoán cho dễ hình dung, KHÔNG phải bản đồ biên giới chính thức. Từ thời Nam Việt trở đi, màu trên bản đồ cho biết mỗi quận, lộ, trấn ngày xưa nằm ở tỉnh nào ngày nay. Tỉnh để trống là nơi chưa tìm được sách ghi lại.",
 };
 
 function capNhatGhiChuCuongVuc(): void {
@@ -3088,7 +3218,15 @@ const list = (items: string[] | undefined) =>
 const listKho = (items: string[] | undefined) =>
   items?.length ? `<ul>${items.map((i) => `<li>${escVanKho(i)}</li>`).join("")}</ul>` : "";
 
-function profileHtml(p: ProvinceProfile): string {
+/** Chế độ trẻ em: hai câu đầu hiện ngay, phần còn lại nằm sau «Đọc thêm». */
+function tongQuanHtml(chu: string, treEm: boolean): string {
+  const cau = chu.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?](?=\S)|$)/g) ?? [chu];
+  if (!treEm || cau.length <= 3) return `<p class="tong-quan">${escVanKho(chu)}</p>`;
+  const dau = cau.slice(0, 2).join("");
+  return `<p class="tong-quan">${escVanKho(dau.trim())}</p><details class="profile-section"><summary>Đọc thêm</summary><p>${escVanKho(chu.slice(dau.length).trim())}</p></details>`;
+}
+
+function profileHtml(p: ProvinceProfile, treEm: boolean): string {
   const vh = p.van_hoa ?? {};
   const section = (title: string, body: string, open = false) =>
     body
@@ -3096,14 +3234,14 @@ function profileHtml(p: ProvinceProfile): string {
       : "";
   return `
     ${p.trang_thai === "draft" ? `<p class="draft-badge">Bản nháp — đang kiểm chứng nguồn</p>` : ""}
-    <p class="tong-quan">${escVanKho(p.tong_quan)}</p>
+    ${tongQuanHtml(p.tong_quan, treEm)}
     <p class="giai-nghia"><em>${escVanKho(p.giai_nghia_ten)}</em></p>
     ${section(
       "Tên gọi qua các thời kỳ",
       `<table class="facts">${p.ten_thoi_ky
         .map((t) => `<tr><th>${esc(t.ten)}</th><td>${esc(t.thoi_ky)}</td></tr>`)
         .join("")}</table>`,
-      true,
+      !treEm,
     )}
     ${section("Dấu mốc lịch sử", listKho(p.lich_su))}
     ${section(
@@ -3329,11 +3467,14 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
             <div class="media-gallery">${imgs.map(mediaImgHtml).join("")}</div>
            </details>`
         : "";
+      // Trẻ em xem ảnh trước, đọc sau.
+      const treEm = cheDoHienTai() === "tre-em";
       slot.innerHTML =
+        (treEm ? gallery : "") +
         (profile
-          ? profileHtml(profile)
+          ? profileHtml(profile, treEm)
           : `<p class="muted coming-soon">Hồ sơ bách khoa đầy đủ của tỉnh này đang được biên soạn.</p>`) +
-        gallery +
+        (treEm ? "" : gallery) +
         `<div id="profile-them" class="profile-them" aria-live="polite"></div>`;
     });
 
@@ -3457,7 +3598,7 @@ function mediaImgHtml(m: MediaImage): string {
           m.nguon?.length ? ` · ${m.nguon.map(esc).join(" · ")}` : ""
         }`;
   return `<figure class="media-fig">
-    <img loading="lazy" src="${esc(m.url)}" alt="${esc(m.ten)}" />
+    <img loading="lazy" src="${esc(anhCommonsNho(m.url, 960))}" alt="${esc(m.ten)}" />
     <figcaption>${MUC_LABEL[m.muc] ?? ""} <b>${esc(m.ten)}</b>${
       m.mo_ta ? ` — ${esc(m.mo_ta)}` : ""
     }<br/><span class="muted">${credit}</span></figcaption>

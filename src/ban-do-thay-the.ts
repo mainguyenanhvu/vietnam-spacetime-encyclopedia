@@ -76,6 +76,7 @@ interface TrangThai {
   gNen: SVGGElement;
   gKy: SVGGElement;
   gTen: SVGGElement;
+  gPhu: SVGGElement;
   gDiem: SVGGElement;
   gNhan: SVGGElement;
   ghim: SVGPathElement;
@@ -172,11 +173,28 @@ function datKhung(k: KhungNhin): void {
   const net = mucPhongHienTai() >= PHONG_NET;
   tt.hop.classList.toggle("bdtt-gan", net);
   if (net && tt.gNen.childElementCount < 2) tt.gNen.appendChild(anhNen("viet-nam"));
-  for (const t of tt.svg.querySelectorAll<SVGTextElement>(".bdtt-nhan text, .bdtt-ten text")) {
+  for (const t of tt.svg.querySelectorAll<SVGTextElement>(".bdtt-nhan text, .bdtt-ten text, .bdtt-phu text")) {
     t.setAttribute("font-size", lam(Number(t.dataset.co ?? 12.5) * dv));
     t.setAttribute("stroke-width", lam(3.2 * dv));
   }
+  anNhanDe(dv);
   datViTriPopup();
+}
+
+/** Hạng mục của một cụm thường ở sát nhau: nhãn nào đè lên nhãn đã đặt thì ẩn tới khi phóng gần. */
+function anNhanDe(dv: number): void {
+  const daDat: Array<{ x: number; y: number; w: number; h: number }> = [];
+  if (!tt) return;
+  // Nhãn hai quần đảo đứng đầu danh sách nên không bao giờ bị ẩn.
+  const chuQuyen = tt.gNhan.querySelectorAll<SVGTextElement>(".bdtt-chu-quyen");
+  const khac = tt.svg.querySelectorAll<SVGTextElement>(".bdtt-phu text, .bdtt-co-vung .bdtt-ten text, .bdtt-nhan .bdtt-ten-nuoc");
+  for (const t of [...chuQuyen, ...khac]) {
+    const co = Number(t.dataset.co ?? 12.5);
+    const o = { x: Number(t.getAttribute("x")) / dv, y: Number(t.getAttribute("y")) / dv, w: Math.max(...[...t.children].map((s) => s.textContent?.length ?? 0)) * co * 0.55, h: co * 1.2 * t.childElementCount };
+    const de = daDat.some((d) => Math.abs(d.x - o.x) < (d.w + o.w) / 2 && Math.abs(d.y - o.y) < (d.h + o.h) / 2);
+    t.style.display = de ? "none" : "";
+    if (!de) daDat.push(o);
+  }
 }
 
 /** Lề của toàn cảnh đo theo dải chip và bảng lớp, hai thứ dựng sau bản đồ. */
@@ -263,6 +281,11 @@ export function taoBanDoGia(): MlMap {
     easeTo: (o) => (denTam(o), gia),
     jumpTo: (o) => (denTam(o), gia),
     fitBounds: (b) => {
+      if (Array.isArray(b)) {
+        const [[tay, nam], [dong, bac]] = b as [[number, number], [number, number]];
+        vuaKhung(tay, nam, dong, bac);
+        return gia;
+      }
       const r = b as { getWest?: () => number; getSouth?: () => number; getEast?: () => number; getNorth?: () => number };
       if (r.getWest && r.getSouth && r.getEast && r.getNorth)
         vuaKhung(r.getWest(), r.getSouth(), r.getEast(), r.getNorth());
@@ -345,12 +368,13 @@ export function khoiDongBanDoThayThe(
   gNen.appendChild(anhNen("khu-vuc"));
   const gKy = el("g", "bdtt-ky");
   const gTen = el("g", "bdtt-ten");
+  const gPhu = el("g", "bdtt-phu");
   const gDiem = el("g", "bdtt-diem");
   const ghim = el("path", "bdtt-ghim");
   const gNhan = el("g", "bdtt-nhan");
-  svg.append(gNen, gKy, gTen, gDiem, ghim, gNhan);
+  svg.append(gNen, gKy, gTen, gPhu, gDiem, ghim, gNhan);
   goc.prepend(svg);
-  tt = { hop: goc, svg, gNen, gKy, gTen, gDiem, gNhan, ghim, chuThich, bamDiem };
+  tt = { hop: goc, svg, gNen, gKy, gTen, gPhu, gDiem, gNhan, ghim, chuThich, bamDiem };
   datNhanChuQuyen();
   datKhung(khungToanCanh());
   noiThaoTac(goc, svg);
@@ -626,6 +650,7 @@ export async function veThoiKy(tk: ThoiKyThayThe): Promise<void> {
         ? ds.flatMap((f) => tenTinh(f, tk) ?? [])
         : []),
   );
+  tt.svg.classList.toggle("bdtt-co-vung", tk.vung !== null);
   datNhanChuQuyen();
   if (tk.tenNuoc) tt.gNhan.prepend(nhanChu([tk.tenNuoc.ten], tk.tenNuoc.lon, tk.tenNuoc.lat, "bdtt-ten-nuoc", 24));
   for (const f of them?.features ?? []) {
@@ -634,6 +659,65 @@ export async function veThoiKy(tk: ThoiKyThayThe): Promise<void> {
   }
   datKhung(khung);
 }
+
+function nhomPhu(ten: string): SVGGElement | null {
+  if (!tt) return null;
+  tt.gPhu.querySelector(`[data-phu="${ten}"]`)?.remove();
+  const g = el("g", `bdtt-phu-${ten}`);
+  g.dataset.phu = ten;
+  tt.gPhu.appendChild(g);
+  return g;
+}
+
+/** Vẽ một lớp vùng tạm (Nam tiến, đối chiếu) lên trên thời kỳ đang xem; mảng rỗng là gỡ. */
+export function vePhuVung(ten: string, ds: Array<{ hinh: GeoJSON.Geometry; mau?: string; lop?: string }>): void {
+  const g = nhomPhu(ten);
+  for (const v of ds) {
+    const { net } = duongNet(v.hinh, 0);
+    if (!net) continue;
+    const d = el("path", v.lop);
+    d.setAttribute("d", net);
+    if (v.mau) d.style.fill = v.mau;
+    g?.appendChild(d);
+  }
+}
+
+/** Ảnh bản đồ cổ đặt theo bốn góc đã căn, dưới tên tỉnh và nhãn chủ quyền; `null` là gỡ. */
+export function vePhuAnh(ten: string, anh: { url: string; goc: number[][]; mo: number } | null): void {
+  if (!tt) return;
+  tt.svg.querySelector(`[data-phu-anh="${ten}"]`)?.remove();
+  if (!anh) return;
+  const lon = anh.goc.map((g) => g[0]);
+  const lat = anh.goc.map((g) => g[1]);
+  const [x, y] = [X(Math.min(...lon)), Y(Math.max(...lat))];
+  const o = el("image", "bdtt-phu-anh");
+  o.dataset.phuAnh = ten;
+  for (const [k, v] of Object.entries({
+    href: anh.url,
+    x: lam(x),
+    y: lam(y),
+    width: lam(X(Math.max(...lon)) - x),
+    height: lam(Y(Math.min(...lat)) - y),
+    preserveAspectRatio: "none",
+    opacity: String(anh.mo),
+  }))
+    o.setAttribute(k, v);
+  tt.gTen.before(o);
+}
+
+/** Điểm có tên của một cụm di tích; mảng rỗng là gỡ. */
+export function vePhuDiem(ten: string, ds: Array<{ ten: string; lon: number; lat: number }>): void {
+  const g = nhomPhu(ten);
+  if (!g) return;
+  for (const p of ds) {
+    const d = el("path", "bdtt-phu-cham");
+    d.setAttribute("d", `M${lam(X(p.lon))} ${lam(Y(p.lat))}h0`);
+    g.append(d, nhanChu([p.ten], p.lon, p.lat, "", 11));
+  }
+  datKhung(khung);
+}
+
+export { taiGeo as taiGeoThayThe };
 
 export function datDiem(lopId: string, muc: DiemThayThe[], mau: string): void {
   if (!tt || lopDiem.has(lopId)) return;

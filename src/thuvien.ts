@@ -21,9 +21,11 @@ import { escVan } from "./popup-noi-dung";
 import { fetchJson } from "./util/fetch";
 import { str, num, strs, oneOf, rec, arr, itemsOf } from "./types/parse";
 import { showOnly } from "./panels";
+import { chieuBanDoNho, napBanDoNho, type BanDoNho } from "./ban-do-nho";
 // Trình đọc toàn văn — lớp phủ riêng, KHÔNG phải panel. Xem đầu doc-sach.ts
 // giải thích vì sao nó không đi qua sổ đăng ký panel.
 import { moTrinhDoc, dangDaiSach, type SachDoc } from "./doc-sach";
+import { CHU_DE_TO_DIA_HINH, TEN_TAB_TO_DIA_HINH, noiToDiaHinh, toDiaHinhKhungHtml } from "./to-dia-hinh";
 import { CHU_DE_THU_MUC, TEN_TAB_THU_MUC, thuMucKhungHtml, noiThuMuc } from "./thu-muc-ban-do";
 import { CHU_DE_KHO_BAN_DO, TEN_TAB_KHO_BAN_DO, khoBanDoKhungHtml, noiKhoBanDo } from "./kho-ban-do-xua";
 
@@ -313,7 +315,9 @@ interface BanDoCo {
   anh?: string;
   anh_nguon?: string;
   anh_giay_phep?: string;
+  anh_chu_thich?: string;
   nguon: string[];
+  diem_neo: Array<{ ten_xua: string; ten_nay: string; lon: number | null; lat: number | null }>;
 }
 
 const parseBanDoCo = (raw: unknown): BanDoCo => {
@@ -332,7 +336,9 @@ const parseBanDoCo = (raw: unknown): BanDoCo => {
     // `anh_ghi_chu` là sổ tay biên tập (vì sao chưa gắn ảnh, đã tra kho nào):
     // cố ý không parse, để không renderer nào in nó ra cho người đọc.
     anh_giay_phep: str(r.anh_giay_phep),
+    anh_chu_thich: str(r.anh_chu_thich),
     nguon: strs(r.nguon),
+    diem_neo: arr(r.diem_neo, (x) => ({ ten_xua: str(rec(x).ten_xua), ten_nay: str(rec(x).ten_nay), lon: num(rec(x).lon), lat: num(rec(x).lat) })),
   };
 };
 
@@ -460,6 +466,7 @@ let literatureCache: ThuVienData | null = null;
  */
 export async function loadLiterature(): Promise<ThuVienData> {
   if (literatureCache) return literatureCache;
+  banDoNho = await napBanDoNho();
   const [
     chuDe, poems, hcmWorks, aboutHcm, vanXuoiHcm, anecdotes, hcm,
     caDao, baiHat, tuLieu, banDoCo, gioiThieu, suKy, vanXuoiVungMien, thoMoi,
@@ -953,6 +960,30 @@ function mucTuBaiHat(b: BaiHat): Muc {
   };
 }
 
+let banDoNho: BanDoNho | null = null;
+
+/** Tấm chưa có ảnh dùng được: sơ đồ tự vẽ, đặt địa danh ghi trên tấm lên bản đồ hôm nay. */
+function soDoDiaDanh(b: BanDoCo): string {
+  const diem = b.diem_neo.filter((d) => d.lon !== null && d.lat !== null);
+  if (!banDoNho || !diem.length) return `<p class="lib-phu">Chưa có bản quét đủ điều kiện để hiển thị.</p>`;
+  const { w, h, tinh, dao } = banDoNho;
+  const cham = diem.map((d, i) => {
+    const [x, y] = chieuBanDoNho(d.lon as number, d.lat as number);
+    return `<circle class="lib-sd-cham" cx="${x}" cy="${y}" r="10"/><text class="lib-sd-so" x="${x}" y="${y + 4.5}">${i + 1}</text>`;
+  });
+  const nhanDao = dao
+    .filter((d) => d.ten.startsWith("Quần đảo"))
+    .map((d) => `<text class="lib-sd-dao" x="${Math.min(d.x, w - 62)}" y="${d.ten.endsWith("Hoàng Sa") ? d.y - 24 : d.y + 28}">${esc(d.ten)}</text>`);
+  return `<figure class="lib-so-do">
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Sơ đồ địa danh của ${esc(b.ten)} trên bản đồ Việt Nam, có quần đảo Hoàng Sa và quần đảo Trường Sa">
+      <g class="lib-sd-dat">${tinh.map((t) => `<path d="${esc(t.d)}"/>`).join("")}</g>
+      <g class="lib-sd-quan-dao">${dao.map((d) => `<path d="${esc(d.d)}"/>`).join("")}</g>${nhanDao.join("")}${cham.join("")}
+    </svg>
+    <figcaption><ol>${diem.map((d) => `<li><b>${esc(d.ten_xua)}</b>: ${esc(d.ten_nay)}</li>`).join("")}</ol>
+    <p>Sơ đồ tự vẽ theo mô tả của nguồn, đặt trên bản đồ hiện nay. Đây chưa phải ảnh chụp tấm bản đồ gốc.</p></figcaption>
+  </figure>`;
+}
+
 function mucTuBanDo(b: BanDoCo): Muc {
   return {
     id: b.id,
@@ -972,8 +1003,9 @@ function mucTuBanDo(b: BanDoCo): Muc {
       ${
         b.anh
           ? `<img class="lib-ban-do-anh" loading="lazy" alt="${esc(b.ten)}" src="${esc(anhCommonsNho(b.anh, 960))}" />
+             ${b.anh_chu_thich ? `<p>${escVan(b.anh_chu_thich)}</p>` : ""}
              <p class="lib-phu">${esc(b.anh_giay_phep ?? "")}${b.anh_nguon ? ` · ${esc(b.anh_nguon)}` : ""}</p>`
-          : `<p class="lib-phu">Chưa có bản quét đủ điều kiện để hiển thị.</p>`
+          : soDoDiaDanh(b)
       }
       ${b.noi_luu_giu ? `<p class="lib-phu">Lưu giữ tại: ${esc(b.noi_luu_giu)}</p>` : ""}`,
   };
@@ -1511,6 +1543,8 @@ function danhSachHtml(): string {
     ),
     `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_THU_MUC ? " lib-tab-chon" : ""}"
        data-chu-de="${CHU_DE_THU_MUC}" aria-pressed="${chuDeDangXem === CHU_DE_THU_MUC}">${esc(TEN_TAB_THU_MUC)}</button>`,
+    `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_TO_DIA_HINH ? " lib-tab-chon" : ""}"
+       data-chu-de="${CHU_DE_TO_DIA_HINH}" aria-pressed="${chuDeDangXem === CHU_DE_TO_DIA_HINH}">${esc(TEN_TAB_TO_DIA_HINH)}</button>`,
     `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_KHO_BAN_DO ? " lib-tab-chon" : ""}"
        data-chu-de="${CHU_DE_KHO_BAN_DO}" aria-pressed="${chuDeDangXem === CHU_DE_KHO_BAN_DO}">${esc(TEN_TAB_KHO_BAN_DO)}</button>`,
     `<button type="button" class="lib-tab${chuDeDangXem === CHU_DE_CONG_CU ? " lib-tab-chon" : ""}"
@@ -1528,6 +1562,8 @@ function danhSachHtml(): string {
       ? `<div class="lib-cong-cu">${congCuHtml()}</div>`
       : chuDeDangXem === CHU_DE_THU_MUC
         ? `<div class="lib-cong-cu">${thuMucKhungHtml()}</div>`
+        : chuDeDangXem === CHU_DE_TO_DIA_HINH
+        ? `<div class="lib-cong-cu">${toDiaHinhKhungHtml()}</div>`
         : chuDeDangXem === CHU_DE_KHO_BAN_DO
         ? `<div class="lib-cong-cu">${khoBanDoKhungHtml()}</div>`
         : khoi
@@ -1535,7 +1571,7 @@ function danhSachHtml(): string {
              <ol class="lib-ds">${sapXep(khoi.muc, boThat).map(hangHtml).join("")}</ol>`
           : `<p class="lib-phu">Chưa có tác phẩm nào trong chủ đề này.</p>`;
 
-  const anSapXep = [CHU_DE_CONG_CU, CHU_DE_THU_MUC, CHU_DE_KHO_BAN_DO].includes(chuDeDangXem);
+  const anSapXep = [CHU_DE_CONG_CU, CHU_DE_THU_MUC, CHU_DE_TO_DIA_HINH, CHU_DE_KHO_BAN_DO].includes(chuDeDangXem);
   return `
     <div class="lib-list">
       <header class="lib-head">
@@ -1888,6 +1924,7 @@ function veDanhSach(): void {
   goc.innerHTML = danhSachHtml();
   if (chuDeDangXem === CHU_DE_CONG_CU) noiCongCu(goc);
   if (chuDeDangXem === CHU_DE_THU_MUC) void noiThuMuc(goc);
+  if (chuDeDangXem === CHU_DE_TO_DIA_HINH) void noiToDiaHinh(goc);
   if (chuDeDangXem === CHU_DE_KHO_BAN_DO) void noiKhoBanDo(goc);
   goc.querySelector<HTMLSelectElement>("#lib-sap-xep")?.addEventListener("change", (e) => {
     boSapXep = oneOf(

@@ -332,7 +332,8 @@ function danhDauVachDangChon(iMoc: number): void {
  * Gọi mỗi lần thời kỳ đổi. `hien` = false lúc khởi động để note không tự bung
  * ra che bản đồ khi người dùng chưa đụng vào thanh trượt.
  */
-export function capNhatMoc(period: number, hien: boolean): void {
+export function capNhatMoc(period: number, hien: boolean, tenDangHien: string): void {
+  tenKy[period] = tenDangHien;
   if (period !== kyHienTai) chiSoTrongKy = 0;
   kyHienTai = period;
   veNote(hien);

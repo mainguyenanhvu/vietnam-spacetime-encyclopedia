@@ -1031,3 +1031,54 @@
 .lib-kbd-the p { margin: 0; overflow-wrap: anywhere; }
 .lib-kbd-the .lib-tm-lk { margin-top: auto; }
 .lib-kbd-anh { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+
+/* Sơ đồ địa danh thay cho tấm bản đồ cổ chưa có ảnh dùng được. */
+.lib-so-do {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0.8rem 0;
+}
+.lib-so-do svg {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--lib-vien);
+  border-radius: var(--bo-nho);
+  background: #dfeaf0;
+}
+.lib-so-do ol {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.lib-sd-dat path {
+  fill: #e6d6ab;
+  stroke: #a8916a;
+  stroke-width: 0.6;
+}
+.lib-sd-quan-dao path {
+  fill: #8b1a1a;
+  stroke: #8b1a1a;
+  stroke-width: 2.5;
+}
+.lib-sd-dao {
+  fill: #6d1212;
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.lib-sd-cham {
+  fill: #0f5c57;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+.lib-sd-so {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+@media (max-width: 640px) {
+  .lib-so-do {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

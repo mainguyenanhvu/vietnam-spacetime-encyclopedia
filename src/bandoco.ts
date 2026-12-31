@@ -15,7 +15,8 @@ import { batSoSanh } from "./so-sanh-ban-do";
 import type { Map as MlMap } from "maplibre-gl";
 import { moPopup } from "./popup";
 import { FONT_LABEL, textFont } from "./map-fonts";
-import { esc } from "./util/html";
+import { anhCommonsNho, esc } from "./util/html";
+import { banDoThayTheDangDung, vePhuAnh, vePhuDiem } from "./ban-do-thay-the";
 import { fetchJson } from "./util/fetch";
 import { str, num, arr, rec } from "./types/parse";
 import { escVan } from "./popup-noi-dung";
@@ -130,6 +131,10 @@ function truocLopNhan(map: MlMap): string | undefined {
 function apDungTam(t: TamGeoref, bat: boolean): void {
   const map = mapRef;
   if (!map) return;
+  if (banDoThayTheDangDung()) {
+    vePhuAnh(t.id, bat ? { url: anhCommonsNho(t.anh, 1280), goc: t.goc, mo: doMo.get(t.id) ?? DO_MO_MAC_DINH } : null);
+    return;
+  }
   const id = `bdc-${t.id}`;
   if (bat && !map.getSource(id)) {
     map.addSource(id, { type: "image", url: t.anh, coordinates: t.goc });
@@ -171,6 +176,11 @@ function neoGeojson(): GeoJSON.FeatureCollection {
 function capNhatNeo(): void {
   const map = mapRef;
   if (!map) return;
+  if (banDoThayTheDangDung()) {
+    const tam = kho?.tam.filter((t) => neoBat && dangBat.has(t.id)) ?? [];
+    vePhuDiem("bdc-neo", tam.flatMap((t) => t.neo.map((n) => ({ ten: n.ten_xua, lon: n.lon, lat: n.lat }))));
+    return;
+  }
   const data = neoGeojson();
   const src = map.getSource("bdc-neo") as { setData?: (d: unknown) => void } | undefined;
   if (!map.getSource("bdc-neo")) {
@@ -294,6 +304,8 @@ function dungKhu(khu: HTMLElement): void {
     if (id === undefined) return;
     const v = Number(el.value);
     doMo.set(id, v);
+    const t = kho?.tam.find((x) => x.id === id);
+    if (t && banDoThayTheDangDung()) return apDungTam(t, true);
     if (mapRef?.getLayer(`bdc-${id}`)) mapRef.setPaintProperty(`bdc-${id}`, "raster-opacity", v);
   });
 }

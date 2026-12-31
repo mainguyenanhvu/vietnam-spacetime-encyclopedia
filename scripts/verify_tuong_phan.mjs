@@ -423,6 +423,26 @@ const TRANG_THAI = [
     },
   },
   {
+    ten: "tờ bản đồ địa hình",
+    lam: async (cdp) => {
+      await cdp.evaluate(`document.getElementById("library-btn")?.click()`);
+      await sleep(2500);
+      await cdp.evaluate(`document.querySelector('#library-content [data-chu-de="to-dia-hinh"]')?.click()`);
+      await sleep(3000);
+      return cdp.evaluate(`document.querySelectorAll("#tdh-ds > li.lib-tm-hang").length > 20`);
+    },
+  },
+  ...[false, true].map((khongWebgl) => ({
+    ten: `thanh chọn triều${khongWebgl ? ", không WebGL" : ""}`,
+    khongWebgl,
+    lam: async (cdp) => {
+      await cdp.evaluate(`(() => { const s = document.getElementById("lc-period");
+        s.value = [...s.options].find((o) => /^Đại Việt/.test(o.textContent)).value; s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+      await sleep(4000);
+      return cdp.evaluate(`document.querySelectorAll("#chon-trieu button").length >= 5`);
+    },
+  })),
+  {
     // Bộ đo mở «#ban-do» nên trang mở đầu không tự hiện: bấm nút «Trang đầu».
     ten: "trang mở đầu",
     lam: async (cdp) => {
@@ -728,7 +748,35 @@ const TRANG_THAI = [
       return cdp.evaluate(`!!document.querySelector(".maplibregl-popup")`);
     },
   },
+  // Bản đồ SVG thay thế khi máy không có WebGL: màn hình thật của chủ dự án.
+  {
+    ten: "không WebGL, đối chiếu",
+    khongWebgl: true,
+    lam: async (cdp) => {
+      await cdp.evaluate(`(() => { const s = document.getElementById("lc-doi-chieu");
+        s.value = [...s.options].map((o) => o.value).filter(Boolean)[0]; s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+      await sleep(3000);
+      return cdp.evaluate(`document.querySelectorAll(".bdtt-phu-doi-chieu path").length > 2`);
+    },
+  },
+  {
+    ten: "không WebGL, Nam tiến",
+    khongWebgl: true,
+    lam: async (cdp) => {
+      await cdp.evaluate(`document.getElementById("namtien-btn").click()`);
+      await sleep(3000);
+      return cdp.evaluate(`document.querySelectorAll(".bdtt-phu-nam-tien path").length > 2`);
+    },
+  },
 ];
+
+const TAT_WEBGL = `(() => {
+  const goc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (kieu, ...con) {
+    if (/webgl/i.test(String(kieu))) return null;
+    return goc.call(this, kieu, ...con);
+  };
+})();`;
 
 async function main() {
   if (!CHROME) {
@@ -783,6 +831,7 @@ async function main() {
     for (const che of CHE_DO) {
       console.log(`\n══ Chế độ ${che} ══`);
       for (const tt of TRANG_THAI.filter((t) => t.ten.includes(CHI))) {
+        const kichBan = tt.khongWebgl ? (await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: TAT_WEBGL })).identifier : null;
         // Nạp lại sạch cho từng trạng thái: panel này không che panel kia,
         // và hướng dẫn tự bật lần đầu không lẫn vào phép đo khác.
         await cdp.send("Page.navigate", { url: TRANG_BAN_DO });
@@ -797,7 +846,10 @@ async function main() {
           if (await cdp.evaluate(`typeof window.__truocNapLai === "undefined"`).catch(() => false)) break;
           await sleep(200);
         }
-        if (!(await doiMap(cdp))) throw new Error("MapLibre không tải xong style trong 60s");
+        if (kichBan) {
+          await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: kichBan });
+          for (let i = 0; i < 150 && !(await cdp.evaluate(`!!document.querySelector(".bdtt-ten text") && !!document.getElementById("namtien-btn")`)); i++) await sleep(200);
+        } else if (!(await doiMap(cdp))) throw new Error("MapLibre không tải xong style trong 60s");
         await sleep(1200);
         const thatSu = await cdp.evaluate(`document.documentElement.dataset.cheDo`);
         if (thatSu !== che) {

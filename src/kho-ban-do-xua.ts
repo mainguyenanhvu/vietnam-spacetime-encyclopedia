@@ -35,6 +35,8 @@ export interface Tam {
   anh: string;
   trang: string;
   giayPhep: string;
+  /** Lời giải thích đường vẽ hoặc tên gọi trên tờ bản đồ. */
+  chuThich: string;
   /** Chuỗi gộp đã bỏ dấu — chỉ để lọc. */
   khoaTim: string;
 }
@@ -60,6 +62,7 @@ const parseTam = (raw: unknown): Tam => {
     anh: batDau(str(r.anh), "https://upload.wikimedia.org/"),
     trang: batDau(str(r.trang_commons), "https://commons.wikimedia.org/wiki/File:"),
     giayPhep: str(r.anh_giay_phep),
+    chuThich: str(r.chu_thich),
   };
   return { ...t, khoaTim: normalizeVi([t.ten, t.tacGia, t.noiLuuGiu, t.namHienThi].join(" ")) };
 };
@@ -96,6 +99,7 @@ function theHtml(t: Tam): string {
     <img class="lib-kbd-anh" src="${esc(t.anh)}" alt="${esc(t.ten)}" width="320" height="240" loading="lazy" decoding="async" />
     <p class="lib-tm-ten">${esc(t.ten)}</p>
     <p class="lib-phu">${esc([t.namHienThi, t.tacGia].filter(Boolean).join(" · "))}</p>
+    ${t.chuThich ? `<p class="lib-phu">${esc(t.chuThich)}</p>` : ""}
     <p class="lib-phu">Lưu giữ: ${esc(t.noiLuuGiu)} · Giấy phép ảnh: ${esc(t.giayPhep)}</p>
     <a class="lib-tm-lk" href="${esc(t.trang)}" target="_blank" rel="noopener">Xem bản gốc trên Wikimedia Commons</a>
   </li>`;

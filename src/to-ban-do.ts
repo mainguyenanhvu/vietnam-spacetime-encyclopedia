@@ -48,7 +48,7 @@ const tuKho = (t: Tam): To => ({
   nhanPhamVi: NHAN_PHAM_VI[t.phamVi],
   anh: t.anh,
   ghiCong: `Wikimedia Commons, giấy phép: ${t.giayPhep}`,
-  moTa: "",
+  moTa: t.chuThich,
   yNghia: "",
   nguon: [`Wikimedia Commons — ${t.trang}`],
   tim: t.khoaTim,

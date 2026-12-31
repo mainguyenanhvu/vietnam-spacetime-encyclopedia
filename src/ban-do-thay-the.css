@@ -36,7 +36,8 @@
   display: none;
   pointer-events: none;
 }
-.bdtt-gan .bdtt-ten {
+.bdtt-gan .bdtt-ten,
+.bdtt-co-vung .bdtt-ten {
   display: inline;
 }
 .bdtt-ten text {
@@ -224,7 +225,7 @@
 .bdtt-chu-thich {
   position: absolute;
   left: 50%;
-  bottom: 0.75rem;
+  bottom: calc(0.75rem + var(--cao-trieu, 0rem));
   z-index: 2;
   width: max-content;
   max-width: min(40rem, calc(100% - 8rem));
@@ -286,11 +287,15 @@
 }
 
 /* Những điều khiển chỉ có nghĩa khi MapLibre vẽ được. */
-.khong-webgl #layer-control details.lc-sec ~ details.lc-sec:not(.lc-group),
-.khong-webgl #layer-control label[for="lc-doi-chieu"],
-.khong-webgl #layer-control #lc-doi-chieu,
-.khong-webgl #layer-control #lc-doi-chieu-ghi-chu {
+.khong-webgl #layer-control details.lc-sec ~ details.lc-sec:not(.lc-group, #lc-bdc),
+.khong-webgl #layer-control .bdc-ss {
   display: none;
+}
+#layer-control .bdc-op[hidden] {
+  display: none;
+}
+.bdtt-phu-anh {
+  pointer-events: none;
 }
 
 /* Thông báo khi máy chủ nền bản đồ không tới được (bản đồ WebGL vẫn chạy). */
@@ -324,4 +329,43 @@
     max-height: 6.5rem;
     overflow-y: auto;
   }
+}
+
+/* Lớp tạm: Nam tiến, đối chiếu thời kỳ, hạng mục của một cụm di tích. */
+.bdtt-phu {
+  pointer-events: none;
+}
+.bdtt-phu path {
+  vector-effect: non-scaling-stroke;
+}
+.bdtt-phu-nam-tien path {
+  fill-opacity: 0.6;
+  stroke: #7c2d12;
+  stroke-width: 0.8px;
+}
+.bdtt-phu-nam-tien .bdtt-phu-moi {
+  stroke: #fbbf24;
+  stroke-width: 3px;
+}
+.bdtt-phu-doi-chieu path {
+  fill: none;
+  stroke: #1d4ed8;
+  stroke-width: 1.2px;
+  stroke-dasharray: 4 4;
+}
+.bdtt-phu-cham {
+  fill: none;
+  stroke: #0f766e;
+  stroke-width: 9px;
+  stroke-linecap: round;
+}
+.bdtt-phu text {
+  font-family: var(--font, system-ui, sans-serif);
+  font-weight: 600;
+  text-anchor: middle;
+  fill: #134e4a;
+  stroke: #fffaf0;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transform: translateY(-0.9em);
 }

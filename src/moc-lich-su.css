@@ -66,7 +66,7 @@
   position: absolute;
   left: 1.15rem;
   right: 1.15rem;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + 6px + var(--cao-trieu, 0rem));
   max-width: 46rem;
   max-height: min(24rem, 55vh);
   overflow-y: auto;

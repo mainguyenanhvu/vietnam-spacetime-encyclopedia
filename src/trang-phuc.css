@@ -113,3 +113,26 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Dân tộc có tư liệu ở mức thấp: chủ dự án giữ hình, yêu cầu ghi rõ (2026-12-31). */
+.tp-it {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--luu-chu);
+  border-radius: 999px;
+  background: var(--luu-nen);
+  color: var(--luu-chu);
+  font-size: 0.8rem;
+}
+.tp-luu-y {
+  max-width: 46rem;
+  margin: 0 0 1.2rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--luu-chu);
+  border-radius: 0.6rem;
+  background: var(--luu-nen);
+  color: var(--chu);
+  line-height: 1.55;
+}
+.tp-luu-y b {
+  color: var(--luu-chu);
+}

@@ -23,6 +23,8 @@ interface DanToc {
   conThieu: string[];
   venh: string[];
   tuAnh: string[];
+  /** Có chữ khi tư liệu ở mức thấp: nêu phần hình vẽ chưa có nguồn. */
+  tuLieu: string;
   nguon: string[];
 }
 
@@ -68,6 +70,7 @@ const docKho = (raw: unknown): DanToc[] =>
       conThieu: strs(o.con_thieu),
       venh: strs(o.nguon_venh_nhau),
       tuAnh: strs(o.lay_tu_anh),
+      tuLieu: str(o.ghi_chu_tu_lieu),
       nguon: arr(o.nguon, (n) => `${str(rec(n).ten)} — ${str(rec(n).url)}`),
     };
   });
@@ -87,7 +90,7 @@ function veDanhSach(): void {
   const he = [...new Set(kho.map(nguHe))];
   goc.innerHTML = `<div class="mh-trong tp"><h2 class="tp-ten">Trang phục 54 dân tộc</h2>
     <p class="tp-dan">Mỗi hình dựng theo lời tả trong sách và báo của cơ quan nhà nước về một bộ trang phục truyền thống của một vùng. Vùng gạch chéo là phần nguồn không ghi màu.</p>
-    ${he.map((h) => `<section><h3>Ngữ hệ ${esc(h)}</h3><ul class="tp-luoi">${kho!.filter((d) => nguHe(d) === h).map((d) => `<li><a class="tp-the" href="#trang-phuc/${esc(d.id)}">${svgTrangPhuc(d.nu, true)}<b>${esc(d.ten)}</b></a></li>`).join("")}</ul></section>`).join("")}</div>`;
+    ${he.map((h) => `<section><h3>Ngữ hệ ${esc(h)}</h3><ul class="tp-luoi">${kho!.filter((d) => nguHe(d) === h).map((d) => `<li><a class="tp-the" href="#trang-phuc/${esc(d.id)}">${svgTrangPhuc(d.nu, true)}<b>${esc(d.ten)}</b>${d.tuLieu ? `<span class="tp-it">Ít tư liệu</span>` : ""}</a></li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 
 const cau = (s: string): string => (s ? s[0].toUpperCase() + s.slice(1) : "");
@@ -125,6 +128,7 @@ function moDanToc(d: DanToc): void {
   goc.innerHTML = `<article class="mh-trong tp"><div class="tp-tren"><a class="nv-nut" href="#trang-phuc">← Cả 54 dân tộc</a>${canh(-1)}${canh(1)}</div>
     <h2 class="tp-ten" tabindex="-1">Dân tộc ${esc(d.ten)}</h2>
     <p class="tp-dan">${esc(d.chon)}.</p>
+    ${d.tuLieu ? `<p class="tp-luu-y"><b>Ít tư liệu.</b> ${esc(d.tuLieu)}</p>` : ""}
     <div class="tp-doi"><figure>${svgTrangPhuc(d.nu, true)}<figcaption>Nữ</figcaption></figure>${d.nam ? `<figure>${svgTrangPhuc(d.nam, false)}<figcaption>Nam</figcaption></figure>` : ""}
       <div class="tp-chu">${d.ke.length ? `<p class="tp-ke">${d.ke.map(esc).join(" ")}</p>` : ""}
         <h3>Trang phục nữ</h3>${moTa(d.nu)}${d.nam ? `<h3>Trang phục nam</h3>${moTa(d.nam)}` : `<p>Nguồn không tả trang phục nam.</p>`}</div></div>

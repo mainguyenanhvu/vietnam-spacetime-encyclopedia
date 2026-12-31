@@ -24,6 +24,32 @@
   pointer-events: none;
 }
 
+/* Thanh chọn triều đại chiếm chỗ của dòng này; đặt lệch để không che nhãn Trường Sa. */
+:root.co-chon-trieu .bien-hinh-chu {
+  top: 4rem;
+  bottom: auto;
+}
+@media (max-width: 640px) {
+  :root.co-chon-trieu .bien-hinh-chu {
+    top: 0.5rem;
+    right: 0.5rem;
+    left: 11rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    transform: none;
+  }
+}
+@media (min-width: 1100px) {
+  :root.co-chon-trieu .bien-hinh-chu {
+    top: auto;
+    bottom: 1rem;
+    left: 19rem;
+    max-width: 13rem;
+    transform: none;
+  }
+}
+
 .bdtt:has(.bien-hinh-chu) .bdtt-chu-thich {
   visibility: hidden;
 }
