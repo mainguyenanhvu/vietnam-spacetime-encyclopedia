@@ -131,7 +131,7 @@ const parsePoem = (raw: unknown): Poem => {
       const g = rec(x);
       return { tu: str(g.tu), nghia: str(g.nghia) };
     }).filter((g) => g.tu && g.nghia),
-    sources: strs(r.sources),
+    sources: strs(r.nguon),
   };
 };
 
@@ -169,7 +169,7 @@ const parseVanXuoi = (raw: unknown): VanXuoi => {
     ban_quyen: str(r.ban_quyen),
     lien_quan_tinh: strs(r.lien_quan_tinh),
     chu_de: str(r.chu_de),
-    sources: strs(r.sources),
+    sources: strs(r.nguon),
   };
 };
 
@@ -199,7 +199,7 @@ const parseAnecdote = (raw: unknown): Anecdote => {
       return { ten: str(g.ten), noi_dung: str(g.noi_dung) };
     }),
     y_nghia: str(r.y_nghia),
-    sources: strs(r.sources),
+    sources: strs(r.nguon),
   };
 };
 
@@ -415,7 +415,7 @@ const parseToanVan = (raw: unknown): ToanVan => {
       const q = rec(x);
       return { tu: str(q.tu), nghia: str(q.nghia) };
     }),
-    sources: strs(r.sources),
+    sources: strs(r.nguon),
   };
 };
 
@@ -590,7 +590,7 @@ function suyNam(...truong: Array<string | undefined>): number | null {
 // nhau, trong đó 34 khớp bộ 34 tỉnh và 12 KHÔNG khớp:
 //   · `tp-hcm` — cách viết thứ hai của chính TP HCM (dữ liệu dùng cả hai);
 //   · 11 slug còn lại là tên tỉnh thời 63, đã hợp nhất từ 1/7/2025.
-// Bảng dưới suy TRỰC TIẾP từ thuộc tính "Tỉnh thành cũ" của
+// Bảng dưới suy TRỰC TIẾP từ thuộc tính `ten_tinh_cu` của
 // public/data/boundaries/vn-34-tinh-2025.geojson — không phải phán đoán.
 // Nút vẫn hiện TÊN MỚI, vì đó là tỉnh mà trang hồ sơ đang mô tả.
 const SLUG_63_SANG_34: Record<string, string> = {
@@ -699,7 +699,7 @@ const canhBaoHtml = (s: string): string => `<p class="lib-canh-bao">${escVan(s)}
  */
 const giaiNghiaHtml = (gs?: Array<{ tu: string; nghia: string }>): string =>
   gs?.length
-    ? `<details class="lib-giai-nghia"><summary>💡 Từ khó trong bài (${gs.length})</summary>
+    ? `<details class="lib-giai-nghia"><summary>Từ khó trong bài (${gs.length})</summary>
        <dl>${gs
          .map((g) => `<dt>${escVan(g.tu)}</dt><dd>${escVan(g.nghia)}</dd>`)
          .join("")}</dl></details>`
@@ -776,7 +776,7 @@ function nhanVideoHtml(p: Poem): string {
   ]
     .filter(Boolean)
     .join(" · ");
-  return `<p class="lib-phu">🎬 ${escVan(nhan)}</p>`;
+  return `<p class="lib-phu">${escVan(nhan)}</p>`;
 }
 
 /** Khối video của một bài thơ: ghi công + khung. Rỗng khi mục không có video. */
@@ -803,7 +803,7 @@ function mucTuPoem(p: Poem, chuDeMacDinh?: string): Muc {
     nguon: p.sources,
     than: () => `
       ${p.nhom === "ton-nghi" ? canhBaoHtml(CANH_BAO_TON_NGHI) : ""}
-      ${p.sach_xua ? `<p class="lib-sach-xua">📕 In trong: ${escVan(p.sach_xua)}</p>` : ""}
+      ${p.sach_xua ? `<p class="lib-sach-xua">In trong: ${escVan(p.sach_xua)}</p>` : ""}
       ${p.loi_binh ? `<p class="lib-loi-binh">${escVan(p.loi_binh)}</p>` : ""}
       ${p.vi_sao_hay ? `<p class="lib-loi-binh"><b>Vì sao được xếp hạng cao:</b> ${escVan(p.vi_sao_hay)}</p>` : ""}
       ${/* Video ĐỨNG TRƯỚC nguyên văn: người đọc bật nghe rồi đọc theo. */ ""}
@@ -1376,7 +1376,7 @@ export function htmlVanThoTinh(lib: ThuVienData, slug: string): string {
   // GẬP cả khối lẫn từng bài. Trước 2026-09-23 khối này mở sẵn và in toàn văn
   // mọi bài: hồ sơ Hà Nội cao 109.193px ở chế độ trẻ em (60.468px người lớn),
   // 98% số chữ đang hiện nằm ở đây. Mọi mục khác của hồ sơ vốn đã gập.
-  return `<details class="profile-section"><summary>📖 Văn thơ, ca dao & bài hát gắn với vùng đất này (${muc.length})</summary>
+  return `<details class="profile-section"><summary>Văn thơ, ca dao & bài hát gắn với vùng đất này (${muc.length})</summary>
     <div class="lib-tinh-ds">${sapXep(muc, "thoi-gian")
       .map(
         (m) => `<details class="lib-tinh-muc">
@@ -1459,7 +1459,7 @@ function dungKhoiChuDe(lib: ThuVienData): KhoiChuDe[] {
  */
 function nutDocHtml(m: Muc): string {
   return m.sach && dangDaiSach(m.sach)
-    ? `<button type="button" class="lib-mo-doc" data-doc-sach="${esc(m.id)}">📖 Đọc toàn văn</button>`
+    ? `<button type="button" class="lib-mo-doc" data-doc-sach="${esc(m.id)}">Đọc toàn văn</button>`
     : "";
 }
 

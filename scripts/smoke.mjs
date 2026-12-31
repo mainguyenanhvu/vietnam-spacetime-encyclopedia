@@ -31,7 +31,7 @@ const KEEP = process.argv.includes("--keep");
 const CHI_DU_PHONG = process.argv.includes("--du-phong");
 // `--panel`: chỉ chạy S10 (vị trí mọi panel). Chạy riêng cho nhanh khi sửa CSS panel.
 const CHI_PANEL = process.argv.includes("--panel");
-// `--man`: chỉ chạy S11 đến S14 (các màn trên ray điều hướng).
+// `--man`: chỉ chạy S11 đến S15 (các màn trên ray điều hướng).
 const CHI_MAN = process.argv.includes("--man");
 // Kèm cả đường dẫn Linux: runner `ubuntu-latest` của GitHub Actions có sẵn
 // Chrome ở /usr/bin/google-chrome. Không có nó thì cổng smoke chỉ chạy được
@@ -66,13 +66,13 @@ function quizBank() {
   const provinces = gj.features.map((f) => f.properties).filter((p) => !p["loai"]);
   const cards = [];
   for (const p of provinces) {
-    if (p["Tỉnh thành cũ"] && p["Tỉnh thành cũ"] !== p["Tỉnh thành mới"]) {
+    if (p.ten_tinh_cu && p.ten_tinh_cu !== p.ten_tinh) {
       cards.push({
-        id: `hopthanh:${p["Tỉnh thành mới"]}`,
-        q: `Từ 1/7/2025, «${p["Tỉnh thành mới"]}» hợp thành từ những tỉnh/thành nào?`,
+        id: `hopthanh:${p.ten_tinh}`,
+        q: `Từ 1/7/2025, «${p.ten_tinh}» hợp thành từ những tỉnh/thành nào?`,
       });
-      for (const old of p["Tỉnh thành cũ"].split(",").map((s) => s.trim()))
-        if (old !== p["Tỉnh thành mới"])
+      for (const old of p.ten_tinh_cu.split(",").map((s) => s.trim()))
+        if (old !== p.ten_tinh)
           cards.push({
             id: `sapnhap:${old}`,
             q: `Tỉnh «${old}» thuộc tỉnh/thành nào sau sắp xếp 1/7/2025?`,
@@ -81,8 +81,8 @@ function quizBank() {
   }
   for (const p of provinces)
     cards.push({
-      id: `tthc:${p["Tỉnh thành mới"]}`,
-      q: `Trung tâm hành chính của «${p["Tỉnh thành mới"]}» đặt tại đâu?`,
+      id: `tthc:${p.ten_tinh}`,
+      q: `Trung tâm hành chính của «${p.ten_tinh}» đặt tại đâu?`,
     });
   return cards;
 }
@@ -946,6 +946,36 @@ async function s14(cdp) {
     [...r.loi, `${r.soTen} tên địa điểm hiện ở hai thành phố`, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
 }
 
+/** S15 — «Vì sao?»: hình của bước, câu trả lời, câu hỏi kiểm tra; danh sách nguồn ghi khác nhau; khối theo ngày ở trang đầu. */
+async function s15(cdp) {
+  cdp.reset();
+  const r = await cdp.evaluate(`(async () => {
+    ${CHO_TRONG_TRANG}
+    const q = (s) => document.querySelector(s);
+    const loi = [];
+    const can = async (dieu, chu) => { if (!(await cho(dieu, 30000))) loi.push(chu); };
+    location.hash = "#vi-sao";
+    await can(() => document.querySelectorAll(".vs-the").length >= 12, "danh sách câu hỏi thiếu");
+    location.hash = "#vi-sao/bang-chung-chu-quyen-hoang-sa-truong-sa/2";
+    await can(() => q(".vs-khung svg image") && q(".vs-dinh-vi svg"), "bước không có hình bản đồ");
+    for (const o of [".vs-khung", ".vs-dinh-vi"]) if (!/Hoàng Sa/.test(q(o)?.textContent ?? "") || !/Trường Sa/.test(q(o)?.textContent ?? "")) loi.push(o + " thiếu tên quần đảo");
+    if (!q(".vs-chu .nv-nguon a")) loi.push("bước không dẫn nguồn");
+    q(".vs-buoc li:last-child button").click();
+    await can(() => q(".vs-ket [data-pa]"), "không có câu trả lời");
+    q(".vs-ket [data-pa]").click();
+    if (!q(".vs-do .vs-dung") || !/^(Đúng|Chưa đúng)/.test(q(".vs-do p").textContent)) loi.push("câu kiểm tra không chấm");
+    location.hash = "#vi-sao/nguon-khac";
+    await can(() => document.querySelectorAll(".vs-khac li").length >= 20, "danh sách nguồn ghi khác nhau thiếu");
+    q("[data-ray=trang-dau]").click();
+    await can(() => document.querySelectorAll(".td-ngay li").length === 5 && q(".td-hien-vat img"), "trang đầu thiếu khối theo ngày");
+    q(".td-dong")?.click();
+    return { loi };
+  })()`);
+  const nem = cdp.consoleMsgs.filter((s) => /\[uncaught\]/.test(s));
+  record("S15", "Vì sao?: từng bước có hình và nguồn, câu trả lời, nguồn ghi khác nhau, khối theo ngày", r.loi.length === 0 && nem.length === 0,
+    [...r.loi, `lỗi không bắt: ${nem.length} ${nem.slice(0, 2).join(" ").slice(0, 400)}`].join("\n"));
+}
+
 /** S9 — nền bản đồ không tải được: giao diện vẫn dựng xong, nhãn chủ quyền vẫn có. */
 async function s9(cdp) {
   const r = await cdp.evaluate(`(async () => {
@@ -1334,6 +1364,7 @@ async function main() {
       await s12(cdp);
       await s13(cdp);
       await s14(cdp);
+      await s15(cdp);
       await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: tatGl.result.identifier });
     }
 

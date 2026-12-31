@@ -113,6 +113,8 @@ export interface OverlayItem {
   loi_trich: string;
   /** Điều bản ghi còn phải tra — hiện thành dải cảnh báo riêng, không lẫn thân bài. */
   can_tra_them: string;
+  /** Các nguồn ghi khác nhau, viết cho người đọc. */
+  ghi_chu_dich: string;
   /** Slug tỉnh bộ 34; tra tên đủ dấu qua TEN_TINH_34. */
   lien_quan_tinh: string[];
   /**
@@ -216,6 +218,7 @@ export function parseOverlayItem(raw: unknown): OverlayItem {
     ghi_chu: str(r.ghi_chu),
     loi_trich: str(r.loi_trich),
     can_tra_them: str(r.can_tra_them),
+    ghi_chu_dich: str(r.ghi_chu_dich),
     // Hai trường lồng dưới đây đi qua goSerialize vì cùng lý do với `ban_do_ghi`.
     lien_quan_tinh: strs(goSerialize(r.lien_quan_tinh)).filter(Boolean),
     diem_thanh_phan: arr(goSerialize(r.diem_thanh_phan), (x) => {
@@ -351,6 +354,9 @@ const khoiCanTra = (o: OverlayItem): string =>
   o.can_tra_them
     ? `<p class="pu-can-tra"><b>🔎 Bản ghi chưa soát xong.</b> ${escVanKho(o.can_tra_them)}</p>`
     : "";
+
+const khoiNguonKhac = (o: OverlayItem): string =>
+  o.ghi_chu_dich ? `<p class="pu-can-tra"><b>Nguồn ghi khác nhau.</b> ${escVanKho(o.ghi_chu_dich)}</p>` : "";
 
 /**
  * `xep_hang` mở đầu bằng phủ định = CHỖ TRỐNG, không phải một hạng.
@@ -564,7 +570,7 @@ const popupChung = (
       o.phuong_phap_toa_do === "tam-xa"
         ? `📍 Vị trí gần đúng — đặt ở tâm ${o.don_vi_neo || "xã/phường"}, chưa có toạ độ chính xác`
         : canhBaoToaDo(o.do_tin_cay_toa_do, nhanToaDo),
-    them: khoiTrich(o) + khoiCanTra(o) + khoiChoTrong(o) + nhoChung(o, goi),
+    them: khoiTrich(o) + khoiNguonKhac(o) + khoiCanTra(o) + khoiChoTrong(o) + nhoChung(o, goi),
     nguon: o.nguon.join(" · ") || nguonLop,
   });
 
@@ -1107,6 +1113,16 @@ export const OVERLAYS: OverlayConf[] = [
     popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Công trình này"),
   },
   {
+    id: "cho-truyen-thong",
+    label: "🛒 Chợ truyền thống (chợ phố · chợ phiên · chợ nổi)",
+    icon: "🛒",
+    file: "data/overlays/cho-truyen-thong.json",
+    circleColor: "#be185d",
+    nguon:
+      "Cổng TTĐT các địa phương · TTXVN · báo Đảng các tỉnh · Tuổi Trẻ · Thanh Niên · VietNamNet",
+    popup: (p, nguonLop) => popupChung(p, nguonLop, undefined, "Chợ này"),
+  },
+  {
     id: "truyen-thuyet-dan-gian",
     label: "🐉 Truyền thuyết · Sự tích địa danh · Ca dao vùng đất",
     icon: "🐉",
@@ -1280,7 +1296,7 @@ export const OVERLAYS: OverlayConf[] = [
 // `id` dùng để tra tên gọi phiên bản trẻ em (tu-vung-tre-em.ts) — nhãn người
 // lớn không làm khoá được vì nó chính là thứ bị thay.
 export const OVERLAY_GROUPS: { id: string; nhan: string; icon: string; ids: string[] }[] = [
-  { id: "di-san", nhan: "Di sản & Di tích", icon: "🏛️", ids: ["unesco", "di-tich-qgdb", "di-tich-quoc-gia", "di-tich-cap-tinh", "bao-vat-quoc-gia", "di-tich-cach-mang"] },
+  { id: "di-san", nhan: "Di sản & Di tích", icon: "🏛️", ids: ["unesco", "di-tich-qgdb", "di-tich-quoc-gia", "di-tich-cap-tinh", "bao-vat-quoc-gia", "di-tich-cach-mang", "cho-truyen-thong"] },
   { id: "quan-su", nhan: "Sự kiện & Quân sự", icon: "⚔️", ids: ["chien-dich-tran-danh", "danh-nhan-quan-su-co-trung-dai", "nghia-si-can-vuong"] },
   { id: "vua-khoa-bang", nhan: "Vua chúa · Khoa bảng · Ngoại giao", icon: "👑", ids: ["vua-hoang-de", "khoa-bang-danh-nhan", "su-than-ngoai-giao", "danh-nhan-cac-trieu"] },
   { id: "cong-dong-dan-toc", nhan: "Cộng đồng các dân tộc", icon: "🪶", ids: ["danh-nhan-dan-toc-thieu-so"] },

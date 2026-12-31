@@ -65,7 +65,7 @@ let demAnhXa = 0;
 // script dựng để không có hai luật bỏ dấu khác nhau.
 const TINH_63 = new Set(
   JSON.parse(readFileSync(TINH_63_TEP, "utf8"))
-    .features.map((f) => f.properties?.["Tỉnh thành cũ"])
+    .features.map((f) => f.properties?.ten_tinh_cu)
     .filter(Boolean)
     .map(khoaTinh),
 );

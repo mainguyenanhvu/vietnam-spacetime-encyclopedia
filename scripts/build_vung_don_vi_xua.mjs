@@ -48,7 +48,7 @@ export function dungVung() {
   // Một tỉnh có thể là nhiều feature (đảo tách rời) → gom theo khoá.
   const theoTinh = new Map();
   for (const f of gj.features) {
-    const ten = f.properties?.["Tỉnh thành cũ"];
+    const ten = f.properties?.ten_tinh_cu;
     if (!ten) continue; // feature đảo/quần đảo không mang tên tỉnh
     const k = khoaTinh(ten);
     if (!theoTinh.has(k)) theoTinh.set(k, []);
@@ -82,7 +82,7 @@ export function dungVung() {
             don_vi_ten: it.ten,
             cap: it.cap,
             khop: it.khop ?? "",
-            tinh_63: f.properties["Tỉnh thành cũ"],
+            tinh_63: f.properties.ten_tinh_cu,
           },
           geometry: f.geometry,
         });

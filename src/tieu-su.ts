@@ -1,8 +1,9 @@
 // Hai màn đọc ngắn: «Cuộc đời Chủ tịch Hồ Chí Minh» (`#bac-ho`) và «Có gì mới» (`#co-gi-moi`).
 import "./tieu-su.css";
 import { docTo, ngungDoc } from "./doc-to";
-import { dangKyManHinh, ghiDiaChi, moManHinh } from "./man-hinh";
+import { dangKyManHinh, dongManHinh, ghiDiaChi, moManHinh } from "./man-hinh";
 import { htmlNguon } from "./nhan-vat";
+import { dongTrangDau } from "./trang-dau";
 import { arr, rec, str, strs } from "./types/parse";
 import { fetchJson } from "./util/fetch";
 import { esc } from "./util/html";
@@ -23,6 +24,14 @@ const docMoc = (raw: unknown) =>
 
 /** Mỗi mục mới dẫn thẳng tới màn của nó. */
 const MOI: [string, [string, string, string, string][]][] = [
+  ["2026-12-31", [
+    ["vi-sao", "", "Vì sao?", "12 câu hỏi lịch sử, mỗi câu trả lời trong sáu hoặc bảy bước có bản đồ, nguồn và câu kiểm tra."],
+    ["vi-sao", "nguon-khac", "Sử liệu ghi khác nhau", "59 mục có nguồn ghi khác nhau về ngày tháng, con số, tên gọi hoặc địa điểm; trang nêu từng cách ghi."],
+    ["phim", "", "Loạt phim và bản một phút", "Phim sa bàn xếp thành 16 loạt theo cuộc chiến, tự mở phim kế tiếp; mỗi trận có thêm bản ngắn khoảng một phút."],
+    ["trang-phuc", "", "Trang phục 54 dân tộc", "Hình vẽ trang phục nam và nữ theo tư liệu, mỗi dân tộc ghi nguồn; phần nguồn không nêu màu được vẽ bằng nét gạch."],
+    ["ban-do", "", "Bản đồ", "Ranh giới biến đổi dần khi chuyển thời kỳ; thêm lớp Chợ truyền thống và 320 di tích."],
+    ["ban-do-xua", "", "Bản đồ xưa", "Thêm 48 tờ, trong đó có bản đồ Đông Dương và bản đồ bờ biển."],
+  ]],
   ["2026-12-30", [
     ["pho-xua", "", "Phố xưa", "16 tờ bản đồ Sài Gòn và Hà Nội từ năm 1799 đến năm 1947 đặt đúng chỗ lên đường phố ngày nay; 38 địa điểm có tiểu sử theo năm."],
     ["phim", "", "Phim và sa đồ trận", "Khí tài, công trình, trang phục trong phim dựng theo sử liệu, có danh sách nguồn; tên trên phim và sa đồ không còn đè nhau."],
@@ -80,7 +89,8 @@ export function initTieuSu(): void {
       ).join("")}</div>`;
       g.onclick = (e) => {
         const b = (e.target as Element).closest<HTMLElement>("[data-man]");
-        if (b) moManHinh(b.dataset.man ?? "", b.dataset.con);
+        if (b?.dataset.man === "ban-do") dongManHinh(), dongTrangDau();
+        else if (b) moManHinh(b.dataset.man ?? "", b.dataset.con);
       };
     },
   });

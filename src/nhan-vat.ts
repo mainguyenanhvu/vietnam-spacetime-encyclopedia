@@ -71,6 +71,7 @@ interface HoSo {
   lon: number | null;
   lat: number | null;
   nguon: string[];
+  ghiKhac: string;
 }
 const docHoSo = (raw: unknown): HoSo => {
   const o = rec(raw);
@@ -83,7 +84,7 @@ const docHoSo = (raw: unknown): HoSo => {
     diaDiem: str(o.dia_diem) || str(o.noi_tho),
     tinCay: str(o.do_tin_cay_toa_do),
     anh: str(o.anh), anhNguon: str(o.anh_nguon), anhGiayPhep: str(o.anh_giay_phep), anhMuc: str(o.anh_muc),
-    lon: num(o.lon), lat: num(o.lat), nguon: strs(o.nguon),
+    lon: num(o.lon), lat: num(o.lat), nguon: strs(o.nguon), ghiKhac: str(o.ghi_chu_dich),
   };
 };
 const khoTep = new Map<string, Map<string, HoSo>>();
@@ -228,6 +229,7 @@ async function veHoSo(d: DanhBa, id: string): Promise<void> {
     </div></div>
     ${tranLienQuan.length ? `<section><h3>Trận đánh có tên nhân vật này</h3><div class="nv-lien">${tranLienQuan.map((t) => `<button type="button" data-tran="${esc(t.id)}"><b>${escVan(t.ten)}</b><small>${escVan(t.nam)}</small></button>`).join("")}</div></section>` : ""}
     ${gan.length ? `<section><h3>Nhân vật cùng thời</h3><div class="nv-dai">${gan.map((x) => the(x, d)).join("")}</div></section>` : ""}
+    ${hs.some((h) => h.ghiKhac) ? `<section><h3>Nguồn ghi khác nhau</h3>${hs.map((h) => (h.ghiKhac ? `<p class="nv-van">${escVanKho(h.ghiKhac)}</p>` : "")).join("")}</section>` : ""}
     ${nguon.length ? `<section><h3>Nguồn</h3><ul class="nv-nguon">${nguon.map(htmlNguon).join("")}</ul></section>` : ""}
     ${nguonTinh?.nguon.length ? `<section><h3>Nguồn của hồ sơ ${escVan(nguonTinh.ten)}</h3><ul class="nv-nguon">${nguonTinh.nguon.map(htmlNguon).join("")}</ul></section>` : ""}
   </article>`;

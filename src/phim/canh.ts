@@ -5,7 +5,7 @@ import type { Diem } from "../sado-dia-hinh";
 import type { BoVeSaBan, KhoiTinh, MayQuay, Vat } from "./bo-ve";
 import { coHinh, luoiCongTrinh, luoiCua } from "./mo-hinh-phim";
 import type { LoaiHinh, MauPhe } from "./hinh-linh";
-import { dungKichBan, type CanhPhim, type Doan, type KichBan, type TranPhim } from "./kich-ban";
+import { dungKichBan, type CanhPhim, type Doan, type DoDai, type KichBan, type TranPhim } from "./kich-ban";
 import type { DiaHinhThat } from "./dia-hinh-that";
 import { dungNen, TG, trenNuoc, type Nen } from "./nen";
 import { phongDai } from "./nen-that";
@@ -169,8 +169,8 @@ function dungKhoi(kb: KichBan, nen: Nen): KhoiTinh[] {
 }
 
 /** Kịch bản và mặt đất của một trận. Thuyền, bãi cọc được dời xuống nước, quân bộ lên bờ. */
-export function dungPhim(tran: TranPhim, dayDu: boolean, ti: number, san?: Nen): { kb: KichBan; nen: Nen } {
-  const kb = dungKichBan(tran, dayDu);
+export function dungPhim(tran: TranPhim, doDai: DoDai, ti: number, san?: Nen): { kb: KichBan; nen: Nen } {
+  const kb = dungKichBan(tran, doDai);
   const nen = san ?? dungNen(tran.id, tran.diaHinh, kb.thanh, kb.lang, kb.donVi, ti, tran.that);
   for (const c of kb.canh)
     for (const d of c.doan) {
@@ -799,6 +799,8 @@ function veTam(g: G, kb: KichBan, c: CanhPhim, u: number, W: number, H: number, 
   const tr = kb.tran;
   const mo1 = c.kieu === "mo";
   const cao = doc ? H * 0.5 : H * 0.86;
+  // Bản ngắn: câu nêu kết quả thay cho dòng chỉ huy và đối phương.
+  const moDau = mo1 ? c.phuDe.map((p) => p.chu).join(" ") : "";
   if (mo1 && tc.banDo) {
     const rong = (cao / tc.banDo.h) * tc.banDo.w;
     veBanDo(g, tc.banDo, tr.tinh, tc.viTri, doc ? (W - rong) / 2 : W - rong - W * 0.05, H * 0.05, cao, t);
@@ -810,8 +812,9 @@ function veTam(g: G, kb: KichBan, c: CanhPhim, u: number, W: number, H: number, 
         { chu: tr.ten, co: 1.75, dong: 2.42, tren: 0.2, kieu: `700 {} ${CHU_TD}`, mau: "#f7ecd2", toiDa: 4 },
         phu(tr.thoiGian, 3),
         phu(tr.diaDiem, 3),
-        phu(tr.chiHuy && `Chỉ huy: ${tr.chiHuy}`, 4),
-        phu(tr.doiThu && `Đối phương: ${tr.doiThu}`, 4),
+        ...(moDau
+          ? [{ chu: moDau, co: 1, dong: 1.4, tren: 0.5, kieu: `600 {} ${CHU}`, mau: "#f7ecd2", toiDa: 7 }]
+          : [phu(tr.chiHuy && `Chỉ huy: ${tr.chiHuy}`, 4), phu(tr.doiThu && `Đối phương: ${tr.doiThu}`, 4)]),
       ]
     : [
         { chu: "Kết quả", co: 1.3, dong: 1.9, tren: 0, kieu: `700 {} ${CHU_TD}`, mau: "#d9b468", toiDa: 1 },

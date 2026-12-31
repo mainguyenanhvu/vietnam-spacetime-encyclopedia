@@ -639,6 +639,56 @@ const TRANG_THAI = [
     },
   },
   {
+    ten: "màn vì sao",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "vi-sao"`);
+      await sleep(5000);
+      return cdp.evaluate(`!!document.querySelector(".vs-the")`);
+    },
+  },
+  {
+    ten: "màn vì sao, một bước",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "vi-sao/le-loi-vao-nghe-an-truoc/3"`);
+      await sleep(5000);
+      return cdp.evaluate(`!!document.querySelector(".vs-khung svg")`);
+    },
+  },
+  {
+    ten: "màn vì sao, câu trả lời",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "vi-sao/le-loi-vao-nghe-an-truoc/7"`);
+      await sleep(5000);
+      await cdp.evaluate(`document.querySelector(".vs-ket [data-pa]").click()`);
+      await sleep(500);
+      return cdp.evaluate(`!!document.querySelector(".vs-ket .vs-dung")`);
+    },
+  },
+  {
+    ten: "màn nguồn ghi khác nhau",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "vi-sao/nguon-khac"`);
+      await sleep(5000);
+      return cdp.evaluate(`!!document.querySelector(".vs-khac")`);
+    },
+  },
+  {
+    ten: "màn trang phục",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "trang-phuc"`);
+      await sleep(4000);
+      return cdp.evaluate(`!!document.querySelector(".tp-the svg")`);
+    },
+  },
+  {
+    ten: "màn trang phục, một dân tộc",
+    lam: async (cdp) => {
+      await cdp.evaluate(`location.hash = "trang-phuc/ba-na"`);
+      await sleep(4000);
+      return cdp.evaluate(`!!document.querySelector(".tp-ta dd")`);
+    },
+  },
+  {
     ten: "màn có gì mới",
     lam: async (cdp) => {
       await cdp.evaluate(`location.hash = "co-gi-moi"`);

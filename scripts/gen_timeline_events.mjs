@@ -1,5 +1,5 @@
 // Sinh public/data/timeline/events.json (đồ thị kế thừa tỉnh) từ bảng
-// crosswalk "Tỉnh thành cũ" trong lớp 34 tỉnh. Nguồn pháp lý: NQ 202/2025/QH15.
+// crosswalk "ten_tinh_cu" trong lớp 34 tỉnh. Nguồn pháp lý: NQ 202/2025/QH15.
 // Chạy: node scripts/gen_timeline_events.mjs
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -14,8 +14,8 @@ const events = [];
 for (const f of gj.features) {
   const p = f.properties;
   if (p.loai) continue; // bỏ feature đảo
-  const to = p["Tỉnh thành mới"];
-  const from = String(p["Tỉnh thành cũ"] || "")
+  const to = p.ten_tinh;
+  const from = String(p.ten_tinh_cu || "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

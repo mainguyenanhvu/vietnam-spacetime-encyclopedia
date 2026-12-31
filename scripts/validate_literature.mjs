@@ -72,7 +72,7 @@ for (const file of POEM_FILES) {
     if (p.ban_quyen === "cited-excerpt" && p.nguyen_van.length > 8)
       fail(w, `trích ${p.nguyen_van.length} dòng — tác phẩm còn bản quyền chỉ được trích ngắn (≤8 dòng)`);
     if (!Array.isArray(p.lien_quan_tinh)) fail(w, "thiếu lien_quan_tinh[]");
-    checkSources(w, p.sources);
+    checkSources(w, p.nguon);
   }
   console.log(`✅ ${file}: ${items.length} bài`);
 }
@@ -99,7 +99,7 @@ if (existsSync(tuLieuPath)) {
         fail(w, "không có nguyên văn LẪN lời bình — mục trống");
     }
     if (!Array.isArray(t.lien_quan_tinh)) fail(w, "thiếu lien_quan_tinh[]");
-    checkSources(w, t.sources);
+    checkSources(w, t.nguon);
   }
   console.log(`✅ nhat-ky-thu-chien-tranh.json: ${items.length} tư liệu`);
 }
@@ -117,7 +117,7 @@ if (existsSync(vanXuoiPath)) {
     if (!v.tom_tat) fail(w, "thiếu tom_tat — mục giới thiệu sách không được để trống");
     if (v.nguyen_van) fail(w, "có nguyen_van — tệp này CỐ Ý không chép nội dung tác phẩm");
     if (!Array.isArray(v.lien_quan_tinh)) fail(w, "thiếu lien_quan_tinh[]");
-    checkSources(w, v.sources);
+    checkSources(w, v.nguon);
   }
   console.log(`✅ van-xuoi-ve-bac.json: ${items.length} tác phẩm`);
 }
@@ -133,7 +133,7 @@ if (existsSync(anecPath)) {
       fail(w, "thiếu giai_thoai[]");
     for (const g of a.giai_thoai)
       if (!g.ten || !g.noi_dung) fail(w, "giai_thoai thiếu ten/noi_dung");
-    checkSources(w, a.sources);
+    checkSources(w, a.nguon);
   }
   console.log(`✅ giai-thoai-khoa-bang.json: ${items.length} nhân vật`);
 }
@@ -227,7 +227,7 @@ for (const file of GIOI_THIEU_FILES) {
     if (a.ban_quyen === "cited-excerpt") kiemDoDaiTrich(w, a.nguyen_van);
     if (a.ban_quyen === "cited-excerpt" && Array.isArray(a.nguyen_van) && a.nguyen_van.length > 8)
       fail(w, `trích ${a.nguyen_van.length} dòng — tác phẩm còn bản quyền chỉ được trích ngắn (≤8 dòng)`);
-    checkSources(w, a.sources);
+    checkSources(w, a.nguon);
   }
   console.log(`✅ ${file}: ${items.length} tác phẩm`);
 }
@@ -326,7 +326,7 @@ for (const file of ["toan-van-su-thi.json", "toan-van-trung-dai.json", "toan-van
     if (!Array.isArray(a.lien_quan_tinh)) fail(w, "thiếu lien_quan_tinh[]");
     for (const g of a.giai_nghia ?? [])
       if (!g.tu || !g.nghia) fail(w, "giai_nghia thiếu tu/nghia");
-    checkSources(w, a.sources);
+    checkSources(w, a.nguon);
   }
   console.log(`✅ ${file}: ${items.length} tác phẩm toàn văn`);
 }

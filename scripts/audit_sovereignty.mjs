@@ -52,8 +52,8 @@ for (const file of readdirSync(BOUNDARY_DIR).filter((f) => f.endsWith(".geojson"
             best = d;
             owner =
               f.properties["ten"] ??
-              f.properties["Tỉnh thành mới"] ??
-              f.properties["Tỉnh thành cũ"] ??
+              f.properties.ten_tinh ??
+              f.properties.ten_tinh_cu ??
               "?";
           }
         }

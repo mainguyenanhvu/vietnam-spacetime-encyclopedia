@@ -100,10 +100,10 @@ async function buildCards(): Promise<CauDo[]> {
   const provinces = gj.features
     .map((f) => f.properties)
     .filter((p) => !p["loai"]);
-  const allNew = provinces.map((p) => p["Tỉnh thành mới"]);
-  const allCapitals = provinces.map((p) => p["TT hành chính"]);
+  const allNew = provinces.map((p) => p.ten_tinh);
+  const allCapitals = provinces.map((p) => p.trung_tam_hanh_chinh);
   const merged = provinces.filter(
-    (p) => p["Tỉnh thành cũ"] && p["Tỉnh thành cũ"] !== p["Tỉnh thành mới"],
+    (p) => p.ten_tinh_cu && p.ten_tinh_cu !== p.ten_tinh,
   );
 
   const pick = <T>(pool: T[], not: T, n: number): T[] =>
@@ -112,31 +112,31 @@ async function buildCards(): Promise<CauDo[]> {
   const bank: CauDo[] = [];
   for (const p of merged) {
     bank.push({
-      id: `hopthanh:${p["Tỉnh thành mới"]}`,
-      question: `Từ 1/7/2025, «${p["Tỉnh thành mới"]}» hợp thành từ những tỉnh/thành nào?`,
-      correct: p["Tỉnh thành cũ"],
+      id: `hopthanh:${p.ten_tinh}`,
+      question: `Từ 1/7/2025, «${p.ten_tinh}» hợp thành từ những tỉnh/thành nào?`,
+      correct: p.ten_tinh_cu,
       distractors: pick(
-        merged.map((m) => m["Tỉnh thành cũ"]),
-        p["Tỉnh thành cũ"],
+        merged.map((m) => m.ten_tinh_cu),
+        p.ten_tinh_cu,
         3,
       ),
     });
-    for (const old of p["Tỉnh thành cũ"].split(",").map((s) => s.trim())) {
-      if (old !== p["Tỉnh thành mới"])
+    for (const old of p.ten_tinh_cu.split(",").map((s) => s.trim())) {
+      if (old !== p.ten_tinh)
         bank.push({
           id: `sapnhap:${old}`,
           question: `Tỉnh «${old}» thuộc tỉnh/thành nào sau sắp xếp 1/7/2025?`,
-          correct: p["Tỉnh thành mới"],
-          distractors: pick(allNew, p["Tỉnh thành mới"], 3),
+          correct: p.ten_tinh,
+          distractors: pick(allNew, p.ten_tinh, 3),
         });
     }
   }
   for (const p of provinces) {
     bank.push({
-      id: `tthc:${p["Tỉnh thành mới"]}`,
-      question: `Trung tâm hành chính của «${p["Tỉnh thành mới"]}» đặt tại đâu?`,
-      correct: p["TT hành chính"],
-      distractors: pick(allCapitals, p["TT hành chính"], 3),
+      id: `tthc:${p.ten_tinh}`,
+      question: `Trung tâm hành chính của «${p.ten_tinh}» đặt tại đâu?`,
+      correct: p.trung_tam_hanh_chinh,
+      distractors: pick(allCapitals, p.trung_tam_hanh_chinh, 3),
     });
   }
   cards = bank;

@@ -30,10 +30,13 @@ export const TEN_MIEN = {
   story: "Truyện thiếu nhi",
   phim: "Quân phục, khí tài trong phim sa bàn",
   "pho-xua": "Phố xưa: tờ bản đồ thành phố và địa điểm",
+  "vi-sao": "Câu hỏi «Vì sao?»",
+  "trang-phuc": "Trang phục 54 dân tộc",
 };
 
 /** Tệp không mang trường nguồn: nói rõ nội dung lấy từ đâu. */
 export const NGUON_CUA_TEP = {
+  "vi-sao/vi-sao.json": "Nguồn ghi ở từng bước của câu hỏi, hiện ngay dưới bước đó.",
   "battles/_index.json": "Danh sách mã trận sinh từ các hồ sơ sa đồ; nguồn nằm ở từng hồ sơ.",
   "boundaries/vn-34-tinh-2025.geojson":
     "Hình học: LacaProvinceMap (github.com/lqtue/LacaProvinceMap); hai quần đảo: Free-GIS-Data (github.com/nguyenduy1133/Free-GIS-Data); danh sách sắp xếp: Nghị quyết 202/2025/QH15.",

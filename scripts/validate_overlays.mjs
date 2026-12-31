@@ -41,6 +41,7 @@ const STRICT_SOURCE = new Set([
   "bao-tang.json",
   "danh-thang-thien-nhien.json",
   "cong-trinh-ky-luc.json",
+  "cho-truyen-thong.json",
   "su-than-ngoai-giao.json",
   "danh-y-luong-y.json",
   "danh-nhan-dan-toc-thieu-so.json",
@@ -63,7 +64,7 @@ for (const file of readdirSync(OVERLAY_DIR).filter((f) => f.endsWith(".json"))) 
     err(`${file}: thiếu mảng items[]`);
     continue;
   }
-  const topSource = data.sources || data.nguon_chinh || data.nguon_tong;
+  const topSource = data.sources || data.nguon_tong;
   const ids = new Set();
   data.items.forEach((it, i) => {
     const at = `${file}[${i}] (${it.ten ?? "?"})`;

@@ -110,6 +110,7 @@ const LUAT: Record<string, LuatLop> = {
   // ── Thiên nhiên & truyền thuyết gắn với địa danh ──
   "danh-thang-thien-nhien": { macDinh: "nui", theoTen: true },
   "truyen-thuyet-dan-gian": { macDinh: "nui", theoTen: true },
+  "cho-truyen-thong": { macDinh: "nghe", theoTen: false },
   "cong-trinh-ky-luc": { macDinh: "cau", theoTen: false },
 
   // ── Thờ tự & tín ngưỡng: toạ độ là đền/đình/chùa nơi thờ ──

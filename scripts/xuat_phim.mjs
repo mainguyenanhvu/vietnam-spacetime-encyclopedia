@@ -1,8 +1,8 @@
 // Xuất «Phim sa bàn» thành tệp MP4, từng khung một nên không phụ thuộc tốc độ máy.
 //
-//   npm run phim -- <id trận> [<id trận> …] [--doc] [--day-du] [--anh <giây>]
+//   npm run phim -- <id trận> [<id trận> …] [--doc] [--ngan | --day-du] [--anh <giây>]
 //
-// `--doc`: khung dọc 720×1280. `--day-du`: phụ đề là toàn bộ lời dẫn. `--anh`: chỉ
+// `--doc`: khung dọc 720×1280. `--ngan`: khoảng một phút. `--day-du`: toàn bộ lời dẫn. `--anh`: chỉ
 // chụp một khung PNG. Tệp ra ở `phim-xuat/` (không đưa vào git). Cần ffmpeg và Chrome.
 // Chạy lại cùng lệnh thì bỏ qua phim đã xuất xong.
 import { spawn } from "node:child_process";
@@ -18,7 +18,7 @@ const goc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ra = path.join(goc, "phim-xuat");
 const ts = process.argv.slice(2);
 const doc = ts.includes("--doc");
-const dayDu = ts.includes("--day-du");
+const doDai = ts.includes("--day-du") ? "day-du" : ts.includes("--ngan") ? "ngan" : "vua";
 const kAnh = ts.indexOf("--anh");
 const giayAnh = kAnh >= 0 ? Number(ts[kAnh + 1]) : null;
 const ids = ts.filter((x, i) => !x.startsWith("--") && (kAnh < 0 || i !== kAnh + 1));
@@ -81,7 +81,7 @@ try {
   await gui("Page.navigate", { url: `${url}#phim` });
   await new Promise((r) => setTimeout(r, 4000));
   for (const id of ids) {
-    const ten = `phim-sa-ban-${id}${doc ? "-doc" : ""}${dayDu ? "-day-du" : ""}`;
+    const ten = `phim-sa-ban-${id}${doc ? "-doc" : ""}${doDai === "vua" ? "" : `-${doDai}`}`;
     const dich = path.join(ra, `${ten}.mp4`);
     if (giayAnh === null && existsSync(dich)) {
       console.log(`Bỏ qua ${ten}.mp4: đã có`);
@@ -91,7 +91,7 @@ try {
       const C=await import('/src/phim/canh.ts'),K=await import('/src/phim/kich-ban.ts'),B=await import('/src/phim/bo-ve.ts'),M=await import('/src/ban-do-nho.ts');
       const lay=async d=>(await fetch('${new URL("data/", url).pathname}'+d)).json();
       const T=await import('/src/phim/dia-hinh-that.ts');const tran=K.docTran(await lay('battles/${id}.json'),await T.napDiaHinhThat('${id}'),await (await import('/src/phim/hinh-dung.ts')).napHinhTran('${id}'));
-      const {kb,nen}=C.dungPhim(tran,${dayDu},1.6);
+      const {kb,nen}=C.dungPhim(tran,'${doDai}',1.6);
       const it=(await lay('overlays/chien-dich-tran-danh.json')).items.find(x=>x.id==='${id}');
       await C.napPhong();
       const c=document.createElement('canvas');c.width=${doc ? 720 : 1280};c.height=${doc ? 1280 : 720};

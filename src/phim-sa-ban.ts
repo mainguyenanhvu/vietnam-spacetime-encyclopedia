@@ -12,7 +12,7 @@ import { arr, num, rec, str } from "./types/parse";
 import { TrongTran } from "./phim/am-thanh";
 import { BoVeSaBan, type MayQuay } from "./phim/bo-ve";
 import { MAU_PHE, boDiaChi, canhTai, doDon, dungPhim, ghiDiaHinh, mayLinh, mayTai, napPhong, veKhung, type TuyChonVe } from "./phim/canh";
-import { docTran, type KichBan, type TranPhim } from "./phim/kich-ban";
+import { docTran, type DoDai, type KichBan, type TranPhim } from "./phim/kich-ban";
 import { moTaHinh, napHinhTran } from "./phim/hinh-dung";
 import { veMauHinh } from "./phim/mo-hinh-phim";
 import type { MauPhe } from "./phim/hinh-linh";
@@ -30,6 +30,12 @@ interface MucPhim {
   tim: string;
 }
 
+interface LoatPhim {
+  id: string;
+  ten: string;
+  phim: MucPhim[];
+}
+
 const GOC_DL = `${import.meta.env.BASE_URL}data/`;
 const KY = [
   { id: "", ten: "Tất cả", tu: -9999, den: 9999 },
@@ -42,12 +48,14 @@ const KY = [
 ];
 
 let muc: MucPhim[] | null = null;
+let loat: LoatPhim[] = [];
 let banDo: BanDoNho | null = null;
 let goc: HTMLElement | null = null;
 let phong: Phong | null = null;
 let io: IntersectionObserver | null = null;
-let loc = { ky: "", chu: "" };
+let loc = { ky: "", chu: "", loat: "" };
 let cuon = 0;
+let tuChuyen = true;
 
 const napJson = async (duong: string): Promise<unknown> => {
   const r = await fetch(GOC_DL + duong);
@@ -56,7 +64,12 @@ const napJson = async (duong: string): Promise<unknown> => {
 };
 
 async function napMuc(): Promise<void> {
-  const [ds, ix, bd] = await Promise.all([napJson("overlays/chien-dich-tran-danh.json"), napJson("battles/_index.json"), napBanDoNho()]);
+  const [ds, ix, bd, lo] = await Promise.all([
+    napJson("overlays/chien-dich-tran-danh.json"),
+    napJson("battles/_index.json"),
+    napBanDoNho(),
+    napJson("phim/loat.json").catch(() => ({})),
+  ]);
   const co = new Set(arr(rec(ix).ids, (x) => str(x)));
   banDo = bd;
   muc = arr(rec(ds).items, (x): MucPhim => {
@@ -78,7 +91,18 @@ async function napMuc(): Promise<void> {
   })
     .filter((m) => co.has(m.id))
     .sort((a, b) => a.nam - b.nam || a.ten.localeCompare(b.ten, "vi"));
+  const theoMa = new Map(muc.map((m) => [m.id, m]));
+  loat = arr(rec(lo).items, (x): LoatPhim => {
+    const r = rec(x);
+    return { id: str(r.id), ten: str(r.ten), phim: arr(r.phim, (k) => theoMa.get(str(k))).filter((m): m is MucPhim => !!m) };
+  });
 }
+
+/** Loạt đầu tiên chứa phim, hoặc loạt người xem vừa mở. */
+const loatCua = (id: string): LoatPhim | undefined => {
+  const co = loat.filter((l) => l.phim.some((m) => m.id === id));
+  return co.find((l) => l.id === loc.loat) ?? co[0];
+};
 
 const napTran = async (id: string): Promise<TranPhim> => {
   const [raw, that, hinh] = await Promise.all([napJson(`battles/${encodeURIComponent(id)}.json`), napDiaHinhThat(id), napHinhTran(id)]);
@@ -102,7 +126,7 @@ async function veHangDoi(): Promise<void> {
       if (!o || o.firstElementChild) continue;
       const tran = await napTran(id).catch(() => null);
       if (!tran || !o.isConnected) continue;
-      const { kb, nen } = dungPhim(tran, false, 0.6);
+      const { kb, nen } = dungPhim(tran, "vua", 0.6);
       boVeNho ??= new BoVeSaBan();
       boVeNho.datCo(400, 225);
       const c = document.createElement("canvas");
@@ -123,10 +147,16 @@ async function veHangDoi(): Promise<void> {
   }
 }
 
+const khoangNam = (l: LoatPhim): string => {
+  const [a, b] = [l.phim[0]?.nam, l.phim[l.phim.length - 1]?.nam];
+  return a === b ? `${a}` : `${a} – ${b}`;
+};
+
 const dsLoc = (): MucPhim[] => {
   const q = normalizeVi(loc.chu);
   const k = KY.find((x) => x.id === loc.ky) ?? KY[0];
-  return (muc ?? []).filter((m) => m.nam >= k.tu && m.nam <= k.den && (!q || m.tim.includes(q)));
+  const l = loat.find((x) => x.id === loc.loat);
+  return (l?.phim ?? muc ?? []).filter((m) => m.nam >= k.tu && m.nam <= k.den && (!q || m.tim.includes(q)));
 };
 
 function veKho(): void {
@@ -138,6 +168,7 @@ function veKho(): void {
       <p>${muc.length} trận đánh và chiến dịch dựng thành phim sa bàn ba chiều, có phụ đề, máy quay và tiếng trống trận.</p></div>
       <label class="nv-tim">${svgNet("tim-kiem", 20)}<input type="search" value="${esc(loc.chu)}" placeholder="Ví dụ: Bạch Đằng, 1954" aria-label="Tìm phim theo tên trận, năm hoặc địa danh"></label></header>
     <div class="nv-truc tr-loai" role="group" aria-label="Giai đoạn">${KY.map((k) => `<button type="button" class="nv-ky" data-ky="${k.id}" aria-pressed="${k.id === loc.ky}">${k.ten}</button>`).join("")}</div>
+    <section class="ph-loat" aria-label="Xem theo loạt"><h3>Xem theo loạt</h3><div>${loat.map((l) => `<button type="button" class="ph-loat-the" data-loat="${esc(l.id)}" aria-pressed="${l.id === loc.loat}"><b>${escVan(l.ten)}</b><small>${l.phim.length} phần · ${escVan(khoangNam(l))}</small></button>`).join("")}</div></section>
     <p class="ph-dem" id="ph-dem" role="status"></p>
     <div class="ph-luoi" id="ph-ds"></div></div>`;
   veLuoi();
@@ -151,10 +182,11 @@ function veLuoi(): void {
   hangDoi = [];
   const ds = dsLoc();
   const dem = goc?.querySelector("#ph-dem");
-  if (dem) dem.textContent = `${ds.length} phim`;
+  const l = loat.find((x) => x.id === loc.loat);
+  if (dem) dem.textContent = l ? `${l.ten}: ${ds.length} phần, xếp theo thời gian` : `${ds.length} phim`;
   o.innerHTML =
     ds.map((m) => `<button type="button" class="ph-the" data-phim="${esc(m.id)}"><span class="ph-hinh"><span data-hinh="${esc(m.id)}"></span><i aria-hidden="true"></i><em>${escVan(m.namHien)}</em></span>
-      <span class="ph-chu"><b>${escVan(m.ten)}</b><small>${escVan(m.diaDiem)}</small></span></button>`).join("") ||
+      <span class="ph-chu">${l && !loc.chu ? `<small>Phần ${l.phim.indexOf(m) + 1}</small>` : ""}<b>${escVan(m.ten)}</b><small>${escVan(m.diaDiem)}</small></span></button>`).join("") ||
     `<p class="mh-tai">Không có phim khớp với từ đã gõ.</p>`;
   io = new IntersectionObserver((muc2) => {
     for (const x of muc2) {
@@ -201,10 +233,11 @@ class Phong {
   private may: MayQuay | null = null;
   /** Chỗ bản đồ nhỏ đè lên khung phim; phim ghi ra tệp không có bản đồ này. */
   private oNho: TuyChonVe["oNho"] = null;
-  private dayDu = false;
+  private doDai: DoDai = "vua";
   private doc = false;
   private bat = { muiTen: true, nhan: true, phuDe: true, am: false, doc: false };
   private raf = 0;
+  private demNguoc = 0;
   private truoc = 0;
   private nac = 3;
   private do: number[] = [];
@@ -221,7 +254,7 @@ class Phong {
     // Canvas không tự nạp phông: thiếu bước này chữ có dấu rơi về phông dự phòng.
     await napPhong();
     if (!this.song) return;
-    ({ kb: this.kb, nen: this.nen } = dungPhim(tran, this.dayDu, 1.6));
+    ({ kb: this.kb, nen: this.nen } = dungPhim(tran, this.doDai, 1.6));
     this.khung(tran);
     const g = this.c.getContext("2d");
     if (!g) throw new Error("Trình duyệt không cấp canvas 2D");
@@ -247,10 +280,11 @@ class Phong {
             <button type="button" class="ph-tron" data-lam="sau" aria-label="Cảnh sau">${ICON.sau}</button>
             <output class="ph-gio"></output>
             <button type="button" class="ph-tat" data-lam="toc" aria-label="Tốc độ phát">1×</button>
+            <span class="ph-nhom" role="group" aria-label="Độ dài phim">${nut("dai:ngan", "Bản 1 phút", false)}${nut("dai:vua", "Bản thường", true)}${nut("dai:day-du", "Lời dẫn đầy đủ", false)}</span>
             <span class="ph-nhom" role="group" aria-label="Góc máy">${nut("che:phim", "Theo phim", true)}${nut("che:kham-pha", "Tự khám phá", false)}${nut("che:linh", "Theo đoàn quân", false)}</span>
-            <span class="ph-nhom" role="group" aria-label="Lớp hiện trên phim">${nut("bat:muiTen", "Mũi tên", true)}${nut("bat:nhan", "Nhãn", true)}${nut("bat:phuDe", "Phụ đề", true)}${nut("bat:am", "Trống trận", false)}${nut("bat:doc", "Đọc lời dẫn", false)}</span>
-            <span class="ph-nhom">${nut("day-du", "Lời dẫn đầy đủ", false)}${nut("khung-doc", "Khung dọc", false)}<button type="button" class="ph-tat" data-lam="toan">Toàn màn hình</button><button type="button" class="ph-tat" data-lam="tai">Tải video</button></span></div>
-          <p class="ph-bao" role="status"></p></div></div>
+            <span class="ph-nhom" role="group" aria-label="Lớp hiện trên phim">${nut("bat:muiTen", "Mũi tên", true)}${nut("bat:nhan", "Nhãn", true)}${nut("bat:phuDe", "Phụ đề", true)}${nut("bat:am", "Trống trận", false)}${nut("bat:doc", "Đọc lời dẫn", false)}${loatCua(this.m.id) ? nut("tu-chuyen", "Tự chuyển phần", tuChuyen) : ""}</span>
+            <span class="ph-nhom">${nut("khung-doc", "Khung dọc", false)}<button type="button" class="ph-tat" data-lam="toan">Toàn màn hình</button><button type="button" class="ph-tat" data-lam="tai">Tải video</button></span></div>
+          <p class="ph-bao" role="status"></p>${this.khoiLoat()}</div></div>
       <aside class="ph-ben"><p class="ph-chu-giai"><i style="background:${MAU_PHE.xanh.sang}"></i>${tran.noiChien ? "Bên thứ nhất" : "Quân ta"} <i style="background:${MAU_PHE[phe].sang}"></i>${tran.noiChien ? "Bên thứ hai" : "Đối phương"}</p>
         <h3>Các cảnh</h3><ol class="ph-canh"></ol>
         <details class="ph-nguon" open><summary>Nguồn của phim (${nguon.length})</summary><ul>${nguon.map((n) => {
@@ -290,6 +324,42 @@ class Phong {
     this.o.querySelector<HTMLButtonElement>("[data-lam='bat:doc']")!.classList.add("can-giong");
     if (!("MediaRecorder" in window) || !this.c.captureStream) this.o.querySelector<HTMLButtonElement>("[data-lam=tai]")!.hidden = true;
     if (!document.fullscreenEnabled) this.o.querySelector<HTMLButtonElement>("[data-lam=toan]")!.hidden = true;
+  }
+
+  /** Vị trí của phim trong loạt và lối sang phần trước, phần sau. */
+  private khoiLoat(): string {
+    const l = loatCua(this.m.id);
+    if (!l) return "";
+    const i = l.phim.findIndex((m) => m.id === this.m.id);
+    const nut = (m: MucPhim | undefined, chu: string): string => (m ? `<button type="button" class="nv-nut" data-phim="${esc(m.id)}"><small>${chu}</small>${escVan(m.ten)}</button>` : "");
+    return `<nav class="ph-loat-dk" aria-label="Loạt phim"><p><b>${escVan(l.ten)}</b> Phần ${i + 1} trên ${l.phim.length}</p>
+      <div>${nut(l.phim[i - 1], "Phần trước")}${nut(l.phim[i + 1], "Phần sau")}</div></nav>`;
+  }
+
+  /** Hết phim thì đếm ngược sang phần sau của loạt; bấm «Dừng lại» hoặc phát lại thì thôi. */
+  private moiPhanSau(): void {
+    const l = loatCua(this.m.id);
+    const sau = l?.phim[l.phim.findIndex((m) => m.id === this.m.id) + 1];
+    if (!sau || this.ghi || !tuChuyen) return;
+    const o = this.o.querySelector(".ph-man");
+    if (!o) return;
+    this.boMoi();
+    o.insertAdjacentHTML("beforeend", `<div class="ph-moi" role="status"><p>Phần sau: <b>${escVan(sau.ten)}</b></p><p>Tự chuyển sau <output>8</output> giây</p>
+      <button type="button" class="nv-nut" data-phim="${esc(sau.id)}">Xem ngay</button><button type="button" class="nv-nut" data-lam="o-lai">Dừng lại</button></div>`);
+    let con = 8;
+    this.demNguoc = window.setInterval(() => {
+      con--;
+      const s = o.querySelector(".ph-moi output");
+      if (s) s.textContent = String(con);
+      if (con > 0) return;
+      this.boMoi();
+      void chieu(sau);
+    }, 1000);
+  }
+
+  private boMoi(): void {
+    window.clearInterval(this.demNguoc);
+    this.o.querySelector(".ph-moi")?.remove();
   }
 
   /** Từng hình quân, khí tài, công trình của phim: dáng đã dựng, mô tả theo tư liệu, mức chắc chắn. */
@@ -337,10 +407,12 @@ class Phong {
   private dsCanh(): void {
     const o = this.o.querySelector(".ph-canh");
     if (!o) return;
-    let k = 0;
+    const con = [...this.kb.tran.buoc];
+    /** Bản ngắn bỏ bớt bước, nên lấy lời theo tên bước chứ không theo thứ tự cảnh. */
+    const loiBuoc = (ten: string): string => con.splice(0, con.findIndex((b) => b.tieuDe === ten) + 1).pop()?.moTa ?? "";
     o.innerHTML = this.kb.canh.map((c, i) => {
       const ten = c.kieu === "mo" ? "Mở đầu" : c.kieu === "trich" ? "Sử liệu" : c.kieu === "ket" ? "Kết quả" : c.tieuDe;
-      const loi = c.kieu === "buoc" ? this.kb.tran.buoc[k++].moTa : c.kieu === "ket" ? this.kb.tran.ketQua : c.trich ? `«${c.trich.doan}» (${c.trich.sach})` : "";
+      const loi = c.kieu === "buoc" ? loiBuoc(c.tieuDe) : c.kieu === "ket" ? this.kb.tran.ketQua : c.trich ? `«${c.trich.doan}» (${c.trich.sach})` : "";
       return `<li><button type="button" data-canh="${i}"><b>${escVan(ten)}</b><small>${gioPhut(c.bat)}</small></button>${loi ? `<details><summary>Lời dẫn</summary><p>${escVan(loi)}</p></details>` : ""}</li>`;
     }).join("");
     this.cu = -1;
@@ -454,6 +526,7 @@ class Phong {
   }
 
   private datChay(v: boolean): void {
+    if (v) this.boMoi();
     if (v && this.t >= this.kb.dai - 0.05) this.t = 0;
     this.chay = v;
     if (v && this.ghi?.state === "paused") this.ghi.resume();
@@ -486,7 +559,8 @@ class Phong {
     if (this.t >= this.kb.dai) {
       this.t = this.kb.dai - 0.01;
       this.datChay(false);
-      this.ghi?.stop();
+      if (this.ghi) this.ghi.stop();
+      else this.moiPhanSau();
       return;
     }
     this.ve();
@@ -665,13 +739,21 @@ class Phong {
       if (x === "am") this.bat.am && this.chay ? this.trong.bat() : this.trong.tat();
       if (x === "doc" && !this.bat.doc) speechSynthesis.cancel();
       if (!this.chay) this.ve();
-    } else if (a === "day-du") {
-      const i = canhTai(this.kb, this.t);
-      this.dayDu = !this.dayDu;
-      b.setAttribute("aria-pressed", String(this.dayDu));
-      this.kb = dungPhim(this.kb.tran, this.dayDu, 1.6, this.nen).kb;
+    } else if (a === "dai") {
+      if (this.ghi || k === this.doDai) return;
+      // Bản ngắn có ít cảnh hơn nên tìm lại cảnh cùng tên; không còn cảnh đó thì về đầu phim.
+      const cu = this.kb.canh[canhTai(this.kb, this.t)];
+      this.doDai = k as DoDai;
+      for (const x of this.o.querySelectorAll<HTMLElement>("[data-lam^='dai:']")) x.setAttribute("aria-pressed", String(x === b));
+      this.kb = dungPhim(this.kb.tran, this.doDai, 1.6, this.nen).kb;
+      this.boMoi();
       this.dsCanh();
-      this.den(this.kb.canh[i].bat + 0.01);
+      this.den((this.kb.canh.find((c) => c.kieu === cu.kieu && c.tieuDe === cu.tieuDe)?.bat ?? 0) + 0.01);
+    } else if (a === "o-lai") this.boMoi();
+    else if (a === "tu-chuyen") {
+      tuChuyen = !tuChuyen;
+      b.setAttribute("aria-pressed", String(tuChuyen));
+      if (!tuChuyen) this.boMoi();
     } else if (a === "khung-doc") {
       if (this.ghi) return;
       this.doc = !this.doc;
@@ -688,6 +770,7 @@ class Phong {
   dong(): void {
     this.song = false;
     this.chay = false;
+    window.clearInterval(this.demNguoc);
     cancelAnimationFrame(this.raf);
     this.ro?.disconnect();
     this.ghi?.stop();
@@ -722,11 +805,19 @@ function bam(e: Event): void {
   const b = (e.target as Element).closest<HTMLElement>("button");
   if (!b) return;
   const { phim, ky, lam, canh } = b.dataset;
+  if (b.dataset.loat) {
+    loc.loat = loc.loat === b.dataset.loat ? "" : b.dataset.loat;
+    loc.ky = "";
+    for (const x of goc?.querySelectorAll<HTMLElement>("[data-loat],[data-ky]") ?? [])
+      x.setAttribute("aria-pressed", String(x.dataset.loat ? x.dataset.loat === loc.loat : !x.dataset.ky));
+    return veLuoi();
+  }
   const m = muc?.find((x) => x.id === phim);
   if (m) return void chieu(m);
   if (ky !== undefined) {
     loc.ky = ky;
-    for (const x of goc?.querySelectorAll<HTMLElement>("[data-ky]") ?? []) x.setAttribute("aria-pressed", String(x === b));
+    for (const x of goc?.querySelectorAll<HTMLElement>("[data-ky],[data-loat]") ?? []) x.setAttribute("aria-pressed", String(x === b));
+    loc.loat = "";
     return veLuoi();
   }
   if (canh !== undefined) return phong?.den(phong.moc(Number(canh)) + 0.01);
@@ -782,7 +873,7 @@ export function initPhimSaBan(): void {
       io = null;
       hangDoi = [];
       goc = null;
-      loc = { ky: "", chu: "" };
+      loc = { ky: "", chu: "", loat: "" };
       cuon = 0;
     },
   });

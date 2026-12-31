@@ -56,7 +56,7 @@ const out = {
           console.warn(`⚠️ Đảo «${p.ten}» (thuộc «${owner}») gán Bắc Kỳ theo mặc định — cần rà soát.`);
       }
     } else {
-      const name = p["Tỉnh thành cũ"];
+      const name = p.ten_tinh_cu;
       p.ky = NAM_KY.has(name) ? "Nam Kỳ" : TRUNG_KY.has(name) ? "Trung Kỳ" : "Bắc Kỳ";
       if (!NAM_KY.has(name) && !TRUNG_KY.has(name)) {
         // mặc định Bắc Kỳ — ghi lại để rà soát

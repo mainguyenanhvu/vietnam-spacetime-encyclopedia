@@ -11,11 +11,12 @@
     "dev": "vite",
     "build": "node scripts/build_sado_index.mjs && tsc && vite build",
     "preview": "vite preview",
-    "build:index": "node scripts/build_sado_index.mjs && node scripts/build_ban_do_co_overlay.mjs && node scripts/build_vung_don_vi_xua.mjs && node scripts/build_nhan_vat.mjs && node scripts/build_mo_hinh.mjs && node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs && node scripts/build_tinh_trang.mjs && node scripts/build_trang_dau.mjs",
+    "build:index": "node scripts/build_sado_index.mjs && node scripts/build_ban_do_co_overlay.mjs && node scripts/build_vung_don_vi_xua.mjs && node scripts/build_nhan_vat.mjs && node scripts/build_mo_hinh.mjs && node scripts/build_ngay_nay.mjs && node scripts/build_catalog.mjs && node scripts/build_entries_index.mjs && node scripts/build_tinh_trang.mjs && node scripts/build_trang_dau.mjs",
     "validate": "node scripts/run_validators.mjs",
     "smoke": "node --experimental-websocket scripts/smoke.mjs",
     "verify:chuquyen": "node --experimental-websocket scripts/verify_chu_quyen.mjs",
     "verify:tuongphan": "node --experimental-websocket scripts/verify_tuong_phan.mjs",
+    "verify:bienhinh": "node --experimental-websocket scripts/verify_bien_hinh.mjs",
     "verify:khunghinh": "node --experimental-websocket scripts/verify_khung_hinh.mjs",
     "verify:nhanphim": "node --experimental-websocket scripts/verify_nhan_phim.mjs",
     "phim": "node --experimental-websocket scripts/xuat_phim.mjs"

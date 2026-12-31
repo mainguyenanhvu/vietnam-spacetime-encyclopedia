@@ -124,6 +124,7 @@ export function initManHinh(): void {
   window.addEventListener("hashchange", () => {
     const d = docDiaChi();
     if (d) moManHinh(...d);
+    else if (dang && location.hash === "#ban-do") dongManHinh();
   });
   const d = docDiaChi();
   if (d) moManHinh(...d);

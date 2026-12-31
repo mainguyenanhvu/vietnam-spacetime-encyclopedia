@@ -70,6 +70,8 @@ import { initHoiSuLieu } from "./hoi-su-lieu";
 import { initThiThu } from "./thi-thu";
 import { initBaoTang } from "./bao-tang";
 import { initTieuSu } from "./tieu-su";
+import { initViSao } from "./vi-sao";
+import { initTrangPhuc } from "./trang-phuc";
 import { initTinhTrang } from "./tinh-trang";
 import {
   taoBanDoGia,
@@ -78,7 +80,12 @@ import {
   veThoiKy,
   datDiem,
   hienDiem,
+  goThayThe,
+  mauDangVe,
+  chieuThayThe,
 } from "./ban-do-thay-the";
+import { chayBienHinh, chuanBi, dungBienHinh, nhomTheoVung, taiLuoi, vienDonVi } from "./bien-hinh";
+import type { LuoiTinh, PhanVung } from "./bien-hinh";
 import type { DiemTrung } from "./ban-do-thay-the";
 import { initTuKho } from "./tu-kho-tre-em";
 // escVanKho = escKho + lớp typo: dấu « » thành chữ nghiêng thay vì hiện nguyên
@@ -106,19 +113,19 @@ const ERAS: Era[] = [
     id: "era-phapthuoc",
     label: "1887 – 1945 · Pháp thuộc: Bắc Kỳ – Trung Kỳ – Nam Kỳ",
     file: "data/boundaries/vn-phap-thuoc-1887-1945.geojson",
-    nameKey: "Tỉnh thành cũ",
+    nameKey: "ten_tinh_cu",
   },
   {
     id: "era-63",
     label: "1976 – 30/6/2025 · 63 tỉnh thành",
     file: "data/boundaries/vn-63-tinh-truoc-2025.geojson",
-    nameKey: "Tỉnh thành cũ",
+    nameKey: "ten_tinh_cu",
   },
   {
     id: "era-34",
     label: "Từ 1/7/2025 · 34 tỉnh thành (NQ 202/2025/QH15)",
     file: "data/boundaries/vn-34-tinh-2025.geojson",
-    nameKey: "Tỉnh thành mới",
+    nameKey: "ten_tinh",
   },
 ];
 
@@ -1052,11 +1059,31 @@ function ensureDonViXua(): Promise<void> {
     // Nạp hỏng thì bỏ qua vùng, KHÔNG kéo theo cả lớp điểm — lớp điểm mới là
     // phần có nguồn cho cả 54 đơn vị, vùng chỉ có cho những đơn vị đã tra
     // được nguồn ánh xạ (một tập con, xem ghi_chu_anh_xa trong file dữ liệu).
-    const vung = await fetch(`${import.meta.env.BASE_URL}data/geo/vung-don-vi-xua.geojson`)
-      .then((r) => (r.ok ? (r.json() as Promise<GeoJSON.FeatureCollection>) : null))
-      .catch(() => null);
-    if (vung) {
-      map.addSource("vung-don-vi-xua", { type: "geojson", data: vung });
+    const vung = await layVungXua();
+    if (vung.length) {
+      map.addSource("vung-don-vi-xua", { type: "geojson", data: { type: "FeatureCollection", features: vung } });
+      const capCua = new Map(vung.map((f) => [str(f.properties?.ky_id), str(f.properties?.cap)]));
+      map.addSource("vung-don-vi-xua-vien", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      });
+      // Viền cần tệp 63 tỉnh (1,16 MB) nên chỉ dựng khi người dùng xem tới thời kỳ có đơn vị xưa.
+      let daNapVien = false;
+      napVienDonVi = async () => {
+        if (daNapVien) return;
+        daNapVien = true;
+        const l = await taiLuoi();
+        daNapVien = l !== null;
+        const features: GeoJSON.Feature[] = l
+          ? [...capCua].map(([ky_id, cap]) => ({
+              type: "Feature",
+              properties: { ky_id, cap },
+              geometry: { type: "MultiLineString", coordinates: vienDonVi(l, nhomTheoVung(l, vung, ky_id)) },
+            }))
+          : vung;
+        (map.getSource("vung-don-vi-xua-vien") as maplibregl.GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features });
+      };
+      if (PERIODS[currentPeriod].kind === "ten") void napVienDonVi();
       map.addLayer(
         {
           id: "vung-don-vi-xua-nen",
@@ -1071,7 +1098,7 @@ function ensureDonViXua(): Promise<void> {
         {
           id: "vung-don-vi-xua-vien",
           type: "line",
-          source: "vung-don-vi-xua",
+          source: "vung-don-vi-xua-vien",
           filter: LOC_TAT_DON_VI as never,
           paint: {
             "line-color": MAU_CAP_DON_VI,
@@ -1249,7 +1276,7 @@ function ensureNamTienGeo(): void {
       .then((geo) => {
         if (!geo || map.getSource("nam-tien")) return;
         const feats = geo.features.flatMap((f) => {
-          const name = (f.properties?.["Tỉnh thành mới"] as string) ?? "";
+          const name = (f.properties?.ten_tinh as string) ?? "";
           const step = slug2step.get(slugify(name));
           if (step === undefined) return [];
           return [{ ...f, properties: { ...f.properties, nt_step: step, nt_ten: name } }];
@@ -2056,6 +2083,8 @@ initHoiSuLieu();
 initThiThu();
 initBaoTang();
 initTieuSu();
+initViSao();
+initTrangPhuc();
 initTinhTrang();
 initRay();
 // SAU khi các màn đã đăng ký: địa chỉ `#nhan-vat/…` mở màn ngay lượt vào.
@@ -2164,6 +2193,8 @@ function datDoiChieu(eraId: string): void {
 // thanh trượt & radio. Gom «Cương vực Việt cổ» + mốc hành chính về 1 điều khiển.
 function setPeriod(i: number): void {
   if (i !== currentPeriod && focusMode) clearFocusFilters();
+  const truoc = PERIODS[currentPeriod];
+  dungBienHinh();
   currentPeriod = i;
   const p = PERIODS[i];
   setEra(p.kind === "admin" ? (p.ref as number) : -1);
@@ -2194,18 +2225,183 @@ function setPeriod(i: number): void {
   // Bảng thời kỳ đang mở thì nó giới thiệu thời kỳ; note mốc chỉ bung khi bấm đúng vạch mốc.
   capNhatMoc(i, daDoiThoiKy && !document.documentElement.classList.contains("co-bang-ky"));
   doiThoiKy(i);
-  if (!coWebGL) veThoiKyThayThe(p);
+  void doiHinhThoiKy(truoc, p);
 }
 
-function veThoiKyThayThe(p: Period): void {
+const layVungXua = (): Promise<GeoJSON.Feature[]> =>
+  (vungXuaDangNap ??= fetch(`${import.meta.env.BASE_URL}data/geo/vung-don-vi-xua.geojson`)
+    .then((r) => (r.ok ? (r.json() as Promise<GeoJSON.FeatureCollection>) : null))
+    .catch(() => null)
+    .then((g) => {
+      if (!g) vungXuaDangNap = null;
+      return g?.features ?? [];
+    }));
+let vungXuaDangNap: Promise<GeoJSON.Feature[]> | null = null;
+
+/** Cách gom 63 tỉnh của một thời kỳ; null khi thời kỳ không có ranh giới để vẽ. */
+async function phanVungCua(p: Period, l: LuoiTinh): Promise<PhanVung | null> {
+  if (p.kind === "admin") {
+    const era = ERAS[p.ref as number];
+    const mau = coWebGL ? await mauTinhWebGL(era) : new Map(mauDangVe());
+    return {
+      id: p.id,
+      nhom: era.nameKey === "ten_tinh" ? l.tinhMoi : l.ten,
+      mau: (n) => mau.get(n) ?? "#f59e0b",
+      duc: coWebGL ? (colorMode === "default" ? 0.25 : 0.62) : 0.5,
+      vien: coWebGL ? "#92400e" : "#6b3410",
+    };
+  }
+  const vung = await layVungXua();
+  const nhom = nhomTheoVung(l, vung, p.id);
+  if (!nhom.some(Boolean)) return null;
+  const cap = new Map(vung.map((f) => [String(f.properties?.don_vi_id), String(f.properties?.cap)]));
+  const mau = coWebGL ? null : new Map(mauDangVe());
+  const mauCap = (n: string): string => {
+    const i = MAU_CAP_DON_VI.indexOf(cap.get(n) as never);
+    return String(MAU_CAP_DON_VI[i > 1 ? i + 1 : MAU_CAP_DON_VI.length - 1]);
+  };
+  return {
+    id: p.id,
+    nhom,
+    mau: (n) => mau?.get(n) ?? mauCap(n),
+    duc: coWebGL ? 0.22 : 0.45,
+    vien: coWebGL ? mauCap(nhom.find(Boolean) ?? "") : "#6b3410",
+  };
+}
+
+async function mauTinhWebGL(era: Era): Promise<Map<string, string>> {
+  const g = await fetch(`${import.meta.env.BASE_URL}${era.file}`)
+    .then((r) => (r.ok ? (r.json() as Promise<GeoJSON.FeatureCollection>) : null))
+    .catch(() => null);
+  const pal = colorMode === "default" ? null : PALETTES[colorMode];
+  return new Map(
+    (g?.features ?? []).map((f, i) => {
+      const p = rec(f.properties);
+      const mau = pal ? pal[i % pal.length] : era.id === "era-phapthuoc" ? KY_COLORS[str(p.ky)] : undefined;
+      return [str(p[era.nameKey]), mau ?? "#f59e0b"];
+    }),
+  );
+}
+
+/** Ẩn hình đứng yên của thời kỳ mới trong lúc lớp biến hình chạy. Đảo và quần đảo không bị ẩn. */
+function anHinhDung(p: Period, an: boolean): void {
+  if (!coWebGL) {
+    goThayThe()?.classList.toggle("bdtt-dang-bien", an);
+    return;
+  }
+  if (p.kind === "admin") {
+    const id = ERAS[p.ref as number].id;
+    for (const l of [`${id}-fill`, `${id}-line`, `${id}-label`])
+      if (map.getLayer(l)) map.setFilter(l, an ? (["has", "loai"] as never) : null);
+  }
+  for (const l of ["vung-don-vi-xua-nen", "vung-don-vi-xua-vien"])
+    if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", an ? "none" : "visible");
+}
+
+let napVienDonVi = async (): Promise<void> => {};
+let luotDoiHinh = 0;
+let hinhDangHien: { id: string; hinh: PhanVung | null } | null = null;
+
+async function doiHinhThoiKy(truoc: Period, p: Period): Promise<void> {
+  const luot = ++luotDoiHinh;
+  if (!coWebGL) await veThoiKyThayThe(p);
+  if (luot !== luotDoiHinh) return;
+  const cha = coWebGL ? map.getContainer() : goThayThe();
+  if (!cha || is3D || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hinhDangHien = null;
+    return;
+  }
+  const doi = truoc !== p;
+  if (coWebGL && p.kind === "ten") void napVienDonVi();
+  // Lượt mở trang không biến hình; trên WebGL lưới tỉnh chỉ tải khi người dùng chạm tới thanh thời gian.
+  if (coWebGL && !doi) return;
+  if (doi) anHinhDung(p, true);
+  let chay = false;
+  try {
+    const l = await taiLuoi();
+    if (!l) return;
+    const tu = hinhDangHien?.id === truoc.id ? hinhDangHien.hinh : coWebGL ? await phanVungCua(truoc, l) : null;
+    const den = await phanVungCua(p, l);
+    if (luot !== luotDoiHinh) return;
+    hinhDangHien = { id: p.id, hinh: den };
+    if (!doi || !tu || !den) return;
+    chay = chayBienHinh({
+      cha,
+      luoi: l,
+      tu,
+      den,
+      chieu: coWebGL
+        ? (lon, lat) => {
+            const q = map.project([lon, lat]);
+            return [q.x, q.y];
+          }
+        : chieuThayThe,
+      xong: () => {
+        anHinhDung(p, false);
+        chuanBiKyKe();
+      },
+    });
+  } finally {
+    if (doi && !chay) anHinhDung(p, false);
+  }
+}
+
+let henChuanBi = 0;
+/** Tính sẵn phép biến hình sang hai thời kỳ kề bên, để lượt đổi sau không phải chờ. */
+function chuanBiKyKe(): void {
+  window.clearTimeout(henChuanBi);
+  const luot = luotDoiHinh;
+  const lam = async (ke: number[]): Promise<void> => {
+    const p = PERIODS[currentPeriod];
+    const q = PERIODS[ke[0] ?? -1];
+    const l = q ? await taiLuoi() : null;
+    if (!l || !q || luot !== luotDoiHinh) return;
+    const [a, b] = await Promise.all([phanVungCua(p, l), phanVungCua(q, l)]);
+    if (luot !== luotDoiHinh) return;
+    if (a && b) chuanBi(l, a, b);
+    henChuanBi = window.setTimeout(() => void lam(ke.slice(1)), 300);
+  };
+  henChuanBi = window.setTimeout(() => void lam([currentPeriod + 1, currentPeriod - 1].filter((i) => i in PERIODS)), 300);
+}
+
+async function veThoiKyThayThe(p: Period): Promise<void> {
+  const [l, tatCa, donVi] = await Promise.all(
+    p.kind === "ten" ? [taiLuoi(), layVungXua(), fetchJson("data/geo/don-vi-hanh-chinh-xua.json", itemsOf(parseDonViXua))] : [null, [], null],
+  );
+  if (PERIODS[currentPeriod] !== p) return;
+  const vung = tatCa.filter((f) => f.properties?.ky_id === p.id);
+  const coVung = l !== null && vung.length > 0;
   const era = p.kind === "admin" ? ERAS[p.ref as number] : null;
   const nen = era ?? ERAS[ERAS.length - 1];
-  void veThoiKy({
+  await veThoiKy({
     tep: `${import.meta.env.BASE_URL}${nen.file}`,
     khoaTen: nen.nameKey,
-    bam: era ? (f) => showProvincePanel(f as unknown as MapGeoJSONFeature, era) : null,
+    bam: era
+      ? (f) => showProvincePanel(f as unknown as MapGeoJSONFeature, era)
+      : coVung
+        ? (f, lngLat) => {
+            const q = rec(f.properties);
+            moPopup(
+              map,
+              lngLat,
+              vungXuaPopup(
+                { don_vi_ten: str(q.don_vi_ten), cap: str(q.cap), tinh_63: str(q.tinh_63), khop: str(q.khop) },
+                donVi?.items.find((x) => x.id === str(q.don_vi_id)),
+              ),
+            );
+          }
+        : null,
+    vung: coVung
+      ? {
+          ds: vung,
+          vien: vienDonVi(l, nhomTheoVung(l, vung, p.id)),
+          nhan: (donVi?.items ?? []).filter((x) => x.ky_id === p.id && x.lon !== null && x.lat !== null).map((x) => ({ ten: x.ten, lon: Number(x.lon), lat: Number(x.lat) })),
+        }
+      : null,
     chuThich: era
       ? ""
+      : coVung
+      ? `${p.nhan}: màu tô theo đơn vị hành chính xưa, đặt lên ranh giới tỉnh ngày nay. Sử sách không chép đường biên của các đơn vị này.`
       : `${p.nhan}: thời kỳ này chưa có ranh giới số hoá. Hình nền là lãnh thổ Việt Nam ngày nay, dùng để định vị.`,
     tenNuoc: p.kind === "ten" ? { ten: p.ten_nuoc, ...(p.id === "dai-nam-1838" ? { lon: 107.3, lat: 15.2 } : { lon: 105.4, lat: 20.9 }) } : null,
     them:
@@ -2235,6 +2431,7 @@ function buildTimeline(): void {
   slider.step = "1";
   slider.disabled = false;
   slider.value = String(currentPeriod);
+  for (const s of ["pointerenter", "focusin"]) document.getElementById("timeline-bar")?.addEventListener(s, chuanBiKyKe, { once: true });
   slider.addEventListener("input", () => {
     daDoiThoiKy = true;
     setPeriod(Number(slider.value));
@@ -2808,12 +3005,12 @@ function apTuVungTheoCheDo(): void {
 // đây lại là câu KHÔNG được phép hiểu sai. Nên viết hẳn hai bản, giữ nguyên hai
 // điều bắt buộc: đây là phỏng dựng, và nó KHÔNG phải bản đồ chủ quyền.
 const GHI_CHU_CUONG_VUC_NGUOI_LON =
-  "Cương vực cổ là hình phỏng dựng gần đúng, không phải bản đồ chủ quyền. Từ Nam Việt đến Đại Nam, bản đồ chỉ ghi tên nước vì chưa có nguồn đủ chính xác để vẽ đường biên.";
+  "Cương vực cổ là hình phỏng dựng gần đúng, không phải bản đồ chủ quyền. Thời Bắc thuộc, Đại Việt 1490 và Đại Nam 1838, bản đồ tô các đơn vị hành chính xưa lên ranh giới tỉnh ngày nay; các thời kỳ còn lại trước 1887 chỉ ghi tên nước vì chưa có nguồn đủ chính xác để vẽ đường biên.";
 const GHI_CHU_CUONG_VUC: Record<CheDo, string> = {
   "nguoi-lon": GHI_CHU_CUONG_VUC_NGUOI_LON,
   toi: GHI_CHU_CUONG_VUC_NGUOI_LON,
   "tre-em":
-    "Hình nước ta thời xưa chỉ là bản vẽ phỏng đoán cho dễ hình dung, KHÔNG phải bản đồ biên giới chính thức. Từ Nam Việt đến Đại Nam mới có tên nước thôi — đường biên giới thật thế nào thì các nhà sử học vẫn đang tra cứu.",
+    "Hình nước ta thời xưa chỉ là bản vẽ phỏng đoán cho dễ hình dung, KHÔNG phải bản đồ biên giới chính thức. Có ba thời kỳ được tô màu theo quận, thừa tuyên hoặc tỉnh ngày xưa, đặt lên bản đồ các tỉnh ngày nay. Những thời kỳ khác chỉ ghi tên nước, vì các nhà sử học vẫn đang tìm hiểu đường biên giới thật.",
 };
 
 function capNhatGhiChuCuongVuc(): void {
@@ -3033,21 +3230,21 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
             ? "Thuộc địa (colonie), cai trị trực tiếp"
             : "Bảo hộ (protectorat), duy trì triều đình Huế",
         ],
-        ["Nay thuộc (34 tỉnh)", String(p["Tỉnh thành mới"] ?? "—")],
+        ["Nay thuộc (34 tỉnh)", String(p.ten_tinh ?? "—")],
       ]
     : [
         [
-          era.nameKey === "Tỉnh thành mới" ? "Hợp thành từ" : "Sáp nhập vào (2025)",
+          era.nameKey === "ten_tinh" ? "Hợp thành từ" : "Sáp nhập vào (2025)",
           String(
-            era.nameKey === "Tỉnh thành mới" ? p["Tỉnh thành cũ"] : p["Tỉnh thành mới"],
+            era.nameKey === "ten_tinh" ? p.ten_tinh_cu : p.ten_tinh,
           ),
         ],
-        ["Trung tâm hành chính", String(p["TT hành chính"] ?? "—")],
-        ["Diện tích", `${num(p["Diện tích (km2)"])} km²`],
-        ["Dân số", `${num(p["Dân số"])} người`],
-        ["GRDP 2024", `${num(p["GRDP 2024 (tỷ VND)"])} tỷ đ`],
-        ["Thu ngân sách 2024", `${num(p["Thu ngân sách 2024 (tỷ VND)"])} tỷ đ`],
-        ["Số ĐVHC cấp xã", num(p["ĐVHC cấp xã"])],
+        ["Trung tâm hành chính", String(p.trung_tam_hanh_chinh ?? "—")],
+        ["Diện tích", `${num(p.dien_tich_km2)} km²`],
+        ["Dân số", `${num(p.dan_so)} người`],
+        ["GRDP 2024", `${num(p.grdp_2024_ty_vnd)} tỷ đ`],
+        ["Thu ngân sách 2024", `${num(p.thu_ngan_sach_2024_ty_vnd)} tỷ đ`],
+        ["Số ĐVHC cấp xã", num(p.so_dvhc_cap_xa)],
       ];
 
   content.innerHTML = `
@@ -3087,7 +3284,7 @@ function showProvincePanel(f: MapGeoJSONFeature, era: Era): void {
   // panels.ts không chạy ⇒ nhãn hộp thoại vẫn là tên tỉnh trước. Đặt lại tay.
   datNhanPanel("province-panel", name);
 
-  if (!isIsland && era.nameKey === "Tỉnh thành mới") void napCanCuSapNhap(name);
+  if (!isIsland && era.nameKey === "ten_tinh") void napCanCuSapNhap(name);
 
   // R7 — nút chuyển đổi giữa bản đồ toàn quốc và chế độ focus 1 tỉnh.
   const focusBtn = document.getElementById("focus-btn");
@@ -3359,7 +3556,7 @@ async function moTinhTheoSlug(slug: string): Promise<void> {
     geo34 = res.ok ? ((await res.json()) as GeoJSON.FeatureCollection) : null;
   }
   const f = geo34?.features.find(
-    (x) => slugify(String(x.properties?.["Tỉnh thành mới"] ?? "")) === slug,
+    (x) => slugify(String(x.properties?.ten_tinh ?? "")) === slug,
   );
   if (!f) return;
   hidePanel("library-panel");

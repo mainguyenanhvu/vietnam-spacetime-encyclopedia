@@ -94,8 +94,8 @@ async function loadFeatures(): Promise<GameFeature[]> {
         sy += y;
       }
       return {
-        name: f.properties["Tỉnh thành mới"],
-        mergedFrom: f.properties["Tỉnh thành cũ"],
+        name: f.properties.ten_tinh,
+        mergedFrom: f.properties.ten_tinh_cu,
         rings: polys,
         mainRing: main,
         centroid: [sx / main.length, sy / main.length] as [number, number],

@@ -1,0 +1,457 @@
+/* Màn «Vì sao?». */
+.vs-dau h2,
+.vs-hoi {
+  margin: 0.6rem 0 0.4rem;
+  font: 700 clamp(1.8rem, 3.6vw, 2.8rem)/1.2 var(--font-hien-thi);
+  color: var(--brand-chu);
+  text-wrap: balance;
+}
+.vs-tab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  border-bottom: 1px solid var(--vien);
+}
+.vs-tab a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--chu-mem);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.vs-tab a[aria-current] {
+  color: var(--brand-chu);
+  border-color: currentColor;
+}
+.vs-dan {
+  max-width: 46rem;
+  margin: 0.8rem 0 1.2rem;
+  line-height: 1.6;
+  color: var(--chu-mem);
+}
+.vs-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vs-the {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-vua, 12px);
+  background: var(--mat);
+  color: var(--chu);
+  text-decoration: none;
+}
+.vs-the:hover {
+  background: var(--mat-2);
+}
+.vs-the span,
+.vs-nam {
+  margin: 0;
+  color: var(--chu-mem);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.vs-the b {
+  font: 700 1.2rem/1.35 var(--font-hien-thi);
+}
+.vs-the p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--chu-mem);
+}
+.vs-tren {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.vs-buoc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.vs-buoc button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--vien-ro);
+  border-radius: 50%;
+  background: var(--mat);
+  color: var(--chu);
+  font-weight: 700;
+  cursor: pointer;
+}
+.vs-buoc button[aria-current] {
+  background: var(--brand-dam);
+  border-color: var(--brand-dam);
+  color: var(--chu-tren-dac);
+}
+.vs-than {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(17rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: start;
+}
+.vs-hinh {
+  margin: 0;
+}
+.vs-khung {
+  aspect-ratio: 1000 / 620;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #a9c8d3;
+}
+.vs-khung svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: vs-hien 0.35s ease-out;
+}
+.vs-hinh figcaption,
+.vs-thieu {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--chu-mem);
+}
+.vs-duong,
+.vs-duong-vien {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vs-duong {
+  stroke-width: 6;
+  stroke-dasharray: 100;
+  animation: vs-di 1.6s ease-in-out;
+}
+.vs-duong-vien {
+  stroke: #fffdf6;
+  stroke-width: 10;
+  opacity: 0.8;
+}
+.vs-noi {
+  stroke: #2a2314;
+  stroke-width: 1.5;
+}
+.vs-nhan rect {
+  fill: #fffdf6;
+  stroke: #cdbf9a;
+}
+.vs-nhan text {
+  font: 600 24px "Be Vietnam Pro", system-ui, sans-serif;
+  fill: #2a2314;
+}
+.vs-chu h3,
+.vs-ket h3 {
+  margin: 0.2rem 0 0.6rem;
+  font: 700 1.55rem/1.3 var(--font-hien-thi);
+  text-wrap: balance;
+}
+.vs-chu h3:focus,
+.vs-ket h3:focus {
+  outline: none;
+}
+.vs-loi {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+.vs-chu blockquote {
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: var(--mat-2);
+}
+.vs-chu blockquote p {
+  margin: 0;
+  font: italic 500 1rem/1.6 var(--font-hien-thi);
+}
+.vs-chu cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.84rem;
+  font-style: normal;
+  color: var(--chu-mem);
+}
+.vs-dieu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0.6rem;
+}
+.vs .nv-nut:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.vs-phu {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+}
+.vs-dinh-vi {
+  flex: 0 0 9.5rem;
+  aspect-ratio: 449 / 560;
+}
+.vs-dinh-vi svg {
+  width: 100%;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+  background: var(--mat-2);
+}
+.vs-dat path,
+path.vs-dao {
+  fill: var(--chu-mem);
+  opacity: 0.55;
+}
+circle.vs-dao {
+  fill: var(--brand-chu);
+}
+.vs-dinh-vi text {
+  font: 600 25px "Be Vietnam Pro", system-ui, sans-serif;
+  fill: var(--chu);
+}
+.vs-o {
+  fill: none;
+  stroke: var(--brand-chu);
+  stroke-width: 6;
+}
+.vs-chu-giai {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+}
+.vs-chu-giai li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.vs-chu-giai svg {
+  flex: 0 0 1.4rem;
+  height: 1.4rem;
+}
+.vs-chu-giai i {
+  flex: 0 0 1.4rem;
+  height: 5px;
+  border-radius: 3px;
+  outline: 1px solid #fffdf6;
+}
+.vs-ket {
+  grid-column: 1 / -1;
+  max-width: 52rem;
+}
+.vs-ket h4 {
+  margin: 1.6rem 0 0.6rem;
+  font: 700 1.15rem/1.35 var(--font-hien-thi);
+}
+.vs-chua {
+  margin-top: 1.2rem;
+  padding: 0.2rem 1.1rem 1rem;
+  border-radius: 12px;
+  background: var(--luu-nen);
+  color: var(--luu-chu);
+}
+.vs-chua h4 {
+  margin: 0.8rem 0 0.3rem;
+}
+.vs-chua p {
+  margin: 0;
+  line-height: 1.6;
+}
+.vs-do div {
+  display: grid;
+  gap: 0.5rem;
+}
+.vs-do .nv-nut {
+  justify-content: flex-start;
+  padding-block: 0.5rem;
+  border-radius: 12px;
+  text-align: left;
+}
+.vs-do .nv-nut:disabled {
+  opacity: 1;
+}
+.vs-do .vs-dung {
+  background: var(--dung-nen);
+  border-color: var(--dung-vien);
+  color: var(--dung-chu);
+}
+.vs-do .vs-sai {
+  background: var(--sai-nen);
+  border-color: var(--sai-vien);
+  color: var(--sai-chu);
+}
+.vs-ds-lien {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.6rem;
+}
+.vs-lien {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--vien);
+  border-radius: 10px;
+  background: var(--mat);
+  color: var(--chu);
+  text-decoration: none;
+}
+.vs-lien:hover {
+  background: var(--mat-2);
+}
+.vs-lien small {
+  color: var(--chu-mem);
+}
+.vs section > h3 {
+  margin: 1.8rem 0 0.6rem;
+  font: 700 1.35rem/1.3 var(--font-hien-thi);
+}
+.vs section > h3 small,
+.vs-khac small {
+  color: var(--chu-mem);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.vs-khac {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vs-khac a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  color: var(--brand-chu);
+  font-weight: 700;
+}
+.vs-khac p {
+  margin: 0.2rem 0 0;
+  line-height: 1.6;
+}
+.vs summary {
+  min-height: 2.25rem;
+  align-content: center;
+  cursor: pointer;
+}
+@keyframes vs-hien {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vs-di {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@media (max-width: 860px) {
+  .vs-than {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vs-nhan text {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-khung svg,
+  .vs-duong {
+    animation: none;
+  }
+}
+
+/* Dải «Ngày này trong lịch sử» và «Hiện vật mỗi ngày» của trang đầu. */
+.td-ngay {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+.td-ngay > section {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  background: var(--mat);
+}
+.td-ngay h4 {
+  margin: 0 0 0.6rem;
+  font: 700 1.25rem/1.3 var(--font-hien-thi);
+}
+.td-ngay h4 small {
+  color: var(--chu-mem);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.td-ngay ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.td-ngay li button,
+.td-hien-vat {
+  display: grid;
+  width: 100%;
+  gap: 0.2rem 0.9rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--chu);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.td-ngay li button {
+  grid-template-columns: 3.6rem 1fr;
+}
+.td-ngay time {
+  grid-row: 1 / 3;
+  font: 700 1.3rem/1.2 var(--font-hien-thi);
+  color: var(--brand-chu);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.td-ngay time small {
+  display: block;
+  font: 400 0.95rem/1.4 var(--font);
+  color: var(--chu-mem);
+}
+.td-ngay li button:hover b,
+.td-hien-vat:hover b {
+  text-decoration: underline;
+}
+.td-ngay li span,
+.td-hien-vat span {
+  line-height: 1.55;
+  color: var(--chu-mem);
+  font-size: 0.93rem;
+}
+.td-hien-vat img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--mat-2);
+}
+@media (max-width: 760px) {
+  .td-ngay {
+    grid-template-columns: 1fr;
+  }
+}

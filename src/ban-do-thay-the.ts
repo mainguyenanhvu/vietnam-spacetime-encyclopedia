@@ -55,11 +55,13 @@ export interface ThoiKyThayThe {
   tep: string;
   khoaTen: string;
   /** null: hình ranh giới chỉ để định vị, không bấm được. */
-  bam: ((f: GeoJSON.Feature) => void) | null;
+  bam: ((f: GeoJSON.Feature, lngLat: [number, number]) => void) | null;
   chuThich: string;
   /** Tên nước của thời kỳ chưa có ranh giới số hoá. */
   tenNuoc: { ten: string; lon: number; lat: number } | null;
   them: { tep: string; ids: string[] } | null;
+  /** Đơn vị hành chính xưa tô lên đất các tỉnh ngày nay; khi có thì `bam` nhận vùng này. */
+  vung: { ds: GeoJSON.Feature[]; vien: number[][][]; nhan: Array<{ ten: string; lon: number; lat: number }> } | null;
 }
 
 interface LopDiem {
@@ -85,13 +87,21 @@ let tt: TrangThai | null = null;
 let khung: KhungNhin = { x: 0, y: 0, w: RONG, h: CAO };
 let luotVe = 0;
 let tinhDangVe: GeoJSON.Feature[] = [];
-let bamTinh: ((f: GeoJSON.Feature) => void) | null = null;
+let bamTinh: ThoiKyThayThe["bam"] = null;
+let mauTheoTen = new Map<string, string>();
 const lopDiem = new Map<string, LopDiem>();
 const khoGeo = new Map<string, Promise<GeoJSON.FeatureCollection | null>>();
 
 let popup: { el: HTMLElement; lon: number; lat: number; khiDong: Array<() => void> } | null = null;
 
 export const banDoThayTheDangDung = (): boolean => tt !== null;
+export const goThayThe = (): HTMLElement | null => tt?.hop ?? null;
+/** Màu của từng đơn vị ở hình đang vẽ, theo tên hoặc mã đơn vị. */
+export const mauDangVe = (): Map<string, string> => mauTheoTen;
+export function chieuThayThe(lon: number, lat: number): [number, number] {
+  const dv = donViMoiPx();
+  return [(X(lon) - khung.x) / dv, (Y(lat) - khung.y) / dv];
+}
 
 const el = <K extends keyof SVGElementTagNameMap>(ten: K, lop = ""): SVGElementTagNameMap[K] => {
   const e = document.createElementNS(NS, ten);
@@ -406,7 +416,7 @@ function noiThaoTac(goc: HTMLElement, svg: SVGSVGElement): void {
     }
     const i = (e.target as Element).closest<SVGElement>("[data-tinh]")?.dataset.tinh;
     const f = i === undefined ? undefined : tinhDangVe[Number(i)];
-    if (f && bamTinh) bamTinh(f);
+    if (f && bamTinh) bamTinh(f, [LON(ux), LAT(uy)]);
     else dongPopupThayThe();
   });
 
@@ -500,6 +510,20 @@ function chiaMau(ds: GeoJSON.Feature[]): string[] {
   return ra.map((m) => MAU_TINH[m]);
 }
 
+/** Các mảnh tỉnh của cùng một đơn vị xưa chung một màu, đơn vị kề nhau khác màu. */
+function chiaMauVung(ds: GeoJSON.Feature[]): string[] {
+  const ma = ds.map((f) => String(f.properties?.don_vi_id));
+  const gop = [...new Set(ma)];
+  const mau = chiaMau(
+    gop.map((m) => ({
+      type: "Feature" as const,
+      properties: {},
+      geometry: { type: "MultiPolygon" as const, coordinates: ds.flatMap((f, i) => (ma[i] === m ? [cacVong(f.geometry)] : [])) },
+    })),
+  );
+  return ma.map((m) => mau[gop.indexOf(m)]);
+}
+
 /** Tên tỉnh đặt ở giữa vòng ranh giới lớn nhất. */
 function tenTinh(f: GeoJSON.Feature, tk: ThoiKyThayThe): SVGTextElement | null {
   const p = (f.properties ?? {}) as Record<string, unknown>;
@@ -527,10 +551,10 @@ function veTinh(f: GeoJSON.Feature, i: number, tk: ThoiKyThayThe, mau: string): 
   const p = (f.properties ?? {}) as Record<string, unknown>;
   const loai = typeof p.loai === "string" ? p.loai : "";
   const laDao = loai === "quan-dao" || loai === "dao";
-  const nhom = el("g", `bdtt-tinh${laDao ? " bdtt-dao" : ""}${tk.bam ? "" : " bdtt-dinh-vi"}`);
+  const nhom = el("g", `bdtt-tinh${laDao ? " bdtt-dao" : ""}${tk.bam ? "" : " bdtt-dinh-vi"}${tk.vung && tk.bam ? " bdtt-vung" : ""}`);
   if (tk.bam) nhom.dataset.tinh = String(i);
   const tieuDe = el("title");
-  tieuDe.textContent = String((laDao ? p.ten : p[tk.khoaTen]) ?? p.ten ?? "");
+  tieuDe.textContent = String((laDao ? p.ten : (p.don_vi_ten ?? p[tk.khoaTen])) ?? p.ten ?? "");
   nhom.appendChild(tieuDe);
   const { net, cham } = duongNet(f.geometry, laDao ? 1.2 : 0);
   if (net) {
@@ -578,11 +602,30 @@ export async function veThoiKy(tk: ThoiKyThayThe): Promise<void> {
   if (!tt || luot !== luotVe) return;
   tt.chuThich.textContent = geo ? tk.chuThich : "Không tải được tệp ranh giới của thời kỳ này.";
   tt.chuThich.hidden = tt.chuThich.textContent === "";
-  tinhDangVe = geo?.features ?? [];
+  const nen = geo?.features ?? [];
+  const ds = tk.vung?.ds ?? nen;
+  tinhDangVe = ds;
   bamTinh = tk.bam;
-  const mau = tk.bam ? chiaMau(tinhDangVe) : [];
-  tt.gKy.replaceChildren(...tinhDangVe.map((f, i) => veTinh(f, i, tk, mau[i])));
-  tt.gTen.replaceChildren(...(tk.bam ? tinhDangVe.flatMap((f) => tenTinh(f, tk) ?? []) : []));
+  const mau = tk.vung ? chiaMauVung(ds) : tk.bam ? chiaMau(ds) : [];
+  mauTheoTen = new Map(
+    tk.bam ? ds.map((f, i) => [String(f.properties?.[tk.vung ? "don_vi_id" : tk.khoaTen]), MAU_KY[String(f.properties?.ky)] ?? mau[i]]) : [],
+  );
+  tt.gKy.replaceChildren(
+    ...(tk.vung ? nen.map((f, i) => veTinh(f, i, { ...tk, bam: null }, "")) : []),
+    ...(tk.vung || nen.length ? ds.map((f, i) => veTinh(f, i, tk, mau[i])) : []),
+  );
+  if (tk.vung) {
+    const vien = el("path", "bdtt-vung-vien");
+    vien.setAttribute("d", tk.vung.vien.map((v) => `M${v.map(([lon, lat]) => `${lam(X(lon))} ${lam(Y(lat))}`).join("L")}`).join(""));
+    tt.gKy.appendChild(vien);
+  }
+  tt.gTen.replaceChildren(
+    ...(tk.vung
+      ? tk.vung.nhan.map((n) => nhanChu([n.ten], n.lon, n.lat, "", 11))
+      : tk.bam
+        ? ds.flatMap((f) => tenTinh(f, tk) ?? [])
+        : []),
+  );
   datNhanChuQuyen();
   if (tk.tenNuoc) tt.gNhan.prepend(nhanChu([tk.tenNuoc.ten], tk.tenNuoc.lon, tk.tenNuoc.lat, "bdtt-ten-nuoc", 24));
   for (const f of them?.features ?? []) {

@@ -93,17 +93,17 @@ const TINH_TEN: Record<string, string> = {
 };
 
 const KENH_BADGE: Record<string, string> = {
-  state: "🏛️ Đài/cơ quan nhà nước",
-  verified: "✅ Kênh tích xanh",
-  "official-name": "🎤 Kênh «Official»",
-  topic: "🎵 Art Track",
-  khac: "⚠️ Chưa xác định được chủ kênh",
+  state: "Đài/cơ quan nhà nước",
+  verified: "Kênh tích xanh",
+  "official-name": "Kênh «Official»",
+  topic: "Art Track",
+  khac: "Chưa xác định được chủ kênh",
 };
 
 const YT = /^[A-Za-z0-9_-]{11}$/;
 
 function embed(vid: string, title: string): string {
-  if (!YT.test(vid)) return `<p class="muted">⚠️ Video không hợp lệ.</p>`;
+  if (!YT.test(vid)) return `<p class="muted">Video không hợp lệ.</p>`;
   return `<div class="qg-embed"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${vid}" title="${esc(title)}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
 }
 
@@ -161,19 +161,19 @@ function danhNhanCard(d: DanhNhan): string {
     ${meta ? `<p class="qg-meta">${meta}</p>` : ""}
     ${d.gioi_thieu ? `<p class="qg-bio">${escVanKho(d.gioi_thieu)}</p>` : ""}
     ${badge(d.kenh_loai ?? "khac", d.trang_thai === "draft")}
-    ${hasVid ? embed(d.youtube_id as string, d.ten) : `<p class="qg-nophim">🎬 Chưa có phim tài liệu về danh nhân này.</p>`}
+    ${hasVid ? embed(d.youtube_id as string, d.ten) : `<p class="qg-nophim">Chưa có phim tài liệu về danh nhân này.</p>`}
     ${sourcesHtml(d.nguon, "qg-sources")}
   </article>`;
 }
 
 // ── Video giáo dục theo thời kỳ × lĩnh vực (mảng giao_duc, 2026-08-11) ──
 const THOI_KY_GIAO_DUC: [string, string][] = [
-  ["dung-nuoc", "🌾 Dựng nước"],
-  ["bac-thuoc", "⛓️ Bắc thuộc"],
-  ["doc-lap-tu-chu", "👑 Độc lập – tự chủ"],
-  ["phap-thuoc", "🏭 Pháp thuộc"],
-  ["hien-dai", "🚩 Hiện đại"],
-  ["tong-hop", "📚 Nhiều thời kỳ"],
+  ["dung-nuoc", "Dựng nước"],
+  ["bac-thuoc", "Bắc thuộc"],
+  ["doc-lap-tu-chu", "Độc lập – tự chủ"],
+  ["phap-thuoc", "Pháp thuộc"],
+  ["hien-dai", "Hiện đại"],
+  ["tong-hop", "Nhiều thời kỳ"],
 ];
 const LINH_VUC_TEN: Record<string, string> = {
   "tran-danh": "Trận đánh",
@@ -207,7 +207,7 @@ function renderGiaoDucSection(): string {
       <div class="qg-grid">${list.map(giaoDucCard).join("")}</div>
     </details>`;
   }).join("");
-  return `<section class="qg-section"><h3>🎬 Video giáo dục theo thời kỳ</h3>${nhom}</section>`;
+  return `<section class="qg-section"><h3>Video giáo dục theo thời kỳ</h3>${nhom}</section>`;
 }
 
 function renderQuocGiaSection(): string {
@@ -216,7 +216,7 @@ function renderQuocGiaSection(): string {
     .filter((q) => YT.test(q.youtube_id))
     .map((q) => phimCard(q.ten, q.youtube_id, q.kenh_loai, true))
     .join("");
-  return `<section class="qg-section"><h3>🇻🇳 Danh nhân & chủ đề tiêu biểu toàn quốc</h3><div class="qg-grid">${cards}</div></section>`;
+  return `<section class="qg-section"><h3>Danh nhân & chủ đề tiêu biểu toàn quốc</h3><div class="qg-grid">${cards}</div></section>`;
 }
 
 function renderTinh(slug: string): string {
@@ -241,7 +241,7 @@ function renderPhimTab(host: HTMLElement): void {
     ${renderGiaoDucSection()}
     ${renderQuocGiaSection()}
     <section class="qg-section">
-      <h3>🎖️ Danh nhân theo tỉnh</h3>
+      <h3>Danh nhân theo tỉnh</h3>
       <label class="qg-select-label">Chọn tỉnh:
         <select id="qg-tinh-select"><option value="">— Chọn tỉnh —</option>${opts}</select>
       </label>
@@ -341,7 +341,7 @@ async function loadAll(): Promise<void> {
     }
     switchTab("phim");
   } catch {
-    if (body) body.innerHTML = `<p class="muted">⚠️ Chưa tải được dữ liệu — kiểm tra kết nối và thử lại.</p>`;
+    if (body) body.innerHTML = `<p class="muted">Chưa tải được dữ liệu — kiểm tra kết nối và thử lại.</p>`;
   }
 }
 
@@ -361,9 +361,9 @@ function buildDom(): { btn: HTMLButtonElement } {
   panel.innerHTML = `
     <button id="quocgia-close" aria-label="Đóng">×</button>
     <div class="qg-tabs">
-      <button type="button" id="qg-tab-phim" class="qg-tab active">🎖️ Danh nhân & Phim tài liệu</button>
-      <button type="button" id="qg-tab-nhac" class="qg-tab">🎵 Nhạc yêu nước</button>
-      <button type="button" id="qg-tab-diadanh" class="qg-tab">🗺️ Địa danh</button>
+      <button type="button" id="qg-tab-phim" class="qg-tab active">Danh nhân & Phim tài liệu</button>
+      <button type="button" id="qg-tab-nhac" class="qg-tab">Nhạc yêu nước</button>
+      <button type="button" id="qg-tab-diadanh" class="qg-tab">Địa danh</button>
     </div>
     <div id="quocgia-body"></div>`;
   const app = document.getElementById("app") ?? document.body;

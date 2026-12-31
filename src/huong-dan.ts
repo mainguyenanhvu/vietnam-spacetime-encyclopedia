@@ -28,6 +28,7 @@ import { registerPanel, showOnly, hidePanel } from "./panels";
 import { normalizeVi } from "./search";
 import { cheDoHienTai, SU_KIEN_DOI_CHE_DO } from "./chedo";
 import type { CheDo } from "./chedo";
+import { svgNet, type TenNet } from "./bieu-tuong";
 import { esc } from "./util/html";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -72,7 +73,7 @@ let daXong = docXong();
  */
 interface Viec {
   id: string;
-  icon: string;
+  icon: TenNet;
   nhan: string;
   loiBe: string;
   loiNguoiLon: string;
@@ -158,7 +159,7 @@ function moMenuKhamPha(): void {
 const VIEC: Viec[] = [
   {
     id: "bam-tinh",
-    icon: "📍",
+    icon: "ghim",
     nhan: "Bấm vào một vùng trên bản đồ",
     loiBe: "Bấm thử vào một vùng bất kỳ trên bản đồ đi! Chỗ nào cũng có chuyện để kể.",
     loiNguoiLon: "Bấm một vùng trên bản đồ — ra hồ sơ tỉnh, hoặc popup cương vực nếu đang ở thời kỳ cổ.",
@@ -184,7 +185,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "thoi-gian",
-    icon: "🕰️",
+    icon: "thoi-gian",
     nhan: "Kéo thanh thời gian về ngày xưa",
     loiBe: "Thanh dài phía dưới là cỗ máy thời gian đó! Kéo nó sang trái để xem nước ta hồi xưa trông thế nào nhé.",
     loiNguoiLon: "Kéo thanh dòng thời gian — ranh giới hành chính đổi theo thời kỳ.",
@@ -229,7 +230,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "chip-lop",
-    icon: "🏯",
+    icon: "nha",
     nhan: "Bật một nhóm trên thanh chip",
     loiBe: "Hàng nút tròn phía trên là các kho báu trên bản đồ. Bấm một cái — «Đền chùa và thành cổ» chẳng hạn — xem chuyện gì xảy ra!",
     loiNguoiLon: "Bấm một chip nhóm để bật cả cụm lớp phủ lên bản đồ.",
@@ -250,7 +251,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "tim-kiem",
-    icon: "🔎",
+    icon: "tim-kiem",
     nhan: "Tìm một địa danh bằng ô tìm kiếm",
     loiBe: "Gõ tên một nơi bạn thích vào ô tìm kiếm — «Hà Nội», «Điện Biên», hay tên quê bạn.",
     loiNguoiLon: "Gõ ít nhất hai chữ vào ô tìm kiếm để mở gợi ý.",
@@ -269,7 +270,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "nien-bieu",
-    icon: "📜",
+    icon: "truyen",
     nhan: "Mở niên biểu 4000 năm",
     loiBe: "Bấm vào tên thời kỳ ở góc dưới bên phải, cả bốn nghìn năm sẽ mở ra trước mắt bạn.",
     loiNguoiLon: "Bấm nhãn thời kỳ để mở niên biểu đầy đủ.",
@@ -280,11 +281,11 @@ const VIEC: Viec[] = [
   },
   {
     id: "truyen",
-    icon: "🐉",
+    icon: "tre-em",
     nhan: "Đi cùng Lạc và Âu",
-    loiBe: "Đây là chỗ của mình đó! Bấm nút 🐉 Thiếu nhi để nghe chuyện Con Rồng Cháu Tiên và nhặt hạt ngọc.",
+    loiBe: "Đây là chỗ của mình đó! Bấm nút Thiếu nhi để nghe chuyện Con Rồng Cháu Tiên và nhặt hạt ngọc.",
     loiNguoiLon: "Mở «Thiếu nhi» — hành trình Con Rồng Cháu Tiên có thử thách từng chương.",
-    goiY: "Nút 🐉 nằm trong menu «Khám phá» trên thanh trên cùng.",
+    goiY: "Nút nằm trong menu «Khám phá» trên thanh trên cùng.",
     trongTour: true,
     neo: neoNut("story-btn"),
     moTruoc: moMenuKhamPha,
@@ -292,9 +293,9 @@ const VIEC: Viec[] = [
   },
   {
     id: "thu-vien",
-    icon: "📖",
+    icon: "sach",
     nhan: "Mở Thư viện",
-    loiBe: "Thư viện có hơn bảy trăm bài thơ, bài hát và câu chuyện. Bấm 📖 Thư viện xem thử!",
+    loiBe: "Thư viện có hơn bảy trăm bài thơ, bài hát và câu chuyện. Bấm Thư viện xem thử!",
     loiNguoiLon: "Mở Thư viện — hơn 700 tác phẩm chia theo 15 chủ đề.",
     goiY: "Nút «Thư viện» trên thanh điều hướng.",
     trongTour: true,
@@ -303,7 +304,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "doc-tho",
-    icon: "🪶",
+    icon: "nguoi",
     nhan: "Đọc một bài thơ trong sách học ngày xưa",
     loiBe: "Trong Thư viện có ngăn «Sách học ngày xưa» — thơ mà ông bà ta học hồi bé. Chọn một bài và mở ra đọc nhé!",
     loiNguoiLon: "Vào tab «Sách học ngày xưa» và mở một tác phẩm trong khung đọc.",
@@ -324,11 +325,11 @@ const VIEC: Viec[] = [
   },
   {
     id: "tro-choi",
-    icon: "🎮",
+    icon: "tro-choi",
     nhan: "Chơi «Đoán Tỉnh Xưa»",
     loiBe: "Thử tài nào! Trò «Đoán Tỉnh Xưa» đưa cho bạn một cái tên cũ, bạn đoán xem nay là tỉnh nào.",
     loiNguoiLon: "Mở trò chơi «Đoán Tỉnh Xưa».",
-    goiY: "Nút 🎮 nằm trong menu «Khám phá».",
+    goiY: "Nút nằm trong menu «Khám phá».",
     trongTour: true,
     neo: neoNut("game-btn"),
     moTruoc: moMenuKhamPha,
@@ -336,11 +337,11 @@ const VIEC: Viec[] = [
   },
   {
     id: "ba-chieu",
-    icon: "⛰️",
+    icon: "nui",
     nhan: "Bật bản đồ 3D",
-    loiBe: "Bấm nút ⛰️ 3D, núi non và đền đài sẽ nhô hẳn lên khỏi mặt bản đồ!",
+    loiBe: "Bấm nút 3D, núi non và đền đài sẽ nhô hẳn lên khỏi mặt bản đồ!",
     loiNguoiLon: "Bật chế độ 3D — địa hình và mô hình khối hiện lên trên bản đồ.",
-    goiY: "Nút ⛰️ 3D ở thanh trên cùng, cạnh nút đổi chế độ xem.",
+    goiY: "Nút 3D ở thanh trên cùng, cạnh nút đổi chế độ xem.",
     trongTour: true,
     neo: neoNut("threed-btn"),
     nghe: khiBamNut("threed-btn"),
@@ -349,7 +350,7 @@ const VIEC: Viec[] = [
   // ── Nhiệm vụ tự do: KHÔNG nằm trong 10 bước cầm tay chỉ việc ──────────────
   {
     id: "hoang-sa",
-    icon: "🇻🇳",
+    icon: "co",
     nhan: "Tìm cho ra quần đảo Hoàng Sa",
     loiBe: "Hoàng Sa và Trường Sa là của Việt Nam mình. Gõ «Hoàng Sa» vào ô tìm kiếm để tới thăm nhé!",
     loiNguoiLon: "Tìm «Hoàng Sa» hoặc «Trường Sa» trong ô tìm kiếm.",
@@ -369,11 +370,11 @@ const VIEC: Viec[] = [
   },
   {
     id: "on-tap",
-    icon: "🧠",
+    icon: "hoi",
     nhan: "Làm một lượt ôn tập",
     loiBe: "Ôn lại xem nhớ được bao nhiêu — mỗi lượt chỉ mười câu thôi.",
     loiNguoiLon: "Mở «Ôn tập» — bộ thẻ theo phương pháp lặp lại ngắt quãng.",
-    goiY: "Nút 🧠 Ôn tập nằm trong menu «Khám phá».",
+    goiY: "Nút Ôn tập nằm trong menu «Khám phá».",
     trongTour: false,
     neo: neoNut("quiz-btn"),
     moTruoc: moMenuKhamPha,
@@ -381,7 +382,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "sa-do",
-    icon: "⚔️",
+    icon: "kiem",
     nhan: "Xem một sa đồ trận đánh",
     loiBe: "Hơn hai trăm trận đánh đều có sơ đồ vẽ lại từng bước. Mở một trận xem quân ta đánh thế nào!",
     loiNguoiLon: "Mở một sa đồ chiến dịch — 240 trận dựng theo diễn biến chính sử.",
@@ -393,7 +394,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "hanh-trinh",
-    icon: "🏛️",
+    icon: "nha",
     nhan: "Đi hết một chặng Hành trình lịch sử",
     loiBe: "Hành trình lịch sử dẫn bạn đi qua hai mươi hai chặng, từ vua Hùng tới ngày nay.",
     loiNguoiLon: "Mở «Hành trình lịch sử» — 22 chặng, đủ 5 nhóm phân kỳ.",
@@ -405,11 +406,11 @@ const VIEC: Viec[] = [
   },
   {
     id: "quoc-gia",
-    icon: "🇻🇳",
+    icon: "co",
     nhan: "Mở «Việt Nam trong tôi»",
     loiBe: "Xem tổng thể đất nước mình: bao nhiêu tỉnh, bao nhiêu dân tộc, bao nhiêu di sản.",
     loiNguoiLon: "Mở trang tổng quan quốc gia.",
-    goiY: "Nút 🇻🇳 Việt Nam trong tôi nằm trong menu «Khám phá».",
+    goiY: "Nút Việt Nam trong tôi nằm trong menu «Khám phá».",
     trongTour: false,
     neo: neoNut("quocgia-btn"),
     moTruoc: moMenuKhamPha,
@@ -417,7 +418,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "olympia",
-    icon: "🏔️",
+    icon: "dinh",
     nhan: "Leo một câu Olympia",
     loiBe: "Em hãy thử sức với câu đố theo thể thức Đường lên đỉnh Olympia!",
     loiNguoiLon: "Mở phần câu đố Olympia.",
@@ -429,7 +430,7 @@ const VIEC: Viec[] = [
   },
   {
     id: "doi-che-do",
-    icon: "🎨",
+    icon: "bang-mau",
     nhan: "Đổi chế độ xem",
     loiBe: "Nút ở góc trái đổi lần lượt qua chế độ người lớn, trẻ em và ban đêm. Thử xem trang đổi kiểu thế nào!",
     loiNguoiLon: "Xoay vòng ba chế độ: người lớn, trẻ em, ban đêm (nền tối, dễ chịu cho mắt lúc tối trời).",
@@ -584,7 +585,7 @@ function veBuoc(i: number): void {
 
   const treEm = cheDoHienTai() === "tre-em";
   const loi = treEm ? v.loiBe : v.loiNguoiLon;
-  const nguoiKe = i % 2 === 0 ? "👦 Lạc" : "👧 Âu";
+  const nguoiKe = i % 2 === 0 ? "Lạc" : "Âu";
   bong.classList.remove("hd-bong-thang");
   bong.innerHTML = `
     <div class="hd-dau">
@@ -592,7 +593,7 @@ function veBuoc(i: number): void {
       <button type="button" class="hd-dong" data-hd="thoat" aria-label="Đóng hướng dẫn">×</button>
     </div>
     <p class="hd-loi">${treEm ? `<b>${nguoiKe}:</b> ` : ""}${esc(loi)}</p>
-    <p class="hd-goi-y">💡 ${esc(v.goiY)}</p>
+    <p class="hd-goi-y">${esc(v.goiY)}</p>
     <div class="hd-cham">${VIEC_TOUR.map(
       (_, k) => `<i class="${k < i ? "hd-cham-xong" : k === i ? "hd-cham-nay" : ""}"></i>`,
     ).join("")}</div>
@@ -620,7 +621,7 @@ function veBuoc(i: number): void {
 
 function khenRoiSang(i: number, bong: HTMLElement): void {
   bong.classList.add("hd-bong-thang");
-  bong.innerHTML = `<p class="hd-thang">🎉 Giỏi quá! Bạn làm được rồi.</p>`;
+  bong.innerHTML = `<p class="hd-thang">Giỏi quá! Bạn làm được rồi.</p>`;
   hen = window.setTimeout(() => veBuoc(i + 1), 1100);
 }
 
@@ -632,11 +633,11 @@ function xongTour(): void {
   goBuoc = null;
   bong.classList.add("hd-bong-thang");
   bong.innerHTML = `
-    <p class="hd-huy-hieu">🏅</p>
+    <p class="hd-huy-hieu">${svgNet("mu-hoc", 56)}</p>
     <p class="hd-thang">Bạn đã là <b>Nhà thám hiểm nhí</b>!</p>
     <p class="hd-loi">Còn ${VIEC.length - VIEC_TOUR.length} nhiệm vụ nữa trong Sổ tay thám hiểm — bạn tự đi tiếp nhé.</p>
     <div class="hd-nut">
-      <button type="button" data-hd="so-tay" class="hd-chinh">📔 Mở sổ tay</button>
+      <button type="button" data-hd="so-tay" class="hd-chinh">Mở sổ tay</button>
       <button type="button" data-hd="thoat">Đóng</button>
     </div>`;
 }
@@ -652,22 +653,22 @@ function veSoTay(): void {
   const soXong = VIEC.filter((v) => daXong.has(v.id)).length;
   const phanTram = Math.round((soXong / VIEC.length) * 100);
   goc.innerHTML = `
-    <h2>📔 Sổ tay thám hiểm</h2>
+    <h2>Sổ tay thám hiểm</h2>
     <p class="hd-tien-do-so">Đã xong <b>${soXong}/${VIEC.length}</b> nhiệm vụ</p>
     <div class="hd-thanh" role="progressbar" aria-valuemin="0" aria-valuemax="100"
          aria-valuenow="${phanTram}" aria-label="Tiến độ nhiệm vụ">
       <i style="width:${phanTram}%"></i>
     </div>
     <button type="button" class="hd-chay-tour" data-hd="chay-tour">
-      ${soXong ? "🧭 Chạy lại phần cầm tay chỉ việc" : "🧭 Bắt đầu: cầm tay chỉ việc 10 bước"}
+      ${soXong ? "Chạy lại phần cầm tay chỉ việc" : "Bắt đầu: cầm tay chỉ việc 10 bước"}
     </button>
     <ul class="hd-danh-sach">${VIEC.map((v) => {
       const xong = daXong.has(v.id);
       return `<li class="${xong ? "hd-xong" : ""}">
-        <span class="hd-tick" aria-hidden="true">${xong ? "✅" : "⭕"}</span>
+        <span class="hd-tick" aria-hidden="true">${xong ? "✓" : "○"}</span>
         <div>
-          <b>${v.icon} ${esc(v.nhan)}</b>
-          ${xong ? "" : `<span class="hd-goi-y">💡 ${esc(treEm ? v.loiBe : v.goiY)}</span>`}
+          <b>${svgNet(v.icon, 18)} ${esc(v.nhan)}</b>
+          ${xong ? "" : `<span class="hd-goi-y">${esc(treEm ? v.loiBe : v.goiY)}</span>`}
         </div>
       </li>`;
     }).join("")}</ul>
@@ -709,10 +710,10 @@ function moiLanDau(): void {
   const { vong, bong } = dungLopPhu();
   ghimVao(null, vong, bong);
   bong.innerHTML = `
-    <p class="hd-loi"><b>👦 Lạc:</b> Chào bạn! Mình là Lạc, còn đây là Âu.
+    <p class="hd-loi"><b>Lạc:</b> Chào bạn! Mình là Lạc, còn đây là Âu.
       Bọn mình dẫn bạn đi một vòng cho quen nhé — chỉ mười bước thôi.</p>
     <div class="hd-nut">
-      <button type="button" data-hd="chay-tour" class="hd-chinh">Đi thôi! 🚀</button>
+      <button type="button" data-hd="chay-tour" class="hd-chinh">Đi thôi!</button>
       <button type="button" data-hd="thoat">Để lúc khác</button>
     </div>`;
 }

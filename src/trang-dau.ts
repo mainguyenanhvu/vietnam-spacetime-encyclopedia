@@ -18,6 +18,7 @@ import { hideAllPanels } from "./panels";
 import { moManHinh } from "./man-hinh";
 import { chimLac } from "./chim-lac";
 import { dungXuaNay, svgMatTrong } from "./xua-nay";
+import { dungNgayNay } from "./ngay-nay";
 import { svgChanDung } from "./chan-dung";
 import { htmlCanh } from "./truyen-canh";
 import { svgNet, type TenNet } from "./bieu-tuong";
@@ -321,7 +322,7 @@ function lopHtml(): string {
 
     <section class="td-phan" aria-labelledby="td-h-man">
       <h3 id="td-h-man" class="td-h">Bắt đầu từ đây</h3>${htmlManChinh()}
-      <p class="td-hang-nut">${[["hoi", "Hỏi sử liệu", "tim-kiem"], ["thi", "Thi thử", "mu-hoc"], ["bao-tang", "Bảo tàng 3D", "khoi"], ["bac-ho", "Cuộc đời Chủ tịch Hồ Chí Minh", "nguoi"], ["co-gi-moi", "Có gì mới", "thoi-gian"]].map(([m, t, h]) => `<button type="button" class="td-nut-phu" data-man="${m}">${svgNet(h as TenNet, 18)} ${t}</button>`).join("")}</p></section>
+      <p class="td-hang-nut">${[["hoi", "Hỏi sử liệu", "tim-kiem"], ["vi-sao", "Vì sao? 12 câu hỏi lịch sử", "hoi"], ["thi", "Thi thử", "mu-hoc"], ["bao-tang", "Bảo tàng 3D", "khoi"], ["trang-phuc", "Trang phục 54 dân tộc", "nguoi"], ["bac-ho", "Cuộc đời Chủ tịch Hồ Chí Minh", "nguoi"], ["co-gi-moi", "Có gì mới", "thoi-gian"]].map(([m, t, h]) => `<button type="button" class="td-nut-phu" data-man="${m}">${svgNet(h as TenNet, 18)} ${t}</button>`).join("")}</p><div id="td-ngay"></div></section>
 
     <section class="td-phan" id="td-xn" aria-labelledby="td-h-xn"></section>
 
@@ -377,6 +378,8 @@ async function moTrangDau(): Promise<void> {
   const xuaNay = (): void => {
     const o = lop.querySelector<HTMLElement>("#td-xn");
     if (o) void dungXuaNay(o);
+    const n = lop.querySelector<HTMLElement>("#td-ngay");
+    if (n) void dungNgayNay(n);
   };
   xuaNay();
   lop.querySelector<HTMLElement>(".td-hang-nut .td-nut-chinh")?.focus({ preventScroll: true });

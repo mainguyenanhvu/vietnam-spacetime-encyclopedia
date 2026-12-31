@@ -1,7 +1,7 @@
 // Dựng bản đồ định vị mini — public/data/geo/vn-minimap.json
 //
 // Dùng cho khối «Vị trí trận đánh» trong sa đồ chiến dịch (src/battle.ts):
-// silhouette 34 tỉnh (nhóm theo «Tỉnh thành mới» của vn-63-tinh-truoc-2025)
+// silhouette 34 tỉnh (nhóm theo `ten_tinh` của vn-63-tinh-truoc-2025)
 // + 5 đảo/quần đảo chủ quyền, đã CHIẾU SẴN sang không gian vẽ WxH để client
 // chỉ việc nhét vào <path d>.
 //
@@ -110,7 +110,7 @@ for (const f of gj.features) {
     dao.push({ ten: f.properties.ten, loai: f.properties.loai, d, x, y });
     continue;
   }
-  const tenMoi = f.properties?.["Tỉnh thành mới"];
+  const tenMoi = f.properties?.ten_tinh;
   if (!tenMoi) continue;
   if (!theoTinhMoi.has(tenMoi)) theoTinhMoi.set(tenMoi, []);
   theoTinhMoi.get(tenMoi).push(...vanhNgoai(f.geometry));
@@ -141,7 +141,7 @@ const out = {
     "(đơn giản hoá Douglas–Peucker 0,02°) + 5 đảo/quần đảo chủ quyền, đã chiếu " +
     "equirectangular sang không gian vẽ w×h. Chỉ dùng ĐỊNH VỊ minh hoạ, không dùng " +
     "làm ranh giới.",
-  nguon: ["Dẫn xuất từ public/data/boundaries/vn-63-tinh-truoc-2025.geojson (nhóm theo «Tỉnh thành mới»)"],
+  nguon: ["Dẫn xuất từ public/data/boundaries/vn-63-tinh-truoc-2025.geojson (nhóm theo `ten_tinh`)"],
   w: W,
   h: H,
   tinh,

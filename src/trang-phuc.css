@@ -1,0 +1,115 @@
+/* Màn «Trang phục 54 dân tộc». */
+.tp-ten {
+  margin: 0.6rem 0 0.4rem;
+  font: 700 clamp(1.8rem, 3.6vw, 2.8rem)/1.2 var(--font-hien-thi);
+  color: var(--brand-chu);
+  text-wrap: balance;
+}
+.tp-dan {
+  max-width: 46rem;
+  margin: 0.8rem 0 1.2rem;
+  line-height: 1.6;
+  color: var(--chu-mem);
+}
+.tp h3 {
+  margin: 1.6rem 0 0.7rem;
+  font: 700 1.2rem/1.35 var(--font-hien-thi);
+  color: var(--chu);
+}
+.tp-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-the {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0 0 0.7rem;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-vua, 12px);
+  background: var(--mat);
+  color: var(--chu);
+  text-align: center;
+  text-decoration: none;
+  overflow: hidden;
+}
+.tp-the:hover {
+  background: var(--mat-2);
+}
+/* Nền hình giữ màu giấy ở mọi chế độ: áo chàm, áo đen mất đường viền trên nền tối. */
+.tp-hinh {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #efe7d6;
+}
+.tp-tren {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tp-doi {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 15rem) minmax(16rem, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.tp-doi figure {
+  margin: 0;
+}
+.tp-doi .tp-hinh {
+  border-radius: var(--bo-vua, 12px);
+}
+.tp-doi figcaption {
+  margin-top: 0.4rem;
+  text-align: center;
+  color: var(--chu-mem);
+}
+.tp-doi:not(:has(figure + figure)) {
+  grid-template-columns: minmax(0, 15rem) minmax(16rem, 1fr);
+}
+.tp-chu > h3:first-child,
+.tp-chu > .tp-ke + h3 {
+  margin-top: 0;
+}
+.tp-ke {
+  margin: 0 0 1.2rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.tp-ta {
+  margin: 0;
+}
+.tp-ta > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.2rem 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--vien);
+  line-height: 1.5;
+}
+.tp-ta dt {
+  color: var(--chu-mem);
+}
+.tp-ta dd {
+  margin: 0;
+}
+.tp-chung {
+  margin-top: 1.4rem;
+}
+.tp section li {
+  line-height: 1.55;
+}
+@media (max-width: 860px) {
+  .tp-doi,
+  .tp-doi:not(:has(figure + figure)) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tp-chu {
+    grid-column: 1 / -1;
+  }
+}

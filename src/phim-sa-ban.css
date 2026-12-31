@@ -391,3 +391,79 @@
   display: block;
   font-weight: 600;
 }
+
+/* Loạt phim */
+.ph-loat h3 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+.ph-loat > div {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.15rem 0.15rem 0.7rem;
+  margin-bottom: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ph-loat-the {
+  flex: 0 0 14.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  background: var(--mat);
+  color: var(--chu);
+  text-align: left;
+  cursor: pointer;
+}
+.ph-loat-the:hover {
+  border-color: var(--brand-chu);
+}
+.ph-loat-the[aria-pressed="true"] {
+  border-color: var(--brand-chu);
+  box-shadow: inset 0 0 0 1px var(--brand-chu);
+}
+.ph-loat-the small {
+  color: var(--chu-mem);
+}
+.ph-loat-dk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--vien);
+}
+.ph-loat-dk p {
+  margin: 0;
+}
+.ph-loat-dk > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ph-loat-dk .nv-nut small {
+  margin-right: 0.45rem;
+}
+.ph-moi {
+  position: absolute;
+  z-index: 3;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: min(22rem, calc(100% - 2rem));
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: rgba(22, 17, 11, 0.92);
+  color: #f7ecd2;
+}
+.ph-moi p {
+  margin: 0 0 0.45rem;
+}
+.ph-moi .nv-nut + .nv-nut {
+  margin-left: 0.5rem;
+}

@@ -40,6 +40,8 @@ export const DOMAIN_DEFAULT_WRAP = {
   story: "chapters",
   phim: "record",
   "pho-xua": "dia_diem",
+  "vi-sao": "items",
+  "trang-phuc": "items",
 };
 
 // override theo từng file cụ thể (đường dẫn tính từ public/data/, luôn dùng '/').
@@ -82,7 +84,7 @@ function sourceHost(item, wrap) {
   return item && typeof item === "object" ? item : {};
 }
 
-const FILE_SOURCE_CANDIDATES = ["sources", "nguon_chinh", "nguon_tong", "nguon"];
+const FILE_SOURCE_CANDIDATES = ["sources", "nguon_tong", "nguon"];
 const ITEM_SOURCE_CANDIDATES = ["nguon", "sources"];
 
 function detectFileSource(json) {

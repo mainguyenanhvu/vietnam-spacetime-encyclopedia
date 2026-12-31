@@ -302,6 +302,16 @@ export const ICON_VE_TAY: Record<string, IconVe> = {
       { d: "M4.5 20 H19.5 V21.8 H4.5 Z" },
     ],
   },
+  // Chợ truyền thống — quang gánh
+  "cho-truyen-thong": {
+    mau: "#be185d",
+    hinh: [
+      { d: "M2.5 7.5 Q12 2 21.5 7.5", net: 2 },
+      { d: "M5 6.5 L2.5 14 M5 6.5 L8.5 14 M19 6.5 L15.5 14 M19 6.5 L21.5 14", net: 1.1 },
+      { d: "M1.5 14 H9.5 Q9 20 5.5 20 Q2 20 1.5 14 Z" },
+      { d: "M14.5 14 H22.5 Q22 20 18.5 20 Q15 20 14.5 14 Z" },
+    ],
+  },
   // Công trình kỷ lục — cầu dây võng
   "cong-trinh-ky-luc": {
     mau: "#334155",

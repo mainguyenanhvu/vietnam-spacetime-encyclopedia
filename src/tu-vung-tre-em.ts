@@ -46,6 +46,7 @@ export const LOP_TRE_EM: Record<string, string> = {
   "thien-su-cao-tang": "Các nhà sư nổi tiếng",
   "to-nghe-danh-than": "Ông tổ các nghề",
   "le-hoi-truyen-thong": "Lễ hội",
+  "cho-truyen-thong": "Những phiên chợ",
   "danh-y-luong-y": "Thầy thuốc giỏi ngày xưa",
   "danh-nhan-van-hoa-can-hien-dai": "Nhà văn, nhạc sĩ, hoạ sĩ",
   "tri-thuc-khoa-hoc-tk20": "Nhà khoa học",

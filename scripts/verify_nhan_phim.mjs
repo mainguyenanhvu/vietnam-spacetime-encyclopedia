@@ -1,7 +1,7 @@
 // Cổng chữ trong phim sa bàn: chiếu mọi phim ở khung ngang và khung dọc, ghi lại
 // hộp của từng dòng chữ vẽ lên khung hình rồi đếm các cặp hộp đè nhau.
 //
-//   npm run verify:nhanphim [-- <id trận> …] [--sa-do]
+//   npm run verify:nhanphim [-- <id trận> …] [--sa-do] [--ngan]
 //
 // Sa đồ tĩnh của từng trận soát cùng lượt; `--sa-do` chỉ soát phần đó.
 //
@@ -19,6 +19,7 @@ const goc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const chon = process.argv.slice(2).filter((x) => !x.startsWith("--"));
 const ids = chon.length ? chon : JSON.parse(readFileSync(path.join(goc, "public/data/battles/_index.json"), "utf8")).ids;
 const chiSaDo = process.argv.includes("--sa-do");
+const doDai = process.argv.includes("--ngan") ? "ngan" : "day-du";
 const LUONG = Math.min(4, ids.length);
 const vite = await createServer({ root: goc, server: { port: 0, host: "localhost", hmr: false, watch: null }, logLevel: "error" });
 await vite.listen();
@@ -28,7 +29,7 @@ const cong = 9950 + (process.pid % 40);
 const chrome = spawn(CHROME, ["--headless=new", "--no-first-run", "--disable-gpu", "--disable-3d-apis", `--remote-debugging-port=${cong}`, `--user-data-dir=${hoSo}`, "about:blank"], { stdio: "ignore" });
 
 /** Chạy trong trang: trả danh sách lỗi của một trận. */
-async function soat(id) {
+async function soat(id, doDai) {
   const [C, K, B, T, HD] = await Promise.all(["canh", "kich-ban", "bo-ve", "dia-hinh-that", "hinh-dung"].map((m) => import(/* @vite-ignore */ `/src/phim/${m}.ts`)));
   // Đo bằng đúng phông của trang; phông dự phòng có bề rộng chữ khác.
   if (!window.__phong) {
@@ -58,7 +59,7 @@ async function soat(id) {
   let san;
   try {
     for (const [W, H] of [[1280, 720], [720, 1280]]) {
-      const { kb, nen } = C.dungPhim(tran, true, 0.35, san);
+      const { kb, nen } = C.dungPhim(tran, doDai, 0.35, san);
       san = nen;
       const c = document.createElement("canvas");
       c.width = W;
@@ -187,7 +188,7 @@ try {
     await new Promise((r) => setTimeout(r, 1200));
     await chay(`(async()=>{const s=document.createElement('script');s.type='module';s.textContent="import '/src/style.css'";document.head.append(s);await new Promise(r=>setTimeout(r,2500));})()`);
     for (let id = cho.shift(); id; id = cho.shift()) {
-      const phim = chiSaDo ? { loi: {}, khung: 0 } : await chay(`(${soat.toString()})(${JSON.stringify(id)})`);
+      const phim = chiSaDo ? { loi: {}, khung: 0 } : await chay(`(${soat.toString()})(${JSON.stringify(id)},${JSON.stringify(doDai)})`);
       const saDo = await chay(`(${soatSaDo.toString()})(${JSON.stringify(id)})`);
       khung += phim.khung + saDo.khung;
       for (const [k, ds] of [...Object.entries(phim.loi), ...Object.entries(saDo.loi)]) {

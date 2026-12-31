@@ -299,7 +299,23 @@ export function hinhCuaPt(tran: TranPhim, p: PhanTu): { loai: LoaiHinh; mh?: Doa
   return veDuoc(khoa) ? { loai: lopCua(khoa) ?? loai, mh: { khoa, tp } } : { loai };
 }
 
-export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
+/** «ngan»: một câu mở nêu kết quả, ba cảnh chính, một đoạn sử liệu, xem trọn trong khoảng một phút. */
+export type DoDai = "ngan" | "vua" | "day-du";
+const CANH_NGAN = 3;
+
+const cauDau = (chu: string): string => chu.split(/(?<=[.!?])\s+(?=[\p{Lu}«“"\d])/u)[0] ?? "";
+
+/** Bước cuối luôn giữ; các bước còn lại chọn theo số mũi tiến quân rồi theo thứ tự. */
+function buocChinh(tran: TranPhim): Set<number> {
+  const mui = new Set(tran.phanTu.filter((p) => p.kieu === "mui-ten").map((p) => p.id));
+  const diem = tran.buoc.map((b, i) => ({ i, d: b.hien.filter((id) => mui.has(id)).length }));
+  const cuoi = tran.buoc.length - 1;
+  const chon = diem.filter((x) => x.i !== cuoi).sort((a, b) => b.d - a.d || a.i - b.i).slice(0, CANH_NGAN - 1);
+  return new Set([...chon.map((x) => x.i), cuoi]);
+}
+
+export function dungKichBan(tran: TranPhim, doDai: DoDai): KichBan {
+  const ngan = doDai === "ngan";
   const phe = (b: string): MauPhe => (b === "ta" ? "xanh" : tran.noiChien ? "vang" : "do");
   const hinh = tran.hinh;
   // Công trình trên bờ tránh sông trước, để nhãn và quân của nó theo chỗ mới.
@@ -334,7 +350,10 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
 
   const toan = khungNhin(tran.phanTu.flatMap((p) => (p.kieu === "mui-ten" ? [p.tu, p.den] : [[p.x, p.y] as Diem])).filter((d): d is Diem => !!d));
   const rong: MayQuay = { x: toan.x, y: toan.y, rong: Math.max(560, toan.rong), xoay: 0, doc: 0.62 };
-  them({ kieu: "mo", dai: 5.5, tieuDe: tran.ten, phu: tran.thoiGian, phuDe: [], doan: [], nhan: [], co: [], may: [rong, rong] });
+  // Câu kết quả dài quá thì để dành cho tấm cuối, không cắt giữa câu.
+  const cauMo = ngan ? cauDau(tran.ketQua) : "";
+  const [moDau, hetMo] = cauMo && cauMo.length <= 200 ? phuDeCua(cauMo, 0.6) : [[], 0];
+  them({ kieu: "mo", dai: Math.max(5.5, hetMo + 0.8), tieuDe: tran.ten, phu: tran.thoiGian, phuDe: moDau, doan: [], nhan: [], co: [], may: [rong, rong] });
 
   /** Lời sử liệu hiện trên chính cảnh vừa kể, máy quay lùi chậm. */
   const themTrich = (t: TranPhim["trich"][number]): void => {
@@ -344,9 +363,12 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
 
   let truoc = new Set<string>();
   let dichTruoc: Doan[] = [];
+  const giu = ngan ? buocChinh(tran) : null;
+  const trichNgan = ngan ? [...trich.keys()].filter((i) => giu?.has(i)).sort((a, b) => (trich.get(a)?.doan.length ?? 0) - (trich.get(b)?.doan.length ?? 0))[0] : undefined;
   tran.buoc.forEach((b, i) => {
+    if (giu && !giu.has(i)) return;
     const hien = b.hien.map((id) => theoId.get(id)).filter((p): p is PhanTu => !!p);
-    const [phuDe, het] = phuDeCua(dayDu ? b.moTa : tomLuoc(b.moTa), i ? 0.8 : 1.2);
+    const [phuDe, het] = phuDeCua(doDai === "day-du" ? b.moTa : ngan ? cauDau(b.moTa) : tomLuoc(b.moTa), i ? 0.8 : 1.2);
     const doan: Doan[] = [];
     const nhan: NhanPhim[] = [];
     const co: CanhPhim["co"] = [];
@@ -427,7 +449,7 @@ export function dungKichBan(tran: TranPhim, dayDu: boolean): KichBan {
     them({ kieu: "buoc", dai: Math.max(6, het + 1), tieuDe: b.tieuDe, phu: [b.thoiGian, b.diaDanh].filter(Boolean).join(" · "), phuDe, doan, nhan, co, may: [A, B], nguon: b.nguon });
     truoc = new Set(b.hien);
     const t = trich.get(i);
-    if (t) themTrich(t);
+    if (t && (!ngan || i === trichNgan)) themTrich(t);
   });
 
   const cuoi = canh[canh.length - 1].may[1];
